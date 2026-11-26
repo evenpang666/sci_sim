@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "photo-to-experiment",
+  "units": {"length": "m", "angle": "rad", "time": "s"},
+  "frame": "right-handed-z-up-wxyz",
+  "workspace": {"size_m": [1.6, 1.2, 1.5], "center_m": [0, 0, 0.75]},
+  "backend": {"id": "custom", "adapter": null},
+  "components": [
+    {"id": "arm", "kind": "robot", "model": "unspecified-robot", "size_m": [0.2, 0.2, 0.5], "position_m": [0, -0.4, 1.01], "quaternion_wxyz": [1, 0, 0, 0], "capabilities": ["manipulate"], "source": {"type": "procedural", "license": "project-authored"}, "fidelity": "proxy", "parameters": {}},
+    {"id": "instrument", "kind": "instrument", "model": "unspecified-instrument", "size_m": [0.3, 0.3, 0.25], "position_m": [0, 0.15, 0.885], "quaternion_wxyz": [1, 0, 0, 0], "capabilities": [], "source": {"type": "procedural", "license": "project-authored"}, "fidelity": "proxy", "parameters": {}}
+  ],
+  "cameras": [{"id": "overview", "parent": "world", "resolution": [640, 480], "modalities": ["rgb", "depth"], "calibration": "unresolved"}],
+  "task": {"instruction": "Define the experiment", "steps": []},
+  "dataset": {"format": "lerobot", "fps": 20, "alignment": "obs[t],action[t],outcome[t+1]", "state": [], "action": [], "upload": false},
+  "optimization": {
+    "variables": {"assets": ["collision decomposition", "visual LOD", "grasp fixture"], "actions": ["grasp pose", "waypoints", "speed", "arm assignment"], "layout": ["device poses", "robot mounts", "camera poses"]},
+    "constraints": ["no_forbidden_collision", "joint_limits", "task_success_verified", "dataset_contract"],
+    "objectives": [
+      {"metric": "success_rate", "direction": "max", "weight": 4},
+      {"metric": "cycle_time_s", "direction": "min", "weight": 1},
+      {"metric": "asset_memory_mb", "direction": "min", "weight": 1},
+      {"metric": "layout_area_m2", "direction": "min", "weight": 1}
+    ]
+  },
+  "references": [],
+  "assumptions": ["All initial dimensions and device models are illustrative; no photo has been interpreted."]
+}

@@ -552,7 +552,10 @@ class DualArmExpert:
         self.hold(.3)
         task = self.base.task_name
         s = self.base.station
-        if task == 'spin_coating':
+        if task == 'fpga_test':
+            from .fpga_test import run_fpga_test
+            run_fpga_test(self)
+        elif task == 'spin_coating':
             from .spin_coating import run_spin_coating
             run_spin_coating(self)
         elif task == 'slide_cleaning':

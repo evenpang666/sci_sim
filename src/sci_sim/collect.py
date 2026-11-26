@@ -39,12 +39,18 @@ def collect(task, root, repo_id, episodes=10, max_attempts=None, seed=0, split="
             "instrument_model": base.station.asset_metadata or {"source": "procedural"},
             "labware_assets": (json.loads((asset_root()/'labware/manifest.json').read_text())
                                 if (asset_root()/'labware/manifest.json').exists() else None),
-            "task_protocol": {"lid_operating_limit_rad": -1.65,
+            "task_protocol": ({"configuration_seconds": base.task_state.configure_required,
+                               "test_seconds": config.run_seconds,
+                               "completion": "PASS followed by power off",
+                               "connection_loss_under_power": "abort",
+                               "electrical_test": "timed proxy; no HDL or electrical solver"}
+                              if task == 'fpga_test' else
+                              {"lid_operating_limit_rad": -1.65,
                               "thermal_knob_tightened_threshold_rad": 1.4,
-                              "gripper_actuator_force_limit": 1.0},
+                              "gripper_actuator_force_limit": 1.0}),
             "expert_observation": "Privileged simulator object poses and contacts for geometric planning and insertion feedback; not a vision-only policy",
             "instrument_assets": (json.loads((asset_root() / 'instruments/manifest.json').read_text())
-                                  if config.instruments == 'atombridge' and task not in ('slide_cleaning', 'spin_coating')
+                                  if config.instruments == 'atombridge' and task not in ('slide_cleaning', 'spin_coating', 'fpga_test')
                                   else None),
             "mount": {"design": "cabinet_cylindrical_t", "axis_outward_down_deg": 45,
                       "end_faces": "45_degree_cuts", "crossbar_center_z_m": STAND_CROSSBAR_Z,

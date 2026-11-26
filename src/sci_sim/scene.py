@@ -1,7 +1,7 @@
 """Procedural lab assets. All lengths are metres; Z points up.
 
 Instrument shells, rack slots and beakers have real collision openings.
-Only visual PCR wells are decorative; insertion uses the physical plate bed.
+Surface trim and instrumentation are decorative; insertion uses physical beds.
 """
 from dataclasses import dataclass, field
 import math
@@ -11,6 +11,7 @@ import sapien
 from .config import (TABLE_SIZE, TABLE_TOP, asset_root,
                      STAND_TUBE_DIAMETER, STAND_CROSSBAR_Z)
 from .stand_geometry import crossbar_mesh_file
+from .labware_geometry import RACK_SLOTS
 
 WHITE = (0.86, 0.89, 0.89, 1)
 STEEL = (0.30, 0.36, 0.39, 1)
@@ -20,23 +21,35 @@ BLUE = (0.08, 0.46, 0.67, 1)
 RED = (0.44, 0.07, 0.10, 1)
 
 
-def material(color):
-    return sapien.render.RenderMaterial(base_color=color, roughness=0.65)
+def material(color, emission=0):
+    # Distinguish glass, brushed metal and moulded polymer instead of assigning
+    # the same chalky finish to every laboratory surface.
+    glass = color[3] < 1
+    metal = (not glass and min(color[:3]) > .25 and max(color[:3]) < .84
+             and max(color[:3])-min(color[:3]) < .14)
+    return sapien.render.RenderMaterial(base_color=color,
+        roughness=.16 if glass else .32 if metal else .58,
+        metallic=.65 if metal else 0,
+        emission=[*(emission*np.asarray(color[:3])), 1])
 
 
 def box(builder, half, p=(0, 0, 0), color=WHITE, collision=True, q=(1, 0, 0, 0), density=500):
     pose = sapien.Pose(p, q)
-    builder.add_box_visual(pose=pose, half_size=half, material=material(color))
+    if collision and color[3] == 1 and min(half) >= .008 and max(half) >= .045:
+        from .asset_geometry import chamfered_box
+        builder.add_visual_from_file(chamfered_box(tuple(half)), pose=pose, material=material(color))
+    else:
+        builder.add_box_visual(pose=pose, half_size=half, material=material(color))
     if collision:
         builder.add_box_collision(pose=pose, half_size=half, density=density)
 
 
 def cylinder(builder, radius, half_length, p=(0, 0, 0), color=WHITE, collision=True,
-             density=500):
+             density=500, emission=0):
     # SAPIEN cylinders are aligned with local X.
     pose = sapien.Pose(p, [math.sqrt(.5), 0, math.sqrt(.5), 0])
     builder.add_cylinder_visual(pose=pose, radius=radius, half_length=half_length,
-                                material=material(color))
+                                material=material(color, emission=emission))
     if collision:
         builder.add_cylinder_collision(pose=pose, radius=radius, half_length=half_length,
                                        density=density)
@@ -65,6 +78,12 @@ def build_table_and_stand(scene, origin, prefix):
             for y in (-.30, .30):
                 box(b, (.028, .028, .355), (x, y, .355), STEEL)
         box(b, (.61, .025, .045), (0, .30, .57), STEEL)
+        # Sealed laminate edge band and stainless corner fixings.
+        for y in (-.4508, .4508):
+            box(b, (.70, .001, .007), (0, y, TABLE_TOP-.009), DARK, collision=False)
+        for x in (-.66, .66):
+            for y in (-.41, .41):
+                cylinder(b, .003, .0002, (x,y,TABLE_TOP+.0003), STEEL, collision=False)
     def stand(b):
         # Equal-diameter vertical and horizontal cylinders form the user's T-shaped support.
         # Cabinet front y=-.50 stays 5 cm clear of the independent laboratory table.
@@ -96,38 +115,14 @@ def build_table_and_stand(scene, origin, prefix):
             actor(scene, prefix + "stand", stand, sapien.Pose(origin))]
 
 
-RACK_SLOTS = [(x, y, .030) for y in (-.023, .023) for x in (-.048, 0, .048)]
-
-
 def draw_rack(b):
-    box(b, (.080, .050, .003), (0, 0, .003), ORANGE)
-    # Six open square cells, generous clearance for a 12 mm microcentrifuge tube.
-    for x in (-.072, -.024, .024, .072):
-        box(b, (.004, .050, .011), (x, 0, .017), ORANGE)
-    for y in (-.046, 0, .046):
-        box(b, (.076, .004, .011), (0, y, .017), ORANGE)
-    # Close-fitting sleeves prevent a released microtube tipping in an oversized cell.
-    for x, y, _ in RACK_SLOTS:
-        for i in range(16):
-            a = i*2*math.pi/16
-            box(b, (.0015, .0019, .009),
-                (x+.009*math.cos(a), y+.009*math.sin(a), .017), ORANGE,
-                q=(math.cos(a/2), 0, 0, math.sin(a/2)))
+    from .labware_geometry import tube_rack
+    tube_rack(b)
 
 
 def draw_tube(b, color=BLUE):
-    folder = asset_root()/'labware'
-    if (folder/'tube_body.obj').is_file():
-        b.add_visual_from_file(str(folder/'tube_body.obj'), material=material((.78, .87, .88, 1)))
-        b.add_visual_from_file(str(folder/'tube_cap.obj'), material=material(color))
-        q = [math.sqrt(.5), 0, math.sqrt(.5), 0]
-        for radius, half, z in ((.006, .018, 0), (.004, .003, -.021), (.0075, .003, .021)):
-            b.add_cylinder_collision(radius=radius, half_length=half,
-                                     pose=sapien.Pose([0, 0, z], q), density=1000)
-        return
-    cylinder(b, .006, .018, (0, 0, 0), (0.78, .87, .88, 1), density=1000)
-    cylinder(b, .004, .003, (0, 0, -.021), WHITE, density=1000)
-    cylinder(b, .0075, .003, (0, 0, .021), color, density=1000)
+    from .labware_geometry import microtube
+    microtube(b, color)
 
 
 def draw_plate(b):
@@ -144,10 +139,10 @@ def draw_plate(b):
 
 
 def draw_beaker(b):
-    cylinder(b, .035, .002, (0, 0, .002), (0.65, .84, .88, .6))
-    ring(b, .034, .002, .075, .040, (0.65, .84, .88, .6))
-    for z in (.02, .04, .06):
-        box(b, (.010, .0008, .0005), (0, -.036, z), BLUE, collision=False)
+    from .labware_geometry import graduations, vessel
+    # DURAN 100 mL low-form proportions: 50 mm diameter, 70 mm height.
+    vessel(b, .025, .070)
+    graduations(b, .025, np.linspace(.015, .060, 10), BLUE)
 
 
 @dataclass
@@ -187,6 +182,10 @@ class Station:
     dryer: object = None
     flash: object = None
     status_light: object = None
+    fpga: object = None
+    appearance: object = None
+    moving_visual: object = None
+    moving_center: object = None
 
     def world(self, p):
         return self.origin + np.asarray(p)
@@ -227,6 +226,10 @@ class Station:
 
     def set_layout(self, layout):
         self.layout = layout
+        if self.task == 'fpga_test':
+            from .fpga_test import reset_station
+            reset_station(self, layout)
+            return
         if self.task == 'spin_coating':
             from .spin_coating import reset_station
             reset_station(self, layout)
@@ -263,6 +266,9 @@ def build_station(scene, task, origin, prefix, instruments='atombridge') -> Stat
     s = Station(task, np.asarray(origin), prefix)
     s.furniture = build_table_and_stand(scene, origin, prefix)
     initial = sapien.Pose(s.world([0, 0, TABLE_TOP]))
+    if task == 'fpga_test':
+        from .fpga_test import build_fpga_test
+        return build_fpga_test(scene, s, initial)
     if task == 'spin_coating':
         from .spin_coating import build_spin_coating
         return build_spin_coating(scene, s, initial)
@@ -290,14 +296,26 @@ def build_station(scene, task, origin, prefix, instruments='atombridge') -> Stat
     if task == "mix_transfer":
         def vortex(b):
             box(b, (.061, .0825, .060), (0, 0, .060), BLUE)
-            cylinder(b, .022, .021, (0, 0, .141), DARK)
-            cylinder(b, .025, .0015, (0, 0, .1635), DARK)
+            # Support collisions stay on the machine; only the visible cup
+            # follows the eccentric motor, as with the imported model.
+            q = [math.sqrt(.5), 0, math.sqrt(.5), 0]
+            b.add_cylinder_collision(radius=.022, half_length=.021,
+                                     pose=sapien.Pose([0, 0, .141], q))
+            b.add_cylinder_collision(radius=.025, half_length=.0015,
+                                     pose=sapien.Pose([0, 0, .1635], q))
             box(b, (.022, .002, .009), (0, -.083, .055), DARK, collision=False)
         s.machine = actor(scene, prefix + "vortex_genie_2", vortex, initial)
+        def head(b):
+            cylinder(b, .022, .021, (0, 0, .141), DARK, collision=False)
+            cylinder(b, .025, .0015, (0, 0, .1635), DARK, collision=False)
+            ring(b, .023, .003, .004, .164, DARK, collision=False)
+        s.moving_visual = actor(scene, prefix + 'mixing_head', head, initial)
+        s.instrument_size = (.122, .165, .165)
         return s
 
     thermal = task == "thermal_cycler"
     w, d, h = (.26, .47, .23) if thermal else (.24, .39, .24)
+    s.instrument_size = (w, d, h)
     s.lid_depth, s.lid_height, s.machine_height = d, h - .015, h
     builder = scene.create_articulation_builder()
     root = builder.create_link_builder()
@@ -319,15 +337,35 @@ def build_station(scene, task, origin, prefix, instruments='atombridge') -> Stat
         for y in (-.054, .054):
             box(root, (.079, .003, .007), (0, y, .177), DARK)
     else:
-        # Simplified vertical holders, 24 equally spaced around a rotor ring.
-        cylinder(root, .087, .004, (0, 0, .136), STEEL)
-        cylinder(root, .045, .019, (0, 0, .159), DARK)
+        # Keep insertion collisions stationary; render the demonstration rotor
+        # as a separate component, just like the imported 5430.
+        axis_q = [math.sqrt(.5), 0, math.sqrt(.5), 0]
+        for radius, half, z in ((.087,.004,.136), (.045,.019,.159)):
+            root.add_cylinder_collision(radius=radius, half_length=half,
+                                        pose=sapien.Pose([0,0,z],axis_q))
         for i in range(24):
-            a = 2 * math.pi * i / 24
-            # Radial separators leave physical tube insertion openings.
-            box(root, (.013, .0013, .014), (.066 * math.cos(a), .066 * math.sin(a), .154),
-                STEEL, q=(math.cos(a / 2), 0, 0, math.sin(a / 2)))
-        ring(root, .086, .003, .035, .1575, STEEL)
+            a = 2*math.pi*i/24
+            root.add_box_collision(half_size=[.013,.0013,.014],
+                pose=sapien.Pose([.066*math.cos(a),.066*math.sin(a),.154],
+                                 [math.cos(a/2),0,0,math.sin(a/2)]))
+        for i in range(32):
+            a = 2*math.pi*i/32
+            root.add_box_collision(half_size=[.0015, math.pi*.086/32+.0003,.0175],
+                pose=sapien.Pose([.086*math.cos(a),.086*math.sin(a),.1575],
+                                 [math.cos(a/2),0,0,math.sin(a/2)]))
+        from .labware_geometry import tube_well
+        for angle in (math.pi/24, math.pi/24+math.pi):
+            tube_well(root, [.066*math.cos(angle), .066*math.sin(angle), .165], DARK)
+        def rotor_visual(b):
+            cylinder(b,.087,.004,(0,0,.136),STEEL,collision=False)
+            cylinder(b,.045,.019,(0,0,.159),DARK,collision=False)
+            for i in range(24):
+                a = 2*math.pi*i/24
+                box(b,(.013,.0013,.014),(.066*math.cos(a),.066*math.sin(a),.154),
+                    STEEL, collision=False, q=(math.cos(a/2),0,0,math.sin(a/2)))
+            ring(b,.086,.003,.035,.1575,STEEL,collision=False)
+        s.moving_visual = actor(scene, prefix+'rotor_visual',rotor_visual,initial)
+        s.moving_center = np.zeros(3)
     lid = builder.create_link_builder(root)
     lid.set_name(prefix + "lid")
     lid.set_joint_name(prefix + "lid_hinge")

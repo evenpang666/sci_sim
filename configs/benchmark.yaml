@@ -27,12 +27,16 @@ instruments:
   spin_coating: procedural_hinged_spin_coater_with_brown_solution
   flash_evaporation: same_table_hinged_window_chamber_with_timed_process
   flash_seconds: 2.0
+  fpga_test: procedural_carrier_fixture_with_power_and_jtag_plugs
+  fpga_configuration_seconds: 1.0
+  fpga_functional_test: timed_proxy_followed_by_power_off
 tasks:
   - SciSim-MixTransfer-v0
   - SciSim-ThermalCycler-v0
   - SciSim-Centrifuge-v0
   - SciSim-SlideCleaning-v0
   - SciSim-SpinCoating-v0
+  - SciSim-FPGATest-v0
 cameras:
   names: [frontcam, sidecam, left_wristcam, right_wristcam]
   modality: rgbd

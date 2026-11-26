@@ -1,5 +1,5 @@
 """Task progression is driven solely by measured scene facts, once per control step."""
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 
 
 @dataclass
@@ -34,6 +34,11 @@ class Facts:
     flash_lid_closed: bool = False
     flash_loaded: bool = False
     flash_button_contact: bool = False
+    chip_seated: bool = False
+    power_connected: bool = False
+    jtag_connected: bool = False
+    power_button_contact: bool = False
+    program_button_contact: bool = False
 
 
 @dataclass
@@ -72,15 +77,34 @@ class TaskState:
     flash_running: bool = False
     flash_dwell: float = 0
     flash_required: float = 2
+    powered: bool = False
+    configuring: bool = False
+    configured: bool = False
+    configure_dwell: float = 0
+    configure_required: float = 1
+    has_tested: bool = False
+    previous_power_contact: bool = False
+    previous_program_contact: bool = False
+    previous_test_contact: bool = False
 
     def update(self, facts: Facts, dt: float):
+        self._advance(facts, dt)
+        # Terminal states must not leave motors or running indicators latched.
+        if self.failed or self.success:
+            self.running = self.flash_running = self.configuring = False
+        if self.failed and self.task == 'fpga_test':
+            self.powered = self.configured = False
+
+    def _advance(self, facts: Facts, dt: float):
         if self.failed or self.success:
             return
         if facts.dropped or facts.robot_collision:
             self.failed = True
             self.failure_reason = "object_dropped" if facts.dropped else "inter_arm_collision"
             return
-        if self.task == "mix_transfer":
+        if self.task == "fpga_test":
+            complete = self._update_fpga(facts, dt)
+        elif self.task == "mix_transfer":
             self.mix_dwell = self.mix_dwell + dt if facts.grasped and facts.on_mixer else 0
             self.has_mixed |= self.mix_dwell >= self.mix_required
             self.phase = "place" if self.has_mixed else "mix" if facts.grasped else "grasp"
@@ -204,3 +228,60 @@ class TaskState:
 
     def to_dict(self):
         return asdict(self)
+
+    def _update_fpga(self, facts, dt):
+        """Contact edges drive the fixture's latched power/configure/test controls.
+
+        Configuration and functional testing are timed protocol proxies, not HDL
+        execution. Removing or grasping a connected part under power aborts.
+        """
+        power_edge = facts.power_button_contact and not self.previous_power_contact
+        program_edge = facts.program_button_contact and not self.previous_program_contact
+        test_edge = facts.button_contact and not self.previous_test_contact
+        self.previous_power_contact = facts.power_button_contact
+        self.previous_program_contact = facts.program_button_contact
+        self.previous_test_contact = facts.button_contact
+        connected = (facts.chip_seated and facts.power_connected and facts.jtag_connected
+                     and facts.released and not facts.grasped)
+        if self.powered and not connected:
+            self.failed, self.failure_reason = True, 'fpga_connection_changed_under_power'
+            self.running = self.configuring = self.powered = False
+            return False
+        if power_edge:
+            if self.powered:
+                self.powered = self.configured = False
+                self.configure_dwell = 0
+                if self.running or self.configuring:
+                    self.failed, self.failure_reason = True, 'fpga_power_interrupted'
+                    self.running = self.configuring = False
+                    return False
+            elif connected and facts.stable and not self.has_tested:
+                self.powered = True
+            else:
+                self.failed, self.failure_reason = True, 'fpga_power_on_without_connections'
+                return False
+        # Separate presses are necessary: an out-of-order held button never
+        # becomes a valid request just because a previous stage finishes.
+        if self.configuring:
+            self.configure_dwell += dt
+            if self.configure_dwell >= self.configure_required:
+                self.configured, self.configuring = True, False
+        elif program_edge and self.powered and not self.configured and not power_edge:
+            self.configuring = True
+        if self.running:
+            self.run_dwell += dt
+            if self.run_dwell >= self.run_required and facts.stable:
+                self.has_tested, self.running = True, False
+        elif (test_edge and self.powered and self.configured and not self.has_tested
+              and not program_edge and not power_edge):
+            self.running = True
+        self.has_loaded |= facts.chip_seated and facts.released and facts.stable
+        self.phase = ('power_off' if self.has_tested else
+                      'testing_fpga' if self.running else
+                      'start_fpga_test' if self.configured else
+                      'programming_fpga' if self.configuring else
+                      'configure_fpga' if self.powered else
+                      'seat_fpga' if not facts.chip_seated else
+                      'connect_power' if not facts.power_connected else
+                      'connect_jtag' if not facts.jtag_connected else 'power_on')
+        return self.has_tested and not self.powered and connected and facts.stable

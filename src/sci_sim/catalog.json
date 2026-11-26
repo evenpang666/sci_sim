@@ -34,7 +34,13 @@
       0.165
     ],
     "source": "https://www.scientificindustries.com/products/vortex-genie-2",
-    "representation": "procedural approximation; contact and dwell task; no fluid dynamics"
+    "representation": "procedural approximation; contact and dwell task; no fluid dynamics",
+    "appearance_reference": {
+      "model": "Vortex-Genie 2",
+      "url": "https://www.scientificindustries.com/products/vortex-genie-2",
+      "scope": "Source-backed appearance cues; scaled task geometry, not vendor CAD"
+    },
+    "visual_feedback": "Contact-driven 1.2 mm eccentric head orbit at illustrative 3.7 Hz; stationary collision proxy; no invented LCD"
   },
   "ur7e": {
     "manufacturer": "Universal Robots",
@@ -52,7 +58,51 @@
       "96-well PCR plate",
       "100 mL beaker"
     ],
-    "representation": "generic geometry, nominal dimensions; not manufacturer CAD; plate includes a narrow grippable tab because 2F-85 opening is smaller than an SBS plate's 85.48 mm width"
+    "representation": "Procedural hollow screw-cap tubes, open six-place racks and thin-wall beakers. PCR plate retains the imported 114 x 76 mm robot-compatible envelope, not standard SBS dimensions; caps and slides remain fixed.",
+    "appearance": "Continuous 96-segment glass surfaces with pouring lips, rolled rims and curved graduations; tapered translucent microtubes with ribbed caps; two-level rack guides; draining slide combs and frosted slide ends.",
+    "dimensions_mm": {
+      "microtube": {
+        "barrel_diameter": 10.8,
+        "overall_height": 44,
+        "cap_diameter": 15
+      },
+      "six_place_rack": [
+        112,
+        72,
+        28
+      ],
+      "rack_pitch": [
+        36,
+        36
+      ],
+      "beaker_100_ml": [
+        50,
+        70
+      ],
+      "beaker_250_ml": [
+        70,
+        95
+      ],
+      "beaker_600_ml": [
+        90,
+        125
+      ],
+      "cleaning_slide": [
+        25,
+        75,
+        1
+      ]
+    },
+    "dimension_references": [
+      {
+        "source": "https://www.dwk.com/na/laboratory-products/duran-beaker-low-form-with-spout",
+        "scope": "DURAN low-form 100/250/600 mL body diameter and height; spouts extend beyond nominal diameter."
+      },
+      {
+        "source": "https://www.sarstedt.com/en/SG/c/life-science/sample-handling/screw-cap-micro-tubes/p/screw-cap-micro-tube-1-5-ml/72.692.100",
+        "scope": "10.8 mm barrel and 44 mm length reference only. Cap, markings, rack pitch and robot adapters are custom approximations."
+      }
+    ]
   },
   "vortex_mixer_genie_2": {
     "manufacturer": "Scientific Industries",
@@ -65,7 +115,13 @@
     "dimension_basis": "Measured closed assembly mesh bounds, not independently verified vendor specifications",
     "source": "../atombridge/model/instrument/vortex_mixer_genie_2.xml",
     "selection": "default --instruments atombridge",
-    "representation": "Reconstructed textured meshes; primitive collisions and contact-duration mixing; no fluid physics"
+    "representation": "Reconstructed textured meshes; primitive collisions and contact-duration mixing; no fluid physics",
+    "appearance_reference": {
+      "model": "Vortex-Genie 2",
+      "url": "https://www.scientificindustries.com/products/vortex-genie-2",
+      "scope": "Existing textured reconstruction with live visual feedback"
+    },
+    "visual_feedback": "Contact-driven 1.2 mm eccentric head orbit at illustrative 3.7 Hz; stationary collision proxy; no invented LCD"
   },
   "thermal_cycler_biorad_c1000": {
     "manufacturer": "Bio-Rad",
@@ -78,7 +134,13 @@
     "dimension_basis": "Measured closed assembly mesh bounds, not independently verified vendor specifications",
     "source": "../atombridge/model/instrument/thermal_cycler_biorad_c1000.xml",
     "selection": "default --instruments atombridge",
-    "representation": "Reconstructed textured meshes, articulated lid and pressure knob; open plate cavity and robot grasp handle; angle-based tightening and contact start; no thermal physics"
+    "representation": "Reconstructed textured meshes, articulated lid and pressure knob; open plate cavity and robot grasp handle; angle-based tightening and contact start; no thermal physics",
+    "appearance_reference": {
+      "model": "Bio-Rad C1000",
+      "url": "https://www.bio-rad.com/webroot/web/pdf/lsr/literature/PN_10010305.pdf",
+      "scope": "Existing textured reconstruction with live visual feedback"
+    },
+    "visual_feedback": "Dark idle panel; illuminated program progress, completion and interlock fault"
   },
   "centrifuge_eppendorf_5430": {
     "manufacturer": "Eppendorf",
@@ -91,7 +153,13 @@
     "dimension_basis": "Measured closed assembly mesh bounds, not independently verified vendor specifications",
     "source": "../atombridge/model/instrument/centrifuge_eppendorf_5430.xml",
     "selection": "default --instruments atombridge",
-    "representation": "Reconstructed textured meshes and measured lid hinge; primitive collision approximation; secondary joints frozen; no thermal/fluid/spin physics"
+    "representation": "Reconstructed textured meshes and measured lid hinge; primitive collision approximation; secondary joints frozen; no thermal/fluid/spin physics",
+    "appearance_reference": {
+      "model": "Eppendorf 5430",
+      "url": "https://www.eppendorf.com/es-en/Products/Centrifugation/Microcentrifuges/Centrifuge-5430-5430R-p-PF-241000",
+      "scope": "Existing textured reconstruction with live visual feedback"
+    },
+    "visual_feedback": "Live display and visual rotor rotation at illustrative 6 rad/s behind closed lid; fixed vertical collision wells"
   },
   "ultrasonic_slide_cleaner": {
     "manufacturer": null,
@@ -105,10 +173,16 @@
     "selection": "slide_cleaning task with either instruments setting",
     "representation": "Procedural approximate open tank with real start-button contact; prefilled visual water; timed cleaning without acoustic/fluid/chemical simulation",
     "labware": {
-      "beaker": "Transparent 90 mm diameter, 115 mm high cup with exterior robot grasp lug",
-      "slide_rack": "Removable carrier with lifting stem and five fixed 25 x 75 mm slides",
+      "beaker": "600 mL form: 90 mm body diameter, 125 mm height; continuous thin glass, spout, exterior robot clamp",
+      "slide_rack": "Open draining carrier with two comb rails, 2 mm slots on 10 mm pitch, five fixed 25 x 75 x 1 mm slides and removable-style lifting adapter",
       "dynamics": "Beaker and rack are separate dynamic rigid bodies; nested support is contact-based"
-    }
+    },
+    "appearance_reference": {
+      "model": "Elmasonic S 30 H",
+      "url": "https://www.elma-ultrasonic.com/fileadmin/downloads/Produktprofile/Produktprofile_EN/Ultraschallgeraete/Elmasonic_S/PP_Elmasonic_S30H_EN.pdf",
+      "scope": "Source-backed appearance cues; scaled task geometry, not vendor CAD"
+    },
+    "visual_feedback": "Live display, analog control detail and visual water ripple during running"
   },
   "spin_coater": {
     "manufacturer": null,
@@ -122,7 +196,13 @@
     "selection": "spin_coating task with either instruments setting",
     "representation": "Procedural transparent hinged lid; contact-operated button; motor-driven friction chuck; 25 x 25 x 2 mm square slide",
     "liquid_model": "Prefilled brown solution, one dose, tip immersion/dispense dwell, decorative droplet and coating; no CFD or film thickness",
-    "spin_speed_rad_s": 6.0
+    "spin_speed_rad_s": 6.0,
+    "appearance_reference": {
+      "model": "Laurell WS-650Mz-23NPP",
+      "url": "https://www.laurell.com/literature/brochures/Laurell-650-Advantage.pdf",
+      "scope": "Source-backed appearance cues; scaled task geometry, not vendor CAD"
+    },
+    "visual_feedback": "Live display and existing physical driven chuck; completion and interlock stop"
   },
   "flash_evaporator": {
     "manufacturer": null,
@@ -135,7 +215,13 @@
     "source": "User-provided flash-evaporation GIF",
     "selection": "Same-table second instrument in spin_coating task",
     "representation": "Blue base, perforation visuals on continuous collision tray, hinged transparent window lid, contact-operated start button and amber running indicator",
-    "process_model": "Timed solvent flash-evaporation abstraction; no pressure, heat-transfer, fluid, crystallization or optical-flash solver"
+    "process_model": "Timed solvent flash-evaporation abstraction; no pressure, heat-transfer, fluid, crystallization or optical-flash solver",
+    "appearance_reference": {
+      "model": "Custom flash chamber",
+      "url": null,
+      "scope": "Source-backed appearance cues; scaled task geometry, not vendor CAD"
+    },
+    "visual_feedback": "Live display and running indicator; timed process, no invented pressure/temperature readings"
   },
   "slide_drying_cabinet": {
     "manufacturer": null,
@@ -147,7 +233,35 @@
     ],
     "source": "User-provided drying-cabinet GIF",
     "selection": "Same-table second instrument in slide_cleaning task",
-    "representation": "Blue cabinet, transparent window, vertical hinged door, orange gasket visuals and load-bearing shelf",
-    "process_model": "Load cleaned beaker containing slide rack and close door; no heating, vacuum or evaporation is started"
+    "representation": "Light enamel cabinet, transparent window, vertical hinged door, orange gasket visuals, metallic shelf and door-mounted dark display; ED 56-inspired scaled geometry",
+    "process_model": "Load cleaned beaker containing slide rack and close door; no heating, vacuum or evaporation is started",
+    "appearance_reference": {
+      "model": "BINDER ED 56",
+      "url": "https://www.binder-world.com/int-en/products/drying-ovens/product/ed-56",
+      "scope": "Source-backed appearance cues; scaled task geometry, not vendor CAD"
+    },
+    "visual_feedback": "Door-mounted dark display follows hinge; loading does not start heating"
+  },
+  "fpga_test_fixture": {
+    "manufacturer": null,
+    "model": "Generic FPGA carrier test fixture",
+    "size_xyz_m": [
+      0.32,
+      0.34,
+      0.11
+    ],
+    "source": "https://digilent.com/reference/_media/basys3:basys3_rm.pdf",
+    "selection": "fpga_test task with either instruments setting",
+    "dimension_basis": "Robot-sized design assumptions, not manufacturer CAD",
+    "representation": "70 x 50 mm carrier with fixed FPGA package, two rigid keyed vertical plugs, physical sockets, power/configure/test buttons and PWR/DONE/PASS/FAULT indicators",
+    "protocol": "Seat carrier; connect power and JTAG; power on; configure; test; power off",
+    "process_model": "1 s configuration proxy and run_seconds functional-test proxy; no HDL, bitstream validation, electrical, ESD or flexible-cable simulation",
+    "reference_scope": "Basys 3 manual sections 1-2 support power/configuration ordering and DONE indication. Removable carrier, separate plugs, vertical insertion and test host controls are custom simulation abstractions, not Basys 3 hardware.",
+    "appearance_reference": {
+      "model": "Basys 3 protocol reference",
+      "url": "https://digilent.com/reference/_media/basys3:basys3_rm.pdf",
+      "scope": "Source-backed appearance cues; scaled task geometry, not vendor CAD"
+    },
+    "visual_feedback": "Power/configuration/test display; indicators extinguish on power-off"
   }
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experiment Sim · 实验仿真"
+  short_description: "从照片构建机器人实验场景，优化资产、动作与布局并采集 LeRobot 数据"
+  default_prompt: "使用 $experiment-sim 从提供的照片或实验流程构建可运行的仿真 demo，并按目标机器人与设备适配、优化和验证 LeRobot 采集。"

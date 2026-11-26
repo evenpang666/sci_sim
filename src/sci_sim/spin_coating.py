@@ -9,7 +9,7 @@ import math
 import numpy as np
 import sapien
 
-from .scene import BLUE, DARK, WHITE, actor, box, cylinder, ring
+from .scene import BLUE, DARK, STEEL, WHITE, actor, box, cylinder, ring
 
 GLASS = (0.70, 0.87, 0.93, 0.24)
 BROWN = (0.27, 0.105, 0.025, 1)
@@ -38,10 +38,8 @@ def build_spin_coating(scene, s, initial):
     box(root, (0.15, 0.16, 0.025), (0, 0, 0.025), WHITE)
     ring(root, 0.132, 0.020, 0.12, 0.110, WHITE, segments=32)
     # Front instrument panel sits below the lid handle.
-    box(root, (0.15, 0.025, 0.045), (0, -0.135, 0.095), BLUE)
+    box(root, (0.15, 0.025, 0.045), (0, -0.135, 0.095), (0.18, 0.25, 0.30, 1))
     box(root, (0.053, 0.001, 0.025), (-0.045, -0.161, 0.096), DARK, collision=False)
-    for x in (-0.07, -0.05, -0.03):
-        box(root, (0.005, 0.001, 0.012), (x, -0.163, 0.098), (0.45, 0.83, 0.95, 1), collision=False)
     cylinder(root, 0.120, 0.001, (0, 0, 0.052), (0.64, 0.69, 0.73, 1), collision=False)
     lid = builder.create_link_builder(root)
     lid.set_name(s.prefix + "spin_lid")
@@ -108,11 +106,11 @@ def build_spin_coating(scene, s, initial):
             box(b, (0.010, 0.030, 0.005), (x, 0, 0.160), WHITE)
 
     def beaker(b):
-        cylinder(b, 0.040, 0.002, (0, 0, 0.002), GLASS)
-        ring(b, 0.039, 0.002, 0.085, 0.0465, GLASS, segments=24)
-        cylinder(b, 0.037, 0.027, (0, 0, 0.033), (0.29, 0.12, 0.03, 0.82), collision=False)
-        for z in (0.025, 0.045, 0.065):
-            box(b, (0.010, 0.001, 0.0006), (0, -0.041, z), WHITE, collision=False)
+        from .labware_geometry import graduations, vessel
+        # DURAN 250 mL form, 70 x 95 mm; retain the calibrated immersion level.
+        vessel(b, .035, .095, color=GLASS)
+        cylinder(b, .033, .027, (0, 0, .033), (.29, .12, .03, 1), collision=False)
+        graduations(b, .035, np.linspace(.020, .080, 7))
 
     s.fixtures["source_rack"] = actor(scene, s.prefix + "slide_nest", nest, initial)
     s.fixtures["target_rack"] = actor(scene, s.prefix + "pipette_stand", stand, initial)
@@ -128,6 +126,11 @@ def build_spin_coating(scene, s, initial):
         cylinder(b, 0.021, 0.003, (0, 0, 0.143), BLUE, density=400)
         cylinder(b, 0.006, 0.007, (0, 0, 0.238), BLUE, density=400)
         box(b, (0.006, 0.0006, 0.010), (0, -0.0105, 0.185), DARK, collision=False)
+        for z in (.180, .185, .190):
+            box(b, (.003, .0002, .0012), (0, -.0112, z), (.85,.92,.86,1), collision=False)
+        # Shaft collar and ejector rod distinguish a pipette from a plain stick.
+        cylinder(b, .0045, .002, (0,0,.132), STEEL, collision=False)
+        box(b, (.001,.001,.037), (.006,0,.098), STEEL, collision=False)
 
     s.objects["slide"] = actor(scene, s.prefix + "glass_slide", slide, initial, dynamic=True)
     s.objects["pipette"] = actor(scene, s.prefix + "pipette", pipette, initial, dynamic=True)

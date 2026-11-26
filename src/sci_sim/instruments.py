@@ -5,7 +5,7 @@ import numpy as np
 import sapien
 
 from .config import asset_root
-from .instrument_assets import MODELS
+from .instrument_assets import MODELS, split_moving_visual
 
 
 def add_collision(builder, record, local=None):
@@ -64,9 +64,16 @@ def build_instrument(scene, station, initial):
     data = json.loads((folder / 'model.json').read_text())
     s.asset_metadata = {'model': data['model'], 'source': 'AtomBridge local reconstruction'}
     s.instrument_size = tuple(data['size_xyz_m'])
+    body_file = folder / 'body.glb'
+    if s.task in ('mix_transfer', 'centrifuge'):
+        part = 'platform' if s.task == 'mix_transfer' else 'rotor'
+        body_file, moving_file = split_moving_visual(folder, part)
+        s.moving_center = np.mean(data['body_bounds'][part], axis=0)
+        s.moving_visual = actor(scene, s.prefix + part + '_visual',
+            lambda b: b.add_visual_from_file(str(moving_file)), initial)
     if s.task == 'mix_transfer':
         def vortex(b):
-            b.add_visual_from_file(str(folder / 'body.glb'))
+            b.add_visual_from_file(str(body_file))
             low, high = np.array(data['body_bounds']['body'])
             b.add_box_collision(half_size=(high-low)/2, pose=sapien.Pose((high+low)/2))
             for record in data['collisions']:
@@ -80,7 +87,7 @@ def build_instrument(scene, station, initial):
     builder = scene.create_articulation_builder()
     root = builder.create_link_builder()
     root.set_name(s.prefix + 'instrument_body')
-    root.add_visual_from_file(str(folder / 'body.glb'))
+    root.add_visual_from_file(str(body_file))
     hinge = data['hinge']
     # Imported models have a horizontal X hinge; retain the measured pivot.
     if not np.allclose(hinge['axis'], [1, 0, 0], atol=1e-5):
@@ -176,11 +183,8 @@ def build_instrument(scene, station, initial):
                                             center[1]+radius*math.sin(a), bottom+.027])
             # Close-fitting insertion guides for the two occupied, opposed wells.
             p = s.target_local[name]
-            for j in range(16):
-                theta = j*2*math.pi/16
-                box(root, (.001, .0018, .010),
-                    (p[0]+.0085*math.cos(theta), p[1]+.0085*math.sin(theta), bottom+.015),
-                    DARK, q=(math.cos(theta/2), 0, 0, math.sin(theta/2)))
+            from .labware_geometry import tube_well
+            tube_well(root, p, DARK)
         s.button_local = [.10, -d/2+.035, .222]
         box(root, (.012, .011, .015), np.array(s.button_local)-[0, 0, .015], DARK)
     builder.initial_pose = initial

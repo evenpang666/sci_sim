@@ -9,13 +9,15 @@ TASK_IDS = {
     "centrifuge": "SciSim-Centrifuge-v0",
     "slide_cleaning": "SciSim-SlideCleaning-v0",
     "spin_coating": "SciSim-SpinCoating-v0",
+    "fpga_test": "SciSim-FPGATest-v0",
 }
 INSTRUCTIONS = {
+    "fpga_test": "Seat the FPGA carrier in the test socket, insert the power and JTAG plugs while powered off, switch on, configure the FPGA, run the functional test, then switch off after PASS.",
     "spin_coating": "Open the spin coater, load a glass slide, aspirate brown solution with the pipette, dispense one drop, return the pipette, close the lid and spin; after stopping, reopen the coater, open the flash evaporator, transfer the slide, close the evaporator and start flash evaporation.",
     "mix_transfer": "Pick the sample tube, vortex mix it, then place it in the destination rack.",
     "thermal_cycler": "Open the thermal cycler, insert the PCR plate, close the lid, tighten the knob and press start on the screen.",
     "centrifuge": "Open the centrifuge, load sample and balance tubes into opposite slots, close and start.",
-    "slide_cleaning": "Put the slide rack into the water-filled beaker, place the beaker in the ultrasonic bath, press start, return the beaker to the table, then open the drying cabinet, place the cleaned beaker with its slide rack inside and close the cabinet.",
+    "slide_cleaning": "Use the right arm to put the slide rack into the water-filled beaker, clean it in the right-side ultrasonic bath, and return it to the right staging area. Use the left arm to open the centered drying cabinet, the right arm to load the cleaned beaker with its rack, and the left arm to close the door.",
 }
 ROBOTS = ("ur7e", "ur5e", "franka", "xarm6")
 CAMERAS = ("frontcam", "sidecam", "left_wristcam", "right_wristcam")
@@ -120,21 +122,36 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
         "source_rack": (-0.33, -0.14), "target_rack": (0.33, -0.14),
         "instrument": (0.00, -.22 if task == 'centrifuge' else -.18), "beaker": (0.52, 0.24),
     }
-    sizes = {"source_rack": (0.16, 0.10), "target_rack": (0.16, 0.10),
+    sizes = {"source_rack": (0.112, 0.072), "target_rack": (0.112, 0.072),
              "instrument": {"mix_transfer": (0.122, 0.165),
                             "thermal_cycler": (0.26, 0.47),
                             "centrifuge": (0.24, 0.39),
-                            "slide_cleaning": (0.28, 0.28), "spin_coating": (.30, .32)}[task], "beaker": (0.08, 0.08)}
+                            "slide_cleaning": (0.28, 0.28), "spin_coating": (.30, .32),
+                            "fpga_test": (.32, .34)}[task], "beaker": (0.08, 0.08)}
+    if task == 'thermal_cycler':
+        sizes.update(source_rack=(.16, .10), target_rack=(.16, .10))
     if task == 'slide_cleaning':
-        nominal = {'source_rack': (-.38, -.18), 'target_rack': (.0, -.37),
-                   'beaker': (-.16, -.18), 'instrument': (.08, -.16), 'dryer': (.45, .10)}
+        # Centered cabinet: left arm owns the door; right arm owns wet handling.
+        nominal = {'source_rack': (.54, -.35), 'target_rack': (.32, -.35),
+                   'beaker': (.10, -.36), 'instrument': (.46, .02), 'dryer': (0., .10)}
         sizes.update(source_rack=(.09, .09), target_rack=(.15, .10), beaker=(.15, .10), dryer=(.38, .36))
     if task == 'spin_coating':
         nominal = {'source_rack': (-.34, -.23), 'target_rack': (-.34, .13),
                    'beaker': (-.34, -.055), 'instrument': (.08, -.15), 'flash': (.46, -.15)}
         sizes.update(source_rack=(.10, .07), target_rack=(.09, .12), flash=(.28, .28))
+    if task == 'fpga_test':
+        nominal = {'source_rack': (-.32, -.18), 'target_rack': (.32, -.18),
+                   'instrument': (0., -.16), 'controller': (.32, .16)}
+        sizes.update(source_rack=(.12, .10), target_rack=(.12, .20), controller=(.22, .18))
     if instrument_size is not None:
         sizes['instrument'] = instrument_size[:2]
+    # Clamp nominal centres before jitter. The imported 5430 is deeper than
+    # the procedural 5425, so its old y=-.22 nominal violated the table margin
+    # even with randomization disabled.
+    limit = np.asarray(TABLE_SIZE[:2])/2 - .015
+    nominal = {key: np.clip(pos, -limit+np.asarray(sizes[key])/2,
+                           limit-np.asarray(sizes[key])/2)
+               for key, pos in nominal.items()}
     # Front of a T100 is at y=-0.115; side racks stay clear of its body.
     for _ in range(500):
         poses = {k: np.array(v) + (rng.uniform(-0.018, 0.018, 2) if randomize else 0)

@@ -36,8 +36,6 @@ def build_flash_evaporator(scene, station, initial):
         box(root, (0.125, 0.007, 0.012), (0, y, 0.143), WHITE)
     box(root, (0.05, 0.025, 0.08), (0.080, -0.165, 0.08), BLUE)
     box(root, (0.053, 0.001, 0.025), (-0.038, -0.141, 0.070), DARK, collision=False)
-    for x in (-0.066, -0.043, -0.020):
-        box(root, (0.006, 0.001, 0.009), (x, -0.1425, 0.072), (0.6, 0.85, 0.93, 1), collision=False)
     lid = builder.create_link_builder(root)
     lid.set_name(s.prefix + "lid")
     lid.set_joint_name(s.prefix + "hinge")
@@ -80,7 +78,7 @@ def build_flash_evaporator(scene, station, initial):
     s.status_light = actor(
         scene,
         s.prefix + "running_light",
-        lambda b: cylinder(b, 0.007, 0.001, color=(1, 0.52, 0.04, 1), collision=False),
+        lambda b: cylinder(b, 0.007, 0.001, color=(1, 0.52, 0.04, 1), collision=False, emission=.8),
         initial,
     )
     s.asset_metadata = {

@@ -11,7 +11,9 @@ from .config import CAMERAS, INSTRUCTIONS
 
 PHASES = ("approach", "grasp", "mix", "place", "open", "load", "close", "start", "run", "complete", "tighten",
           "load_beaker", "load_cleaner", "clean", "return_beaker", "remove_rack", "aspirate", "dispense", "return_pipette", "stop_spin", "reopen_spin", "open_flash",
-          "transfer_flash", "close_flash", "flash_start", "flash_run", "open_dryer", "load_dryer", "close_dryer")
+          "transfer_flash", "close_flash", "flash_start", "flash_run", "open_dryer", "load_dryer", "close_dryer",
+          "seat_fpga", "connect_power", "connect_jtag", "power_on", "configure_fpga",
+          "programming_fpga", "start_fpga_test", "testing_fpga", "power_off")
 
 
 def numpy(value):
@@ -61,7 +63,7 @@ class LeRobotRecorder:
 
         self.env = env.unwrapped
         if self.env.lab_config.layout != "single":
-            raise ValueError("Collect single-table tasks; the gallery has six arms and twelve cameras")
+            raise ValueError("Collect single-table tasks; the lab gallery has multiple robot pairs")
         self.root = Path(root)
         if self.root.exists():
             raise FileExistsError(f"Choose a new dataset directory: {self.root}")

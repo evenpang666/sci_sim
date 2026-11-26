@@ -1,6 +1,6 @@
 # Sci-Sim：双臂实验室 ManiSkill benchmark
 
-面向实验室具身操作的 ManiSkill 工程原型：五张实验桌、每桌独立柜式双臂架台、基于本地 AtomBridge 资产重建的仪器与耗材、四路 RGB-D 和基于 MPlib 的示范采集。包含混匀转移、热循环仪、离心机、清洗玻片和旋涂五个操作流程；清洗与旋涂场景按用户 GIF 程序化建模。
+面向实验室具身操作的 ManiSkill 工程原型：六张实验桌、每桌独立柜式双臂架台、基于本地 AtomBridge 资产重建的仪器与耗材、四路 RGB-D 和基于 MPlib 的示范采集。包含混匀转移、热循环仪、离心机、清洗玻片、旋涂与闪蒸和 FPGA 测试六个操作流程；清洗与旋涂场景按用户 GIF 程序化建模。
 
 2026-11-14：默认 UR7e + 2F-85 的三个任务在种子 42/43 下均已从 reset 完成实际规划与接触操作；24 项回归检查通过，并采集、回读了一条 424 帧的成功 LeRobot 示范。有限回合检查不代表大规模随机化成功率。见 [基本任务说明](docs/BASIC_TASKS.md) 和 [验证记录](docs/STATUS.md)。
 
@@ -8,10 +8,13 @@
 
 2026-11-16：旋涂场景同桌接入闪蒸，正方形玻片依次完成旋涂与转移闪蒸。最终 seed 42/43 完整回合通过，50 项回归检查通过；视频与验证记录见 [旋涂与闪蒸说明](docs/SPIN_COATING.md)。
 
+2026-11-20：六场景仪器外观与动态反馈更新：独立运动的混匀头/转子、状态驱动的发光屏幕、材质/倒角/耗材细节与故障停机复位。型号参考、仿真边界及预览命令见 [资产与动态反馈](docs/INSTRUMENT_ASSETS.md)。
+
 ## 场景和机器人
 
 | 任务 | 环境 ID | 仪器与成功条件 |
 |---|---|---|
+| FPGA 芯片载板测试 | `SciSim-FPGATest-v0` | 放置载板、插电源与 JTAG 接头、上电、配置、运行测试，PASS 后关电；接触判定和通电互锁 |
 | 混匀并转移离心管 | `SciSim-MixTransfer-v0` | Vortex-Genie 2；夹持试管接触混匀头 2 秒，再放入目标架并释放 |
 | 操作热循环仪 | `SciSim-ThermalCycler-v0` | Bio-Rad C1000；开盖、放 PCR 板、关盖、旋紧旋钮、接触屏幕启动按钮、完成抽象计时 |
 | 操作离心机 | `SciSim-Centrifuge-v0` | Eppendorf 5430；开盖、放样品管和配平管到对置孔位、关盖、启动 |
@@ -24,7 +27,7 @@
 
 四种机械臂各自的左右初始关节角由 MPlib 在新安装姿态下离线求解，见 `resources/mount_homes.json`。frontcam 位于架台顶部前方、朝向桌面，避免立柱遮挡工作区。
 
-`--layout lab` 是五桌十臂总览；`--layout single` 是单桌双臂任务。总览有每桌四路、共二十路相机，采集使用单桌四路：`frontcam`、`sidecam`、`left_wristcam`、`right_wristcam`。默认 640 × 480，20 Hz，理想渲染深度；不模拟 RealSense 的噪声、遮挡孔洞或主动红外物理。
+`--layout lab` 是六桌十二臂总览；`--layout single` 是单桌双臂任务。总览有每桌四路、共二十四路相机，采集使用单桌四路：`frontcam`、`sidecam`、`left_wristcam`、`right_wristcam`。默认 640 × 480，20 Hz，理想渲染深度；不模拟 RealSense 的噪声、遮挡孔洞或主动红外物理。
 
 ## Linux 安装
 
@@ -80,6 +83,7 @@ sci-sim demo --task thermal_cycler --seed 42
 sci-sim demo --task centrifuge --seed 42
 sci-sim demo --task slide_cleaning --seed 42
 sci-sim demo --task spin_coating --seed 42
+sci-sim demo --task fpga_test --seed 42
 
 sci-sim collect --task mix_transfer --robot ur7e \
   --episodes 10 --max-attempts 100 --seed 42 --split train \
@@ -99,6 +103,8 @@ sci-sim collect --task centrifuge --robot ur7e \
 
 示范专家使用仿真提供的物体位姿、关节角和接触信息，包括插管前的姿态反馈；它不是仅根据相机图像决策的策略。RGB-D 和动作供后续学习使用。
 
+FPGA 场景使用程序化测试座、独立动态载板与接头；不依赖 AtomBridge 仪器资产。流程参考 Digilent 官方手册，连接器与载板按机器人操作需求放大，线缆仅作视觉表达，配置与功能测试为计时代理。详见 [FPGA 测试说明](docs/FPGA_TEST.md)。
+
 ## 数据契约
 
 - `observation.state`：左右臂各自全部关节的 qpos、qvel，包含夹爪被动关节；名称在 feature schema 中。
@@ -117,9 +123,11 @@ LeRobot 加载器将存储的 uint16 深度转换为 float32 张量，数值仍�
 
 默认仪器保留 AtomBridge 的分部件外观、纹理、主盖铰链及 C1000 压力旋钮；尺寸来自网格测量，未经厂家图纸独立核对。SAPIEN 使用基础碰撞体和任务专用近似，包括开放的反应槽、插管导向孔和机器人抓盖把手。盖子操作限位为 1.65 rad（约 94.5°），旋钮以转角达到 1.4 rad 表示旋紧；该判定不代表真实拧紧扭矩或厂家规定圈数。屏幕按钮按表面法向接触，其他次级锁杆固定。
 
-离心管和 PCR 板外观参考本地 AtomBridge 资产，记录在 `assets/labware/manifest.json`。PCR 板采用源模型的 114 × 76 mm 外廓，夹爪直接夹持短边；这是可操作的缩放模型，并非标准 SBS 尺寸。离心管外廓适配现有 48 mm 高碰撞代理，管盖固定。管架、PCR 板支座和烧杯为程序化模型；导向孔和板槽边框参与碰撞。
+PCR 板采用本地 AtomBridge 模型的 114 × 76 mm 外廓，夹爪直接夹持短边；这是可操作的缩放模型，并非标准 SBS 尺寸。微量管已改为 44 mm 长、10.8 mm 管身直径的程序化锥底薄壁结构，管盖固定；六孔架缩为 112 × 72 mm，采用上下导向孔。100/250/600 mL 烧杯按 DURAN 常见外廓建模，增加薄壁、卷口、导流嘴与刻度。玻片清洗架具有排水开口、定位梳槽及 25 × 75 × 1 mm 玻片。尺寸来源、机器人夹持适配和验证方法见 [耗材资产说明](docs/LABWARE_ASSETS.md)。
 
-混匀是接触时长任务，不求解流体；热循环为抽象计时，不模拟温控；离心机为加载与互锁任务，5430 外观下使用 30 个简化垂直槽位、等质量管和固定转子，不模拟真实转子倾角、高速旋转或分离过程。尚不包含耗材开盖/拧盖、真实实验程序设置、跨桌移动和双臂交接策略。
+当前清洗场景已改为干燥箱居中、清洗机右置，左臂开关门、右臂负责清洗搬运与入柜。垂直夹持替换原来的斜向入柜姿态，seed 42/43 均通过完整流程；106 项测试通过。成功视频与数据见 [清洗与入箱验证](docs/SLIDE_CLEANING.md)。
+
+混匀是接触时长任务，不求解流体；热循环为抽象计时，不模拟温控；离心机为加载与互锁任务，5430 外观下使用 30 个简化垂直槽位、等质量管和固定碰撞槽位与独立转子视觉动画，不模拟真实转子倾角、高速离心动力学或分离过程。尚不包含耗材开盖/拧盖、真实实验程序设置、跨桌移动和双臂交接策略。
 
 当前完整任务验证限于默认 UR7e 和记录中的随机种子；其他机械臂已验证场景构造与初始保持，尚未验证这些完整操作策略。正式发布 benchmark 数据集前，需要在目标 Linux GPU 上扩大随机种子覆盖、统计全部尝试的成功率，并校准任务代理与实物的差异。
 
@@ -144,3 +152,20 @@ SCI_SIM_INTEGRATION=1 pytest -m integration
 - [LeRobot Dataset API](https://huggingface.co/docs/lerobot/main/api/datasets)
 
 详细几何与型号来源也见 `src/sci_sim/catalog.json`。
+
+## 可复用实验仿真 Skill
+
+新增 [experiment-sim](skills/experiment-sim/SKILL.md)：将照片/CAD/实验流程到场景建模、设备适配、资产/动作/布局联合优化和 LeRobot 采集的工作流提炼为独立技能。场景规范可表达任意型号、数量的机械臂、仪器和传感器；新硬件仍需实现适配并完成验证，当前 Sci-Sim 内置后端保持上述支持范围。
+
+便携工具不依赖 Codex，可由其他 harness 读取 SKILL.md、使用 [JSON 工具清单](skills/experiment-sim/tools.json)，或直接调用 CLI：
+
+```bash
+python skills/experiment-sim/scripts/sim_skill.py init \
+  --output outputs/my-experiment --robot "自定义机械臂" --task "移液并称重" --photo /path/to/reference.jpg
+python skills/experiment-sim/scripts/sim_skill.py validate --scene outputs/my-experiment/scene.json
+python skills/experiment-sim/scripts/sim_skill.py preview \
+  --scene outputs/my-experiment/scene.json --output outputs/my-experiment/layout.svg
+python scripts/package_experiment_skill.py --output outputs/experiment-sim.zip
+```
+
+`init` 归档参考图并生成规范，图片理解与三维建模由使用技能的 agent 和后端完成；`preview` 仅生成布局概念图。通用 NPZ → LeRobot 导出器支持任意 state/action 维度、相机与仪器遥测，在独立数据环境运行，保留所有尝试并完整回读已导出帧。具体接口、依赖和边界见 [harness 接入](skills/experiment-sim/references/harness.md) 与 [数据契约](skills/experiment-sim/references/lerobot.md)。

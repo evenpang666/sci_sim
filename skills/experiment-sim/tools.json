@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "transport": "local-argv-json",
+  "path_base": "skill directory",
+  "stdout": "JSON {ok,result|error|errors}",
+  "exit_codes": {
+    "0": "success",
+    "2": "invalid input or execution failure"
+  },
+  "tools": [
+    {
+      "name": "experiment_init",
+      "description": "Create a new portable concept project; copy and hash photos without interpreting them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "robot": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "photo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "output"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "program": "<python>",
+        "script": "<skill>/scripts/sim_skill.py",
+        "command": "init",
+        "arguments": {
+          "output": {
+            "flag": "--output",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "name": {
+            "flag": "--name",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "robot": {
+            "flag": "--robot",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "task": {
+            "flag": "--task",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "photo": {
+            "flag": "--photo",
+            "repeat": true,
+            "boolean_flag": false
+          }
+        }
+      }
+    },
+    {
+      "name": "experiment_validate",
+      "description": "Validate scene contract, not physical feasibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "program": "<python>",
+        "script": "<skill>/scripts/sim_skill.py",
+        "command": "validate",
+        "arguments": {
+          "scene": {
+            "flag": "--scene",
+            "repeat": false,
+            "boolean_flag": false
+          }
+        }
+      }
+    },
+    {
+      "name": "experiment_plan",
+      "description": "Report adapter and validation work remaining.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "program": "<python>",
+        "script": "<skill>/scripts/sim_skill.py",
+        "command": "plan",
+        "arguments": {
+          "scene": {
+            "flag": "--scene",
+            "repeat": false,
+            "boolean_flag": false
+          }
+        }
+      }
+    },
+    {
+      "name": "experiment_preview",
+      "description": "Write a concept-only XY footprint SVG.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene",
+          "output"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "program": "<python>",
+        "script": "<skill>/scripts/sim_skill.py",
+        "command": "preview",
+        "arguments": {
+          "scene": {
+            "flag": "--scene",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "output": {
+            "flag": "--output",
+            "repeat": false,
+            "boolean_flag": false
+          }
+        }
+      }
+    },
+    {
+      "name": "experiment_rank",
+      "description": "Rank supplied comparable measurements; does not execute optimization.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string"
+          },
+          "results": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene",
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "program": "<python>",
+        "script": "<skill>/scripts/sim_skill.py",
+        "command": "rank",
+        "arguments": {
+          "scene": {
+            "flag": "--scene",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "results": {
+            "flag": "--results",
+            "repeat": false,
+            "boolean_flag": false
+          }
+        }
+      }
+    },
+    {
+      "name": "experiment_scisim_commands",
+      "description": "Generate stock Sci-Sim argv; custom scene geometry is not applied.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "robot": {
+            "type": "string"
+          },
+          "root": {
+            "type": "string"
+          },
+          "repo_id": {
+            "type": "string"
+          },
+          "episodes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999999
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "train",
+              "validation",
+              "test"
+            ]
+          },
+          "python": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task",
+          "root"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "program": "<python>",
+        "script": "<skill>/scripts/sim_skill.py",
+        "command": "scisim-commands",
+        "arguments": {
+          "task": {
+            "flag": "--task",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "robot": {
+            "flag": "--robot",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "root": {
+            "flag": "--root",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "repo_id": {
+            "flag": "--repo-id",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "episodes": {
+            "flag": "--episodes",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "attempts": {
+            "flag": "--attempts",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "seed": {
+            "flag": "--seed",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "split": {
+            "flag": "--split",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "python": {
+            "flag": "--python",
+            "repeat": false,
+            "boolean_flag": false
+          }
+        }
+      }
+    },
+    {
+      "name": "experiment_export_lerobot",
+      "description": "Validate portable NPZ traces or export locally through LeRobot 0.7.0 and read back every frame.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "manifest": {
+            "type": "string"
+          },
+          "validate_only": {
+            "type": "boolean"
+          },
+          "root": {
+            "type": "string"
+          },
+          "repo_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "manifest"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "program": "<python>",
+        "script": "<skill>/scripts/export_lerobot.py",
+        "command": null,
+        "arguments": {
+          "manifest": {
+            "flag": "--manifest",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "validate_only": {
+            "flag": "--validate-only",
+            "repeat": false,
+            "boolean_flag": true
+          },
+          "root": {
+            "flag": "--root",
+            "repeat": false,
+            "boolean_flag": false
+          },
+          "repo_id": {
+            "flag": "--repo-id",
+            "repeat": false,
+            "boolean_flag": false
+          }
+        }
+      }
+    }
+  ]
+}

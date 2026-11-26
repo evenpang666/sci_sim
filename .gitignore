@@ -1,6 +1,8 @@
 # Local Python environments
 .venv/
 .venv-*/
+venv/
+env/
 
 # Python bytecode, package metadata, and tool caches
 __pycache__/
@@ -16,6 +18,8 @@ __pycache__/
 .tox/
 .nox/
 .cache/
+cache/
+caches/
 .ipynb_checkpoints/
 
 # Test coverage reports
@@ -24,10 +28,23 @@ __pycache__/
 htmlcov/
 coverage.xml
 
+# Local test scripts and test suites
+/test/
+/tests/
+/test.py
+/test_*.py
+/*_test.py
+/scripts/test/
+/scripts/tests/
+/scripts/test.py
+/scripts/test_*.py
+/scripts/*_test.py
+
 # Logs, including rotated logs beside custom dataset paths
 *.log
 *.log.*
 logs/
+log/
 
 # Downloaded assets, generated data, and local runtime state
 .reference/
@@ -37,7 +54,17 @@ assets/instruments/
 assets/labware/
 assets/generated/
 outputs/
+data/
+dataset/
 datasets/
+checkpoints/
+runs/
+*.npy
+*.npz
+*.parquet
+*.arrow
+*.h5
+*.hdf5
 .wsl/
 *.wsl
 
@@ -46,6 +73,8 @@ build/
 dist/
 
 # Temporary files and operating-system metadata
+tmp/
+temp/
 *.tmp
 *.temp
 *.swp

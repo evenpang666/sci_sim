@@ -57,13 +57,12 @@ class LabEnv(BaseEnv):
             kwargs.setdefault("render_backend", "cpu")
         kwargs["sim_backend"] = "cpu"
         kwargs["num_envs"] = 1
-        # The minimal shader renders alpha glass/water dark; the default raster
-        # shader supports transparency for this task and for the combined lab.
-        if self.task_name in ('slide_cleaning', 'spin_coating') or self.lab_config.layout == 'lab':
-            for name in ('sensor_configs', 'human_render_camera_configs'):
-                configs = dict(kwargs.get(name) or {})
-                configs.setdefault('shader_pack', 'default')
-                kwargs[name] = configs
+        # Every station contains glassware or live panels. Use one consistent
+        # transparent raster material path for single tables and lab overview.
+        for name in ('sensor_configs', 'human_render_camera_configs'):
+            configs = dict(kwargs.get(name) or {})
+            configs.setdefault('shader_pack', 'default')
+            kwargs[name] = configs
         super().__init__(*args, robot_uids=tuple([uid] * (2 * len(self.station_tasks))), **kwargs)
 
     @property
@@ -90,6 +89,9 @@ class LabEnv(BaseEnv):
         self.stations = [build_station(self.scene, task, origin, f"station{i}_", self.lab_config.instruments)
                          for i, (task, origin) in enumerate(zip(self.station_tasks, self.origins))]
         self.station = self.stations[self.active_index]
+        from .instrument_feedback import build_feedback
+        for station in self.stations:
+            build_feedback(self.scene, station)
     def _load_lighting(self, options):
         self.scene.set_ambient_light([.45, .45, .45])
         self.scene.add_directional_light([1, 1, -2], [2, 2, 2], shadow=True)
@@ -131,6 +133,10 @@ class LabEnv(BaseEnv):
         n = len(self.origins)
         target = [(n - 1) * STATION_SPACING / 2, -.05, .65]
         eye = [target[0] + 1.65, -2.55 - (n - 1) * .9, 2.65 + (n - 1) * .30]
+        if n > 5:
+            # Keep the added end station and its outer arm inside the overview.
+            eye[1] -= (n - 5) * .75
+            eye[2] += (n - 5) * .15
         return CameraConfig("overview", sapien_utils.look_at(eye, target), 1600, 1000,
                             math.radians(65), .02, 20)
 
@@ -146,6 +152,8 @@ class LabEnv(BaseEnv):
         for station in self.stations:
             station.set_layout(sample_layout(rng, station.task, self.lab_config.randomize,
                                              station.instrument_size))
+            from .instrument_feedback import update_feedback
+            update_feedback(station, TaskState(station.task), reset=True)
         self.initial_layout = {s.prefix: s.layout for s in self.stations}
 
     def _get_obs_extra(self, info):
@@ -211,7 +219,10 @@ class LabEnv(BaseEnv):
         facts = Facts(grasped=any(held), released=not any(held), stable=stable,
                       dropped=any(xyz(obj)[2] < TABLE_TOP - .04 for obj in objs),
                       robot_collision=collision)
-        if self.task_name == 'spin_coating':
+        if self.task_name == 'fpga_test':
+            from .fpga_test import measure_fpga_facts
+            measure_fpga_facts(self, facts)
+        elif self.task_name == 'spin_coating':
             from .spin_coating import measure_spin_facts
             measure_spin_facts(self, facts)
         elif self.task_name == 'slide_cleaning':
@@ -240,7 +251,13 @@ class LabEnv(BaseEnv):
         return facts
 
     def _after_control_step(self):
-        self.task_state.update(self.measure_facts(), self.control_timestep)
+        facts = self.measure_facts()
+        self.task_state.update(facts, self.control_timestep)
+        from .instrument_feedback import update_feedback
+        update_feedback(self.station, self.task_state, facts, self.control_timestep)
+        if self.task_name == 'fpga_test':
+            from .fpga_test import update_visuals
+            update_visuals(self.station, self.task_state)
         if self.task_name == "spin_coating":
             from .spin_coating import update_visuals
             self.station.spin_joint.set_drive_velocity_target(
@@ -280,3 +297,8 @@ class SlideCleaningEnv(LabEnv):
 @register_env(TASK_IDS["spin_coating"], max_episode_steps=8000)
 class SpinCoatingEnv(LabEnv):
     task_name = "spin_coating"
+
+
+@register_env(TASK_IDS["fpga_test"], max_episode_steps=8000)
+class FPGATestEnv(LabEnv):
+    task_name = "fpga_test"

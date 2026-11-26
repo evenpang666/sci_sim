@@ -1,6 +1,6 @@
 # 旋涂与闪蒸场景
 
-环境 `SciSim-SpinCoating-v0`，CLI 任务 `spin_coating`。按用户旋涂 GIF 构建透明翻盖、白蓝色机身和圆形内腔；尺寸为任务建模假设，不是厂家 CAD。单桌双 UR7e + Robotiq 2F-85，四路 RGB-D。`--layout lab` 将五个场景并排放置，共十臂、二十路相机。
+环境 `SciSim-SpinCoating-v0`，CLI 任务 `spin_coating`。按用户旋涂 GIF 构建透明翻盖、白色机身与深色控制面板和圆形内腔；尺寸为任务建模假设，不是厂家 CAD。单桌双 UR7e + Robotiq 2F-85，四路 RGB-D。`--layout lab` 将六个场景并排放置，共十二臂、二十四路相机。
 
 ## 十二步流程及判据
 
@@ -89,3 +89,5 @@ Linux CPU PhysX / MPlib，NVIDIA Vulkan 渲染，默认 UR7e：
 本次输出单独保存在 `outputs/spin_coating/square/`；上文初版目录保留作历史记录。
 
 修正后 seed 42 / 43 完整回合分别以 **3181 / 2985 步**成功，均只滴液一次，且玻片实际旋转超过一周。42 项回归检查通过。新版视频为 `outputs/spin_coating/square/verified_42.mp4`，玻片近景为 `square_slide.png`；同目录 `verification_summary.json` 保存详细验证结果。
+
+仪器外观、型号参考和动态显示更新见 [资产与动态反馈](INSTRUMENT_ASSETS.md)。

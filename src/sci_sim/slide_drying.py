@@ -12,7 +12,8 @@ import sapien
 from .scene import DARK, WHITE, Station, box
 
 SHELF_Z = 0.030
-LOAD_LOCAL = np.array([0.05, -0.085, SHELF_Z])
+# Offset the loaded vessel from the left door sweep, including its handling clamp.
+LOAD_LOCAL = np.array([0.08, -0.085, SHELF_Z])
 
 
 def build_dryer(scene, station, initial):
@@ -23,13 +24,13 @@ def build_dryer(scene, station, initial):
     root = builder.create_link_builder()
     root.set_name(s.prefix + "body")
     steel = (0.65, 0.70, 0.74, 1)
-    blue = (0.16, 0.38, 0.72, 1)
-    box(root, (0.19, 0.18, 0.01), (0, 0, 0.01), blue)
+    enamel = (0.86, 0.88, 0.88, 1)
+    box(root, (0.19, 0.18, 0.01), (0, 0, 0.01), enamel)
     box(root, (0.175, 0.16, 0.005), (0, 0, SHELF_Z - 0.005), steel)
     for x in (-0.1825, 0.1825):
-        box(root, (0.0075, 0.18, 0.25), (x, 0, 0.27), blue)
+        box(root, (0.0075, 0.18, 0.25), (x, 0, 0.27), enamel)
     box(root, (0.175, 0.01, 0.25), (0, 0.17, 0.27), steel)
-    box(root, (0.175, 0.18, 0.01), (0, 0, 0.51), blue)
+    box(root, (0.175, 0.18, 0.01), (0, 0, 0.51), enamel)
     # Wire-shelf appearance over a continuous load-bearing collision surface.
     for x in np.linspace(-0.16, 0.16, 17):
         box(root, (0.0012, 0.155, 0.0006), (x, 0, SHELF_Z + 0.0007), WHITE, collision=False)
@@ -37,7 +38,7 @@ def build_dryer(scene, station, initial):
         box(root, (0.172, 0.003, 0.004), (0, -0.174, z), (0.82, 0.28, 0.08, 1), collision=False)
     for x in (-0.172, 0.172):
         box(root, (0.004, 0.003, 0.20), (x, -0.174, 0.28), (0.82, 0.28, 0.08, 1), collision=False)
-    # Left hinge opens toward the cleaner, leaving the right arm a clear loading aisle.
+    # Left hinge opens into the free left workspace; the cleaner stays to the right.
     # SAPIEN revolute axes are X: rotate the hinge frame to vertical -Z.
     hinge_q = [math.sqrt(0.5), 0, math.sqrt(0.5), 0]
     s.hinge_frame = sapien.Pose([-0.18, -0.184, 0.27], hinge_q)
@@ -55,9 +56,9 @@ def build_dryer(scene, station, initial):
     )
     box(lid, (0.164, 0.003, 0.209), (0.18, 0, 0.005), (0.68, 0.85, 0.91, 0.22), density=180)
     for x in (0.352, 0.008):
-        box(lid, (0.018, 0.01, 0.25), (x, 0, 0), blue, density=100)
+        box(lid, (0.018, 0.01, 0.25), (x, 0, 0), enamel, density=100)
     for z in (-0.232, 0.232):
-        box(lid, (0.154, 0.01, 0.018), (0.18, 0, z), blue, density=100)
+        box(lid, (0.154, 0.01, 0.018), (0.18, 0, z), enamel, density=100)
     box(lid, (0.012, 0.012, 0.055), (0.325, -0.070, 0), DARK, density=150)
     for z in (-0.045, 0.045):
         box(lid, (0.008, 0.035, 0.006), (0.325, -0.035, z), DARK, density=150)
@@ -86,7 +87,11 @@ def reset_dryer(station):
 def measure_drying_facts(base, facts):
     dryer = base.station.dryer
     beaker = base.station.objects["wash_beaker"]
-    facts.dryer_open = dryer.lid_angle > 1.15
+    # A freely hinged door can relax a few degrees after it has been opened.
+    # Keep the open state through that small motion; physical path collisions
+    # still decide whether the load fits, and the closed predicate stays strict.
+    open_threshold = 1.0 if base.task_state.has_dryer_opened else 1.15
+    facts.dryer_open = dryer.lid_angle > open_threshold
     facts.dryer_closed = abs(dryer.lid_angle) < 0.05
     facts.beaker_in_dryer = bool(
         base.close_to(beaker, dryer.instrument_point(LOAD_LOCAL), xy=0.018, z=0.008)
@@ -98,7 +103,7 @@ def push_door_open(expert):
     """Push the partially opened handle with closed fingertips, without grasping."""
     from .planning import PlanningFailure, sp
 
-    s, arm = expert.base.station.dryer, 1
+    s, arm = expert.base.station.dryer, 0
     expert.operation = "push_dryer_door"
     angle = s.lid_angle
 
@@ -155,7 +160,7 @@ def push_door_open(expert):
 def operate_door(expert, opening):
     from .planning import PlanningFailure, sp
 
-    s, arm = expert.base.station.dryer, 1
+    s, arm = expert.base.station.dryer, 0
     expert.operation = "pull_dryer_door" if opening else "close_dryer_door"
     angle = s.lid_angle
     handle = s.handle_pose(angle)
@@ -163,7 +168,10 @@ def operate_door(expert, opening):
     approach = grasp.to_transformation_matrix()[:3, 2]
     expert.grippers[arm] = 0.15
     expert.hold(0.4)
-    expert.move(arm, sapien.Pose(grasp.p - 0.08 * approach, grasp.q), center_wrist=True)
+    expert.move(
+        arm, sapien.Pose(grasp.p - 0.08 * approach, grasp.q), center_wrist=True,
+        touch=[s.lid], cartesian_after=[grasp],
+    )
     angle = s.lid_angle
     handle = s.handle_pose(angle)
     grasp = handle * sapien.Pose([0, 0, 0.035], q=[0, math.sqrt(0.5), math.sqrt(0.5), 0])
@@ -201,12 +209,10 @@ def run_drying(expert, pick):
 
     s, arm = expert.base.station, 1
     beaker, rack = s.objects["wash_beaker"], s.objects["slide_rack"]
-    expert.move(0, downward(s.world([-0.45, -0.25, 1.20])))
-    # Move the nested load to the right of the door sweep before opening it.
-    # This temporary tabletop placement keeps the left-hinged door out of the
-    # right arm's pickup corridor; the rack remains free inside the cup.
+    # Turn the nested load on the right-hand staging pad before opening the
+    # left-hinged door. The rack remains free inside the cup throughout.
     pick(beaker, BEAKER_GRASP, s.furniture[0], contents=[rack])
-    staging = s.world([0.63, -0.32, 0.76])
+    staging = s.world(s.layout["target_rack"])
     relative = sp(beaker.pose).inv() * sp(expert.agents[arm].tcp.pose)
     goal = sapien.Pose(staging, [math.sqrt(0.5), 0, 0, -math.sqrt(0.5)]) * relative
     current = sp(expert.agents[arm].tcp.pose)
@@ -225,12 +231,16 @@ def run_drying(expert, pick):
     expert.hold(0.4)
     if not expert.base.measure_facts().rack_in_beaker:
         raise PlanningFailure("rack_left_beaker_during_staging")
+    expert.move(arm, downward(s.world([0.55, -0.28, 1.20])))
     operate_door(expert, True)
-    # Front grasp keeps the wrist outside the cavity during horizontal loading.
+    expert.move(0, downward(s.world([-0.45, -0.25, 1.20])))
+    # A vertical grasp keeps the elbow above the table when reaching the
+    # centered cabinet. The front-facing lug remains outside the cup rim.
     grip_point = (sp(beaker.pose) * sapien.Pose(BEAKER_GRASP)).p
-    grasp = sapien.Pose(grip_point, [0.27059805, -0.65328148, -0.65328148, -0.27059805])
+    grasp = sapien.Pose(grip_point, [0, math.sqrt(0.5), math.sqrt(0.5), 0])
     expert.gripper(arm, False)
-    load_tcp = s.dryer.instrument_point(LOAD_LOCAL) + [0, -0.064, 0.145]
+    # Keep the preview tied to the actual adapter height and 12 mm shelf clearance.
+    load_tcp = s.dryer.instrument_point(LOAD_LOCAL) + [0, -BEAKER_GRASP[0], BEAKER_GRASP[2]+.012]
     pregrasp = sapien.Pose(grasp.p - 0.08 * grasp.to_transformation_matrix()[:3, 2], grasp.q)
     lifted = sapien.Pose(grasp.p + [0, 0.08, 0.08], grasp.q)
     approach_path = [
@@ -243,7 +253,7 @@ def run_drying(expert, pick):
         lifted,
         pregrasp,
     ]
-    front_path = expert.move(
+    expert.move(
         arm,
         pregrasp,
         touch=[beaker],
@@ -280,18 +290,23 @@ def run_drying(expert, pick):
     expert.carried_contents[arm] = []
     expert.payload_contacts[arm] = []
     expert.move(arm, sapien.Pose(goal.p + [0, -0.20, 0], goal.q), linear=True, touch=[beaker])
-    expert.hold(0.5)
-    facts = expert.base.measure_facts()
+    # Let the free carrier settle after transport; preserve every contact,
+    # release and door predicate rather than assuming a fixed settling time.
+    for _ in range(30):
+        expert.hold(.1)
+        facts = expert.base.measure_facts()
+        if expert.base.task_state.has_dryer_loaded:
+            break
     if not (
         facts.beaker_in_dryer and facts.rack_in_beaker and expert.base.task_state.has_dryer_loaded
     ):
         raise PlanningFailure("loaded_beaker_not_seated_in_dryer")
-    # Return along the checked empty-arm approach, avoiding a new wrist winding.
+    # Withdraw to the right before the left arm approaches the door handle.
     expert.move(arm, sapien.Pose(grasp.p + [0, 0.08, 0.08], grasp.q), linear=True)
     expert.move(
         arm,
         sapien.Pose(grasp.p - 0.08 * grasp.to_transformation_matrix()[:3, 2], grasp.q),
         linear=True,
     )
-    expert.retrace(arm, front_path)
+    expert.move(arm, downward(s.world([0.55, -0.28, 1.20])))
     operate_door(expert, False)
