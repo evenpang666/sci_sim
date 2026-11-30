@@ -1,18 +1,30 @@
+import json
+import time
 from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
-import json
-import time
 
-from .config import (LabConfig, TASK_IDS, ARM_BASES, STAND_TUBE_DIAMETER, STAND_CROSSBAR_Z,
-                     arm_mount_quaternion, arm_mount_position, asset_root, episode_seed)
+from .config import (
+    ARM_BASES,
+    STAND_CROSSBAR_Z,
+    STAND_TUBE_DIAMETER,
+    TASK_IDS,
+    LabConfig,
+    arm_mount_position,
+    arm_mount_quaternion,
+    asset_root,
+    episode_seed,
+    instrument_asset_root,
+    labware_asset_root,
+)
 
 
 def collect(task, root, repo_id, episodes=10, max_attempts=None, seed=0, split="train",
             config=None, render=False):
     import gymnasium as gym
+
     from . import env as _env  # noqa: F401
-    from .data import LeRobotRecorder, PHASES
+    from .data import PHASES, LeRobotRecorder
     from .planning import DualArmExpert, EpisodeComplete, PlanningFailure
 
     config = config or LabConfig()
@@ -37,8 +49,8 @@ def collect(task, root, repo_id, episodes=10, max_attempts=None, seed=0, split="
             "dataset_writer": {"lerobot": "0.7.0", "isolated_process": True},
             "asset_manifest": json.loads((asset_root() / "manifest.json").read_text()),
             "instrument_model": base.station.asset_metadata or {"source": "procedural"},
-            "labware_assets": (json.loads((asset_root()/'labware/manifest.json').read_text())
-                                if (asset_root()/'labware/manifest.json').exists() else None),
+            "labware_assets": (json.loads((labware_asset_root() / 'manifest.json').read_text())
+                                if (labware_asset_root() / 'manifest.json').exists() else None),
             "task_protocol": ({"configuration_seconds": base.task_state.configure_required,
                                "test_seconds": config.run_seconds,
                                "completion": "PASS followed by power off",
@@ -49,8 +61,8 @@ def collect(task, root, repo_id, episodes=10, max_attempts=None, seed=0, split="
                               "thermal_knob_tightened_threshold_rad": 1.4,
                               "gripper_actuator_force_limit": 1.0}),
             "expert_observation": "Privileged simulator object poses and contacts for geometric planning and insertion feedback; not a vision-only policy",
-            "instrument_assets": (json.loads((asset_root() / 'instruments/manifest.json').read_text())
-                                  if config.instruments == 'atombridge' and task not in ('slide_cleaning', 'spin_coating', 'fpga_test')
+            "instrument_assets": (json.loads((instrument_asset_root() / 'manifest.json').read_text())
+                                  if config.instruments == 'bundled' and task not in ('slide_cleaning', 'spin_coating', 'fpga_test')
                                   else None),
             "mount": {"design": "cabinet_cylindrical_t", "axis_outward_down_deg": 45,
                       "end_faces": "45_degree_cuts", "crossbar_center_z_m": STAND_CROSSBAR_Z,

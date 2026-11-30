@@ -4,7 +4,7 @@ import math
 import numpy as np
 import sapien
 
-from .config import asset_root
+from .config import instrument_asset_root
 from .instrument_assets import MODELS, split_moving_visual
 
 
@@ -57,10 +57,10 @@ def add_thermal_body_collision(builder, record, center):
 def build_instrument(scene, station, initial):
     from .scene import actor, box, material, DARK
     s = station
-    folder = asset_root() / 'instruments' / MODELS[s.task]
+    folder = instrument_asset_root() / MODELS[s.task]
     if not (folder / 'model.json').is_file():
-        raise FileNotFoundError('Run sci-sim import-instruments --source ../atombridge '
-                                'or explicitly select --instruments procedural')
+        raise FileNotFoundError(f'Missing bundled instrument at {folder}; reinstall sci-sim or run '
+                                'sci-sim prepare-instruments')
     data = json.loads((folder / 'model.json').read_text())
     s.asset_metadata = {'model': data['model'], 'source': 'AtomBridge local reconstruction'}
     s.instrument_size = tuple(data['size_xyz_m'])

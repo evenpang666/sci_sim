@@ -417,7 +417,7 @@ def scisim_commands(task, robot, root, repo_id, episodes, attempts, seed, split,
     if Path(root).exists():
         raise ValueError("Dataset output already exists; choose a fresh directory")
     instruments = (
-        "procedural" if task in ("fpga_test", "slide_cleaning", "spin_coating") else "atombridge"
+        "procedural" if task in ("fpga_test", "slide_cleaning", "spin_coating") else "bundled"
     )
     common = ["--task", task, "--robot", robot, "--instruments", instruments, "--seed", str(seed)]
     return {

@@ -113,8 +113,8 @@
       0.16109498
     ],
     "dimension_basis": "Measured closed assembly mesh bounds, not independently verified vendor specifications",
-    "source": "../atombridge/model/instrument/vortex_mixer_genie_2.xml",
-    "selection": "default --instruments atombridge",
+    "source": "resources/bundled_assets/instruments/vortex_mixer_genie_2/model.json",
+    "selection": "default --instruments bundled",
     "representation": "Reconstructed textured meshes; primitive collisions and contact-duration mixing; no fluid physics",
     "appearance_reference": {
       "model": "Vortex-Genie 2",
@@ -132,8 +132,8 @@
       0.33737688590835957
     ],
     "dimension_basis": "Measured closed assembly mesh bounds, not independently verified vendor specifications",
-    "source": "../atombridge/model/instrument/thermal_cycler_biorad_c1000.xml",
-    "selection": "default --instruments atombridge",
+    "source": "resources/bundled_assets/instruments/thermal_cycler_biorad_c1000/model.json",
+    "selection": "default --instruments bundled",
     "representation": "Reconstructed textured meshes, articulated lid and pressure knob; open plate cavity and robot grasp handle; angle-based tightening and contact start; no thermal physics",
     "appearance_reference": {
       "model": "Bio-Rad C1000",
@@ -151,8 +151,8 @@
       0.23577616351232256
     ],
     "dimension_basis": "Measured closed assembly mesh bounds, not independently verified vendor specifications",
-    "source": "../atombridge/model/instrument/centrifuge_eppendorf_5430.xml",
-    "selection": "default --instruments atombridge",
+    "source": "resources/bundled_assets/instruments/centrifuge_eppendorf_5430/model.json",
+    "selection": "default --instruments bundled",
     "representation": "Reconstructed textured meshes and measured lid hinge; primitive collision approximation; secondary joints frozen; no thermal/fluid/spin physics",
     "appearance_reference": {
       "model": "Eppendorf 5430",

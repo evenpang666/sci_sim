@@ -1,6 +1,6 @@
 # Sci-Sim：双臂实验室 ManiSkill benchmark
 
-面向实验室具身操作的 ManiSkill 工程原型：六张实验桌、每桌独立柜式双臂架台、基于本地 AtomBridge 资产重建的仪器与耗材、四路 RGB-D 和基于 MPlib 的示范采集。包含混匀转移、热循环仪、离心机、清洗玻片、旋涂与闪蒸和 FPGA 测试六个操作流程；清洗与旋涂场景按用户 GIF 程序化建模。
+面向实验室具身操作的 ManiSkill 工程原型：六张实验桌、每桌独立柜式双臂架台、随包内置的仪器与耗材模型、四路 RGB-D 和基于 MPlib 的示范采集。包含混匀转移、热循环仪、离心机、清洗玻片、旋涂与闪蒸和 FPGA 测试六个操作流程；清洗与旋涂场景按用户 GIF 程序化建模。
 
 2026-11-14：默认 UR7e + 2F-85 的三个任务在种子 42/43 下均已从 reset 完成实际规划与接触操作；24 项回归检查通过，并采集、回读了一条 424 帧的成功 LeRobot 示范。有限回合检查不代表大规模随机化成功率。见 [基本任务说明](docs/BASIC_TASKS.md) 和 [验证记录](docs/STATUS.md)。
 
@@ -43,7 +43,6 @@ bash scripts/setup_linux.sh
 source .venv/bin/activate
 export SCI_SIM_DATA_PYTHON="$PWD/.venv-data/bin/python"
 sci-sim prepare-assets
-sci-sim import-instruments --source ../atombridge
 ```
 
 固定接口版本：ManiSkill 3.0.1、SAPIEN 3.0.3、MPlib 0.2.1、LeRobot 0.7.0。后者要求 Python ≥3.12。其余依赖由安装器解析，尚未提供经过部署验证的完整锁文件。
@@ -65,9 +64,23 @@ python scripts/validate_scenes.py --output outputs/validation/wsl --steps 100
 
 本机 WSL 使用 Mesa llvmpipe **CPU 软件 Vulkan**，不是 RTX GPU 渲染；激活脚本仅在当前 shell 指定其 ICD。无显示窗口的 RGB-D 与截图已实测可用，交互窗口尚未验证。原生 Windows 环境 `.venv-win` 也已通过场景渲染与步进。ManiSkill 官方不承诺 WSL 的 GPU 仿真/渲染支持，正式大规模采集仍应使用原生 Linux GPU，见 [安装说明](https://maniskill.readthedocs.io/en/latest/user_guide/getting_started/installation.html)。
 
-资产会下载到 `assets/upstream/`，组装后的 URDF/SRDF 在 `assets/robots/`，下载地址、SHA256 与模型清单写入 `assets/manifest.json`。可用 `SCI_SIM_ASSET_DIR` 指定资产根目录。保留上游版权与许可文件；不要把仪器近似模型标注为厂家 CAD。
+三台仪器（Vortex-Genie 2、Bio-Rad C1000、Eppendorf 5430）和耗材的 GLB/OBJ、纹理、关节/碰撞参数及来源清单位于 `src/sci_sim/resources/bundled_assets/`，随项目源码提供。从源码安装后即可使用，无需手动打包，也不需要 AtomBridge 仓库、插件或原始 MJCF。默认模式为 `--instruments bundled`；旧参数 `--instruments atombridge` 作为兼容别名，仍然只读取本地资产。`--instruments procedural` 保留旧版预览模型，但没有可操作的热循环仪旋钮，不支持完整热循环专家流程。
 
-`import-instruments` 只读本地 AtomBridge 的 OBJ、STL、PNG 和 MJCF 层级/材质/关节数据，生成带纹理的仪器 body/lid/knob GLB、耗材 OBJ、碰撞参数和源文件 SHA256 清单。不会执行该项目的 MuJoCo 插件或修改源项目。默认要求这些资产存在；`--instruments procedural` 保留旧版预览模型，但它没有可操作的热循环仪旋钮，不支持完整热循环专家流程。生成文件不纳入版本控制，部署机器需重新导入或合法复制本地生成资产。
+机器人资产仍通过 `sci-sim prepare-assets` 从官方来源下载：原始文件在 `upstream/`，URDF/SRDF 在 `robots/`，下载地址与 SHA256 在 `manifest.json`。可写资产目录按以下顺序选择：`SCI_SIM_ASSET_DIR`、源码检出目录下的 `assets/`、安装版的 `${XDG_CACHE_HOME:-~/.cache}/sci-sim/assets/`，不依赖启动目录。仪器和耗材默认直接读取包内资源；可写目录中已有带 `manifest.json` 的对应资产目录时优先使用该副本。动画网格等生成文件只写入可写目录，不修改安装包。保留上游版权与许可文件，不要把仪器近似模型标注为厂家 CAD。
+
+可选的 `sci-sim prepare-instruments` 将包内仪器和耗材复制到可写资产目录；`import-instruments` 是此命令的兼容名称，不再接受外部 `--source`。正常运行无需此步骤。
+
+### 从源码安装
+
+```bash
+# 在项目根目录，将源码安装到已有的 Python 3.12 仿真环境
+# 或直接使用上文 scripts/setup_linux.sh 创建环境并安装
+uv pip install --python <sim-python> --override constraints/mplib.txt -e '.[sim,planning]'
+<sim-python> -m sci_sim prepare-assets --robots ur7e
+<sim-python> -m sci_sim render --task thermal_cycler --layout single --output overview.png
+```
+
+离线部署时，还需迁移已经准备好的整个机器人资产目录（包括 `robots/`、`upstream/`、`manifest.json`），用 `SCI_SIM_ASSET_DIR` 指向它，并预先安装 Python/仿真依赖及 Vulkan 驱动。项目源码内置的是仪器和耗材，不包含机器人下载包、Python 环境或系统驱动。第三方模型的来源和许可说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 查看和采集
 
@@ -142,7 +155,7 @@ SCI_SIM_INTEGRATION=1 pytest -m integration
 
 ## 来源
 
-- 默认仪器：本地 `../atombridge/model/instrument/` 与 `../atombridge/assets/instrument/`；完整相对路径与哈希见生成的 `assets/instruments/manifest.json`。
+- 默认仪器：随包提供的 `src/sci_sim/resources/bundled_assets/instruments/`；其 AtomBridge 来源相对路径与哈希保留在该目录的 `manifest.json`，仅作来源记录，不用于访问外部仓库。
 - [ManiSkill 多机器人示例](https://github.com/mani-skill/ManiSkill/blob/main/mani_skill/envs/tasks/tabletop/two_robot_pick_cube.py)
 - [UR 官方描述与 UR7e 参数](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/0eb1a861f7772fceb38510d90fa2f98ec668070c/config/ur7e)
 - [ManiSkill XArm6 / Robotiq 资产](https://github.com/haosulab/ManiSkill-XArm6/tree/v0.1.1)

@@ -1,15 +1,16 @@
 import argparse
+import json
+import sys
 from dataclasses import replace
 from importlib.resources import files
-import json
 from pathlib import Path
-import sys
 
-from .config import LabConfig, ROBOTS, TASK_IDS
+from .config import ROBOTS, TASK_IDS, LabConfig
 
 
 def make_env(task, config):
     import gymnasium as gym
+
     from . import env as _env  # noqa: F401
     return gym.make(TASK_IDS[task], lab_config=config.to_dict(), render_mode="rgb_array",
                     max_episode_steps=config.max_steps)
@@ -21,8 +22,8 @@ def main(argv=None):
     commands.add_parser("catalog", help="List tasks, robots, instruments and source URLs")
     assets = commands.add_parser("prepare-assets", help="Download and assemble official arm assets")
     assets.add_argument("--robots", nargs="+", choices=ROBOTS, default=list(ROBOTS))
-    instruments = commands.add_parser('import-instruments', help='Reconstruct local AtomBridge meshes')
-    instruments.add_argument('--source', type=Path, default=Path('../atombridge'))
+    commands.add_parser('prepare-instruments', aliases=['import-instruments'],
+                        help='Copy bundled instruments and labware into the writable asset directory')
     for command in ("view", "render", "collect", "demo"):
         p = commands.add_parser(command)
         p.add_argument("--task", choices=TASK_IDS, default="mix_transfer")
@@ -31,7 +32,7 @@ def main(argv=None):
         p.add_argument("--height", type=int, default=480)
         p.add_argument("--seed", type=int, default=0)
         p.add_argument("--no-randomize", action="store_true")
-        p.add_argument('--instruments', choices=('atombridge', 'procedural'), default='atombridge')
+        p.add_argument('--instruments', choices=('bundled', 'procedural', 'atombridge'), default='bundled')
         if command not in ('collect', 'demo'):
             p.add_argument("--layout", choices=("single", "lab"), default="lab")
         if command == 'demo':
@@ -55,11 +56,9 @@ def main(argv=None):
         from .assets import prepare_assets
         print(json.dumps(prepare_assets(args.robots), indent=2))
         return 0
-    if args.command == 'import-instruments':
-        from .instrument_assets import reconstruct
-        from .labware_assets import reconstruct_labware
-        print(json.dumps(reconstruct(args.source), indent=2))
-        print(json.dumps(reconstruct_labware(args.source), indent=2))
+    if args.command in ('prepare-instruments', 'import-instruments'):
+        from .bundled_assets import prepare_instruments
+        print(json.dumps(prepare_instruments(), indent=2))
         return 0
     config = replace(LabConfig(), robot=args.robot, width=args.width, height=args.height,
                      randomize=not args.no_randomize, layout=getattr(args, "layout", "single"),
@@ -88,6 +87,7 @@ def main(argv=None):
             return 0 if env.unwrapped.task_state.success else 2
         elif args.command == "render":
             import imageio.v3 as iio
+
             from .env import array
             args.output.parent.mkdir(parents=True, exist_ok=True)
             frame = array(env.render())

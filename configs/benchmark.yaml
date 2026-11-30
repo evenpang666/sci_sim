@@ -20,7 +20,7 @@ robot:
   base_positions_m: [[-0.245, -0.74, 1.43], [0.245, -0.74, 1.43]]
   base_axis: outward_and_45_degrees_down
 instruments:
-  default: atombridge
+  default: bundled
   models: [vortex_mixer_genie_2, thermal_cycler_biorad_c1000, centrifuge_eppendorf_5430]
   slide_cleaning: procedural_open_ultrasonic_bath_with_prefilled_water
   slide_drying: same_table_front_opening_cabinet_for_nested_beaker_storage

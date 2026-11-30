@@ -35,9 +35,6 @@ runuser -u scisim -- /opt/scisim-bootstrap/bin/uv pip install \
 runuser -u scisim -- /opt/scisim-bootstrap/bin/uv pip install \
   --python /home/scisim/.venvs/sci-data/bin/python -e '.[data]' torchcodec==0.9.1
 runuser -u scisim -- /home/scisim/.venvs/sci-sim/bin/sci-sim prepare-assets
-if [[ -d "$project_dir/../atombridge/model/instrument" ]]; then
-  runuser -u scisim -- /home/scisim/.venvs/sci-sim/bin/sci-sim import-instruments --source ../atombridge
-fi
 printf '\nReady. Use wsl -d SciSim-Ubuntu -u scisim, then:\n'
 printf 'source /home/scisim/.venvs/sci-sim/bin/activate\n'
 printf 'cd %q\n' "$project_dir"

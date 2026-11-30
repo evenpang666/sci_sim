@@ -1,0 +1,44 @@
+{
+  "tube_body": {
+    "source": "assets/container/centrifuge_1-5ml_screw_vis/centrifuge_1-5ml_screw_body.STL",
+    "sha256": "015e94e3ec3b258b3f78983f918afe8909416666f0df8926a5d723928734df20",
+    "fitted_size_m": [
+      0.012,
+      0.012,
+      0.042
+    ],
+    "center_m": [
+      0,
+      0,
+      -0.003
+    ]
+  },
+  "tube_cap": {
+    "source": "assets/container/centrifuge_1-5ml_screw_vis/centrifuge_1-5ml_screw_cap.STL",
+    "sha256": "490a76c63ff8cd429e490962f3c5594100bce35a1a54a0150523952e1ef05915",
+    "fitted_size_m": [
+      0.015,
+      0.015,
+      0.006
+    ],
+    "center_m": [
+      0,
+      0,
+      0.021
+    ]
+  },
+  "plate": {
+    "source": "assets/container/pcr_plate_96well_vis.obj",
+    "sha256": "25305364de4b52e5f6d8902634248dc8d253a56610326bba3a0c022bfd73b4a6",
+    "fitted_size_m": [
+      0.114,
+      0.076,
+      0.012
+    ],
+    "center_m": [
+      0,
+      0,
+      0.001
+    ]
+  }
+}

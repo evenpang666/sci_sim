@@ -1,6 +1,6 @@
 # 基本操作任务
 
-在项目根目录的 Linux 仿真环境中执行，默认双 UR7e + Robotiq 2F-85，使用本地 AtomBridge 重建资产：
+在项目根目录的 Linux 仿真环境中执行，默认双 UR7e + Robotiq 2F-85，使用包内仪器资产（源自 AtomBridge 重建）：
 
 ```bash
 source scripts/activate_wsl.sh  # 本机 WSL；其他 Linux 激活其仿真 venv

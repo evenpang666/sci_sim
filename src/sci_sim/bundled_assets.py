@@ -1,0 +1,13 @@
+"""Install a writable copy of the packaged instruments without external sources."""
+import shutil
+from pathlib import Path
+
+from .config import asset_root, bundled_asset_root
+
+
+def prepare_instruments(root: Path | None = None) -> dict:
+    """Copy the shipped assets; generated animation meshes remain in the cache."""
+    target = Path(root) if root is not None else asset_root()
+    for name in ('instruments', 'labware'):
+        shutil.copytree(bundled_asset_root() / name, target / name, dirs_exist_ok=True)
+    return {name: str((target / name).resolve()) for name in ('instruments', 'labware')}

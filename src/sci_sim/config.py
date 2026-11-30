@@ -1,6 +1,7 @@
+import os
 from dataclasses import asdict, dataclass
 from pathlib import Path
-import os
+
 import numpy as np
 
 TASK_IDS = {
@@ -65,7 +66,30 @@ HOME = {
 
 
 def asset_root() -> Path:
-    return Path(os.environ.get("SCI_SIM_ASSET_DIR", "assets")).resolve()
+    """Writable robot/generated assets, independent of the launch directory."""
+    if root := os.environ.get("SCI_SIM_ASSET_DIR"):
+        return Path(root).expanduser().resolve()
+    project = Path(__file__).resolve().parents[2]
+    if (project / "pyproject.toml").is_file() and (project / "src/sci_sim").is_dir():
+        return project / "assets"
+    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
+    return (cache / "sci-sim/assets").expanduser().resolve()
+
+
+def bundled_asset_root() -> Path:
+    """Read-only assets shipped in both the source distribution and wheel."""
+    return Path(__file__).resolve().parent / "resources/bundled_assets"
+
+
+def instrument_asset_root() -> Path:
+    # An explicit complete local import may override the bundled instruments.
+    local = asset_root() / "instruments"
+    return local if (local / "manifest.json").is_file() else bundled_asset_root() / "instruments"
+
+
+def labware_asset_root() -> Path:
+    local = asset_root() / "labware"
+    return local if (local / "manifest.json").is_file() else bundled_asset_root() / "labware"
 
 
 @dataclass(frozen=True)
@@ -81,15 +105,17 @@ class LabConfig:
     mix_seconds: float = 2.0
     run_seconds: float = 2.0
     flash_seconds: float = 2.0
-    instruments: str = 'atombridge'
+    instruments: str = 'bundled'
 
     def __post_init__(self):
         if self.robot not in ROBOTS:
             raise ValueError(f"robot must be one of {ROBOTS}")
         if self.layout not in ("single", "lab"):
             raise ValueError("layout must be single or lab")
-        if self.instruments not in ('atombridge', 'procedural'):
-            raise ValueError('instruments must be atombridge or procedural')
+        if self.instruments == 'atombridge':  # Compatibility with saved configurations.
+            object.__setattr__(self, 'instruments', 'bundled')
+        if self.instruments not in ('bundled', 'procedural'):
+            raise ValueError('instruments must be bundled or procedural')
         if min(self.width, self.height, self.fps, self.sim_freq, self.max_steps) <= 0:
             raise ValueError("image sizes, frequencies and horizon must be positive")
         if self.sim_freq % self.fps:

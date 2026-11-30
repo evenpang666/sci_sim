@@ -19,11 +19,10 @@ python <skill>/scripts/sim_skill.py scisim-commands --task fpga_test --robot ur7
 
 返回 render/demo/collect 的 argv 数组；harness 按顺序在 Sci-Sim 根目录执行并检查退出码。命令只使用内置任务和几何，**不接收也不应用通用 scene.json**。不要将它用于伪装新设备已生效。`scisim-commands` 不执行命令、不下载资产、不创建数据。
 
-安装依据仓库 `scripts/setup_linux.sh` 和 `README.md`。准备机器人资产；前三个任务使用 AtomBridge 时需要用户合法可用的本地资产：
+安装依据仓库 `scripts/setup_linux.sh` 和 `README.md`。准备机器人资产；前三个任务使用 Sci-Sim 包内的仪器，无需外部仓库：
 
 ```bash
 <sim-python> -m sci_sim prepare-assets
-<sim-python> -m sci_sim import-instruments --source <atombridge-root>
 ```
 
 另外三个任务使用程序化仪器。命令生成器据任务选择 instruments。运行采集时设置 `SCI_SIM_DATA_PYTHON=<data-python>`。检查 Vulkan 和实际渲染设备，CUDA 可用不代表 Vulkan 可用。完整动作演示退出 0 后再启动正式采集；采集退出 2 表示未达目标，保留成功数据和所有尝试记录。

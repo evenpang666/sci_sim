@@ -71,8 +71,8 @@
 - 用户确认安装轴为左右分别朝外、向下 45°。已改为柜体、开槽顶板、单立柱、封闭倒梯形头部；机械臂实际根位姿随之修改。
 - 基座中心为 x=±0.245、y=-0.74、z=1.43 m；这些尺寸为照片比例下的建模假设，并非实测尺寸。柜体与桌面独立，前缘距桌边约 10 cm。
 - 四种机械臂的左右初始关节角重新通过碰撞感知 IK 求解，夹爪朝向桌面。四路相机仍为 RGB-D，frontcam 移到架台顶部前方，避开立柱。
-- 从用户的 `../atombridge` 只读导入并重建 Vortex-Genie 2、Bio-Rad C1000、Eppendorf 5430 的分部件网格、纹理和主盖铰链。源项目未修改，其插件未执行。
-- 生成 GLB、几何参数和源文件 SHA256 清单在 `assets/instruments/`；它们属于本地派生资产，未纳入版本控制。复现命令：`sci-sim import-instruments --source ../atombridge`。
+- 历史资产生成阶段曾从用户提供的 AtomBridge 仓库只读导入并重建 Vortex-Genie 2、Bio-Rad C1000、Eppendorf 5430 的分部件网格、纹理和主盖铰链。源项目未修改，其插件未执行。
+- 生成的 GLB、几何参数和源文件 SHA256 清单现已纳入 `src/sci_sim/resources/bundled_assets/`，随 wheel/源码包分发；部署无需原仓库或重新导入。
 - 默认已从 T100/5425 切换为 C1000/5430；原程序化仪器仅在明确选择 `--instruments procedural` 时使用。
 - 新版 WSL 测试 **23 passed**；UR7e 三场景各完成 100 步静止保持和四路 RGB-D 检查，无掉落/双臂碰撞失败。
 - 新版 UR5e、Franka、xArm6 在 Windows 各完成三场景 20 步与四路 RGB-D 检查；报告位于 `outputs/revision2/{ur5e,franka,xarm6}/report.json`。前相机最终视野已检查，能够看到仪器与两侧耗材架。

@@ -8,7 +8,7 @@ import math
 import numpy as np
 import sapien
 
-from .config import (TABLE_SIZE, TABLE_TOP, asset_root,
+from .config import (TABLE_SIZE, TABLE_TOP, labware_asset_root,
                      STAND_TUBE_DIAMETER, STAND_CROSSBAR_Z)
 from .stand_geometry import crossbar_mesh_file
 from .labware_geometry import RACK_SLOTS
@@ -126,7 +126,7 @@ def draw_tube(b, color=BLUE):
 
 
 def draw_plate(b):
-    mesh = asset_root()/'labware/plate.obj'
+    mesh = labware_asset_root() / 'plate.obj'
     if mesh.is_file():
         b.add_visual_from_file(str(mesh), material=material((.56, .76, .50, 1)))
         b.add_box_collision(half_size=[.057, .038, .005], density=80)
@@ -262,7 +262,7 @@ class Station:
             obj.set_angular_velocity(np.zeros((1, 3)))
 
 
-def build_station(scene, task, origin, prefix, instruments='atombridge') -> Station:
+def build_station(scene, task, origin, prefix, instruments='bundled') -> Station:
     s = Station(task, np.asarray(origin), prefix)
     s.furniture = build_table_and_stand(scene, origin, prefix)
     initial = sapien.Pose(s.world([0, 0, TABLE_TOP]))
@@ -290,7 +290,7 @@ def build_station(scene, task, origin, prefix, instruments='atombridge') -> Stat
         draw = draw_plate if name == "plate" else (
             lambda b, c=ORANGE if name == "balance" else BLUE: draw_tube(b, c))
         s.objects[name] = actor(scene, prefix + name, draw, initial, dynamic=True)
-    if instruments == 'atombridge':
+    if instruments in ('bundled', 'atombridge'):
         from .instruments import build_instrument
         return build_instrument(scene, s, initial)
     if task == "mix_transfer":

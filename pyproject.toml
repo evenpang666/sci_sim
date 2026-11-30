@@ -21,8 +21,11 @@ sci-sim = "sci_sim.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/sci_sim"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"THIRD_PARTY_NOTICES.md" = "sci_sim/THIRD_PARTY_NOTICES.md"
+
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/scripts", "/constraints", "README.md", "pyproject.toml", "THIRD_PARTY_NOTICES.md"]
+include = ["/src", "/scripts", "/constraints", "/configs", "/docs", "/skills", "README.md", "pyproject.toml", "THIRD_PARTY_NOTICES.md"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
@@ -35,4 +38,3 @@ target-version = "py312"
 
 [tool.uv]
 override-dependencies = ["mplib==0.2.1; sys_platform == 'linux'"]
-
