@@ -186,7 +186,7 @@ class LabEnv(BaseEnv):
         if self.task_name == "mix_transfer":
             return s.world(np.asarray(s.layout["target_rack"]) + RACK_SLOTS[0])
         if self.task_name == "thermal_cycler":
-            return s.instrument_point([0, 0, .175])
+            return s.instrument_point(s.target_local[name])
         angle = math.pi / 24 + (0 if name == "sample" else math.pi)
         return s.instrument_point([.066 * math.cos(angle), .066 * math.sin(angle), .165])
 
@@ -245,12 +245,51 @@ class LabEnv(BaseEnv):
                 matrix = array(objs[0].pose.to_transformation_matrix())[0]
                 facts.loaded = bool(facts.loaded and matrix[0, 0] > .98)
             facts.balanced = facts.loaded and self.task_name == "centrifuge"
-            facts.button_contact = any(self.contact(link, s.button)
-                                       for a in self.active_agents
-                                       for link in (a.finger1_link, a.finger2_link))
+            if self.task_name == "thermal_cycler":
+                active_joints = s.machine.get_active_joints()
+                run_joint_index = [joint.name for joint in active_joints].index(
+                    s.button_joints["run"].name
+                )
+                run_joint_position = array(s.machine.get_qpos()).reshape(-1)[
+                    run_joint_index
+                ]
+                run_pressed = run_joint_position < -0.0015
+                facts.button_contact = bool(
+                    run_pressed
+                    and any(
+                        self.contact(link, s.button)
+                        for a in self.active_agents
+                        for link in (a.finger1_link, a.finger2_link)
+                    )
+                )
+            else:
+                facts.button_contact = any(self.contact(link, s.button)
+                                           for a in self.active_agents
+                                           for link in (a.finger1_link, a.finger2_link))
         return facts
 
     def _after_control_step(self):
+        for station in self.stations:
+            if station.task != "thermal_cycler":
+                continue
+            lever_angle = station.lever_angle
+            station.lever_joint.set_drive_target(-0.94 if lever_angle < -0.75 else 0)
+            if station.lid_locked and lever_angle < -0.75:
+                station.lid_locked = False
+                station.lid_opened_since_unlock = False
+                station.lid_joint.set_drive_properties(
+                    stiffness=0, damping=0.2, force_limit=1000
+                )
+            elif not station.lid_locked:
+                if station.lid_angle < -0.12:
+                    station.lid_opened_since_unlock = True
+                elif station.lid_opened_since_unlock and station.lid_angle > -0.07:
+                    station.lid_locked = True
+                    station.lid_opened_since_unlock = False
+                    station.lid_joint.set_drive_properties(
+                        stiffness=10000, damping=100, force_limit=1000
+                    )
+                    station.lid_joint.set_drive_target(0)
         facts = self.measure_facts()
         self.task_state.update(facts, self.control_timestep)
         from .instrument_feedback import update_feedback

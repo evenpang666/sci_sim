@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot name="thermal_cycler_biorad_c1000">
+<link name="body">
+<inertial><origin xyz="-1.825140729e-07 0.01596622576 0.09597685317" rpy="0 0 0"/><mass value="20.15917965"/><inertia ixx="0.3563747391" ixy="-1.855754863e-07" ixz="4.330034184e-07" iyy="0.2447886632" iyz="-0.00575084482" izz="0.4792633564"/></inertial>
+<visual name="body"><geometry><mesh filename="body.glb"/></geometry><material name="source_visual"/></visual>
+<collision name="collision_0"><geometry><mesh filename="collision/body_00.stl"/></geometry></collision><collision name="collision_1"><geometry><mesh filename="collision/body_01.stl"/></geometry></collision><collision name="collision_2"><geometry><mesh filename="collision/body_02.stl"/></geometry></collision><collision name="collision_3"><geometry><mesh filename="collision/body_03.stl"/></geometry></collision><collision name="collision_4"><geometry><mesh filename="collision/body_04.stl"/></geometry></collision><collision name="collision_5"><geometry><mesh filename="collision/body_05.stl"/></geometry></collision><collision name="collision_6"><geometry><mesh filename="collision/body_06.stl"/></geometry></collision><collision name="collision_7"><geometry><mesh filename="collision/body_07.stl"/></geometry></collision><collision name="collision_8"><geometry><mesh filename="collision/body_08.stl"/></geometry></collision><collision name="collision_9"><geometry><mesh filename="collision/body_09.stl"/></geometry></collision><collision name="collision_10"><geometry><mesh filename="collision/body_10.stl"/></geometry></collision><collision name="collision_11"><geometry><mesh filename="collision/body_11.stl"/></geometry></collision>
+</link>
+<link name="lid">
+<inertial><origin xyz="0.07835154795 -0.06701765159 0.01705879271" rpy="0 0 0"/><mass value="0.6628161599"/><inertia ixx="0.001317007548" ixy="1.090276245e-09" ixz="-2.254506269e-10" iyy="0.001379165161" iyz="0.0001473757309" izz="0.002230209942"/></inertial>
+<visual name="lid"><geometry><mesh filename="lid.glb"/></geometry><material name="source_visual"/></visual>
+<collision name="collision_0"><geometry><mesh filename="collision/lid_00.stl"/></geometry></collision><collision name="collision_1"><geometry><mesh filename="collision/lid_01.stl"/></geometry></collision><collision name="collision_2"><geometry><mesh filename="collision/lid_02.stl"/></geometry></collision><collision name="collision_3"><geometry><mesh filename="collision/lid_03.stl"/></geometry></collision><collision name="collision_4"><geometry><mesh filename="collision/lid_04.stl"/></geometry></collision><collision name="collision_5"><geometry><mesh filename="collision/lid_05.stl"/></geometry></collision>
+</link>
+<link name="lid_lever">
+<inertial><origin xyz="-0.05808530792 0.04026414246 0.03021941943" rpy="0 0 0"/><mass value="0.1251577465"/><inertia ixx="0.000131487836" ixy="1.420252186e-09" ixz="-8.242100482e-10" iyy="0.0004329121682" iyz="-5.791619004e-05" izz="0.0004562446885"/></inertial>
+<visual name="lid_lever"><geometry><mesh filename="lid-lever.glb"/></geometry><material name="source_visual"/></visual>
+<collision name="collision_0"><geometry><mesh filename="collision/lid_lever_00.stl"/></geometry></collision><collision name="collision_1"><geometry><mesh filename="collision/lid_lever_01.stl"/></geometry></collision><collision name="collision_2"><geometry><mesh filename="collision/lid_lever_02.stl"/></geometry></collision><collision name="collision_3"><geometry><mesh filename="collision/lid_lever_03.stl"/></geometry></collision><collision name="collision_4"><geometry><mesh filename="collision/lid_lever_04.stl"/></geometry></collision><collision name="collision_5"><geometry><mesh filename="collision/lid_lever_05.stl"/></geometry></collision>
+</link>
+<link name="pressure_knob">
+<inertial><origin xyz="-6.21264875e-07 0.008292483838 -1.888146009e-07" rpy="0 0 0"/><mass value="0.02017523821"/><inertia ixx="2.855956744e-06" ixy="-3.960158106e-14" ixz="-6.225831929e-11" iyy="4.953446941e-06" iyz="-5.409134547e-14" izz="3.472406741e-06"/></inertial>
+<visual name="pressure_knob"><geometry><mesh filename="knob.glb"/></geometry><material name="source_visual"/></visual>
+<collision name="collision_0"><geometry><mesh filename="collision/pressure_knob_00.stl"/></geometry></collision><collision name="collision_1"><geometry><mesh filename="collision/pressure_knob_01.stl"/></geometry></collision><collision name="collision_2"><geometry><mesh filename="collision/pressure_knob_02.stl"/></geometry></collision>
+</link>
+<link name="reaction_block">
+<inertial><origin xyz="-9.656101926e-05 -4.12479386e-19 0.003070085" rpy="0 0 0"/><mass value="0.03267120803"/><inertia ixx="1.584204106e-05" ixy="-6.725087157e-22" ixz="3.183159993e-22" iyy="3.475609074e-05" iyz="4.285316997e-23" izz="5.010491402e-05"/></inertial>
+<visual name="reaction_block"><geometry><mesh filename="reaction-block.glb"/></geometry><material name="source_visual"/></visual>
+<collision name="collision_0"><geometry><mesh filename="collision/reaction_block_00.stl"/></geometry></collision>
+</link>
+<joint name="lid_hinge" type="revolute"><parent link="body"/><child link="lid"/>
+<origin xyz="-0.07835158 0.1474556853 0.2140816637" rpy="0 -0 0"/><axis xyz="1 0 0"/><limit lower="-1.9" upper="0" effort="1000" velocity="3"/><dynamics damping="0.6" friction="1"/></joint>
+<joint name="lid_lever" type="revolute"><parent link="lid"/><child link="lid_lever"/>
+<origin xyz="0.13643641 -0.09005288358 0.0420930613" rpy="1.621515315 -0 0"/><axis xyz="-1 -0 -0"/><limit lower="-0.94" upper="0" effort="10" velocity="3"/><dynamics damping="0.03" friction="0.0005"/></joint>
+<joint name="pressure_knob" type="revolute"><parent link="lid"/><child link="pressure_knob"/>
+<origin xyz="0.07835150103 -0.0792591956 0.05319794785" rpy="1.573324826 0.01375380717 -1.388982093"/><axis xyz="0 -1 0"/><limit lower="0" upper="60" effort="10" velocity="3"/><dynamics damping="0.001" friction="0.01"/></joint>
+<joint name="reaction_block_fixed" type="fixed"><parent link="body"/><child link="reaction_block"/><origin xyz="-5e-08 0.06227801 0.1874294" rpy="0 -0 3.141592654"/></joint>
+</robot>

@@ -185,6 +185,8 @@ class DualArmExpert:
         for obstacle_index, wrapper in enumerate(wrappers):
             if wrapper is payload or any(wrapper is obj for obj in self.carried_contents[arm]):
                 continue
+            if payload is self.base.station.lid and wrapper is self.base.station.lever:
+                continue
             if payload is self.base.station.lid and wrapper is self.base.station.knob:
                 continue  # Child knob travels with the lid; included in its payload bound below.
             # Single CPU scene: _bodies[0] is the underlying SAPIEN Physx component.
@@ -206,6 +208,8 @@ class DualArmExpert:
                         planner.acm.set_entry(link, fcl.name, True)
         if payload is not None:
             parts = [payload, *self.carried_contents[arm]]
+            if payload is self.base.station.lid and self.base.station.lever is not None:
+                parts.append(self.base.station.lever)
             if payload is self.base.station.lid and self.base.station.knob is not None:
                 parts.append(self.base.station.knob)
             names = []
@@ -429,11 +433,49 @@ class DualArmExpert:
         self.move(arm, sapien.Pose(goal.p + [0, 0, clearance], goal.q), linear=True, touch=[obj])
         self.hold(.4)
         if not self.base.close_to(obj, target):
-            raise PlanningFailure(f"{name}: placement_outside_tolerance")
+            actual = xyz(obj)
+            upright = float(array(obj.pose.to_transformation_matrix())[0, 2, 2])
+            raise PlanningFailure(
+                f"{name}: placement_outside_tolerance actual={actual.tolist()} "
+                f"target={np.asarray(target).tolist()} upright={upright:.3f}"
+            )
 
-    def release_lid(self, instrument=None):
+    def operate_lever(self, angle, instrument=None, arm=0):
         s = instrument or self.base.station
-        arm = 1
+        if s.lever is None or s.lever_joint is None:
+            raise PlanningFailure("thermal_cycler_requires_operable_lid_lever")
+        start = s.lever_angle
+        if abs(start - angle) < .04:
+            return
+        handle = s.lever_handle_pose(start)
+        grasp = downward(handle.p)
+        approach = grasp.to_transformation_matrix()[:3, 2]
+        self.grippers[arm] = .4
+        self.hold(.4)
+        self.move(arm, sapien.Pose(grasp.p - .045 * approach, grasp.q))
+        self.move(arm, grasp, linear=True, touch=[s.lever])
+        self.gripper(arm, True)
+        if not self.base.is_held(s.lever):
+            raise PlanningFailure("lid_lever_grasp_failed")
+        self.payloads[arm] = s.lever
+        self.payload_contacts[arm] = [s.lid]
+        for theta in np.linspace(start, angle, 18)[1:]:
+            target = s.lever_handle_pose(float(theta))
+            self.move(arm, sapien.Pose(target.p, grasp.q),
+                      linear=True, touch=[s.lever])
+        self.gripper(arm, False)
+        self.payloads[arm] = None
+        self.payload_contacts[arm] = []
+        current = sp(self.agents[arm].tcp.pose)
+        self.move(arm, sapien.Pose(current.p - .06 * approach, current.q),
+                  linear=True, touch=[s.lever])
+        self.hold(.3)
+        measured = s.lever_angle
+        if abs(measured - angle) > .12:
+            raise PlanningFailure(f"lid_lever_position_error_{measured:.3f}")
+
+    def release_lid(self, instrument=None, arm=1):
+        s = instrument or self.base.station
         self.grippers[arm] = .15 if self.base.task_name in ('centrifuge', 'spin_coating') else .4
         self.hold(.65)
         self.payloads[arm] = None
@@ -442,18 +484,22 @@ class DualArmExpert:
         outward = -current.to_transformation_matrix()[:3, 2]
         if s.lid_angle > -.07:
             outward = np.array([0, 0, 1])
+        touch = [s.lid]
+        if s.lever is not None:
+            touch.append(s.lever)
         self.move(arm, sapien.Pose(current.p + .08*outward, current.q), linear=True,
-                  touch=[s.lid])
+                  touch=touch)
         self.hold(.35)
 
-    def operate_lid(self, opening, instrument=None):
+    def operate_lid(self, opening, instrument=None, arm=1):
         s = instrument or self.base.station
-        arm = 1
         angle = s.lid_angle
         # Grasp the real handle and follow its hinge arc; no qpos setter here.
         handle = s.handle_pose(angle)
         # Front approach keeps the wrist in reach as the lid rotates upward.
         grasp = handle * sapien.Pose(q=[math.sqrt(.5), -math.sqrt(.5), 0, 0])
+        if s.task == 'thermal_cycler':
+            grasp = downward(handle.p)
         if s.task in ('centrifuge', 'spin_coating'):
             grasp = handle * sapien.Pose(q=[.5, -.5, -.5, -.5])
         # Spin-coater closure preserves the opening handle frame to keep the
@@ -465,20 +511,24 @@ class DualArmExpert:
         approach = grasp.to_transformation_matrix()[:3, 2]
         self.grippers[arm] = .15 if s.task in ('centrifuge', 'spin_coating') else .4
         self.hold(.4)
-        if opening:
+        if opening and s.task != 'thermal_cycler':
             self.move(arm, sapien.Pose(s.world([.35, -.31, 1.25]), grasp.q))
         approach_distance = .04
         if not opening and s.task in ('centrifuge', 'spin_coating'):
             approach_distance = .08 if s.task == 'spin_coating' else .12
         self.move(arm, sapien.Pose(grasp.p - approach_distance*approach, grasp.q))
-        self.move(arm, grasp, linear=True, touch=[s.lid])
+        touch = [s.lid]
+        if s.lever is not None:
+            touch.append(s.lever)
+        self.move(arm, grasp, linear=True, touch=touch)
         if not opening and s.lid_angle > -.07:
             # The approaching fingers may push the lid fully shut before a pinch
             # is established. Accept the measured closure and withdraw normally.
             self.gripper(arm, False)
             return
         self.gripper(arm, True)
-        if not self.base.is_held(s.lid):
+        grasped_link = s.lever if s.task == 'thermal_cycler' and s.lever is not None else s.lid
+        if not self.base.is_held(grasped_link):
             raise PlanningFailure("lid_handle_grasp_failed")
         self.payloads[arm] = s.lid
         self.payload_contacts[arm] = [s.machine.get_links()[0], *s.objects.values()]
@@ -488,15 +538,18 @@ class DualArmExpert:
         # its limit on the rightmost instrument.
         closing_angle = -.045 if s is self.base.station.flash else -.005
         for theta in np.linspace(angle, -1.63 if opening else closing_angle, 28)[1:]:
-            self.move(arm, s.handle_pose(float(theta)) * relative, linear=True)
-        self.release_lid(instrument=s)
+            target = s.handle_pose(float(theta))
+            pose = (sapien.Pose(target.p, grasp.q)
+                    if s.task == 'thermal_cycler' else target * relative)
+            self.move(arm, pose, linear=True, touch=touch)
+        self.release_lid(instrument=s, arm=arm)
         if opening and s.lid_angle > -1.25:
             raise PlanningFailure("lid_not_open")
         if not opening and s.lid_angle < -.07:
             raise PlanningFailure("lid_not_closed")
 
-    def tighten_knob(self):
-        s, arm = self.base.station, 1
+    def tighten_knob(self, arm=1):
+        s = self.base.station
         if s.knob is None:
             raise PlanningFailure('thermal_cycler_requires_operable_knob')
         frame = s.knob_pose()
@@ -506,43 +559,48 @@ class DualArmExpert:
         self.grippers[arm] = .25
         self.hold(.4)
         self.move(arm, sapien.Pose(grasp.p + [0, 0, .12], grasp.q))
-        self.move(arm, grasp, linear=True, touch=[s.knob])
+        touch = [s.knob, s.lid]
+        if s.lever is not None:
+            touch.append(s.lever)
+        self.move(arm, grasp, linear=True, touch=touch)
         self.gripper(arm, True)
         if not self.base.is_held(s.knob):
             raise PlanningFailure('knob_grasp_failed')
         relative = frame.inv() * sp(self.agents[arm].tcp.pose)
         for theta in np.linspace(0, 1.65, 18)[1:]:
             rotation = sapien.Pose(q=[math.cos(theta/2), math.sin(theta/2), 0, 0])
-            self.move(arm, frame * rotation * relative, linear=True, touch=[s.knob])
+            self.move(arm, frame * rotation * relative, linear=True, touch=touch)
         # Release only enough to clear the knob before lifting past the lid lever.
         names = [joint.name for joint in self.agents[arm].robot.get_active_joints()]
         measured = array(self.agents[arm].robot.get_qpos())[0, names.index('left_outer_knuckle_joint')]
         self.grippers[arm] = max(self.OPEN, float(measured)-.06)
         self.hold(.4)
         self.move(arm, sapien.Pose(xyz(self.agents[arm].tcp)+[0, 0, .12],
-                                  sp(self.agents[arm].tcp.pose).q), linear=True, touch=[s.knob])
+                                  sp(self.agents[arm].tcp.pose).q), linear=True, touch=touch)
         if s.knob_angle < 1.4:
             raise PlanningFailure(f'knob_not_tightened_{s.knob_angle:.3f}')
 
-    def press_start(self, instrument=None):
+    def press_start(self, instrument=None, arm=1):
         s = instrument or self.base.station
         normal = s.button_normal
         rotation = np.eye(4)
         rotation[:3, :3] = (s.button_rotation if s.button_rotation is not None else np.eye(3)) @ np.diag([1, -1, -1])
         # Closed fingertips extend 13 mm beyond the nominal TCP; press with
-        # their tips, keeping the pads and instrument shell out of overlap.
-        rotation[:3, 3] = s.button_point + normal*.015
+        # their tips. The C1000 needs 1 mm of extra preload to reach its
+        # mechanical switch threshold after the tip first contacts the cap.
+        tcp_clearance = .014 if s.task == 'thermal_cycler' else .015
+        rotation[:3, 3] = s.button_point + normal*tcp_clearance
         target = sapien.Pose(rotation)
-        self.gripper(1, True)
-        self.move(1, sapien.Pose(target.p + normal*.12, target.q))
-        self.move(1, target, linear=True, touch=[s.button])
+        self.gripper(arm, True)
+        self.move(arm, sapien.Pose(target.p + normal*.12, target.q))
+        self.move(arm, target, linear=True, touch=[s.button])
         self.hold(.3)
         state = self.base.task_state
         started = (state.flash_running if s is self.base.station.flash else
                    state.running or state.has_cleaned or state.has_spun)
         if not started:
             raise PlanningFailure("start_button_or_interlock_failed")
-        self.move(1, sapien.Pose(target.p + normal*.12, target.q), linear=True,
+        self.move(arm, sapien.Pose(target.p + normal*.12, target.q), linear=True,
                   touch=[s.button])
         seconds = (self.base.lab_config.flash_seconds if s is self.base.station.flash
                    else self.base.lab_config.run_seconds)
@@ -580,18 +638,34 @@ class DualArmExpert:
             self.payload_contacts[0] = []
             self.place("sample", self.base.target_position("sample"))
         else:
-            self.move(0, downward(s.world([-.45, -.25, 1.20])))
-            self.operate_lid(True)
-            self.move(1, downward(s.world([.45, -.25, 1.20])))
-            # Right arm operates the lid, left arm loads; both remain collision obstacles.
-            for name in s.objects:
-                self.pick(name)
-                self.place(name, self.base.target_position(name))
-            self.move(0, downward(s.world([-.45, -.25, 1.20])))
-            self.operate_lid(False)
             if task == 'thermal_cycler':
-                self.tighten_knob()
-            self.press_start()
+                self.move(0, downward(s.world([-.45, -.25, 1.20])))
+                self.move(1, downward(s.world([.45, -.05, 1.30])))
+                # C1000 unlocks through its physical lid lever. Keep the same
+                # arm on this compact instrument to avoid a cross-body handoff.
+                self.operate_lever(-0.94, arm=0)
+                self.operate_lid(True, arm=0)
+                for name in s.objects:
+                    self.pick(name, arm=0)
+                    self.place(name, self.base.target_position(name), arm=0)
+                self.operate_lid(False, arm=0)
+                self.operate_lever(0.0, arm=0)
+                self.tighten_knob(arm=0)
+                self.move(0, downward(s.world([-.45, -.25, 1.20])))
+                # Keep the final press on the same left arm that operated the
+                # compact C1000. The right arm's approach crosses the stand.
+                self.press_start(arm=0)
+            else:
+                self.move(0, downward(s.world([-.45, -.25, 1.20])))
+                self.operate_lid(True)
+                self.move(1, downward(s.world([.45, -.25, 1.20])))
+                # The right arm operates the lid while the left arm loads.
+                for name in s.objects:
+                    self.pick(name)
+                    self.place(name, self.base.target_position(name))
+                self.move(0, downward(s.world([-.45, -.25, 1.20])))
+                self.operate_lid(False)
+                self.press_start()
         self.hold(.6)
         if not self.base.task_state.success:
             raise PlanningFailure("expert_finished_without_task_success")
