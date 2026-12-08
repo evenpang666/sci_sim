@@ -9,9 +9,13 @@ class Facts:
     placed: bool = False
     lid_open: bool = False
     lid_closed: bool = False
+    lid_locked: bool = False
+    lid_unlocked: bool = False
+    lid_contact: bool = False
     loaded: bool = False
     balanced: bool = False
     button_contact: bool = False
+    open_button_contact: bool = False
     dropped: bool = False
     robot_collision: bool = False
     released: bool = False
@@ -49,6 +53,7 @@ class TaskState:
     mix_dwell: float = 0
     has_mixed: bool = False
     has_opened: bool = False
+    has_unlocked: bool = False
     has_loaded: bool = False
     running: bool = False
     run_dwell: float = 0
@@ -204,10 +209,16 @@ class TaskState:
                 complete = (self.flash_running and self.flash_dwell >= self.flash_required
                             and facts.stable)
         else:
-            self.has_opened |= facts.lid_open
+            if self.task == "centrifuge":
+                self.has_unlocked |= facts.open_button_contact and facts.lid_unlocked
+                self.has_opened |= self.has_unlocked and facts.lid_open
+            else:
+                self.has_opened |= facts.lid_open
             self.has_loaded |= self.has_opened and facts.loaded and facts.released
             valid_load = facts.loaded and (self.task != "centrifuge" or facts.balanced)
-            closed_loaded = self.has_loaded and valid_load and facts.released and facts.lid_closed
+            closed_loaded = (self.has_loaded and valid_load and facts.released
+                             and facts.lid_closed
+                             and (self.task != "centrifuge" or facts.lid_locked))
             ready = closed_loaded and (self.task != 'thermal_cycler' or facts.knob_tightened)
             if self.running and not ready:
                 self.failed, self.failure_reason = True, "interlock_opened_during_run"
@@ -219,7 +230,8 @@ class TaskState:
             self.phase = ("run" if self.running else "start" if ready else
                           "tighten" if closed_loaded else
                           "close" if self.has_loaded and valid_load else
-                          "load" if self.has_opened else "open")
+                          "load" if self.has_opened else
+                          "open" if self.task != "centrifuge" or self.has_unlocked else "unlock")
             complete = self.running and self.run_dwell >= self.run_required and facts.stable
         self.settle_dwell = self.settle_dwell + dt if complete else 0
         self.success = self.settle_dwell >= .3

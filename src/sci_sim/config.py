@@ -148,6 +148,12 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
         "source_rack": (-0.33, -0.14), "target_rack": (0.33, -0.14),
         "instrument": (0.00, -.22 if task == 'centrifuge' else -.18), "beaker": (0.52, 0.24),
     }
+    if task == "centrifuge":
+        nominal.update(
+            source_rack=(-0.50, -0.14),
+            target_rack=(0.55, -0.14),
+            instrument=(0.05, -0.10),
+        )
     sizes = {"source_rack": (0.112, 0.072), "target_rack": (0.112, 0.072),
              "instrument": {"mix_transfer": (0.122, 0.165),
                             "thermal_cycler": (0.26, 0.47),

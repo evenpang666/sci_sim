@@ -32,6 +32,8 @@ from .resources.bundled_assets.labware.model import (
     draw_tube,
 )
 
+CENTRIFUGE_OPEN_ANGLE = 0.16
+
 
 def draw_plate(b):
     return _draw_plate(b)
@@ -54,9 +56,11 @@ class Station:
     lever: object = None
     lid_joint: object = None
     lever_joint: object = None
+    lid_closed_angle: float = 0.0
     lever_handle_local: object = None
     lid_locked: bool = False
     lid_opened_since_unlock: bool = False
+    lid_pop_assist_active: bool = False
     button: object = None
     layout: dict = field(default_factory=dict)
     panel_local: object = None
@@ -72,9 +76,14 @@ class Station:
     buttons: dict = field(default_factory=dict)
     button_joints: dict = field(default_factory=dict)
     button_names: tuple = ()
+    button_frames: dict = field(default_factory=dict)
+    button_specifications: dict = field(default_factory=dict)
+    lid_grasp_frame: object = None
+    lid_push_frame: object = None
     plate_bed_top: float | None = None
     mixer_local: object = None
     target_local: dict = field(default_factory=dict)
+    target_pose_local: dict = field(default_factory=dict)
     knob: object = None
     knob_joint: object = None
     knob_frame: object = None
@@ -104,17 +113,28 @@ class Station:
 
     @property
     def button_point(self):
+        if "start" in self.button_frames:
+            frame = self.button_frames["start"]
+            depth = self.button_specifications["start"]["size_m"][2]
+            normal = frame.to_transformation_matrix()[:3, 0]
+            return self.instrument_point(frame.p + normal * depth / 2)
         if self.button_local is not None:
             return self.instrument_point(self.button_local)
         return self.instrument_point([0, -self.lid_depth / 2 + 0.027, 0.125])
 
     @property
     def button_normal(self):
+        if "start" in self.button_frames:
+            return self.button_frames["start"].to_transformation_matrix()[:3, 0]
         return np.array([0, 0, 1]) if self.button_rotation is None else self.button_rotation[:, 2]
 
     def handle_pose(self, angle):
         if self.task == "thermal_cycler" and self.lever_joint is not None:
             return self.lever_handle_pose(self.lever_angle, lid_angle=angle)
+        if self.task == "centrifuge" and self.lid_grasp_frame is not None:
+            rotation = sapien.Pose(q=[math.cos(angle / 2), math.sin(angle / 2), 0, 0])
+            body_pose = self.machine.get_links()[0].pose.sp
+            return body_pose * self.hinge_frame * rotation * self.hinge_frame.inv() * self.lid_grasp_frame
         if self.hinge_frame is not None:
             rotation = sapien.Pose(q=[math.cos(angle / 2), math.sin(angle / 2), 0, 0])
             return (
@@ -132,6 +152,13 @@ class Station:
             * rotation
             * sapien.Pose([0, -self.lid_depth + 0.044, 0.025])
         )
+
+    def lid_push_pose(self, angle):
+        if self.lid_push_frame is None:
+            raise RuntimeError(f"{self.task} has no measured lid push frame")
+        rotation = sapien.Pose(q=[math.cos(angle / 2), math.sin(angle / 2), 0, 0])
+        body_pose = self.machine.get_links()[0].pose.sp
+        return body_pose * self.hinge_frame * rotation * self.hinge_frame.inv() * self.lid_push_frame
 
     @property
     def lid_angle(self):
@@ -189,17 +216,27 @@ class Station:
         else:
             self.machine.set_root_pose(sapien.Pose(self.world(layout["instrument"])))
             zeros = np.zeros(len(self.machine.get_active_joints()), dtype=np.float32)
+            if self.task == "centrifuge" and self.lid_joint is not None:
+                joint_names = [joint.name for joint in self.machine.get_active_joints()]
+                zeros[joint_names.index(self.lid_joint.name)] = self.lid_closed_angle
             self.machine.set_qpos(zeros)
             self.machine.set_qvel(zeros)
             if self.lid_joint is not None:
                 self.lid_locked = True
                 self.lid_opened_since_unlock = False
+                self.lid_pop_assist_active = False
                 self.lid_joint.set_drive_properties(
                     stiffness=10000, damping=100, force_limit=1000
                 )
-                self.lid_joint.set_drive_target(0)
-                self.lever_joint.set_drive_target(0)
-            if self.task != "thermal_cycler":
+                self.lid_joint.set_drive_target(
+                    self.lid_closed_angle if self.task == "centrifuge" else 0
+                )
+                if self.lever_joint is not None:
+                    self.lever_joint.set_drive_target(0)
+            if self.buttons:
+                for joint in self.button_joints.values():
+                    joint.set_drive_target(0)
+            elif self.task != "thermal_cycler":
                 matrix = np.eye(4)
                 if self.button_rotation is not None:
                     matrix[:3, :3] = self.button_rotation

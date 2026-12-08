@@ -15,7 +15,7 @@ from mani_skill.utils.structs.types import SimConfig
 from . import robots as _robots  # noqa: F401 - registration
 from .config import (STATION_SPACING, TABLE_TOP, TASK_IDS, arm_mount_quaternion, arm_mount_position,
                      LabConfig, asset_root, sample_layout)
-from .scene import RACK_SLOTS, build_station
+from .scene import CENTRIFUGE_OPEN_ANGLE, RACK_SLOTS, build_station
 from .task_state import Facts, TaskState
 
 
@@ -190,6 +190,25 @@ class LabEnv(BaseEnv):
         angle = math.pi / 24 + (0 if name == "sample" else math.pi)
         return s.instrument_point([.066 * math.cos(angle), .066 * math.sin(angle), .165])
 
+    def target_pose(self, name):
+        s = self.station
+        if name in s.target_pose_local:
+            return s.machine.get_links()[0].pose.sp * s.target_pose_local[name]
+        return sapien.Pose(self.target_position(name))
+
+    def target_matches(self, name, obj, position_tolerance=.009, angle_tolerance=.35):
+        target = self.target_pose(name)
+        actual = array(obj.pose.to_transformation_matrix())[0]
+        target_matrix = target.to_transformation_matrix()
+        position_error = np.linalg.norm(actual[:3, 3] - target_matrix[:3, 3])
+        # Centrifuge tubes are rotationally symmetric around their long axis.
+        # Compare that axis to the well frame and ignore arbitrary tube yaw.
+        actual_axis = actual[:3, 2]
+        target_axis = target_matrix[:3, 2]
+        cosine = float(np.clip(np.dot(actual_axis, target_axis), -1, 1))
+        angle_error = math.acos(cosine)
+        return position_error < position_tolerance and angle_error < angle_tolerance
+
     def measure_facts(self):
         s = self.station
         objs = list(s.objects.values())
@@ -235,10 +254,18 @@ class LabEnv(BaseEnv):
                               and self.contact(sample, s.machine))
             facts.placed = self.close_to(sample, self.target_position("sample"))
         else:
-            facts.lid_open = s.lid_angle < -1.25
-            facts.lid_closed = s.lid_angle > -.07
-            facts.loaded = all(self.close_to(obj, self.target_position(name), xy=.009)
-                               for name, obj in s.objects.items())
+            if self.task_name == "centrifuge":
+                facts.lid_open = s.lid_angle <= CENTRIFUGE_OPEN_ANGLE
+                facts.lid_closed = s.lid_angle >= s.lid_closed_angle - 0.08
+            else:
+                facts.lid_open = s.lid_angle < -1.25
+                facts.lid_closed = s.lid_angle > -.07
+            if self.task_name == "centrifuge":
+                facts.loaded = all(self.target_matches(name, obj)
+                                   for name, obj in s.objects.items())
+            else:
+                facts.loaded = all(self.close_to(obj, self.target_position(name), xy=.009)
+                                   for name, obj in s.objects.items())
             if self.task_name == "thermal_cycler":
                 facts.knob_tightened = s.knob_angle >= 1.4
                 # Plate yaw must align with the bed, not simply have an upright normal.
@@ -262,6 +289,31 @@ class LabEnv(BaseEnv):
                         for link in (a.finger1_link, a.finger2_link)
                     )
                 )
+            elif self.task_name == "centrifuge":
+                active_joints = s.machine.get_active_joints()
+                positions = array(s.machine.get_qpos()).reshape(-1)
+
+                def pressed_button(name):
+                    joint_index = [joint.name for joint in active_joints].index(
+                        s.button_joints[name].name
+                    )
+                    compressed = positions[joint_index] < -0.0015
+                    touched = any(
+                        self.contact(link, s.buttons[name])
+                        for agent in self.active_agents
+                        for link in (agent.finger1_link, agent.finger2_link)
+                    )
+                    return bool(compressed and touched)
+
+                facts.open_button_contact = pressed_button("open")
+                facts.button_contact = pressed_button("start")
+                facts.lid_locked = s.lid_locked
+                facts.lid_unlocked = not s.lid_locked
+                facts.lid_contact = any(
+                    self.contact(link, s.lid)
+                    for agent in self.active_agents
+                    for link in (agent.finger1_link, agent.finger2_link)
+                )
             else:
                 facts.button_contact = any(self.contact(link, s.button)
                                            for a in self.active_agents
@@ -270,27 +322,58 @@ class LabEnv(BaseEnv):
 
     def _after_control_step(self):
         for station in self.stations:
-            if station.task != "thermal_cycler":
-                continue
-            lever_angle = station.lever_angle
-            station.lever_joint.set_drive_target(-0.94 if lever_angle < -0.75 else 0)
-            if station.lid_locked and lever_angle < -0.75:
+            if station.task == "thermal_cycler":
+                lever_angle = station.lever_angle
+                station.lever_joint.set_drive_target(-0.94 if lever_angle < -0.75 else 0)
+                if station.lid_locked and lever_angle < -0.75:
+                    station.lid_locked = False
+                    station.lid_opened_since_unlock = False
+                    station.lid_joint.set_drive_properties(
+                        stiffness=0, damping=0.2, force_limit=1000
+                    )
+                elif not station.lid_locked:
+                    if station.lid_angle < -0.12:
+                        station.lid_opened_since_unlock = True
+                    elif station.lid_opened_since_unlock and station.lid_angle > -0.07:
+                        station.lid_locked = True
+                        station.lid_opened_since_unlock = False
+                        station.lid_joint.set_drive_properties(
+                    stiffness=10000, damping=100, force_limit=1000
+                        )
+                        station.lid_joint.set_drive_target(0)
+        facts = self.measure_facts()
+        station = self.station
+        if station.task == "centrifuge":
+            for joint in station.button_joints.values():
+                joint.set_drive_target(0)
+            if station.lid_locked and facts.open_button_contact and not self.task_state.running:
                 station.lid_locked = False
                 station.lid_opened_since_unlock = False
+                station.lid_pop_assist_active = True
                 station.lid_joint.set_drive_properties(
-                    stiffness=0, damping=0.2, force_limit=1000
+                    stiffness=35, damping=2, force_limit=80
                 )
+                station.lid_joint.set_drive_target(1.30)
             elif not station.lid_locked:
-                if station.lid_angle < -0.12:
+                if station.lid_pop_assist_active and station.lid_angle < 1.35:
+                    station.lid_pop_assist_active = False
+                    station.lid_joint.set_drive_properties(
+                        stiffness=0, damping=0.2, force_limit=1000
+                    )
+                if station.lid_angle < 1.53:
                     station.lid_opened_since_unlock = True
-                elif station.lid_opened_since_unlock and station.lid_angle > -0.07:
+                elif (station.lid_opened_since_unlock
+                      and station.lid_angle >= station.lid_closed_angle - 0.02
+                      and facts.lid_contact):
                     station.lid_locked = True
                     station.lid_opened_since_unlock = False
+                    station.lid_pop_assist_active = False
                     station.lid_joint.set_drive_properties(
                         stiffness=10000, damping=100, force_limit=1000
                     )
-                    station.lid_joint.set_drive_target(0)
-        facts = self.measure_facts()
+                    station.lid_joint.set_drive_target(station.lid_closed_angle)
+            facts.lid_locked = station.lid_locked
+            facts.lid_unlocked = not station.lid_locked
         self.task_state.update(facts, self.control_timestep)
         from .instrument_feedback import update_feedback
         update_feedback(self.station, self.task_state, facts, self.control_timestep)

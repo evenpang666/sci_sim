@@ -142,6 +142,41 @@ def add_thermal_body_collision(builder, record, center):
                 )
 
 
+def add_physical_buttons(builder, root, panel, prefix):
+    from ....asset_runtime.primitives import material
+
+    frames = {}
+    for name, specification in panel["buttons"].items():
+        frame = sapien.Pose(np.asarray(specification["frame_model"], dtype=float))
+        width, height, depth = specification["size_m"]
+        travel = specification.get("travel_m", 0.003)
+        link = builder.create_link_builder(root)
+        link.set_name(prefix + name + "_button")
+        link.set_joint_name(prefix + name + "_button_stroke")
+        link.set_joint_properties(
+            "prismatic",
+            limits=[[-travel, 0]],
+            pose_in_parent=frame,
+            pose_in_child=sapien.Pose(),
+            friction=0.02,
+            damping=0.08,
+        )
+        cap_pose = sapien.Pose([depth / 2, 0, 0])
+        color = specification.get("color_rgba", [0.16, 0.20, 0.22, 1])
+        link.add_box_visual(
+            pose=cap_pose,
+            half_size=[depth / 2, width / 2, height / 2],
+            material=material(color),
+        )
+        link.add_box_collision(
+            pose=cap_pose,
+            half_size=[depth / 2, width / 2, height / 2],
+            density=120,
+        )
+        frames[name] = frame
+    return frames
+
+
 def build_instrument(scene, station, initial):
     from ....asset_runtime.primitives import DARK, actor, box, material
 
@@ -156,13 +191,31 @@ def build_instrument(scene, station, initial):
     s.asset_metadata = {"model": data["model"], "source": "AtomBridge local reconstruction"}
     s.instrument_size = tuple(data["size_xyz_m"])
     body_file = folder / "body.glb"
-    if s.task in ("mix_transfer", "centrifuge"):
-        part = "platform" if s.task == "mix_transfer" else "rotor"
+    has_rebuilt_5430_assets = (
+        s.task == "centrifuge"
+        and (folder / "urdf_visuals/body.glb").is_file()
+        and (folder / "centrifuge.urdf").is_file()
+        and "physics" in data
+        and "rotor_slots" in data
+    )
+    if s.task == "mix_transfer":
+        part = "platform"
         body_file, moving_file = split_moving_visual(folder, part)
         s.moving_center = np.mean(data["body_bounds"][part], axis=0)
         s.moving_visual = actor(
             scene,
             s.prefix + part + "_visual",
+            lambda b: b.add_visual_from_file(str(moving_file)),
+            initial,
+        )
+    elif s.task == "centrifuge" and has_rebuilt_5430_assets:
+        body_file = folder / "urdf_visuals/body.glb"
+    elif s.task == "centrifuge":
+        body_file, moving_file = split_moving_visual(folder, "rotor")
+        s.moving_center = np.mean(data["body_bounds"]["rotor"], axis=0)
+        s.moving_visual = actor(
+            scene,
+            s.prefix + "rotor_visual",
             lambda b: b.add_visual_from_file(str(moving_file)),
             initial,
         )
@@ -189,14 +242,24 @@ def build_instrument(scene, station, initial):
     # Imported models have a horizontal X hinge; retain the measured pivot.
     if not np.allclose(hinge["axis"], [1, 0, 0], atol=1e-5):
         raise ValueError("Instrument hinge requires an explicit axis conversion")
-    s.hinge_frame = sapien.Pose(hinge["pivot"])
+    if has_rebuilt_5430_assets:
+        s.hinge_frame = sapien.Pose(
+            np.asarray(data["articulation_frames"]["lid_link_frame_model"], dtype=float)
+        )
+    else:
+        s.hinge_frame = sapien.Pose(hinge["pivot"])
     lid = builder.create_link_builder(root)
     lid.set_name(s.prefix + "lid")
     lid.set_joint_name(s.prefix + "lid_hinge")
-    # Open beyond vertical so gravity holds the lid against its operating stop.
+    # AutoBio's source joint closes at -travel. SAPIEN uses the opposite axis,
+    # so its closed position is +travel and its open position is zero.
+    lid_joint_limits = [[-1.65, 0]]
+    if has_rebuilt_5430_assets:
+        s.lid_closed_angle = float(data["hinge"]["travel"])
+        lid_joint_limits = [[0, s.lid_closed_angle]]
     lid.set_joint_properties(
         "revolute",
-        limits=[[-1.65, 0]],
+        limits=lid_joint_limits,
         pose_in_parent=s.hinge_frame,
         pose_in_child=sapien.Pose(),
         friction=1.0,
@@ -204,8 +267,56 @@ def build_instrument(scene, station, initial):
     )
     # Rebuilt C1000 meshes already use their link frames. Older instruments
     # store their lid visual in the instrument frame and need this conversion.
-    lid_visual_pose = sapien.Pose() if s.task == "thermal_cycler" else s.hinge_frame.inv()
-    lid.add_visual_from_file(str(folder / "lid.glb"), pose=lid_visual_pose)
+    if s.task == "centrifuge" and has_rebuilt_5430_assets:
+        lid_visual = folder / "urdf_visuals/lid.glb"
+        lid_visual_pose = sapien.Pose()
+    else:
+        lid_visual = folder / "lid.glb"
+        lid_visual_pose = sapien.Pose() if s.task == "thermal_cycler" else s.hinge_frame.inv()
+    lid.add_visual_from_file(str(lid_visual), pose=lid_visual_pose)
+    rotor = None
+    if has_rebuilt_5430_assets:
+        rotor_frame = sapien.Pose(np.asarray(data["articulation_frames"]["rotor_pivot_model"]))
+        rotor = builder.create_link_builder(root)
+        rotor.set_name(s.prefix + "rotor")
+        rotor.set_joint_name(s.prefix + "rotor_axis")
+        rotor.set_joint_properties(
+            "revolute_unwrapped",
+            limits=[[-1e6, 1e6]],
+            pose_in_parent=rotor_frame,
+            pose_in_child=sapien.Pose(),
+            friction=0,
+            damping=float(data["articulation_frames"]["source_joint_parameters"]["rotor_damping"]),
+        )
+        rotor.add_visual_from_file(str(folder / "urdf_visuals/rotor.glb"))
+        collision_dir = folder / data["asset_files"]["collision_directory"]
+        collision_refs = data["physics"]["collision_meshes"]
+        for filename in collision_refs["body"]:
+            if filename in {"body_05.stl", "body_10.stl"}:
+                # These front-panel shells overlap the reconstructed key caps
+                # and block the gripper pads before their short strokes. The
+                # remaining source proxies preserve the instrument shell.
+                continue
+            collision_path = str(collision_dir / filename)
+            if filename == collision_refs["body"][-1]:
+                root.add_nonconvex_collision_from_file(collision_path, density=0)
+            else:
+                root.add_convex_collision_from_file(collision_path, density=0)
+        for filename in collision_refs["lid"]:
+            lid.add_convex_collision_from_file(str(collision_dir / filename), density=0)
+        for filename in collision_refs["rotor"]:
+            rotor.add_convex_collision_from_file(str(collision_dir / filename), density=0)
+        for link_name, link_builder in (("body", root), ("lid", lid), ("rotor", rotor)):
+            properties = data["physics"]["links"][link_name]
+            values, vectors = np.linalg.eigh(properties["inertia_kg_m2"])
+            if np.linalg.det(vectors) < 0:
+                vectors[:, 0] *= -1
+            inertial_pose = np.eye(4)
+            inertial_pose[:3, :3] = vectors
+            inertial_pose[:3, 3] = properties["center_of_mass_m"]
+            link_builder.set_mass_and_inertia(
+                properties["mass_kg"], sapien.Pose(inertial_pose), values
+            )
     knob = None
     lever = None
     if s.task == "thermal_cycler" and "knob" in data:
@@ -293,7 +404,10 @@ def build_instrument(scene, station, initial):
             link_builder.set_mass_and_inertia(
                 properties["mass_kg"], sapien.Pose(inertial_pose), values
             )
-    for record in (() if s.task == "thermal_cycler" else data["collisions"]):
+    skip_legacy_collisions = (
+        s.task == "thermal_cycler" or has_rebuilt_5430_assets
+    )
+    for record in (() if skip_legacy_collisions else data["collisions"]):
         group = record["group"]
         target, local = (
             (root, None)
@@ -307,21 +421,14 @@ def build_instrument(scene, station, initial):
             add_thermal_body_collision(target, record, block_center)
         else:
             add_collision(target, record, local)
-    # The source C1000 lever is a movable link, so no synthetic grab handle is added.
+    # C1000 uses its source lever. The 5430 lid is manipulated at its real rim.
     handle_point = np.array(data["sites"].get("lid-lever", data["sites"].get("lid")))
-    if s.task != "thermal_cycler":
+    if s.task not in ("thermal_cycler", "centrifuge"):
         handle_point[0] += 0.05
-    if s.task == "centrifuge":
-        handle_point[0] = 0.10
-        handle_point[1] = -0.020
-        handle_point[2] = data["body_bounds"]["lid"][1][2] + 0.070
     s.handle_local = sapien.Pose(handle_point)
     hp = (s.hinge_frame.inv() * s.handle_local).p
-    if s.task != "thermal_cycler":
+    if s.task not in ("thermal_cycler", "centrifuge"):
         box(lid, (0.026, 0.009, 0.009), hp, DARK, density=120)
-    if s.task == "centrifuge":
-        stem = hp - np.array([0, 0, 0.035])
-        box(lid, (0.006, 0.006, 0.035), stem, DARK, density=120)
     if s.task == "thermal_cycler":
         low, high = np.array(data["body_bounds"]["reaction-block"])
         center = (low + high) / 2
@@ -427,39 +534,45 @@ def build_instrument(scene, station, initial):
             elif label:
                 add_button_legend(link, label, legend_color)
     else:
-        low, high = np.array(data["body_bounds"]["rotor"])
-        center = (low + high) / 2
-        # Task proxy: thirty vertical slots aligned around the visual rotor centre.
-        # The manufacturer's tilted wells and spinning rotor are not simulated.
-        bottom, radius = float(low[2]), 0.076
-        root.add_cylinder_collision(
-            radius=0.105,
-            half_length=0.003,
-            pose=sapien.Pose(
-                [center[0], center[1], bottom], [math.sqrt(0.5), 0, math.sqrt(0.5), 0]
-            ),
-        )
-        for i in range(30):
-            a = 2 * math.pi * i / 30
-            p = center[:2] + radius * np.array([math.cos(a), math.sin(a)])
-            root.add_box_collision(
-                half_size=[0.012, 0.001, 0.014],
+        if has_rebuilt_5430_assets:
+            for name, matrix in data["rotor_slots"]["target_frames_model"].items():
+                target_frame = sapien.Pose(np.asarray(matrix, dtype=float))
+                object_name = "sample" if name == "0" else "balance"
+                s.target_pose_local[object_name] = target_frame
+                s.target_local[object_name] = np.asarray(target_frame.p)
+            s.button_frames = add_physical_buttons(builder, root, data["panel"], s.prefix)
+        else:
+            low, high = np.array(data["body_bounds"]["rotor"])
+            center = (low + high) / 2
+            # Backward-compatible collision proxy for older cached model data.
+            bottom, radius = float(low[2]), 0.076
+            root.add_cylinder_collision(
+                radius=0.105,
+                half_length=0.003,
                 pose=sapien.Pose(
-                    [p[0], p[1], bottom + 0.017], [math.cos(a / 2), 0, 0, math.sin(a / 2)]
+                    [center[0], center[1], bottom], [math.sqrt(0.5), 0, math.sqrt(0.5), 0]
                 ),
             )
-        for i, name in enumerate(("sample", "balance")):
-            a = math.pi / 30 + i * math.pi
-            s.target_local[name] = np.array(
-                [center[0] + radius * math.cos(a), center[1] + radius * math.sin(a), bottom + 0.027]
-            )
-            # Close-fitting insertion guides for the two occupied, opposed wells.
-            p = s.target_local[name]
-            from ..labware.geometry import tube_well
+            for i in range(30):
+                a = 2 * math.pi * i / 30
+                p = center[:2] + radius * np.array([math.cos(a), math.sin(a)])
+                root.add_box_collision(
+                    half_size=[0.012, 0.001, 0.014],
+                    pose=sapien.Pose(
+                        [p[0], p[1], bottom + 0.017], [math.cos(a / 2), 0, 0, math.sin(a / 2)]
+                    ),
+                )
+            for i, name in enumerate(("sample", "balance")):
+                a = math.pi / 30 + i * math.pi
+                s.target_local[name] = np.array(
+                    [center[0] + radius * math.cos(a), center[1] + radius * math.sin(a), bottom + 0.027]
+                )
+                # Close-fitting insertion guides for the two occupied, opposed wells.
+                p = s.target_local[name]
+                from ..labware.geometry import tube_well
 
-            tube_well(root, p, DARK)
-        s.button_local = [0.10, -d / 2 + 0.035, 0.222]
-        box(root, (0.012, 0.011, 0.015), np.array(s.button_local) - [0, 0, 0.015], DARK)
+                tube_well(root, p, DARK)
+            s.button_frames = add_physical_buttons(builder, root, data["panel"], s.prefix)
     builder.initial_pose = initial
     s.machine = builder.build(
         name=s.prefix + data["model"], fix_root_link=True
@@ -499,13 +612,53 @@ def build_instrument(scene, station, initial):
         s.lid_joint.set_drive_target(0)
         s.lever_joint.set_drive_properties(stiffness=0.025, damping=0.006, force_limit=0.08)
         s.lever_joint.set_drive_target(0)
+    elif s.task == "centrifuge":
+        panel = data["panel"]
+        s.button_specifications = panel["buttons"]
+        s.lid_joint = next(
+            joint for joint in s.machine.get_active_joints()
+            if joint.name == s.prefix + "lid_hinge"
+        )
+        s.buttons = {
+            name: links[s.prefix + name + "_button"] for name in s.button_frames
+        }
+        s.button_joints = {
+            name: next(
+                joint for joint in s.machine.get_active_joints()
+                if joint.name == s.prefix + name + "_button_stroke"
+            )
+            for name in s.button_frames
+        }
+        for joint in s.button_joints.values():
+            joint.set_drive_properties(stiffness=18, damping=0.25, force_limit=12)
+            joint.set_drive_target(0)
+        s.button = s.buttons["start"]
+        s.button_local = s.button_frames["start"].p
+        s.button_rotation = s.button_frames["start"].to_transformation_matrix()[:3, :3]
+        if has_rebuilt_5430_assets:
+            s.rotor = links[s.prefix + "rotor"]
+            s.spin_joint = next(
+                joint for joint in s.machine.get_active_joints()
+                if joint.name == s.prefix + "rotor_axis"
+            )
+        s.lid_grasp_frame = sapien.Pose(np.asarray(panel["lid_grasp_frame_model"], dtype=float))
+        s.lid_push_frame = sapien.Pose(np.asarray(panel["lid_push_frame_model"], dtype=float))
+        s.lid_locked = True
+        s.lid_opened_since_unlock = False
+        s.lid_pop_assist_active = False
+        s.lid_joint.set_drive_properties(stiffness=10000, damping=100, force_limit=1000)
+        s.lid_joint.set_drive_target(s.lid_closed_angle)
+        joint_names = [joint.name for joint in s.machine.get_active_joints()]
+        qpos = np.asarray(s.machine.get_qpos()).reshape(-1)
+        qpos[joint_names.index(s.lid_joint.name)] = s.lid_closed_angle
+        s.machine.set_qpos(qpos)
     if knob is not None:
         s.knob = links[s.prefix + "knob"]
         s.knob_joint = next(
             joint for joint in s.machine.get_active_joints()
             if joint.name == s.prefix + "knob_rotation"
         )
-    if s.task != "thermal_cycler":
+    if s.task not in ("thermal_cycler", "centrifuge"):
         s.button = actor(
             scene,
             s.prefix + "start_button",
