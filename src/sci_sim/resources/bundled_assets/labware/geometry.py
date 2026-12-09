@@ -16,7 +16,7 @@ from ....config import asset_root
 
 GLASS = (0.72, 0.89, 0.93, 0.28)
 TUBE_BOTTOM = -0.024
-TUBE_RADIUS = 0.0054
+TUBE_RADIUS = 0.0050
 TUBE_TOP = 0.020
 RACK_SIZE = (0.112, 0.072, 0.028)
 RACK_SLOTS = [(x, y, 0.030) for y in (-0.018, 0.018) for x in (-0.036, 0, 0.036)]

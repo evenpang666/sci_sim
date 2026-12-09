@@ -10,7 +10,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
+import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -32,6 +35,7 @@ DEFAULT_MODEL_XML = Path(
 LINKFORGE_ROOT = Path(
     "/home/goldfish/.config/blender/5.3/extensions/user_default/linkforge"
 )
+BLENDER = Path("/usr/local/blender/blender-5.3.0-linux-x64/blender")
 SOURCE_DENSITY_KG_M3 = 1000.0
 
 
@@ -313,10 +317,6 @@ def write_collision_meshes(
     slot_offset = matrix_from_pose_attributes(slot_frame)
     replicate_text = replicate.get("euler", "0 0 0")
     angle = float(replicate_text.split()[2])
-    source_collision_dir = source_assets / "rotor-collision"
-    slot_sources = sorted(source_collision_dir.glob("*.obj"), key=lambda path: int(path.stem))
-    if len(slot_sources) != 66:
-        raise ValueError(f"Expected 66 AutoBio convex slot pieces, found {len(slot_sources)}")
     slot_frames = {}
     site = slot_frame.find("site[@name='slot']")
     if site is None:
@@ -332,23 +332,47 @@ def write_collision_meshes(
         slot_frames[str(slot_index)] = matrix_text(
             slot_transform @ source_site
         )
-        for piece_index, source_path in enumerate(slot_sources):
-            mesh = trimesh.load(source_path, force="mesh", process=False)
-            mesh.apply_transform(np.linalg.inv(rotor_link_frame) @ slot_transform)
-            name = f"rotor_slot_{slot_index:02d}_{piece_index:02d}.stl"
-            mesh.export(collision_dir / name)
-            references["rotor"].append(name)
-    base = trimesh.creation.cylinder(radius=0.105, height=0.006, sections=64)
-    base.apply_translation([0, 0, -0.003])
-    name = "rotor_base.stl"
-    base.export(collision_dir / name)
-    references["rotor"].append(name)
-    core = trimesh.creation.cylinder(radius=0.0095, height=0.004, sections=32)
-    core.apply_translation([0, 0, -0.002])
-    name = "rotor_core.stl"
-    core.export(collision_dir / name)
-    references["rotor"].append(name)
+    rotor_collision_name = "rotor_manual.stl"
+    source_collision = ASSET_DIR / "ManuallyConstructed" / "RotorCollision.stl"
+    repair_script = ASSET_DIR / "repair_rotor_collision.py"
+    blender_project = ASSET_DIR / "ManuallyConstructed" / "RotorCollision.blend"
+    if not source_collision.is_file() or not blender_project.is_file():
+        raise FileNotFoundError("Manually authored rotor collision source files are missing")
+    subprocess.run(
+        [
+            str(BLENDER), "--background", "--python", str(repair_script), "--",
+            str(ASSET_DIR), str(collision_dir / rotor_collision_name),
+        ],
+        check=True,
+    )
+    references["rotor"].append(rotor_collision_name)
     return references, slot_frames
+
+
+def export_rotor_visual() -> None:
+    """Export the hand-aligned rotor mesh from its rotor-link coordinates."""
+    blender_script = ASSET_DIR / "export_rotor_visual.py"
+    if not BLENDER.is_file():
+        raise FileNotFoundError(f"Blender executable not found: {BLENDER}")
+    visuals_dir = ASSET_DIR / "urdf_visuals"
+    with tempfile.TemporaryDirectory(prefix="sci-sim-5430-rotor-") as temporary_dir:
+        extracted_obj = Path(temporary_dir) / "rotor_visual.obj"
+        subprocess.run(
+            [
+                str(BLENDER), "--background", "--python", str(blender_script), "--",
+                str(ASSET_DIR), str(extracted_obj),
+            ],
+            check=True,
+        )
+        rotor = trimesh.load(extracted_obj, force="mesh", process=False)
+    if len(rotor.vertices) != 6743 or len(rotor.faces) != 9074:
+        raise ValueError(
+            "The Blender rotor visual topology changed unexpectedly: "
+            f"{len(rotor.vertices)} vertices, {len(rotor.faces)} faces"
+        )
+    original = load_glb_meshes(ASSET_DIR / "body.glb")["rotor-visual-0.obj"]
+    rotor.visual.material = original.visual.material
+    as_scene([("rotor_visual", rotor)]).export(visuals_dir / "rotor.glb")
 
 
 def source_link_inertia(source_assets: Path, filename: str, transform: np.ndarray) -> dict:
@@ -495,6 +519,7 @@ def build(source_assets: Path, source_xml: Path) -> None:
     lid_meshes = load_glb_meshes(ASSET_DIR / "lid.glb")
     static_body = [(name, mesh) for name, mesh in body_meshes.items() if name != "rotor-visual-0.obj"]
     as_scene(static_body).export(visuals_dir / "body.glb")
+    export_rotor_visual()
     local_lid = []
     local_lid_transform = np.linalg.inv(lid_link_frame) @ lid_body_frame
     for name in ("lid-visual-0.obj", "lid-visual-1.obj"):
@@ -505,10 +530,6 @@ def build(source_assets: Path, source_xml: Path) -> None:
             mesh.visual.material = reference.visual.material
         local_lid.append((name, mesh))
     as_scene(local_lid).export(visuals_dir / "lid.glb")
-    rotor = body_meshes["rotor-visual-0.obj"].copy()
-    rotor.apply_transform(np.linalg.inv(rotor_link_frame))
-    as_scene([("rotor_visual", rotor)]).export(visuals_dir / "rotor.glb")
-
     model["panel"] = make_panel_metadata(source_assets, root_frame)
     # The lid sites lie on the existing source lid geometry. Frames are in the
     # fixed body frame and follow the rigid lid link at runtime.
@@ -551,12 +572,13 @@ def build(source_assets: Path, source_xml: Path) -> None:
         "inertia_calculation": "LinkForge Core 1.6.0 Mirtich mesh integration, called from the installed Blender 5.3 extension source tree",
         "links": inertials,
         "collision_meshes": collisions,
-        "collision_basis": "AutoBio body/lid source collision proxies; original 66 convex rotor slot pieces instantiated only at opposed operational slots 0 and 15, plus a 6 mm continuous base below their insertion bottoms and a small estimated central rotor core",
+        "collision_basis": "AutoBio body/lid source collision proxies; rotor collision is exported from the manually authored Blender mesh after a 1 um topology repair",
         "known_approximations": [
             "The source density is a model assumption, not a measured instrument mass.",
             "The OPEN button, keycaps and lid latch are reconstructed physical interaction geometry.",
-            "Only two opposed rotor slots receive source-well collision geometry. Other positions are represented by the continuous rotor base below the insertion plane.",
-            "The central rotor core collision is an estimated simple cylinder.",
+            "The rotor collision mesh is manually authored and its bore dimensions are not automatically inferred from the target frames.",
+            "The rotor collision mesh is welded within 1 um and degenerate faces are dissolved during asset generation; the editable Blender project and original STL remain unchanged.",
+            "The AutoBio rotor visual has no UV coordinates or image texture; its original solid-color rotor material is retained.",
         ],
     }
     model["rotor_slots"] = {
@@ -567,12 +589,14 @@ def build(source_assets: Path, source_xml: Path) -> None:
             source_rotor.find("frame/replicate").get("euler", "0 0 0").split()[2]
         ),
         "target_frames_model": slot_frames,
-        "note": "Target poses and collision meshes use the same AutoBio replicate indices. A continuous base disk at the bottoms of the insertion channels supports the other rotor positions without covering the two selected channel entrances.",
+        "note": "Target poses use AutoBio replicate indices 0 and 15. The manually authored collision mesh is expected to align with these operational slot frames.",
     }
     model["asset_files"] = {
         "urdf": "centrifuge.urdf",
         "urdf_visual_directory": "urdf_visuals",
         "collision_directory": "collision",
+        "rotor_visual_source": "ManuallyConstructed/RotorCollision.blend#rotor-visual-0.obj",
+        "rotor_collision_source": "ManuallyConstructed/RotorCollision.blend#collision (1 um weld and degenerate cleanup)",
     }
     model["source_provenance"] = {
         "source_model_xml": str(source_xml),
@@ -582,6 +606,17 @@ def build(source_assets: Path, source_xml: Path) -> None:
             path.name: hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted(source_assets.iterdir())
             if path.is_file()
+        },
+        "manual_rotor_visual_project_sha256": hashlib.sha256(
+            (ASSET_DIR / "ManuallyConstructed" / "RotorCollision.blend").read_bytes()
+        ).hexdigest(),
+        "manual_rotor_collision_sha256": hashlib.sha256(
+            (ASSET_DIR / "ManuallyConstructed" / "RotorCollision.stl").read_bytes()
+        ).hexdigest(),
+        "rotor_collision_repair": {
+            "script": "repair_rotor_collision.py",
+            "weld_distance_m": 1e-6,
+            "operations": ["weld_nearby_vertices", "dissolve_degenerate_faces"],
         },
     }
     write_urdf(inertials, collisions, model)

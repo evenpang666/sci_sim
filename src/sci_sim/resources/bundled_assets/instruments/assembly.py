@@ -281,12 +281,10 @@ def build_instrument(scene, station, initial):
         rotor.set_name(s.prefix + "rotor")
         rotor.set_joint_name(s.prefix + "rotor_axis")
         rotor.set_joint_properties(
-            "revolute_unwrapped",
-            limits=[[-1e6, 1e6]],
+            "revolute",
+            limits=[[-np.inf, np.inf]],
             pose_in_parent=rotor_frame,
             pose_in_child=sapien.Pose(),
-            friction=0,
-            damping=float(data["articulation_frames"]["source_joint_parameters"]["rotor_damping"]),
         )
         rotor.add_visual_from_file(str(folder / "urdf_visuals/rotor.glb"))
         collision_dir = folder / data["asset_files"]["collision_directory"]
@@ -305,7 +303,7 @@ def build_instrument(scene, station, initial):
         for filename in collision_refs["lid"]:
             lid.add_convex_collision_from_file(str(collision_dir / filename), density=0)
         for filename in collision_refs["rotor"]:
-            rotor.add_convex_collision_from_file(str(collision_dir / filename), density=0)
+            rotor.add_nonconvex_collision_from_file(str(collision_dir / filename), density=0)
         for link_name, link_builder in (("body", root), ("lid", lid), ("rotor", rotor)):
             properties = data["physics"]["links"][link_name]
             values, vectors = np.linalg.eigh(properties["inertia_kg_m2"])
@@ -638,9 +636,11 @@ def build_instrument(scene, station, initial):
         if has_rebuilt_5430_assets:
             s.rotor = links[s.prefix + "rotor"]
             s.spin_joint = next(
-                joint for joint in s.machine.get_active_joints()
+                joint
+                for joint in s.machine.get_active_joints()
                 if joint.name == s.prefix + "rotor_axis"
             )
+            s.spin_joint_index = list(s.machine.get_active_joints()).index(s.spin_joint)
         s.lid_grasp_frame = sapien.Pose(np.asarray(panel["lid_grasp_frame_model"], dtype=float))
         s.lid_push_frame = sapien.Pose(np.asarray(panel["lid_push_frame_model"], dtype=float))
         s.lid_locked = True

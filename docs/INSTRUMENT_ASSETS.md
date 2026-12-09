@@ -45,6 +45,12 @@ SCI_SIM_INTEGRATION=1 .venv/bin/python -m pytest tests/test_simulation.py tests/
 
 拆分网格按源 GLB 的 SHA256 缓存到 `assets/generated/`，原始导入 GLB 和清单不改写，也不需要重新访问 AtomBridge 原仓库。额外修复了关闭布局随机化时，导入 5430 外廓超出台面安全边界而无法 reset 的问题。
 
+### 5430 模型资产修正已完成，demo 路径待修正
+
+本阶段完成了 5430 转子视觉与手工碰撞网格接入、碰撞网格封闭性修复，以及目标孔位对齐数据整理。5430 的两个任务孔位取自 AutoBio slot 0 和 slot 15。几何核对表明 `model.json` 中的目标位姿与对应源碰撞孔轴线一致，两条孔轴都相对竖直方向倾斜约 50.4°。当前管身碰撞半径为 5.0 mm；对源 STL 孔道截面的检查发现局部有效半径约 4.8–5.0 mm，部分截面仍可能与管身碰撞代理相交。STL 来自凸分解，数值是几何诊断近似，不能当作厂家标称孔径。
+
+此前 seed 42 demo 的插入失败包括夹爪失持、管子松爪后偏斜，以及后插入管子接触转子后影响已放置管。单纯减速或浅插后松爪没有通过放置容差。当前运行时将转子建为被动转动 link，暂未建立离心任务的转速控制；插入接触仍可能使转子转动。机械臂插管和松爪路径尚未完成修正，本次模型资产修正后也未完成端到端 demo 验收。
+
 本次验证：81 项非集成测试通过；16 项 SAPIEN 集成测试通过（包含六场景 RGB-D、FPGA 复位和九项反馈/备用模型检查）；统一透明材质路径后，六场景 RGB-D 再次通过。六场景各 100 步静置检查无失败，最大物体漂移约 1.001 mm，四路相机 RGB 和深度均有效。报告位于 `outputs/asset_validation/report.json`。
 
-六个任务均已通过 seed 42 的完整规划与实际接触操作：混匀转移、热循环、离心、清洗入干燥箱、旋涂转闪蒸、FPGA 测试。除混匀外，其余完整流程采用无渲染模式；渲染另行验证。所有回合成功结束时 `running=false`，旋涂回合的 `flash_running=false`，FPGA 回合的 `powered=false`。结果汇总为 `outputs/asset_validation/completed_experts.json`。这是一组固定种子的回归结果，不代表随机种子总体成功率。
+下列结果是上一轮模型调整前的验证记录，不代表本次 5430 转子和试管模型修改后的状态。六个任务此前曾通过 seed 42 的完整规划与实际接触操作：混匀转移、热循环、离心、清洗入干燥箱、旋涂转闪蒸、FPGA 测试。除混匀外，其余完整流程采用无渲染模式；渲染另行验证。所有回合成功结束时 `running=false`，旋涂回合的 `flash_running=false`，FPGA 回合的 `powered=false`。结果汇总为 `outputs/asset_validation/completed_experts.json`。这是一组固定种子的回归结果，不代表随机种子总体成功率。
