@@ -1,0 +1,2491 @@
+{
+  "asset_type_id": "binder_vd56",
+  "catalog_id": "CHEM-012",
+  "name_zh": "BINDER VD 56 真空干燥箱",
+  "created_at": "2026-09-09T17:17:22.924081+00:00",
+  "builder": "outputs/basic40_batch02/t1_thermal/binder_vd56/build_asset.py",
+  "coordinate_system": {
+    "unit": "m",
+    "angle_unit": "rad",
+    "up_axis": "+Z",
+    "back_axis": "+Y",
+    "root_origin_zh": "台面底面中心",
+    "handedness": "right",
+    "glb_coordinate_conversion_zh": "按本任务全部资产+Z向上约定导出，无Y-up转换；glTF宿主需按Z-up资产加载。"
+  },
+  "overall_dimensions_m": [
+    0.638,
+    0.461,
+    0.815
+  ],
+  "total_mass_kg": 96,
+  "mass_evidence": "manufacturer_datasheet",
+  "component_mass_evidence": "unknown",
+  "sources": [
+    {
+      "source_id": "user_workbook",
+      "type": "user_spreadsheet",
+      "reference": "大学化学仪器资产调研_200种.xlsx",
+      "locator": "仪器总表第17行、参数与来源与设置与输入输出 CHEM-012 整行",
+      "notes_zh": "BINDER VD56，首批候选40。"
+    },
+    {
+      "source_id": "binder_vd56_current",
+      "type": "manufacturer_web",
+      "reference": "https://www.binder-world.com/int-en/products/drying-ovens/vacuum-drying-chambers/product/vd-56",
+      "locator": "Technical specifications + official closed/open product photographs",
+      "notes_zh": "638W×815H×461D mm，96kg，400W×400H×343D mm，1块标准铝膨胀搁板；右铰链全高观察窗门，门上左红三角和控制器。"
+    }
+  ],
+  "components": [
+    {
+      "id": "housing",
+      "name_zh": "隔热箱体",
+      "function_zh": "分立外壳与保温壁，围住工作腔并保留开口。",
+      "physical_meaning_zh": "分立外壳与保温壁，围住工作腔并保留开口。",
+      "parent": "root",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__housing"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.071,
+            0.423,
+            0.795
+          ],
+          "origin_m": [
+            -0.2835,
+            0.019,
+            0.4175
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.071,
+            0.423,
+            0.795
+          ],
+          "origin_m": [
+            0.2835,
+            0.019,
+            0.4175
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.496,
+            0.423,
+            0.052
+          ],
+          "origin_m": [
+            0,
+            0.019,
+            0.789
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.496,
+            0.423,
+            0.072
+          ],
+          "origin_m": [
+            0,
+            0.019,
+            0.056
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.496,
+            0.047,
+            0.71
+          ],
+          "origin_m": [
+            0,
+            0.207,
+            0.427
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.496,
+            0.362,
+            0.21
+          ],
+          "origin_m": [
+            0,
+            0.027,
+            0.65
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.3189999759197235,
+          -0.1925000101327896,
+          0.019999980926513672
+        ],
+        "max": [
+          0.3189999759197235,
+          0.2304999977350235,
+          0.8149999976158142
+        ]
+      }
+    },
+    {
+      "id": "feet",
+      "name_zh": "四点支脚",
+      "function_zh": "支撑箱体，接触底面位于z=0。",
+      "physical_meaning_zh": "支撑箱体，接触底面位于z=0。",
+      "parent": "root",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__feet"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.026,
+          "length_m": 0.024,
+          "origin_m": [
+            -0.256,
+            -0.149,
+            0.012
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.026,
+          "length_m": 0.024,
+          "origin_m": [
+            -0.256,
+            0.172,
+            0.012
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.026,
+          "length_m": 0.024,
+          "origin_m": [
+            0.256,
+            -0.149,
+            0.012
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.026,
+          "length_m": 0.024,
+          "origin_m": [
+            0.256,
+            0.172,
+            0.012
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.28200000524520874,
+          -0.17500001192092896,
+          0.0
+        ],
+        "max": [
+          0.28200003504753113,
+          0.1979999989271164,
+          0.024000000208616257
+        ]
+      }
+    },
+    {
+      "id": "chamber",
+      "name_zh": "不锈钢真空工作腔",
+      "function_zh": "400×400×343 mm矩形真空腔；分离壁面保留样品空间。",
+      "physical_meaning_zh": "400×400×343 mm矩形真空腔；分离壁面保留样品空间。",
+      "parent": "root",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "manufacturer_internal_dimensions_with_estimated_wall_thickness",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__chamber"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.008,
+            0.343,
+            0.4
+          ],
+          "origin_m": [
+            -0.204,
+            0.0024999999999999883,
+            0.33
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.008,
+            0.343,
+            0.4
+          ],
+          "origin_m": [
+            0.204,
+            0.0024999999999999883,
+            0.33
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.4,
+            0.343,
+            0.008
+          ],
+          "origin_m": [
+            0,
+            0.0024999999999999883,
+            0.126
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.4,
+            0.343,
+            0.008
+          ],
+          "origin_m": [
+            0,
+            0.0024999999999999883,
+            0.534
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.4,
+            0.008,
+            0.4
+          ],
+          "origin_m": [
+            0,
+            0.178,
+            0.33
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        },
+        "usable_dimensions": {
+          "value": [
+            0.4,
+            0.343,
+            0.4
+          ],
+          "unit": "m",
+          "evidence": "manufacturer_datasheet",
+          "source_ids": [
+            "binder_vd56_current"
+          ]
+        },
+        "nominal_volume": {
+          "value": 0.055,
+          "unit": "m3",
+          "evidence": "manufacturer_datasheet",
+          "source_ids": [
+            "binder_vd56_current"
+          ]
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.20799998939037323,
+          -0.16899999976158142,
+          0.12200000882148743
+        ],
+        "max": [
+          0.20800000429153442,
+          0.18199999630451202,
+          0.5379999876022339
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "name_zh": "全高右铰链箱门",
+      "function_zh": "带大观察窗的全高前门；上部控制面板与门一起转动。",
+      "physical_meaning_zh": "带大观察窗的全高前门；上部控制面板与门一起转动。",
+      "parent": "root",
+      "origin_m": [
+        0.286,
+        -0.2015,
+        0.4075
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "右铰链与全高门根据厂家产品照片；铰链坐标与100度行程为工程估计。",
+      "objects": [
+        "binder_vd56__door",
+        "binder_vd56__binder_brand",
+        "binder_vd56__binder_model"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.592,
+            0.038,
+            0.27
+          ],
+          "origin_m": [
+            -0.286,
+            -0.0095,
+            0.2675
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.592,
+            0.038,
+            0.123
+          ],
+          "origin_m": [
+            -0.286,
+            -0.0095,
+            -0.3265
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.088,
+            0.038,
+            0.395
+          ],
+          "origin_m": [
+            -0.538,
+            -0.0095,
+            -0.0675
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.088,
+            0.038,
+            0.395
+          ],
+          "origin_m": [
+            -0.034,
+            -0.0095,
+            -0.0675
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "limits_rad": [
+          0,
+          1.7453292519943295
+        ],
+        "accessor": "rotation_euler[2]",
+        "state_id": "door.angle_rad"
+      },
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.29600000381469727,
+          -0.23100000619888306,
+          0.019500017166137695
+        ],
+        "max": [
+          0.29600000381469727,
+          -0.19200000166893005,
+          0.8100000619888306
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "name_zh": "弹簧支承安全玻璃观察窗",
+      "function_zh": "透明观察界面；框和玻璃与门一同运动。",
+      "physical_meaning_zh": "透明观察界面；框和玻璃与门一同运动。",
+      "parent": "door",
+      "origin_m": [
+        -0.286,
+        -0.004,
+        -0.0675
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__window"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.419,
+            0.009,
+            0.415
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.012,
+            0.014,
+            0.435
+          ],
+          "origin_m": [
+            -0.216,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.012,
+            0.014,
+            0.435
+          ],
+          "origin_m": [
+            0.216,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.432,
+            0.014,
+            0.012
+          ],
+          "origin_m": [
+            0,
+            0,
+            -0.2115
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.432,
+            0.014,
+            0.012
+          ],
+          "origin_m": [
+            0,
+            0,
+            0.2115
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.01,
+          "origin_m": [
+            -0.219,
+            -0.009,
+            -0.218
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.01,
+          "origin_m": [
+            -0.219,
+            -0.009,
+            0.218
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.01,
+          "origin_m": [
+            0.219,
+            -0.009,
+            -0.218
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.01,
+          "origin_m": [
+            0.219,
+            -0.009,
+            0.218
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.22499999403953552,
+          -0.21949999034404755,
+          0.11600001156330109
+        ],
+        "max": [
+          0.22499999403953552,
+          -0.19849999248981476,
+          0.5640000104904175
+        ]
+      }
+    },
+    {
+      "id": "handle",
+      "name_zh": "门锁把手",
+      "function_zh": "独立黑色抓持目标，随门运动；锁扣动力学未建模。",
+      "physical_meaning_zh": "独立黑色抓持目标，随门运动；锁扣动力学未建模。",
+      "parent": "door",
+      "origin_m": [
+        -0.549,
+        -0.057,
+        -0.0775
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__handle"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.025,
+            0.044,
+            0.026
+          ],
+          "origin_m": [
+            0,
+            0.019,
+            -0.065
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.025,
+            0.044,
+            0.026
+          ],
+          "origin_m": [
+            0,
+            0.019,
+            0.065
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.027,
+            0.029,
+            0.166
+          ],
+          "origin_m": [
+            0,
+            -0.002,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.27650001645088196,
+          -0.2750000059604645,
+          0.24699997901916504
+        ],
+        "max": [
+          -0.24950000643730164,
+          -0.2175000011920929,
+          0.4129999876022339
+        ]
+      }
+    },
+    {
+      "id": "door_gasket",
+      "name_zh": "真空门密封圈",
+      "function_zh": "围住工作腔开口的密封周界；漏率由过程模型定义。",
+      "physical_meaning_zh": "围住工作腔开口的密封周界；漏率由过程模型定义。",
+      "parent": "door",
+      "origin_m": [
+        -0.286,
+        0.02,
+        -0.0775
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__door_gasket"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.013,
+            0.01,
+            0.423
+          ],
+          "origin_m": [
+            -0.209,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.013,
+            0.01,
+            0.423
+          ],
+          "origin_m": [
+            0.209,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.418,
+            0.01,
+            0.012
+          ],
+          "origin_m": [
+            0,
+            0,
+            -0.206
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.418,
+            0.01,
+            0.012
+          ],
+          "origin_m": [
+            0,
+            0,
+            0.206
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.21550001204013824,
+          -0.18649999797344208,
+          0.11799998581409454
+        ],
+        "max": [
+          0.21550001204013824,
+          -0.17650000751018524,
+          0.5419999957084656
+        ]
+      }
+    },
+    {
+      "id": "hinges",
+      "name_zh": "右侧双铰链",
+      "function_zh": "定位箱门右侧竖直旋转轴。",
+      "physical_meaning_zh": "定位箱门右侧竖直旋转轴。",
+      "parent": "root",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__hinges"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.011,
+          "length_m": 0.078,
+          "origin_m": [
+            0.286,
+            -0.2015,
+            0.15
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.011,
+          "length_m": 0.078,
+          "origin_m": [
+            0.286,
+            -0.2015,
+            0.676
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          0.2750000059604645,
+          -0.21250000596046448,
+          0.11100000143051147
+        ],
+        "max": [
+          0.2970000207424164,
+          -0.19049999117851257,
+          0.7150000333786011
+        ]
+      }
+    },
+    {
+      "id": "shelf_lower",
+      "name_zh": "铝膨胀搁板（标配1块）",
+      "function_zh": "通过壁面接触导热并支撑样品；位置可调整，当前高度为静态装配估计。",
+      "physical_meaning_zh": "通过壁面接触导热并支撑样品；位置可调整，当前高度为静态装配估计。",
+      "parent": "root",
+      "origin_m": [
+        0,
+        0.0024999999999999883,
+        0.327
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__shelf_lower"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.39,
+            0.318,
+            0.007
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.32,
+            0.018
+          ],
+          "origin_m": [
+            -0.193,
+            0,
+            -0.008
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.32,
+            0.018
+          ],
+          "origin_m": [
+            0.193,
+            0,
+            -0.008
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.367,
+            0.012,
+            0.021
+          ],
+          "origin_m": [
+            0,
+            -0.159,
+            -0.01
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        },
+        "permitted_load": {
+          "value": 20,
+          "unit": "kg",
+          "evidence": "manufacturer_datasheet",
+          "source_ids": [
+            "binder_vd56_current"
+          ]
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.1979999989271164,
+          -0.16249999403953552,
+          0.30649998784065247
+        ],
+        "max": [
+          0.1979999989271164,
+          0.16249999403953552,
+          0.3305000066757202
+        ]
+      }
+    },
+    {
+      "id": "shelf_supports",
+      "name_zh": "膨胀搁板夹紧及支承结构",
+      "function_zh": "承托铝搁板，示意五档位置；不包含额外搁板。",
+      "physical_meaning_zh": "承托铝搁板，示意五档位置；不包含额外搁板。",
+      "parent": "root",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__shelf_supports"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.176
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.249
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.322
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.395
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.468
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.176
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.249
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.322
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.395
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.468
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.20000000298023224,
+          -0.1574999988079071,
+          0.1720000058412552
+        ],
+        "max": [
+          0.19999998807907104,
+          0.16249999403953552,
+          0.47200000286102295
+        ]
+      }
+    },
+    {
+      "id": "display",
+      "name_zh": "RD4温度与绝压显示",
+      "function_zh": "显示代理可见的温度和绝对压力合成读数，跟随全高门。",
+      "physical_meaning_zh": "显示代理可见的温度和绝对压力合成读数，跟随全高门。",
+      "parent": "door",
+      "origin_m": [
+        -0.502,
+        -0.031,
+        0.3245
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__display",
+        "binder_vd56__display_digits"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.1,
+            0.008,
+            0.061
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.265999972820282,
+          -0.23849999904632568,
+          0.7014999985694885
+        ],
+        "max": [
+          -0.16599996387958527,
+          -0.22850000858306885,
+          0.762499988079071
+        ]
+      }
+    },
+    {
+      "id": "control_buttons",
+      "name_zh": "控制器按键",
+      "function_zh": "控制器温度设定、确认及电源交互区域。",
+      "physical_meaning_zh": "控制器温度设定、确认及电源交互区域。",
+      "parent": "door",
+      "origin_m": [
+        -0.502,
+        -0.039,
+        0.3035
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__control_buttons",
+        "binder_vd56__key_l",
+        "binder_vd56__key_r",
+        "binder_vd56__key_OK",
+        "binder_vd56__key_I"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.015,
+            0.004,
+            0.009
+          ],
+          "origin_m": [
+            -0.033,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.015,
+            0.004,
+            0.009
+          ],
+          "origin_m": [
+            -0.01,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.015,
+            0.004,
+            0.009
+          ],
+          "origin_m": [
+            0.014,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.015,
+            0.004,
+            0.009
+          ],
+          "origin_m": [
+            0.036,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.2564999461174011,
+          -0.24250000715255737,
+          0.7064999938011169
+        ],
+        "max": [
+          -0.17249995470046997,
+          -0.23849999904632568,
+          0.7154999375343323
+        ]
+      }
+    },
+    {
+      "id": "heater",
+      "name_zh": "夹套电加热器示意",
+      "function_zh": "围壁输入热量，搁板靠接触导热；不是循环风扇烘箱。",
+      "physical_meaning_zh": "围壁输入热量，搁板靠接触导热；不是循环风扇烘箱。",
+      "parent": "root",
+      "origin_m": [
+        0,
+        0.186,
+        0.328
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "schematic",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__heater"
+      ],
+      "collisions": [],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.17100000381469727,
+          0.18299999833106995,
+          0.17499999701976776
+        ],
+        "max": [
+          0.17100000381469727,
+          0.18900001049041748,
+          0.48100000619888306
+        ]
+      }
+    },
+    {
+      "id": "temperature_probe",
+      "name_zh": "腔温探头示意",
+      "function_zh": "集中参数腔温观测位置示意；未包含选配样品Pt100。",
+      "physical_meaning_zh": "集中参数腔温观测位置示意；未包含选配样品Pt100。",
+      "parent": "root",
+      "origin_m": [
+        0.183,
+        0.127,
+        0.478
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "schematic",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__temperature_probe"
+      ],
+      "collisions": [],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          0.1809999942779541,
+          0.125,
+          0.4129999876022339
+        ],
+        "max": [
+          0.1850000023841858,
+          0.1290000081062317,
+          0.4779999852180481
+        ]
+      }
+    },
+    {
+      "id": "pressure_sensor",
+      "name_zh": "绝压测量模块示意",
+      "function_zh": "为压力观测提供功能组件；安装位置与内部结构为示意。",
+      "physical_meaning_zh": "为压力观测提供功能组件；安装位置与内部结构为示意。",
+      "parent": "root",
+      "origin_m": [
+        0.147,
+        0.197,
+        0.58
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "schematic",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__pressure_sensor"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.045,
+            0.03,
+            0.041
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          0.12449999898672104,
+          0.18199999630451202,
+          0.559499979019165
+        ],
+        "max": [
+          0.16949999332427979,
+          0.21199999749660492,
+          0.6004999876022339
+        ]
+      }
+    },
+    {
+      "id": "safety_limiter",
+      "name_zh": "独立超温保护器示意",
+      "function_zh": "登记厂家保护功能；独立硬件故障链与切断逻辑尚未实现。",
+      "physical_meaning_zh": "登记厂家保护功能；独立硬件故障链与切断逻辑尚未实现。",
+      "parent": "root",
+      "origin_m": [
+        -0.12,
+        0.18,
+        0.66
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "schematic",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__safety_limiter"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.052,
+            0.033,
+            0.035
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.1459999978542328,
+          0.16350001096725464,
+          0.6425000429153442
+        ],
+        "max": [
+          -0.09399999678134918,
+          0.1965000033378601,
+          0.6775000095367432
+        ]
+      }
+    },
+    {
+      "id": "vacuum_valve",
+      "name_zh": "抽气隔离阀示意",
+      "function_zh": "过程阀开闭映射到示意阀轴旋转；不是自主执行器或厂家内部CAD。",
+      "physical_meaning_zh": "过程阀开闭映射到示意阀轴旋转；不是自主执行器或厂家内部CAD。",
+      "parent": "root",
+      "origin_m": [
+        -0.115,
+        0.185,
+        0.603
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "geometry_evidence": "schematic",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__vacuum_valve"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.018,
+          "length_m": 0.042,
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.048,
+            0.008,
+            0.01
+          ],
+          "origin_m": [
+            0,
+            0.03,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "limits_rad": [
+          0,
+          1.5707963267948966
+        ],
+        "accessor": "rotation_euler[1]",
+        "state_id": "vacuum.valve_open"
+      },
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.13899999856948853,
+          0.164000004529953,
+          0.5849999785423279
+        ],
+        "max": [
+          -0.09100000560283661,
+          0.21899999678134918,
+          0.6209999918937683
+        ]
+      }
+    },
+    {
+      "id": "vent_valve",
+      "name_zh": "充气通气阀示意",
+      "function_zh": "过程阀开闭映射到示意阀轴旋转；不是自主执行器或厂家内部CAD。",
+      "physical_meaning_zh": "过程阀开闭映射到示意阀轴旋转；不是自主执行器或厂家内部CAD。",
+      "parent": "root",
+      "origin_m": [
+        0.115,
+        0.185,
+        0.603
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "geometry_evidence": "schematic",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__vent_valve"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.018,
+          "length_m": 0.042,
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.048,
+            0.008,
+            0.01
+          ],
+          "origin_m": [
+            0,
+            0.03,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "limits_rad": [
+          0,
+          1.5707963267948966
+        ],
+        "accessor": "rotation_euler[1]",
+        "state_id": "vent.valve_open"
+      },
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          0.09100000560283661,
+          0.164000004529953,
+          0.5849999785423279
+        ],
+        "max": [
+          0.13899999856948853,
+          0.21899999678134918,
+          0.6209999918937683
+        ]
+      }
+    },
+    {
+      "id": "vacuum_port",
+      "name_zh": "DN16外接真空泵口",
+      "function_zh": "外部连接空间目标；DN16为名义规格，法兰外径及坐标为工程估计。",
+      "physical_meaning_zh": "外部连接空间目标；DN16为名义规格，法兰外径及坐标为工程估计。",
+      "parent": "root",
+      "origin_m": [
+        -0.145,
+        0.231,
+        0.14
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__vacuum_port"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.009,
+          "length_m": 0.026,
+          "origin_m": [
+            0,
+            0.013,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        },
+        "nominal_connection_diameter": {
+          "value": 0.016,
+          "unit": "m",
+          "evidence": "manufacturer_datasheet",
+          "source_ids": [
+            "binder_vd56_current"
+          ]
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.1599999964237213,
+          0.23100000619888306,
+          0.125
+        ],
+        "max": [
+          -0.12999999523162842,
+          0.2630000114440918,
+          0.1550000011920929
+        ]
+      }
+    },
+    {
+      "id": "measurement_port",
+      "name_zh": "DN16外部测量引入口",
+      "function_zh": "外部连接空间目标；DN16为名义规格，法兰外径及坐标为工程估计。",
+      "physical_meaning_zh": "外部连接空间目标；DN16为名义规格，法兰外径及坐标为工程估计。",
+      "parent": "root",
+      "origin_m": [
+        0.115,
+        0.231,
+        0.468
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__measurement_port"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.009,
+          "length_m": 0.026,
+          "origin_m": [
+            0,
+            0.013,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        },
+        "nominal_connection_diameter": {
+          "value": 0.016,
+          "unit": "m",
+          "evidence": "manufacturer_datasheet",
+          "source_ids": [
+            "binder_vd56_current"
+          ]
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          0.10000000149011612,
+          0.23100000619888306,
+          0.453000009059906
+        ],
+        "max": [
+          0.12999999523162842,
+          0.2630000114440918,
+          0.4829999804496765
+        ]
+      }
+    },
+    {
+      "id": "inert_gas_port",
+      "name_zh": "惰性气体通气接口",
+      "function_zh": "外部惰性气体连接；本次无气种、气量及质量守恒模型。",
+      "physical_meaning_zh": "外部惰性气体连接；本次无气种、气量及质量守恒模型。",
+      "parent": "root",
+      "origin_m": [
+        0.185,
+        0.231,
+        0.22
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__inert_gas_port"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.02,
+          "origin_m": [
+            0,
+            0.01,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          0.17900000512599945,
+          0.23100000619888306,
+          0.21400000154972076
+        ],
+        "max": [
+          0.19099999964237213,
+          0.2510000169277191,
+          0.22599999606609344
+        ]
+      }
+    },
+    {
+      "id": "power_inlet",
+      "name_zh": "供电接口",
+      "function_zh": "供电连接位置示意，电压版本未由原清单指定。",
+      "physical_meaning_zh": "供电连接位置示意，电压版本未由原清单指定。",
+      "parent": "root",
+      "origin_m": [
+        0.214,
+        0.234,
+        0.082
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__power_inlet"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.043,
+            0.008,
+            0.029
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          0.19249999523162842,
+          0.23000000417232513,
+          0.06750000268220901
+        ],
+        "max": [
+          0.2355000078678131,
+          0.23799999058246613,
+          0.09650000184774399
+        ]
+      }
+    },
+    {
+      "id": "data_interfaces",
+      "name_zh": "后部Ethernet接口",
+      "function_zh": "计算机通讯功能登记；硬件通讯适配器未实现。",
+      "physical_meaning_zh": "计算机通讯功能登记；硬件通讯适配器未实现。",
+      "parent": "root",
+      "origin_m": [
+        0.22,
+        0.234,
+        0.665
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__data_interfaces"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.05,
+            0.009,
+            0.024
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          0.19499999284744263,
+          0.22949999570846558,
+          0.652999997138977
+        ],
+        "max": [
+          0.24500000476837158,
+          0.2395000010728836,
+          0.6770000457763672
+        ]
+      }
+    },
+    {
+      "id": "usb_interface",
+      "name_zh": "前门USB接口",
+      "function_zh": "控制器测量日志导出接口，驱动和文件导出未实现。",
+      "physical_meaning_zh": "控制器测量日志导出接口，驱动和文件导出未实现。",
+      "parent": "door",
+      "origin_m": [
+        -0.502,
+        -0.033,
+        0.2715
+      ],
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "功能布局与局部尺寸为工程估计；非厂商 CAD。",
+      "objects": [
+        "binder_vd56__usb_interface"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.021,
+            0.005,
+            0.01
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "joint": null,
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown",
+          "note_zh": "无公开部件质量，未用整机质量替代。"
+        }
+      },
+      "evaluated_bounds_world_m": {
+        "min": [
+          -0.22649995982646942,
+          -0.23799999058246613,
+          0.6740000247955322
+        ],
+        "max": [
+          -0.20549996197223663,
+          -0.23199999332427979,
+          0.6840000152587891
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "blend": "model.blend",
+    "glb": "model.glb",
+    "urdf": "model.urdf",
+    "collision": "collision_proxies.json",
+    "mesh_materials": "meshes/*.mtl"
+  },
+  "limitations_zh": [
+    "局部尺寸、铰链行程和细节依据布局作工程估计，不是制造商 CAD。",
+    "URDF基座承载整机96kg集中质量和包围盒近似惯量；可动部件质量未知，省略分件惯量，只声明固定基座运动学与碰撞代理；动力学未验证。",
+    "URDF 门 effort/velocity=1 仅为可解析的宿主限制假设，不是执行器额定值。",
+    "屏幕初始数值为仿真占位；字体只在 Blender 中可编辑，GLB 是导出时静态文字快照。"
+  ],
+  "root_object": "binder_vd56__root",
+  "internal_dimensions_m": [
+    0.4,
+    0.343,
+    0.4
+  ],
+  "display_target": {
+    "object": "binder_vd56__display_digits",
+    "type": "FONT",
+    "accessor": "data.body"
+  },
+  "runtime_targets": {
+    "door.angle_rad": "binder_vd56__door.rotation_euler[2]",
+    "vacuum.valve_open": "binder_vd56__vacuum_valve.rotation_euler[1]",
+    "vent.valve_open": "binder_vd56__vent_valve.rotation_euler[1]",
+    "display": "binder_vd56__display_digits.data.body"
+  },
+  "dimension_note_zh": "厂家638×815×461mm是不含外接件的净尺寸；背面接头与前门把手增加可视总深度。",
+  "whole_unit_inertia": {
+    "value": {
+      "ixx": 7.013968000000001,
+      "iyy": 8.570152,
+      "izz": 4.95652,
+      "ixy": 0,
+      "ixz": 0,
+      "iyz": 0
+    },
+    "unit": "kg m2",
+    "about_m": [
+      0,
+      0,
+      0.4075
+    ],
+    "evidence": "bounding_box_approximation",
+    "source_dimensions_m": [
+      0.638,
+      0.461,
+      0.815
+    ],
+    "mass_kg": 96,
+    "assumption_zh": "整机均匀长方体近似，质心取净外形中心；不是分件惯量，门开度引起的质心变化未建模。"
+  },
+  "joint_definitions": [
+    {
+      "component_id": "door",
+      "type": "revolute",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits_rad": [
+        0,
+        1.7453292519943295
+      ],
+      "accessor": "rotation_euler[2]",
+      "state_id": "door.angle_rad"
+    },
+    {
+      "component_id": "vacuum_valve",
+      "type": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits_rad": [
+        0,
+        1.5707963267948966
+      ],
+      "accessor": "rotation_euler[1]",
+      "state_id": "vacuum.valve_open"
+    },
+    {
+      "component_id": "vent_valve",
+      "type": "revolute",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits_rad": [
+        0,
+        1.5707963267948966
+      ],
+      "accessor": "rotation_euler[1]",
+      "state_id": "vent.valve_open"
+    }
+  ]
+}

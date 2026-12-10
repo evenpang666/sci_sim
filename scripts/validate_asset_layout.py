@@ -12,9 +12,7 @@ from sci_sim import (
     instrument_state,
     instruments,
     labware_geometry,
-    slide_cleaning,
     slide_drying,
-    spin_coating,
     stand_geometry,
 )
 from sci_sim.bundled_assets import prepare_instruments
@@ -41,9 +39,9 @@ def main():
     assert asset_geometry.chamfered_box.__module__ == "sci_sim.asset_runtime.geometry"
     assert flash_evaporation.build_flash_evaporator.__module__.endswith("instruments.flash_evaporation")
     assert fpga_test.build_fpga_test.__module__.endswith("fixtures.fpga_test")
-    assert slide_cleaning.build_slide_cleaning.__module__.endswith("labware.slide_cleaning")
     assert slide_drying.build_dryer.__module__.endswith("labware.slide_drying")
-    assert spin_coating.build_spin_coating.__module__.endswith("instruments.spin_coating")
+    from sci_sim.resources.bundled_assets.instruments.chemlab_runtime import INSTRUMENTS
+    assert set(INSTRUMENTS) == {"elmasonic_cleaning", "ossila_coating"}
     assert hasattr(Station, "set_layout")
     assert packaged_instruments.__file__
 
@@ -52,6 +50,9 @@ def main():
         roots = prepare_instruments(target)
         assert Path(roots["instruments"], "manifest.json").is_file()
         assert Path(roots["instruments"], "thermal_cycler_biorad_c1000", "model.json").is_file()
+        for asset in ("elmasonic_s60h", "ossila_spincoater"):
+            assert Path(roots["instruments"], asset, "model.sim.urdf").is_file()
+            assert Path(roots["instruments"], asset, "asset.contract.json").is_file()
         assert Path(roots["labware"], "plate.obj").is_file()
         assert not list(target.rglob("*.py"))
 

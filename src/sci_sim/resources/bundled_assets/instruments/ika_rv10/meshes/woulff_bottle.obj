@@ -1,0 +1,5284 @@
+# SI m; +Z; local component link coordinates
+mtllib woulff_bottle.mtl
+o woulff_glass
+v -0.151999995 0.150000006 0.0500000007
+v -0.152120382 0.152450427 0.0500000007
+v -0.152480364 0.15487726 0.0500000007
+v -0.1530765 0.157257125 0.0500000007
+v -0.153903008 0.159567088 0.0500000007
+v -0.154951975 0.161784917 0.0500000007
+v -0.156213254 0.163889259 0.0500000007
+v -0.157674745 0.165859833 0.0500000007
+v -0.159322336 0.167677671 0.0500000007
+v -0.161140174 0.169325262 0.0500000007
+v -0.163110748 0.170786738 0.0500000007
+v -0.165215075 0.172048032 0.0500000007
+v -0.167432919 0.173097 0.0500000007
+v -0.169742882 0.173923522 0.0500000007
+v -0.172122747 0.174519643 0.0500000007
+v -0.17454958 0.174879625 0.0500000007
+v -0.177000001 0.175000012 0.0500000007
+v -0.179450423 0.174879625 0.0500000007
+v -0.181877255 0.174519643 0.0500000007
+v -0.18425712 0.173923522 0.0500000007
+v -0.186567083 0.173097 0.0500000007
+v -0.188784927 0.172048032 0.0500000007
+v -0.190889254 0.170786738 0.0500000007
+v -0.192859828 0.169325262 0.0500000007
+v -0.194677666 0.167677671 0.0500000007
+v -0.196325257 0.165859833 0.0500000007
+v -0.197786748 0.163889259 0.0500000007
+v -0.199048027 0.161784917 0.0500000007
+v -0.200096995 0.159567088 0.0500000007
+v -0.200923502 0.157257125 0.0500000007
+v -0.201519638 0.15487726 0.0500000007
+v -0.201879621 0.152450427 0.0500000007
+v -0.202000007 0.150000006 0.0500000007
+v -0.201879621 0.147549585 0.0500000007
+v -0.201519638 0.145122752 0.0500000007
+v -0.200923502 0.142742887 0.0500000007
+v -0.200096995 0.140432924 0.0500000007
+v -0.199048027 0.138215095 0.0500000007
+v -0.197786748 0.136110753 0.0500000007
+v -0.196325257 0.134140179 0.0500000007
+v -0.194677666 0.132322341 0.0500000007
+v -0.192859828 0.13067475 0.0500000007
+v -0.190889254 0.129213274 0.0500000007
+v -0.188784927 0.12795198 0.0500000007
+v -0.186567083 0.126903012 0.0500000007
+v -0.18425712 0.12607649 0.0500000007
+v -0.181877255 0.125480369 0.0500000007
+v -0.179450423 0.125120386 0.0500000007
+v -0.177000001 0.125 0.0500000007
+v -0.17454958 0.125120386 0.0500000007
+v -0.172122747 0.125480369 0.0500000007
+v -0.169742882 0.12607649 0.0500000007
+v -0.167432919 0.126903012 0.0500000007
+v -0.165215075 0.12795198 0.0500000007
+v -0.163110748 0.129213274 0.0500000007
+v -0.161140174 0.13067475 0.0500000007
+v -0.159322336 0.132322341 0.0500000007
+v -0.157674745 0.134140179 0.0500000007
+v -0.156213254 0.136110753 0.0500000007
+v -0.154951975 0.138215095 0.0500000007
+v -0.153903008 0.140432924 0.0500000007
+v -0.1530765 0.142742887 0.0500000007
+v -0.152480364 0.145122752 0.0500000007
+v -0.152120382 0.147549585 0.0500000007
+v -0.143999994 0.150000006 0.057
+v -0.1441589 0.153234571 0.057
+v -0.144634083 0.156437993 0.057
+v -0.145420969 0.159579396 0.057
+v -0.146511972 0.162628561 0.057
+v -0.147896603 0.165556103 0.057
+v -0.149561509 0.168333828 0.057
+v -0.151490659 0.17093499 0.057
+v -0.153665483 0.173334524 0.057
+v -0.156065017 0.175509349 0.057
+v -0.158666179 0.177438498 0.057
+v -0.161443904 0.179103404 0.057
+v -0.164371446 0.180488035 0.057
+v -0.167420611 0.181579039 0.057
+v -0.170562014 0.182365924 0.057
+v -0.173765436 0.182841107 0.057
+v -0.177000001 0.182999998 0.057
+v -0.180234566 0.182841107 0.057
+v -0.183437988 0.182365924 0.057
+v -0.186579391 0.181579039 0.057
+v -0.189628556 0.180488035 0.057
+v -0.192556098 0.179103404 0.057
+v -0.195333824 0.177438498 0.057
+v -0.197934985 0.175509349 0.057
+v -0.200334519 0.173334524 0.057
+v -0.202509344 0.17093499 0.057
+v -0.204438493 0.168333828 0.057
+v -0.206103399 0.165556103 0.057
+v -0.20748803 0.162628561 0.057
+v -0.208579034 0.159579396 0.057
+v -0.209365919 0.156437993 0.057
+v -0.209841102 0.153234571 0.057
+v -0.210000008 0.150000006 0.057
+v -0.209841102 0.146765441 0.057
+v -0.209365919 0.143562019 0.057
+v -0.208579034 0.140420616 0.057
+v -0.20748803 0.137371451 0.057
+v -0.206103399 0.134443909 0.057
+v -0.204438493 0.131666183 0.057
+v -0.202509344 0.129065022 0.057
+v -0.200334519 0.126665488 0.057
+v -0.197934985 0.124490663 0.057
+v -0.195333824 0.122561507 0.057
+v -0.192556098 0.120896608 0.057
+v -0.189628556 0.119511977 0.057
+v -0.186579391 0.118420973 0.057
+v -0.183437988 0.117634088 0.057
+v -0.180234566 0.117158905 0.057
+v -0.177000001 0.117000006 0.057
+v -0.173765436 0.117158905 0.057
+v -0.170562014 0.117634088 0.057
+v -0.167420611 0.118420973 0.057
+v -0.164371446 0.119511977 0.057
+v -0.161443904 0.120896608 0.057
+v -0.158666179 0.122561507 0.057
+v -0.156065017 0.124490663 0.057
+v -0.153665483 0.126665488 0.057
+v -0.151490659 0.129065022 0.057
+v -0.149561509 0.131666183 0.057
+v -0.147896603 0.134443909 0.057
+v -0.146511972 0.137371451 0.057
+v -0.145420969 0.140420616 0.057
+v -0.144634083 0.143562019 0.057
+v -0.1441589 0.146765441 0.057
+v -0.143999994 0.150000006 0.145999998
+v -0.1441589 0.153234571 0.145999998
+v -0.144634083 0.156437993 0.145999998
+v -0.145420969 0.159579396 0.145999998
+v -0.146511972 0.162628561 0.145999998
+v -0.147896603 0.165556103 0.145999998
+v -0.149561509 0.168333828 0.145999998
+v -0.151490659 0.17093499 0.145999998
+v -0.153665483 0.173334524 0.145999998
+v -0.156065017 0.175509349 0.145999998
+v -0.158666179 0.177438498 0.145999998
+v -0.161443904 0.179103404 0.145999998
+v -0.164371446 0.180488035 0.145999998
+v -0.167420611 0.181579039 0.145999998
+v -0.170562014 0.182365924 0.145999998
+v -0.173765436 0.182841107 0.145999998
+v -0.177000001 0.182999998 0.145999998
+v -0.180234566 0.182841107 0.145999998
+v -0.183437988 0.182365924 0.145999998
+v -0.186579391 0.181579039 0.145999998
+v -0.189628556 0.180488035 0.145999998
+v -0.192556098 0.179103404 0.145999998
+v -0.195333824 0.177438498 0.145999998
+v -0.197934985 0.175509349 0.145999998
+v -0.200334519 0.173334524 0.145999998
+v -0.202509344 0.17093499 0.145999998
+v -0.204438493 0.168333828 0.145999998
+v -0.206103399 0.165556103 0.145999998
+v -0.20748803 0.162628561 0.145999998
+v -0.208579034 0.159579396 0.145999998
+v -0.209365919 0.156437993 0.145999998
+v -0.209841102 0.153234571 0.145999998
+v -0.210000008 0.150000006 0.145999998
+v -0.209841102 0.146765441 0.145999998
+v -0.209365919 0.143562019 0.145999998
+v -0.208579034 0.140420616 0.145999998
+v -0.20748803 0.137371451 0.145999998
+v -0.206103399 0.134443909 0.145999998
+v -0.204438493 0.131666183 0.145999998
+v -0.202509344 0.129065022 0.145999998
+v -0.200334519 0.126665488 0.145999998
+v -0.197934985 0.124490663 0.145999998
+v -0.195333824 0.122561507 0.145999998
+v -0.192556098 0.120896608 0.145999998
+v -0.189628556 0.119511977 0.145999998
+v -0.186579391 0.118420973 0.145999998
+v -0.183437988 0.117634088 0.145999998
+v -0.180234566 0.117158905 0.145999998
+v -0.177000001 0.117000006 0.145999998
+v -0.173765436 0.117158905 0.145999998
+v -0.170562014 0.117634088 0.145999998
+v -0.167420611 0.118420973 0.145999998
+v -0.164371446 0.119511977 0.145999998
+v -0.161443904 0.120896608 0.145999998
+v -0.158666179 0.122561507 0.145999998
+v -0.156065017 0.124490663 0.145999998
+v -0.153665483 0.126665488 0.145999998
+v -0.151490659 0.129065022 0.145999998
+v -0.149561509 0.131666183 0.145999998
+v -0.147896603 0.134443909 0.145999998
+v -0.146511972 0.137371451 0.145999998
+v -0.145420969 0.140420616 0.145999998
+v -0.144634083 0.143562019 0.145999998
+v -0.1441589 0.146765441 0.145999998
+v -0.157000005 0.150000006 0.160999998
+v -0.157096311 0.151960343 0.160999998
+v -0.157384291 0.153901815 0.160999998
+v -0.157861188 0.155805707 0.160999998
+v -0.158522412 0.157653674 0.160999998
+v -0.159361571 0.159427941 0.160999998
+v -0.160370603 0.161111414 0.160999998
+v -0.161539793 0.162687868 0.160999998
+v -0.16285786 0.164142147 0.160999998
+v -0.164312139 0.165460214 0.160999998
+v -0.165888593 0.166629404 0.160999998
+v -0.167572066 0.167638436 0.160999998
+v -0.169346333 0.168477595 0.160999998
+v -0.171194315 0.169138819 0.160999998
+v -0.173098192 0.169615716 0.160999998
+v -0.175039664 0.169903696 0.160999998
+v -0.177000001 0.170000002 0.160999998
+v -0.178960338 0.169903696 0.160999998
+v -0.180901811 0.169615716 0.160999998
+v -0.182805687 0.169138819 0.160999998
+v -0.18465367 0.168477595 0.160999998
+v -0.186427936 0.167638436 0.160999998
+v -0.18811141 0.166629404 0.160999998
+v -0.189687863 0.165460214 0.160999998
+v -0.191142142 0.164142147 0.160999998
+v -0.192460209 0.162687868 0.160999998
+v -0.193629399 0.161111414 0.160999998
+v -0.194638431 0.159427941 0.160999998
+v -0.19547759 0.157653674 0.160999998
+v -0.196138814 0.155805707 0.160999998
+v -0.196615711 0.153901815 0.160999998
+v -0.196903691 0.151960343 0.160999998
+v -0.196999997 0.150000006 0.160999998
+v -0.196903691 0.148039669 0.160999998
+v -0.196615711 0.146098197 0.160999998
+v -0.196138814 0.144194305 0.160999998
+v -0.19547759 0.142346337 0.160999998
+v -0.194638431 0.140572071 0.160999998
+v -0.193629399 0.138888597 0.160999998
+v -0.192460209 0.137312144 0.160999998
+v -0.191142142 0.135857865 0.160999998
+v -0.189687863 0.134539798 0.160999998
+v -0.18811141 0.133370608 0.160999998
+v -0.186427936 0.132361576 0.160999998
+v -0.18465367 0.131522417 0.160999998
+v -0.182805687 0.130861193 0.160999998
+v -0.180901811 0.130384296 0.160999998
+v -0.178960338 0.130096316 0.160999998
+v -0.177000001 0.13000001 0.160999998
+v -0.175039664 0.130096316 0.160999998
+v -0.173098192 0.130384296 0.160999998
+v -0.171194315 0.130861193 0.160999998
+v -0.169346333 0.131522417 0.160999998
+v -0.167572066 0.132361576 0.160999998
+v -0.165888593 0.133370608 0.160999998
+v -0.164312139 0.134539798 0.160999998
+v -0.16285786 0.135857865 0.160999998
+v -0.161539793 0.137312144 0.160999998
+v -0.160370603 0.138888597 0.160999998
+v -0.159361571 0.140572071 0.160999998
+v -0.158522412 0.142346337 0.160999998
+v -0.157861188 0.144194305 0.160999998
+v -0.157384291 0.146098197 0.160999998
+v -0.157096311 0.148039669 0.160999998
+usemtl borosilicate_glass
+f 1 2 66
+usemtl borosilicate_glass
+f 1 66 65
+usemtl borosilicate_glass
+f 2 3 67
+usemtl borosilicate_glass
+f 2 67 66
+usemtl borosilicate_glass
+f 3 4 68
+usemtl borosilicate_glass
+f 3 68 67
+usemtl borosilicate_glass
+f 4 5 69
+usemtl borosilicate_glass
+f 4 69 68
+usemtl borosilicate_glass
+f 5 6 70
+usemtl borosilicate_glass
+f 5 70 69
+usemtl borosilicate_glass
+f 6 7 71
+usemtl borosilicate_glass
+f 6 71 70
+usemtl borosilicate_glass
+f 7 8 72
+usemtl borosilicate_glass
+f 7 72 71
+usemtl borosilicate_glass
+f 8 9 73
+usemtl borosilicate_glass
+f 8 73 72
+usemtl borosilicate_glass
+f 9 10 74
+usemtl borosilicate_glass
+f 9 74 73
+usemtl borosilicate_glass
+f 10 11 75
+usemtl borosilicate_glass
+f 10 75 74
+usemtl borosilicate_glass
+f 11 12 76
+usemtl borosilicate_glass
+f 11 76 75
+usemtl borosilicate_glass
+f 12 13 77
+usemtl borosilicate_glass
+f 12 77 76
+usemtl borosilicate_glass
+f 13 14 78
+usemtl borosilicate_glass
+f 13 78 77
+usemtl borosilicate_glass
+f 14 15 79
+usemtl borosilicate_glass
+f 14 79 78
+usemtl borosilicate_glass
+f 15 16 80
+usemtl borosilicate_glass
+f 15 80 79
+usemtl borosilicate_glass
+f 16 17 81
+usemtl borosilicate_glass
+f 16 81 80
+usemtl borosilicate_glass
+f 17 18 82
+usemtl borosilicate_glass
+f 17 82 81
+usemtl borosilicate_glass
+f 18 19 83
+usemtl borosilicate_glass
+f 18 83 82
+usemtl borosilicate_glass
+f 19 20 84
+usemtl borosilicate_glass
+f 19 84 83
+usemtl borosilicate_glass
+f 20 21 85
+usemtl borosilicate_glass
+f 20 85 84
+usemtl borosilicate_glass
+f 21 22 86
+usemtl borosilicate_glass
+f 21 86 85
+usemtl borosilicate_glass
+f 22 23 87
+usemtl borosilicate_glass
+f 22 87 86
+usemtl borosilicate_glass
+f 23 24 88
+usemtl borosilicate_glass
+f 23 88 87
+usemtl borosilicate_glass
+f 24 25 89
+usemtl borosilicate_glass
+f 24 89 88
+usemtl borosilicate_glass
+f 25 26 90
+usemtl borosilicate_glass
+f 25 90 89
+usemtl borosilicate_glass
+f 26 27 91
+usemtl borosilicate_glass
+f 26 91 90
+usemtl borosilicate_glass
+f 27 28 92
+usemtl borosilicate_glass
+f 27 92 91
+usemtl borosilicate_glass
+f 28 29 93
+usemtl borosilicate_glass
+f 28 93 92
+usemtl borosilicate_glass
+f 29 30 94
+usemtl borosilicate_glass
+f 29 94 93
+usemtl borosilicate_glass
+f 30 31 95
+usemtl borosilicate_glass
+f 30 95 94
+usemtl borosilicate_glass
+f 31 32 96
+usemtl borosilicate_glass
+f 31 96 95
+usemtl borosilicate_glass
+f 32 33 97
+usemtl borosilicate_glass
+f 32 97 96
+usemtl borosilicate_glass
+f 33 34 98
+usemtl borosilicate_glass
+f 33 98 97
+usemtl borosilicate_glass
+f 34 35 99
+usemtl borosilicate_glass
+f 34 99 98
+usemtl borosilicate_glass
+f 35 36 100
+usemtl borosilicate_glass
+f 35 100 99
+usemtl borosilicate_glass
+f 36 37 101
+usemtl borosilicate_glass
+f 36 101 100
+usemtl borosilicate_glass
+f 37 38 102
+usemtl borosilicate_glass
+f 37 102 101
+usemtl borosilicate_glass
+f 38 39 103
+usemtl borosilicate_glass
+f 38 103 102
+usemtl borosilicate_glass
+f 39 40 104
+usemtl borosilicate_glass
+f 39 104 103
+usemtl borosilicate_glass
+f 40 41 105
+usemtl borosilicate_glass
+f 40 105 104
+usemtl borosilicate_glass
+f 41 42 106
+usemtl borosilicate_glass
+f 41 106 105
+usemtl borosilicate_glass
+f 42 43 107
+usemtl borosilicate_glass
+f 42 107 106
+usemtl borosilicate_glass
+f 43 44 108
+usemtl borosilicate_glass
+f 43 108 107
+usemtl borosilicate_glass
+f 44 45 109
+usemtl borosilicate_glass
+f 44 109 108
+usemtl borosilicate_glass
+f 45 46 110
+usemtl borosilicate_glass
+f 45 110 109
+usemtl borosilicate_glass
+f 46 47 111
+usemtl borosilicate_glass
+f 46 111 110
+usemtl borosilicate_glass
+f 47 48 112
+usemtl borosilicate_glass
+f 47 112 111
+usemtl borosilicate_glass
+f 48 49 113
+usemtl borosilicate_glass
+f 48 113 112
+usemtl borosilicate_glass
+f 49 50 114
+usemtl borosilicate_glass
+f 49 114 113
+usemtl borosilicate_glass
+f 50 51 115
+usemtl borosilicate_glass
+f 50 115 114
+usemtl borosilicate_glass
+f 51 52 116
+usemtl borosilicate_glass
+f 51 116 115
+usemtl borosilicate_glass
+f 52 53 117
+usemtl borosilicate_glass
+f 52 117 116
+usemtl borosilicate_glass
+f 53 54 118
+usemtl borosilicate_glass
+f 53 118 117
+usemtl borosilicate_glass
+f 54 55 119
+usemtl borosilicate_glass
+f 54 119 118
+usemtl borosilicate_glass
+f 55 56 120
+usemtl borosilicate_glass
+f 55 120 119
+usemtl borosilicate_glass
+f 56 57 121
+usemtl borosilicate_glass
+f 56 121 120
+usemtl borosilicate_glass
+f 57 58 122
+usemtl borosilicate_glass
+f 57 122 121
+usemtl borosilicate_glass
+f 58 59 123
+usemtl borosilicate_glass
+f 58 123 122
+usemtl borosilicate_glass
+f 59 60 124
+usemtl borosilicate_glass
+f 59 124 123
+usemtl borosilicate_glass
+f 60 61 125
+usemtl borosilicate_glass
+f 60 125 124
+usemtl borosilicate_glass
+f 61 62 126
+usemtl borosilicate_glass
+f 61 126 125
+usemtl borosilicate_glass
+f 62 63 127
+usemtl borosilicate_glass
+f 62 127 126
+usemtl borosilicate_glass
+f 63 64 128
+usemtl borosilicate_glass
+f 63 128 127
+usemtl borosilicate_glass
+f 64 1 65
+usemtl borosilicate_glass
+f 64 65 128
+usemtl borosilicate_glass
+f 65 66 130
+usemtl borosilicate_glass
+f 65 130 129
+usemtl borosilicate_glass
+f 66 67 131
+usemtl borosilicate_glass
+f 66 131 130
+usemtl borosilicate_glass
+f 67 68 132
+usemtl borosilicate_glass
+f 67 132 131
+usemtl borosilicate_glass
+f 68 69 133
+usemtl borosilicate_glass
+f 68 133 132
+usemtl borosilicate_glass
+f 69 70 134
+usemtl borosilicate_glass
+f 69 134 133
+usemtl borosilicate_glass
+f 70 71 135
+usemtl borosilicate_glass
+f 70 135 134
+usemtl borosilicate_glass
+f 71 72 136
+usemtl borosilicate_glass
+f 71 136 135
+usemtl borosilicate_glass
+f 72 73 137
+usemtl borosilicate_glass
+f 72 137 136
+usemtl borosilicate_glass
+f 73 74 138
+usemtl borosilicate_glass
+f 73 138 137
+usemtl borosilicate_glass
+f 74 75 139
+usemtl borosilicate_glass
+f 74 139 138
+usemtl borosilicate_glass
+f 75 76 140
+usemtl borosilicate_glass
+f 75 140 139
+usemtl borosilicate_glass
+f 76 77 141
+usemtl borosilicate_glass
+f 76 141 140
+usemtl borosilicate_glass
+f 77 78 142
+usemtl borosilicate_glass
+f 77 142 141
+usemtl borosilicate_glass
+f 78 79 143
+usemtl borosilicate_glass
+f 78 143 142
+usemtl borosilicate_glass
+f 79 80 144
+usemtl borosilicate_glass
+f 79 144 143
+usemtl borosilicate_glass
+f 80 81 145
+usemtl borosilicate_glass
+f 80 145 144
+usemtl borosilicate_glass
+f 81 82 146
+usemtl borosilicate_glass
+f 81 146 145
+usemtl borosilicate_glass
+f 82 83 147
+usemtl borosilicate_glass
+f 82 147 146
+usemtl borosilicate_glass
+f 83 84 148
+usemtl borosilicate_glass
+f 83 148 147
+usemtl borosilicate_glass
+f 84 85 149
+usemtl borosilicate_glass
+f 84 149 148
+usemtl borosilicate_glass
+f 85 86 150
+usemtl borosilicate_glass
+f 85 150 149
+usemtl borosilicate_glass
+f 86 87 151
+usemtl borosilicate_glass
+f 86 151 150
+usemtl borosilicate_glass
+f 87 88 152
+usemtl borosilicate_glass
+f 87 152 151
+usemtl borosilicate_glass
+f 88 89 153
+usemtl borosilicate_glass
+f 88 153 152
+usemtl borosilicate_glass
+f 89 90 154
+usemtl borosilicate_glass
+f 89 154 153
+usemtl borosilicate_glass
+f 90 91 155
+usemtl borosilicate_glass
+f 90 155 154
+usemtl borosilicate_glass
+f 91 92 156
+usemtl borosilicate_glass
+f 91 156 155
+usemtl borosilicate_glass
+f 92 93 157
+usemtl borosilicate_glass
+f 92 157 156
+usemtl borosilicate_glass
+f 93 94 158
+usemtl borosilicate_glass
+f 93 158 157
+usemtl borosilicate_glass
+f 94 95 159
+usemtl borosilicate_glass
+f 94 159 158
+usemtl borosilicate_glass
+f 95 96 160
+usemtl borosilicate_glass
+f 95 160 159
+usemtl borosilicate_glass
+f 96 97 161
+usemtl borosilicate_glass
+f 96 161 160
+usemtl borosilicate_glass
+f 97 98 162
+usemtl borosilicate_glass
+f 97 162 161
+usemtl borosilicate_glass
+f 98 99 163
+usemtl borosilicate_glass
+f 98 163 162
+usemtl borosilicate_glass
+f 99 100 164
+usemtl borosilicate_glass
+f 99 164 163
+usemtl borosilicate_glass
+f 100 101 165
+usemtl borosilicate_glass
+f 100 165 164
+usemtl borosilicate_glass
+f 101 102 166
+usemtl borosilicate_glass
+f 101 166 165
+usemtl borosilicate_glass
+f 102 103 167
+usemtl borosilicate_glass
+f 102 167 166
+usemtl borosilicate_glass
+f 103 104 168
+usemtl borosilicate_glass
+f 103 168 167
+usemtl borosilicate_glass
+f 104 105 169
+usemtl borosilicate_glass
+f 104 169 168
+usemtl borosilicate_glass
+f 105 106 170
+usemtl borosilicate_glass
+f 105 170 169
+usemtl borosilicate_glass
+f 106 107 171
+usemtl borosilicate_glass
+f 106 171 170
+usemtl borosilicate_glass
+f 107 108 172
+usemtl borosilicate_glass
+f 107 172 171
+usemtl borosilicate_glass
+f 108 109 173
+usemtl borosilicate_glass
+f 108 173 172
+usemtl borosilicate_glass
+f 109 110 174
+usemtl borosilicate_glass
+f 109 174 173
+usemtl borosilicate_glass
+f 110 111 175
+usemtl borosilicate_glass
+f 110 175 174
+usemtl borosilicate_glass
+f 111 112 176
+usemtl borosilicate_glass
+f 111 176 175
+usemtl borosilicate_glass
+f 112 113 177
+usemtl borosilicate_glass
+f 112 177 176
+usemtl borosilicate_glass
+f 113 114 178
+usemtl borosilicate_glass
+f 113 178 177
+usemtl borosilicate_glass
+f 114 115 179
+usemtl borosilicate_glass
+f 114 179 178
+usemtl borosilicate_glass
+f 115 116 180
+usemtl borosilicate_glass
+f 115 180 179
+usemtl borosilicate_glass
+f 116 117 181
+usemtl borosilicate_glass
+f 116 181 180
+usemtl borosilicate_glass
+f 117 118 182
+usemtl borosilicate_glass
+f 117 182 181
+usemtl borosilicate_glass
+f 118 119 183
+usemtl borosilicate_glass
+f 118 183 182
+usemtl borosilicate_glass
+f 119 120 184
+usemtl borosilicate_glass
+f 119 184 183
+usemtl borosilicate_glass
+f 120 121 185
+usemtl borosilicate_glass
+f 120 185 184
+usemtl borosilicate_glass
+f 121 122 186
+usemtl borosilicate_glass
+f 121 186 185
+usemtl borosilicate_glass
+f 122 123 187
+usemtl borosilicate_glass
+f 122 187 186
+usemtl borosilicate_glass
+f 123 124 188
+usemtl borosilicate_glass
+f 123 188 187
+usemtl borosilicate_glass
+f 124 125 189
+usemtl borosilicate_glass
+f 124 189 188
+usemtl borosilicate_glass
+f 125 126 190
+usemtl borosilicate_glass
+f 125 190 189
+usemtl borosilicate_glass
+f 126 127 191
+usemtl borosilicate_glass
+f 126 191 190
+usemtl borosilicate_glass
+f 127 128 192
+usemtl borosilicate_glass
+f 127 192 191
+usemtl borosilicate_glass
+f 128 65 129
+usemtl borosilicate_glass
+f 128 129 192
+usemtl borosilicate_glass
+f 129 130 194
+usemtl borosilicate_glass
+f 129 194 193
+usemtl borosilicate_glass
+f 130 131 195
+usemtl borosilicate_glass
+f 130 195 194
+usemtl borosilicate_glass
+f 131 132 196
+usemtl borosilicate_glass
+f 131 196 195
+usemtl borosilicate_glass
+f 132 133 197
+usemtl borosilicate_glass
+f 132 197 196
+usemtl borosilicate_glass
+f 133 134 198
+usemtl borosilicate_glass
+f 133 198 197
+usemtl borosilicate_glass
+f 134 135 199
+usemtl borosilicate_glass
+f 134 199 198
+usemtl borosilicate_glass
+f 135 136 200
+usemtl borosilicate_glass
+f 135 200 199
+usemtl borosilicate_glass
+f 136 137 201
+usemtl borosilicate_glass
+f 136 201 200
+usemtl borosilicate_glass
+f 137 138 202
+usemtl borosilicate_glass
+f 137 202 201
+usemtl borosilicate_glass
+f 138 139 203
+usemtl borosilicate_glass
+f 138 203 202
+usemtl borosilicate_glass
+f 139 140 204
+usemtl borosilicate_glass
+f 139 204 203
+usemtl borosilicate_glass
+f 140 141 205
+usemtl borosilicate_glass
+f 140 205 204
+usemtl borosilicate_glass
+f 141 142 206
+usemtl borosilicate_glass
+f 141 206 205
+usemtl borosilicate_glass
+f 142 143 207
+usemtl borosilicate_glass
+f 142 207 206
+usemtl borosilicate_glass
+f 143 144 208
+usemtl borosilicate_glass
+f 143 208 207
+usemtl borosilicate_glass
+f 144 145 209
+usemtl borosilicate_glass
+f 144 209 208
+usemtl borosilicate_glass
+f 145 146 210
+usemtl borosilicate_glass
+f 145 210 209
+usemtl borosilicate_glass
+f 146 147 211
+usemtl borosilicate_glass
+f 146 211 210
+usemtl borosilicate_glass
+f 147 148 212
+usemtl borosilicate_glass
+f 147 212 211
+usemtl borosilicate_glass
+f 148 149 213
+usemtl borosilicate_glass
+f 148 213 212
+usemtl borosilicate_glass
+f 149 150 214
+usemtl borosilicate_glass
+f 149 214 213
+usemtl borosilicate_glass
+f 150 151 215
+usemtl borosilicate_glass
+f 150 215 214
+usemtl borosilicate_glass
+f 151 152 216
+usemtl borosilicate_glass
+f 151 216 215
+usemtl borosilicate_glass
+f 152 153 217
+usemtl borosilicate_glass
+f 152 217 216
+usemtl borosilicate_glass
+f 153 154 218
+usemtl borosilicate_glass
+f 153 218 217
+usemtl borosilicate_glass
+f 154 155 219
+usemtl borosilicate_glass
+f 154 219 218
+usemtl borosilicate_glass
+f 155 156 220
+usemtl borosilicate_glass
+f 155 220 219
+usemtl borosilicate_glass
+f 156 157 221
+usemtl borosilicate_glass
+f 156 221 220
+usemtl borosilicate_glass
+f 157 158 222
+usemtl borosilicate_glass
+f 157 222 221
+usemtl borosilicate_glass
+f 158 159 223
+usemtl borosilicate_glass
+f 158 223 222
+usemtl borosilicate_glass
+f 159 160 224
+usemtl borosilicate_glass
+f 159 224 223
+usemtl borosilicate_glass
+f 160 161 225
+usemtl borosilicate_glass
+f 160 225 224
+usemtl borosilicate_glass
+f 161 162 226
+usemtl borosilicate_glass
+f 161 226 225
+usemtl borosilicate_glass
+f 162 163 227
+usemtl borosilicate_glass
+f 162 227 226
+usemtl borosilicate_glass
+f 163 164 228
+usemtl borosilicate_glass
+f 163 228 227
+usemtl borosilicate_glass
+f 164 165 229
+usemtl borosilicate_glass
+f 164 229 228
+usemtl borosilicate_glass
+f 165 166 230
+usemtl borosilicate_glass
+f 165 230 229
+usemtl borosilicate_glass
+f 166 167 231
+usemtl borosilicate_glass
+f 166 231 230
+usemtl borosilicate_glass
+f 167 168 232
+usemtl borosilicate_glass
+f 167 232 231
+usemtl borosilicate_glass
+f 168 169 233
+usemtl borosilicate_glass
+f 168 233 232
+usemtl borosilicate_glass
+f 169 170 234
+usemtl borosilicate_glass
+f 169 234 233
+usemtl borosilicate_glass
+f 170 171 235
+usemtl borosilicate_glass
+f 170 235 234
+usemtl borosilicate_glass
+f 171 172 236
+usemtl borosilicate_glass
+f 171 236 235
+usemtl borosilicate_glass
+f 172 173 237
+usemtl borosilicate_glass
+f 172 237 236
+usemtl borosilicate_glass
+f 173 174 238
+usemtl borosilicate_glass
+f 173 238 237
+usemtl borosilicate_glass
+f 174 175 239
+usemtl borosilicate_glass
+f 174 239 238
+usemtl borosilicate_glass
+f 175 176 240
+usemtl borosilicate_glass
+f 175 240 239
+usemtl borosilicate_glass
+f 176 177 241
+usemtl borosilicate_glass
+f 176 241 240
+usemtl borosilicate_glass
+f 177 178 242
+usemtl borosilicate_glass
+f 177 242 241
+usemtl borosilicate_glass
+f 178 179 243
+usemtl borosilicate_glass
+f 178 243 242
+usemtl borosilicate_glass
+f 179 180 244
+usemtl borosilicate_glass
+f 179 244 243
+usemtl borosilicate_glass
+f 180 181 245
+usemtl borosilicate_glass
+f 180 245 244
+usemtl borosilicate_glass
+f 181 182 246
+usemtl borosilicate_glass
+f 181 246 245
+usemtl borosilicate_glass
+f 182 183 247
+usemtl borosilicate_glass
+f 182 247 246
+usemtl borosilicate_glass
+f 183 184 248
+usemtl borosilicate_glass
+f 183 248 247
+usemtl borosilicate_glass
+f 184 185 249
+usemtl borosilicate_glass
+f 184 249 248
+usemtl borosilicate_glass
+f 185 186 250
+usemtl borosilicate_glass
+f 185 250 249
+usemtl borosilicate_glass
+f 186 187 251
+usemtl borosilicate_glass
+f 186 251 250
+usemtl borosilicate_glass
+f 187 188 252
+usemtl borosilicate_glass
+f 187 252 251
+usemtl borosilicate_glass
+f 188 189 253
+usemtl borosilicate_glass
+f 188 253 252
+usemtl borosilicate_glass
+f 189 190 254
+usemtl borosilicate_glass
+f 189 254 253
+usemtl borosilicate_glass
+f 190 191 255
+usemtl borosilicate_glass
+f 190 255 254
+usemtl borosilicate_glass
+f 191 192 256
+usemtl borosilicate_glass
+f 191 256 255
+usemtl borosilicate_glass
+f 192 129 193
+usemtl borosilicate_glass
+f 192 193 256
+o woulff_cap
+v -0.177000001 0.175999999 0.158000007
+v -0.177000001 0.175999999 0.170000002
+v -0.173606321 0.175777569 0.158000007
+v -0.173606321 0.175777569 0.170000002
+v -0.170270711 0.17511408 0.158000007
+v -0.170270711 0.17511408 0.170000002
+v -0.167050228 0.174020872 0.158000007
+v -0.167050228 0.174020872 0.170000002
+v -0.164000005 0.172516674 0.158000007
+v -0.164000005 0.172516674 0.170000002
+v -0.161172211 0.170627192 0.158000007
+v -0.161172211 0.170627192 0.170000002
+v -0.158615232 0.16838479 0.158000007
+v -0.158615232 0.16838479 0.170000002
+v -0.156372815 0.165827811 0.158000007
+v -0.156372815 0.165827811 0.170000002
+v -0.154483348 0.163000003 0.158000007
+v -0.154483348 0.163000003 0.170000002
+v -0.152979136 0.15994978 0.158000007
+v -0.152979136 0.15994978 0.170000002
+v -0.151885927 0.156729296 0.158000007
+v -0.151885927 0.156729296 0.170000002
+v -0.151222438 0.153393686 0.158000007
+v -0.151222438 0.153393686 0.170000002
+v -0.150999993 0.150000006 0.158000007
+v -0.150999993 0.150000006 0.170000002
+v -0.151222438 0.146606326 0.158000007
+v -0.151222438 0.146606326 0.170000002
+v -0.151885927 0.143270716 0.158000007
+v -0.151885927 0.143270716 0.170000002
+v -0.152979136 0.140050232 0.158000007
+v -0.152979136 0.140050232 0.170000002
+v -0.154483348 0.137000009 0.158000007
+v -0.154483348 0.137000009 0.170000002
+v -0.156372815 0.134172201 0.158000007
+v -0.156372815 0.134172201 0.170000002
+v -0.158615232 0.131615222 0.158000007
+v -0.158615232 0.131615222 0.170000002
+v -0.161172211 0.12937282 0.158000007
+v -0.161172211 0.12937282 0.170000002
+v -0.164000005 0.127483338 0.158000007
+v -0.164000005 0.127483338 0.170000002
+v -0.167050228 0.12597914 0.158000007
+v -0.167050228 0.12597914 0.170000002
+v -0.170270711 0.124885932 0.158000007
+v -0.170270711 0.124885932 0.170000002
+v -0.173606321 0.124222443 0.158000007
+v -0.173606321 0.124222443 0.170000002
+v -0.177000001 0.124000005 0.158000007
+v -0.177000001 0.124000005 0.170000002
+v -0.180393681 0.124222443 0.158000007
+v -0.180393681 0.124222443 0.170000002
+v -0.183729291 0.124885932 0.158000007
+v -0.183729291 0.124885932 0.170000002
+v -0.186949775 0.12597914 0.158000007
+v -0.186949775 0.12597914 0.170000002
+v -0.189999998 0.127483338 0.158000007
+v -0.189999998 0.127483338 0.170000002
+v -0.192827791 0.12937282 0.158000007
+v -0.192827791 0.12937282 0.170000002
+v -0.195384771 0.131615222 0.158000007
+v -0.195384771 0.131615222 0.170000002
+v -0.197627187 0.134172201 0.158000007
+v -0.197627187 0.134172201 0.170000002
+v -0.199516654 0.137000009 0.158000007
+v -0.199516654 0.137000009 0.170000002
+v -0.201020867 0.140050232 0.158000007
+v -0.201020867 0.140050232 0.170000002
+v -0.202114075 0.143270716 0.158000007
+v -0.202114075 0.143270716 0.170000002
+v -0.202777565 0.146606326 0.158000007
+v -0.202777565 0.146606326 0.170000002
+v -0.203000009 0.150000006 0.158000007
+v -0.203000009 0.150000006 0.170000002
+v -0.202777565 0.153393686 0.158000007
+v -0.202777565 0.153393686 0.170000002
+v -0.202114075 0.156729296 0.158000007
+v -0.202114075 0.156729296 0.170000002
+v -0.201020867 0.15994978 0.158000007
+v -0.201020867 0.15994978 0.170000002
+v -0.199516654 0.163000003 0.158000007
+v -0.199516654 0.163000003 0.170000002
+v -0.197627187 0.165827811 0.158000007
+v -0.197627187 0.165827811 0.170000002
+v -0.195384771 0.16838479 0.158000007
+v -0.195384771 0.16838479 0.170000002
+v -0.192827791 0.170627192 0.158000007
+v -0.192827791 0.170627192 0.170000002
+v -0.189999998 0.172516674 0.158000007
+v -0.189999998 0.172516674 0.170000002
+v -0.186949775 0.174020872 0.158000007
+v -0.186949775 0.174020872 0.170000002
+v -0.183729291 0.17511408 0.158000007
+v -0.183729291 0.17511408 0.170000002
+v -0.180393681 0.175777569 0.158000007
+v -0.180393681 0.175777569 0.170000002
+usemtl graphite
+f 257 258 260
+usemtl graphite
+f 257 260 259
+usemtl graphite
+f 259 260 262
+usemtl graphite
+f 259 262 261
+usemtl graphite
+f 261 262 264
+usemtl graphite
+f 261 264 263
+usemtl graphite
+f 263 264 266
+usemtl graphite
+f 263 266 265
+usemtl graphite
+f 265 266 268
+usemtl graphite
+f 265 268 267
+usemtl graphite
+f 267 268 270
+usemtl graphite
+f 267 270 269
+usemtl graphite
+f 269 270 272
+usemtl graphite
+f 269 272 271
+usemtl graphite
+f 271 272 274
+usemtl graphite
+f 271 274 273
+usemtl graphite
+f 273 274 276
+usemtl graphite
+f 273 276 275
+usemtl graphite
+f 275 276 278
+usemtl graphite
+f 275 278 277
+usemtl graphite
+f 277 278 280
+usemtl graphite
+f 277 280 279
+usemtl graphite
+f 279 280 282
+usemtl graphite
+f 279 282 281
+usemtl graphite
+f 281 282 284
+usemtl graphite
+f 281 284 283
+usemtl graphite
+f 283 284 286
+usemtl graphite
+f 283 286 285
+usemtl graphite
+f 285 286 288
+usemtl graphite
+f 285 288 287
+usemtl graphite
+f 287 288 290
+usemtl graphite
+f 287 290 289
+usemtl graphite
+f 289 290 292
+usemtl graphite
+f 289 292 291
+usemtl graphite
+f 291 292 294
+usemtl graphite
+f 291 294 293
+usemtl graphite
+f 293 294 296
+usemtl graphite
+f 293 296 295
+usemtl graphite
+f 295 296 298
+usemtl graphite
+f 295 298 297
+usemtl graphite
+f 297 298 300
+usemtl graphite
+f 297 300 299
+usemtl graphite
+f 299 300 302
+usemtl graphite
+f 299 302 301
+usemtl graphite
+f 301 302 304
+usemtl graphite
+f 301 304 303
+usemtl graphite
+f 303 304 306
+usemtl graphite
+f 303 306 305
+usemtl graphite
+f 305 306 308
+usemtl graphite
+f 305 308 307
+usemtl graphite
+f 307 308 310
+usemtl graphite
+f 307 310 309
+usemtl graphite
+f 309 310 312
+usemtl graphite
+f 309 312 311
+usemtl graphite
+f 311 312 314
+usemtl graphite
+f 311 314 313
+usemtl graphite
+f 313 314 316
+usemtl graphite
+f 313 316 315
+usemtl graphite
+f 315 316 318
+usemtl graphite
+f 315 318 317
+usemtl graphite
+f 317 318 320
+usemtl graphite
+f 317 320 319
+usemtl graphite
+f 319 320 322
+usemtl graphite
+f 319 322 321
+usemtl graphite
+f 321 322 324
+usemtl graphite
+f 321 324 323
+usemtl graphite
+f 323 324 326
+usemtl graphite
+f 323 326 325
+usemtl graphite
+f 325 326 328
+usemtl graphite
+f 325 328 327
+usemtl graphite
+f 327 328 330
+usemtl graphite
+f 327 330 329
+usemtl graphite
+f 329 330 332
+usemtl graphite
+f 329 332 331
+usemtl graphite
+f 331 332 334
+usemtl graphite
+f 331 334 333
+usemtl graphite
+f 333 334 336
+usemtl graphite
+f 333 336 335
+usemtl graphite
+f 335 336 338
+usemtl graphite
+f 335 338 337
+usemtl graphite
+f 337 338 340
+usemtl graphite
+f 337 340 339
+usemtl graphite
+f 339 340 342
+usemtl graphite
+f 339 342 341
+usemtl graphite
+f 341 342 344
+usemtl graphite
+f 341 344 343
+usemtl graphite
+f 343 344 346
+usemtl graphite
+f 343 346 345
+usemtl graphite
+f 345 346 348
+usemtl graphite
+f 345 348 347
+usemtl graphite
+f 347 348 350
+usemtl graphite
+f 347 350 349
+usemtl graphite
+f 262 260 258
+usemtl graphite
+f 258 352 350
+usemtl graphite
+f 350 348 346
+usemtl graphite
+f 346 344 342
+usemtl graphite
+f 342 340 338
+usemtl graphite
+f 338 336 334
+usemtl graphite
+f 334 332 330
+usemtl graphite
+f 330 328 326
+usemtl graphite
+f 326 324 322
+usemtl graphite
+f 322 320 318
+usemtl graphite
+f 318 316 314
+usemtl graphite
+f 314 312 310
+usemtl graphite
+f 310 308 306
+usemtl graphite
+f 306 304 302
+usemtl graphite
+f 302 300 298
+usemtl graphite
+f 298 296 294
+usemtl graphite
+f 294 292 290
+usemtl graphite
+f 290 288 286
+usemtl graphite
+f 286 284 282
+usemtl graphite
+f 282 280 278
+usemtl graphite
+f 278 276 274
+usemtl graphite
+f 274 272 270
+usemtl graphite
+f 270 268 266
+usemtl graphite
+f 266 264 262
+usemtl graphite
+f 262 258 350
+usemtl graphite
+f 350 346 342
+usemtl graphite
+f 342 338 334
+usemtl graphite
+f 334 330 326
+usemtl graphite
+f 326 322 318
+usemtl graphite
+f 318 314 310
+usemtl graphite
+f 310 306 302
+usemtl graphite
+f 302 298 294
+usemtl graphite
+f 294 290 286
+usemtl graphite
+f 286 282 278
+usemtl graphite
+f 278 274 270
+usemtl graphite
+f 270 266 262
+usemtl graphite
+f 262 350 342
+usemtl graphite
+f 342 334 326
+usemtl graphite
+f 326 318 310
+usemtl graphite
+f 310 302 294
+usemtl graphite
+f 294 286 278
+usemtl graphite
+f 278 270 262
+usemtl graphite
+f 262 342 326
+usemtl graphite
+f 326 310 294
+usemtl graphite
+f 294 278 262
+usemtl graphite
+f 326 294 262
+usemtl graphite
+f 349 350 352
+usemtl graphite
+f 349 352 351
+usemtl graphite
+f 351 352 258
+usemtl graphite
+f 351 258 257
+usemtl graphite
+f 351 257 259
+usemtl graphite
+f 259 261 263
+usemtl graphite
+f 263 265 267
+usemtl graphite
+f 267 269 271
+usemtl graphite
+f 271 273 275
+usemtl graphite
+f 275 277 279
+usemtl graphite
+f 279 281 283
+usemtl graphite
+f 283 285 287
+usemtl graphite
+f 287 289 291
+usemtl graphite
+f 291 293 295
+usemtl graphite
+f 295 297 299
+usemtl graphite
+f 299 301 303
+usemtl graphite
+f 303 305 307
+usemtl graphite
+f 307 309 311
+usemtl graphite
+f 311 313 315
+usemtl graphite
+f 315 317 319
+usemtl graphite
+f 319 321 323
+usemtl graphite
+f 323 325 327
+usemtl graphite
+f 327 329 331
+usemtl graphite
+f 331 333 335
+usemtl graphite
+f 335 337 339
+usemtl graphite
+f 339 341 343
+usemtl graphite
+f 343 345 347
+usemtl graphite
+f 347 349 351
+usemtl graphite
+f 351 259 263
+usemtl graphite
+f 263 267 271
+usemtl graphite
+f 271 275 279
+usemtl graphite
+f 279 283 287
+usemtl graphite
+f 287 291 295
+usemtl graphite
+f 295 299 303
+usemtl graphite
+f 303 307 311
+usemtl graphite
+f 311 315 319
+usemtl graphite
+f 319 323 327
+usemtl graphite
+f 327 331 335
+usemtl graphite
+f 335 339 343
+usemtl graphite
+f 343 347 351
+usemtl graphite
+f 351 263 271
+usemtl graphite
+f 271 279 287
+usemtl graphite
+f 287 295 303
+usemtl graphite
+f 303 311 319
+usemtl graphite
+f 319 327 335
+usemtl graphite
+f 335 343 351
+usemtl graphite
+f 351 271 287
+usemtl graphite
+f 287 303 319
+usemtl graphite
+f 319 335 351
+usemtl graphite
+f 287 319 351
+o woulff_hose_barb
+v -0.187999994 0.153000012 0.170000017
+v -0.187999994 0.153000012 0.189999998
+v -0.187608421 0.152974337 0.170000017
+v -0.187608421 0.152974337 0.189999998
+v -0.187223539 0.15289779 0.170000017
+v -0.187223539 0.15289779 0.189999998
+v -0.186851948 0.152771652 0.170000017
+v -0.186851948 0.152771652 0.189999998
+v -0.186499998 0.152598083 0.170000017
+v -0.186499998 0.152598083 0.189999998
+v -0.186173707 0.152380064 0.170000017
+v -0.186173707 0.152380064 0.189999998
+v -0.185878679 0.15212132 0.170000017
+v -0.185878679 0.15212132 0.189999998
+v -0.185619935 0.151826292 0.170000017
+v -0.185619935 0.151826292 0.189999998
+v -0.185401917 0.151500002 0.170000017
+v -0.185401917 0.151500002 0.189999998
+v -0.185228348 0.151148051 0.170000017
+v -0.185228348 0.151148051 0.189999998
+v -0.185102209 0.150776461 0.170000017
+v -0.185102209 0.150776461 0.189999998
+v -0.185025662 0.150391579 0.170000017
+v -0.185025662 0.150391579 0.189999998
+v -0.184999987 0.150000006 0.170000017
+v -0.184999987 0.150000006 0.189999998
+v -0.185025662 0.149608433 0.170000017
+v -0.185025662 0.149608433 0.189999998
+v -0.185102209 0.149223551 0.170000017
+v -0.185102209 0.149223551 0.189999998
+v -0.185228348 0.148851961 0.170000017
+v -0.185228348 0.148851961 0.189999998
+v -0.185401917 0.14850001 0.170000017
+v -0.185401917 0.14850001 0.189999998
+v -0.185619935 0.14817372 0.170000017
+v -0.185619935 0.14817372 0.189999998
+v -0.185878679 0.147878692 0.170000017
+v -0.185878679 0.147878692 0.189999998
+v -0.186173707 0.147619948 0.170000017
+v -0.186173707 0.147619948 0.189999998
+v -0.186499998 0.147401929 0.170000017
+v -0.186499998 0.147401929 0.189999998
+v -0.186851948 0.14722836 0.170000017
+v -0.186851948 0.14722836 0.189999998
+v -0.187223539 0.147102222 0.170000017
+v -0.187223539 0.147102222 0.189999998
+v -0.187608421 0.147025675 0.170000017
+v -0.187608421 0.147025675 0.189999998
+v -0.187999994 0.147 0.170000017
+v -0.187999994 0.147 0.189999998
+v -0.188391566 0.147025675 0.170000017
+v -0.188391566 0.147025675 0.189999998
+v -0.188776448 0.147102222 0.170000017
+v -0.188776448 0.147102222 0.189999998
+v -0.189148039 0.14722836 0.170000017
+v -0.189148039 0.14722836 0.189999998
+v -0.189499989 0.147401929 0.170000017
+v -0.189499989 0.147401929 0.189999998
+v -0.18982628 0.147619948 0.170000017
+v -0.18982628 0.147619948 0.189999998
+v -0.190121308 0.147878692 0.170000017
+v -0.190121308 0.147878692 0.189999998
+v -0.190380052 0.14817372 0.170000017
+v -0.190380052 0.14817372 0.189999998
+v -0.190598071 0.14850001 0.170000017
+v -0.190598071 0.14850001 0.189999998
+v -0.190771639 0.148851961 0.170000017
+v -0.190771639 0.148851961 0.189999998
+v -0.190897778 0.149223551 0.170000017
+v -0.190897778 0.149223551 0.189999998
+v -0.190974325 0.149608433 0.170000017
+v -0.190974325 0.149608433 0.189999998
+v -0.191 0.150000006 0.170000017
+v -0.191 0.150000006 0.189999998
+v -0.190974325 0.150391579 0.170000017
+v -0.190974325 0.150391579 0.189999998
+v -0.190897778 0.150776461 0.170000017
+v -0.190897778 0.150776461 0.189999998
+v -0.190771639 0.151148051 0.170000017
+v -0.190771639 0.151148051 0.189999998
+v -0.190598071 0.151500002 0.170000017
+v -0.190598071 0.151500002 0.189999998
+v -0.190380052 0.151826292 0.170000017
+v -0.190380052 0.151826292 0.189999998
+v -0.190121308 0.15212132 0.170000017
+v -0.190121308 0.15212132 0.189999998
+v -0.18982628 0.152380064 0.170000017
+v -0.18982628 0.152380064 0.189999998
+v -0.189499989 0.152598083 0.170000017
+v -0.189499989 0.152598083 0.189999998
+v -0.189148039 0.152771652 0.170000017
+v -0.189148039 0.152771652 0.189999998
+v -0.188776448 0.15289779 0.170000017
+v -0.188776448 0.15289779 0.189999998
+v -0.188391566 0.152974337 0.170000017
+v -0.188391566 0.152974337 0.189999998
+usemtl graphite
+f 353 354 356
+usemtl graphite
+f 353 356 355
+usemtl graphite
+f 355 356 358
+usemtl graphite
+f 355 358 357
+usemtl graphite
+f 357 358 360
+usemtl graphite
+f 357 360 359
+usemtl graphite
+f 359 360 362
+usemtl graphite
+f 359 362 361
+usemtl graphite
+f 361 362 364
+usemtl graphite
+f 361 364 363
+usemtl graphite
+f 363 364 366
+usemtl graphite
+f 363 366 365
+usemtl graphite
+f 365 366 368
+usemtl graphite
+f 365 368 367
+usemtl graphite
+f 367 368 370
+usemtl graphite
+f 367 370 369
+usemtl graphite
+f 369 370 372
+usemtl graphite
+f 369 372 371
+usemtl graphite
+f 371 372 374
+usemtl graphite
+f 371 374 373
+usemtl graphite
+f 373 374 376
+usemtl graphite
+f 373 376 375
+usemtl graphite
+f 375 376 378
+usemtl graphite
+f 375 378 377
+usemtl graphite
+f 377 378 380
+usemtl graphite
+f 377 380 379
+usemtl graphite
+f 379 380 382
+usemtl graphite
+f 379 382 381
+usemtl graphite
+f 381 382 384
+usemtl graphite
+f 381 384 383
+usemtl graphite
+f 383 384 386
+usemtl graphite
+f 383 386 385
+usemtl graphite
+f 385 386 388
+usemtl graphite
+f 385 388 387
+usemtl graphite
+f 387 388 390
+usemtl graphite
+f 387 390 389
+usemtl graphite
+f 389 390 392
+usemtl graphite
+f 389 392 391
+usemtl graphite
+f 391 392 394
+usemtl graphite
+f 391 394 393
+usemtl graphite
+f 393 394 396
+usemtl graphite
+f 393 396 395
+usemtl graphite
+f 395 396 398
+usemtl graphite
+f 395 398 397
+usemtl graphite
+f 397 398 400
+usemtl graphite
+f 397 400 399
+usemtl graphite
+f 399 400 402
+usemtl graphite
+f 399 402 401
+usemtl graphite
+f 401 402 404
+usemtl graphite
+f 401 404 403
+usemtl graphite
+f 403 404 406
+usemtl graphite
+f 403 406 405
+usemtl graphite
+f 405 406 408
+usemtl graphite
+f 405 408 407
+usemtl graphite
+f 407 408 410
+usemtl graphite
+f 407 410 409
+usemtl graphite
+f 409 410 412
+usemtl graphite
+f 409 412 411
+usemtl graphite
+f 411 412 414
+usemtl graphite
+f 411 414 413
+usemtl graphite
+f 413 414 416
+usemtl graphite
+f 413 416 415
+usemtl graphite
+f 415 416 418
+usemtl graphite
+f 415 418 417
+usemtl graphite
+f 417 418 420
+usemtl graphite
+f 417 420 419
+usemtl graphite
+f 419 420 422
+usemtl graphite
+f 419 422 421
+usemtl graphite
+f 421 422 424
+usemtl graphite
+f 421 424 423
+usemtl graphite
+f 423 424 426
+usemtl graphite
+f 423 426 425
+usemtl graphite
+f 425 426 428
+usemtl graphite
+f 425 428 427
+usemtl graphite
+f 427 428 430
+usemtl graphite
+f 427 430 429
+usemtl graphite
+f 429 430 432
+usemtl graphite
+f 429 432 431
+usemtl graphite
+f 431 432 434
+usemtl graphite
+f 431 434 433
+usemtl graphite
+f 433 434 436
+usemtl graphite
+f 433 436 435
+usemtl graphite
+f 435 436 438
+usemtl graphite
+f 435 438 437
+usemtl graphite
+f 437 438 440
+usemtl graphite
+f 437 440 439
+usemtl graphite
+f 439 440 442
+usemtl graphite
+f 439 442 441
+usemtl graphite
+f 441 442 444
+usemtl graphite
+f 441 444 443
+usemtl graphite
+f 443 444 446
+usemtl graphite
+f 443 446 445
+usemtl graphite
+f 358 356 354
+usemtl graphite
+f 354 448 446
+usemtl graphite
+f 446 444 442
+usemtl graphite
+f 442 440 438
+usemtl graphite
+f 438 436 434
+usemtl graphite
+f 434 432 430
+usemtl graphite
+f 430 428 426
+usemtl graphite
+f 426 424 422
+usemtl graphite
+f 422 420 418
+usemtl graphite
+f 418 416 414
+usemtl graphite
+f 414 412 410
+usemtl graphite
+f 410 408 406
+usemtl graphite
+f 406 404 402
+usemtl graphite
+f 402 400 398
+usemtl graphite
+f 398 396 394
+usemtl graphite
+f 394 392 390
+usemtl graphite
+f 390 388 386
+usemtl graphite
+f 386 384 382
+usemtl graphite
+f 382 380 378
+usemtl graphite
+f 378 376 374
+usemtl graphite
+f 374 372 370
+usemtl graphite
+f 370 368 366
+usemtl graphite
+f 366 364 362
+usemtl graphite
+f 362 360 358
+usemtl graphite
+f 358 354 446
+usemtl graphite
+f 446 442 438
+usemtl graphite
+f 438 434 430
+usemtl graphite
+f 430 426 422
+usemtl graphite
+f 422 418 414
+usemtl graphite
+f 414 410 406
+usemtl graphite
+f 406 402 398
+usemtl graphite
+f 398 394 390
+usemtl graphite
+f 390 386 382
+usemtl graphite
+f 382 378 374
+usemtl graphite
+f 374 370 366
+usemtl graphite
+f 366 362 358
+usemtl graphite
+f 358 446 438
+usemtl graphite
+f 438 430 422
+usemtl graphite
+f 422 414 406
+usemtl graphite
+f 406 398 390
+usemtl graphite
+f 390 382 374
+usemtl graphite
+f 374 366 358
+usemtl graphite
+f 358 438 422
+usemtl graphite
+f 422 406 390
+usemtl graphite
+f 390 374 358
+usemtl graphite
+f 422 390 358
+usemtl graphite
+f 445 446 448
+usemtl graphite
+f 445 448 447
+usemtl graphite
+f 447 448 354
+usemtl graphite
+f 447 354 353
+usemtl graphite
+f 447 353 355
+usemtl graphite
+f 355 357 359
+usemtl graphite
+f 359 361 363
+usemtl graphite
+f 363 365 367
+usemtl graphite
+f 367 369 371
+usemtl graphite
+f 371 373 375
+usemtl graphite
+f 375 377 379
+usemtl graphite
+f 379 381 383
+usemtl graphite
+f 383 385 387
+usemtl graphite
+f 387 389 391
+usemtl graphite
+f 391 393 395
+usemtl graphite
+f 395 397 399
+usemtl graphite
+f 399 401 403
+usemtl graphite
+f 403 405 407
+usemtl graphite
+f 407 409 411
+usemtl graphite
+f 411 413 415
+usemtl graphite
+f 415 417 419
+usemtl graphite
+f 419 421 423
+usemtl graphite
+f 423 425 427
+usemtl graphite
+f 427 429 431
+usemtl graphite
+f 431 433 435
+usemtl graphite
+f 435 437 439
+usemtl graphite
+f 439 441 443
+usemtl graphite
+f 443 445 447
+usemtl graphite
+f 447 355 359
+usemtl graphite
+f 359 363 367
+usemtl graphite
+f 367 371 375
+usemtl graphite
+f 375 379 383
+usemtl graphite
+f 383 387 391
+usemtl graphite
+f 391 395 399
+usemtl graphite
+f 399 403 407
+usemtl graphite
+f 407 411 415
+usemtl graphite
+f 415 419 423
+usemtl graphite
+f 423 427 431
+usemtl graphite
+f 431 435 439
+usemtl graphite
+f 439 443 447
+usemtl graphite
+f 447 359 367
+usemtl graphite
+f 367 375 383
+usemtl graphite
+f 383 391 399
+usemtl graphite
+f 399 407 415
+usemtl graphite
+f 415 423 431
+usemtl graphite
+f 431 439 447
+usemtl graphite
+f 447 367 383
+usemtl graphite
+f 383 399 415
+usemtl graphite
+f 415 431 447
+usemtl graphite
+f 383 415 447
+o woulff_hose_barb_ridge
+v -0.187999994 0.153900012 0.178000003
+v -0.187999994 0.153900012 0.180000007
+v -0.18749094 0.153866634 0.178000003
+v -0.18749094 0.153866634 0.180000007
+v -0.186990604 0.153767124 0.178000003
+v -0.186990604 0.153767124 0.180000007
+v -0.186507523 0.153603137 0.178000003
+v -0.186507523 0.153603137 0.180000007
+v -0.186049998 0.153377503 0.178000003
+v -0.186049998 0.153377503 0.180000007
+v -0.185625821 0.153094083 0.178000003
+v -0.185625821 0.153094083 0.180000007
+v -0.18524228 0.152757719 0.178000003
+v -0.18524228 0.152757719 0.180000007
+v -0.184905916 0.152374178 0.178000003
+v -0.184905916 0.152374178 0.180000007
+v -0.184622496 0.151950002 0.178000003
+v -0.184622496 0.151950002 0.180000007
+v -0.184396863 0.151492476 0.178000003
+v -0.184396863 0.151492476 0.180000007
+v -0.184232876 0.151009396 0.178000003
+v -0.184232876 0.151009396 0.180000007
+v -0.184133366 0.150509059 0.178000003
+v -0.184133366 0.150509059 0.180000007
+v -0.184099987 0.150000006 0.178000003
+v -0.184099987 0.150000006 0.180000007
+v -0.184133366 0.149490952 0.178000003
+v -0.184133366 0.149490952 0.180000007
+v -0.184232876 0.148990616 0.178000003
+v -0.184232876 0.148990616 0.180000007
+v -0.184396863 0.148507535 0.178000003
+v -0.184396863 0.148507535 0.180000007
+v -0.184622496 0.14805001 0.178000003
+v -0.184622496 0.14805001 0.180000007
+v -0.184905916 0.147625834 0.178000003
+v -0.184905916 0.147625834 0.180000007
+v -0.18524228 0.147242293 0.178000003
+v -0.18524228 0.147242293 0.180000007
+v -0.185625821 0.146905929 0.178000003
+v -0.185625821 0.146905929 0.180000007
+v -0.186049998 0.146622509 0.178000003
+v -0.186049998 0.146622509 0.180000007
+v -0.186507523 0.146396875 0.178000003
+v -0.186507523 0.146396875 0.180000007
+v -0.186990604 0.146232888 0.178000003
+v -0.186990604 0.146232888 0.180000007
+v -0.18749094 0.146133378 0.178000003
+v -0.18749094 0.146133378 0.180000007
+v -0.187999994 0.1461 0.178000003
+v -0.187999994 0.1461 0.180000007
+v -0.188509047 0.146133378 0.178000003
+v -0.188509047 0.146133378 0.180000007
+v -0.189009383 0.146232888 0.178000003
+v -0.189009383 0.146232888 0.180000007
+v -0.189492464 0.146396875 0.178000003
+v -0.189492464 0.146396875 0.180000007
+v -0.189949989 0.146622509 0.178000003
+v -0.189949989 0.146622509 0.180000007
+v -0.190374166 0.146905929 0.178000003
+v -0.190374166 0.146905929 0.180000007
+v -0.190757707 0.147242293 0.178000003
+v -0.190757707 0.147242293 0.180000007
+v -0.191094071 0.147625834 0.178000003
+v -0.191094071 0.147625834 0.180000007
+v -0.191377491 0.14805001 0.178000003
+v -0.191377491 0.14805001 0.180000007
+v -0.191603124 0.148507535 0.178000003
+v -0.191603124 0.148507535 0.180000007
+v -0.191767111 0.148990616 0.178000003
+v -0.191767111 0.148990616 0.180000007
+v -0.191866621 0.149490952 0.178000003
+v -0.191866621 0.149490952 0.180000007
+v -0.1919 0.150000006 0.178000003
+v -0.1919 0.150000006 0.180000007
+v -0.191866621 0.150509059 0.178000003
+v -0.191866621 0.150509059 0.180000007
+v -0.191767111 0.151009396 0.178000003
+v -0.191767111 0.151009396 0.180000007
+v -0.191603124 0.151492476 0.178000003
+v -0.191603124 0.151492476 0.180000007
+v -0.191377491 0.151950002 0.178000003
+v -0.191377491 0.151950002 0.180000007
+v -0.191094071 0.152374178 0.178000003
+v -0.191094071 0.152374178 0.180000007
+v -0.190757707 0.152757719 0.178000003
+v -0.190757707 0.152757719 0.180000007
+v -0.190374166 0.153094083 0.178000003
+v -0.190374166 0.153094083 0.180000007
+v -0.189949989 0.153377503 0.178000003
+v -0.189949989 0.153377503 0.180000007
+v -0.189492464 0.153603137 0.178000003
+v -0.189492464 0.153603137 0.180000007
+v -0.189009383 0.153767124 0.178000003
+v -0.189009383 0.153767124 0.180000007
+v -0.188509047 0.153866634 0.178000003
+v -0.188509047 0.153866634 0.180000007
+usemtl red_polymer
+f 449 450 452
+usemtl red_polymer
+f 449 452 451
+usemtl red_polymer
+f 451 452 454
+usemtl red_polymer
+f 451 454 453
+usemtl red_polymer
+f 453 454 456
+usemtl red_polymer
+f 453 456 455
+usemtl red_polymer
+f 455 456 458
+usemtl red_polymer
+f 455 458 457
+usemtl red_polymer
+f 457 458 460
+usemtl red_polymer
+f 457 460 459
+usemtl red_polymer
+f 459 460 462
+usemtl red_polymer
+f 459 462 461
+usemtl red_polymer
+f 461 462 464
+usemtl red_polymer
+f 461 464 463
+usemtl red_polymer
+f 463 464 466
+usemtl red_polymer
+f 463 466 465
+usemtl red_polymer
+f 465 466 468
+usemtl red_polymer
+f 465 468 467
+usemtl red_polymer
+f 467 468 470
+usemtl red_polymer
+f 467 470 469
+usemtl red_polymer
+f 469 470 472
+usemtl red_polymer
+f 469 472 471
+usemtl red_polymer
+f 471 472 474
+usemtl red_polymer
+f 471 474 473
+usemtl red_polymer
+f 473 474 476
+usemtl red_polymer
+f 473 476 475
+usemtl red_polymer
+f 475 476 478
+usemtl red_polymer
+f 475 478 477
+usemtl red_polymer
+f 477 478 480
+usemtl red_polymer
+f 477 480 479
+usemtl red_polymer
+f 479 480 482
+usemtl red_polymer
+f 479 482 481
+usemtl red_polymer
+f 481 482 484
+usemtl red_polymer
+f 481 484 483
+usemtl red_polymer
+f 483 484 486
+usemtl red_polymer
+f 483 486 485
+usemtl red_polymer
+f 485 486 488
+usemtl red_polymer
+f 485 488 487
+usemtl red_polymer
+f 487 488 490
+usemtl red_polymer
+f 487 490 489
+usemtl red_polymer
+f 489 490 492
+usemtl red_polymer
+f 489 492 491
+usemtl red_polymer
+f 491 492 494
+usemtl red_polymer
+f 491 494 493
+usemtl red_polymer
+f 493 494 496
+usemtl red_polymer
+f 493 496 495
+usemtl red_polymer
+f 495 496 498
+usemtl red_polymer
+f 495 498 497
+usemtl red_polymer
+f 497 498 500
+usemtl red_polymer
+f 497 500 499
+usemtl red_polymer
+f 499 500 502
+usemtl red_polymer
+f 499 502 501
+usemtl red_polymer
+f 501 502 504
+usemtl red_polymer
+f 501 504 503
+usemtl red_polymer
+f 503 504 506
+usemtl red_polymer
+f 503 506 505
+usemtl red_polymer
+f 505 506 508
+usemtl red_polymer
+f 505 508 507
+usemtl red_polymer
+f 507 508 510
+usemtl red_polymer
+f 507 510 509
+usemtl red_polymer
+f 509 510 512
+usemtl red_polymer
+f 509 512 511
+usemtl red_polymer
+f 511 512 514
+usemtl red_polymer
+f 511 514 513
+usemtl red_polymer
+f 513 514 516
+usemtl red_polymer
+f 513 516 515
+usemtl red_polymer
+f 515 516 518
+usemtl red_polymer
+f 515 518 517
+usemtl red_polymer
+f 517 518 520
+usemtl red_polymer
+f 517 520 519
+usemtl red_polymer
+f 519 520 522
+usemtl red_polymer
+f 519 522 521
+usemtl red_polymer
+f 521 522 524
+usemtl red_polymer
+f 521 524 523
+usemtl red_polymer
+f 523 524 526
+usemtl red_polymer
+f 523 526 525
+usemtl red_polymer
+f 525 526 528
+usemtl red_polymer
+f 525 528 527
+usemtl red_polymer
+f 527 528 530
+usemtl red_polymer
+f 527 530 529
+usemtl red_polymer
+f 529 530 532
+usemtl red_polymer
+f 529 532 531
+usemtl red_polymer
+f 531 532 534
+usemtl red_polymer
+f 531 534 533
+usemtl red_polymer
+f 533 534 536
+usemtl red_polymer
+f 533 536 535
+usemtl red_polymer
+f 535 536 538
+usemtl red_polymer
+f 535 538 537
+usemtl red_polymer
+f 537 538 540
+usemtl red_polymer
+f 537 540 539
+usemtl red_polymer
+f 539 540 542
+usemtl red_polymer
+f 539 542 541
+usemtl red_polymer
+f 454 452 450
+usemtl red_polymer
+f 450 544 542
+usemtl red_polymer
+f 542 540 538
+usemtl red_polymer
+f 538 536 534
+usemtl red_polymer
+f 534 532 530
+usemtl red_polymer
+f 530 528 526
+usemtl red_polymer
+f 526 524 522
+usemtl red_polymer
+f 522 520 518
+usemtl red_polymer
+f 518 516 514
+usemtl red_polymer
+f 514 512 510
+usemtl red_polymer
+f 510 508 506
+usemtl red_polymer
+f 506 504 502
+usemtl red_polymer
+f 502 500 498
+usemtl red_polymer
+f 498 496 494
+usemtl red_polymer
+f 494 492 490
+usemtl red_polymer
+f 490 488 486
+usemtl red_polymer
+f 486 484 482
+usemtl red_polymer
+f 482 480 478
+usemtl red_polymer
+f 478 476 474
+usemtl red_polymer
+f 474 472 470
+usemtl red_polymer
+f 470 468 466
+usemtl red_polymer
+f 466 464 462
+usemtl red_polymer
+f 462 460 458
+usemtl red_polymer
+f 458 456 454
+usemtl red_polymer
+f 454 450 542
+usemtl red_polymer
+f 542 538 534
+usemtl red_polymer
+f 534 530 526
+usemtl red_polymer
+f 526 522 518
+usemtl red_polymer
+f 518 514 510
+usemtl red_polymer
+f 510 506 502
+usemtl red_polymer
+f 502 498 494
+usemtl red_polymer
+f 494 490 486
+usemtl red_polymer
+f 486 482 478
+usemtl red_polymer
+f 478 474 470
+usemtl red_polymer
+f 470 466 462
+usemtl red_polymer
+f 462 458 454
+usemtl red_polymer
+f 454 542 534
+usemtl red_polymer
+f 534 526 518
+usemtl red_polymer
+f 518 510 502
+usemtl red_polymer
+f 502 494 486
+usemtl red_polymer
+f 486 478 470
+usemtl red_polymer
+f 470 462 454
+usemtl red_polymer
+f 454 534 518
+usemtl red_polymer
+f 518 502 486
+usemtl red_polymer
+f 486 470 454
+usemtl red_polymer
+f 518 486 454
+usemtl red_polymer
+f 541 542 544
+usemtl red_polymer
+f 541 544 543
+usemtl red_polymer
+f 543 544 450
+usemtl red_polymer
+f 543 450 449
+usemtl red_polymer
+f 543 449 451
+usemtl red_polymer
+f 451 453 455
+usemtl red_polymer
+f 455 457 459
+usemtl red_polymer
+f 459 461 463
+usemtl red_polymer
+f 463 465 467
+usemtl red_polymer
+f 467 469 471
+usemtl red_polymer
+f 471 473 475
+usemtl red_polymer
+f 475 477 479
+usemtl red_polymer
+f 479 481 483
+usemtl red_polymer
+f 483 485 487
+usemtl red_polymer
+f 487 489 491
+usemtl red_polymer
+f 491 493 495
+usemtl red_polymer
+f 495 497 499
+usemtl red_polymer
+f 499 501 503
+usemtl red_polymer
+f 503 505 507
+usemtl red_polymer
+f 507 509 511
+usemtl red_polymer
+f 511 513 515
+usemtl red_polymer
+f 515 517 519
+usemtl red_polymer
+f 519 521 523
+usemtl red_polymer
+f 523 525 527
+usemtl red_polymer
+f 527 529 531
+usemtl red_polymer
+f 531 533 535
+usemtl red_polymer
+f 535 537 539
+usemtl red_polymer
+f 539 541 543
+usemtl red_polymer
+f 543 451 455
+usemtl red_polymer
+f 455 459 463
+usemtl red_polymer
+f 463 467 471
+usemtl red_polymer
+f 471 475 479
+usemtl red_polymer
+f 479 483 487
+usemtl red_polymer
+f 487 491 495
+usemtl red_polymer
+f 495 499 503
+usemtl red_polymer
+f 503 507 511
+usemtl red_polymer
+f 511 515 519
+usemtl red_polymer
+f 519 523 527
+usemtl red_polymer
+f 527 531 535
+usemtl red_polymer
+f 535 539 543
+usemtl red_polymer
+f 543 455 463
+usemtl red_polymer
+f 463 471 479
+usemtl red_polymer
+f 479 487 495
+usemtl red_polymer
+f 495 503 511
+usemtl red_polymer
+f 511 519 527
+usemtl red_polymer
+f 527 535 543
+usemtl red_polymer
+f 543 463 479
+usemtl red_polymer
+f 479 495 511
+usemtl red_polymer
+f 511 527 543
+usemtl red_polymer
+f 479 511 543
+o woulff_hose_barb_ridge.001
+v -0.187999994 0.153900012 0.184
+v -0.187999994 0.153900012 0.186000004
+v -0.18749094 0.153866634 0.184
+v -0.18749094 0.153866634 0.186000004
+v -0.186990604 0.153767124 0.184
+v -0.186990604 0.153767124 0.186000004
+v -0.186507523 0.153603137 0.184
+v -0.186507523 0.153603137 0.186000004
+v -0.186049998 0.153377503 0.184
+v -0.186049998 0.153377503 0.186000004
+v -0.185625821 0.153094083 0.184
+v -0.185625821 0.153094083 0.186000004
+v -0.18524228 0.152757719 0.184
+v -0.18524228 0.152757719 0.186000004
+v -0.184905916 0.152374178 0.184
+v -0.184905916 0.152374178 0.186000004
+v -0.184622496 0.151950002 0.184
+v -0.184622496 0.151950002 0.186000004
+v -0.184396863 0.151492476 0.184
+v -0.184396863 0.151492476 0.186000004
+v -0.184232876 0.151009396 0.184
+v -0.184232876 0.151009396 0.186000004
+v -0.184133366 0.150509059 0.184
+v -0.184133366 0.150509059 0.186000004
+v -0.184099987 0.150000006 0.184
+v -0.184099987 0.150000006 0.186000004
+v -0.184133366 0.149490952 0.184
+v -0.184133366 0.149490952 0.186000004
+v -0.184232876 0.148990616 0.184
+v -0.184232876 0.148990616 0.186000004
+v -0.184396863 0.148507535 0.184
+v -0.184396863 0.148507535 0.186000004
+v -0.184622496 0.14805001 0.184
+v -0.184622496 0.14805001 0.186000004
+v -0.184905916 0.147625834 0.184
+v -0.184905916 0.147625834 0.186000004
+v -0.18524228 0.147242293 0.184
+v -0.18524228 0.147242293 0.186000004
+v -0.185625821 0.146905929 0.184
+v -0.185625821 0.146905929 0.186000004
+v -0.186049998 0.146622509 0.184
+v -0.186049998 0.146622509 0.186000004
+v -0.186507523 0.146396875 0.184
+v -0.186507523 0.146396875 0.186000004
+v -0.186990604 0.146232888 0.184
+v -0.186990604 0.146232888 0.186000004
+v -0.18749094 0.146133378 0.184
+v -0.18749094 0.146133378 0.186000004
+v -0.187999994 0.1461 0.184
+v -0.187999994 0.1461 0.186000004
+v -0.188509047 0.146133378 0.184
+v -0.188509047 0.146133378 0.186000004
+v -0.189009383 0.146232888 0.184
+v -0.189009383 0.146232888 0.186000004
+v -0.189492464 0.146396875 0.184
+v -0.189492464 0.146396875 0.186000004
+v -0.189949989 0.146622509 0.184
+v -0.189949989 0.146622509 0.186000004
+v -0.190374166 0.146905929 0.184
+v -0.190374166 0.146905929 0.186000004
+v -0.190757707 0.147242293 0.184
+v -0.190757707 0.147242293 0.186000004
+v -0.191094071 0.147625834 0.184
+v -0.191094071 0.147625834 0.186000004
+v -0.191377491 0.14805001 0.184
+v -0.191377491 0.14805001 0.186000004
+v -0.191603124 0.148507535 0.184
+v -0.191603124 0.148507535 0.186000004
+v -0.191767111 0.148990616 0.184
+v -0.191767111 0.148990616 0.186000004
+v -0.191866621 0.149490952 0.184
+v -0.191866621 0.149490952 0.186000004
+v -0.1919 0.150000006 0.184
+v -0.1919 0.150000006 0.186000004
+v -0.191866621 0.150509059 0.184
+v -0.191866621 0.150509059 0.186000004
+v -0.191767111 0.151009396 0.184
+v -0.191767111 0.151009396 0.186000004
+v -0.191603124 0.151492476 0.184
+v -0.191603124 0.151492476 0.186000004
+v -0.191377491 0.151950002 0.184
+v -0.191377491 0.151950002 0.186000004
+v -0.191094071 0.152374178 0.184
+v -0.191094071 0.152374178 0.186000004
+v -0.190757707 0.152757719 0.184
+v -0.190757707 0.152757719 0.186000004
+v -0.190374166 0.153094083 0.184
+v -0.190374166 0.153094083 0.186000004
+v -0.189949989 0.153377503 0.184
+v -0.189949989 0.153377503 0.186000004
+v -0.189492464 0.153603137 0.184
+v -0.189492464 0.153603137 0.186000004
+v -0.189009383 0.153767124 0.184
+v -0.189009383 0.153767124 0.186000004
+v -0.188509047 0.153866634 0.184
+v -0.188509047 0.153866634 0.186000004
+usemtl red_polymer
+f 545 546 548
+usemtl red_polymer
+f 545 548 547
+usemtl red_polymer
+f 547 548 550
+usemtl red_polymer
+f 547 550 549
+usemtl red_polymer
+f 549 550 552
+usemtl red_polymer
+f 549 552 551
+usemtl red_polymer
+f 551 552 554
+usemtl red_polymer
+f 551 554 553
+usemtl red_polymer
+f 553 554 556
+usemtl red_polymer
+f 553 556 555
+usemtl red_polymer
+f 555 556 558
+usemtl red_polymer
+f 555 558 557
+usemtl red_polymer
+f 557 558 560
+usemtl red_polymer
+f 557 560 559
+usemtl red_polymer
+f 559 560 562
+usemtl red_polymer
+f 559 562 561
+usemtl red_polymer
+f 561 562 564
+usemtl red_polymer
+f 561 564 563
+usemtl red_polymer
+f 563 564 566
+usemtl red_polymer
+f 563 566 565
+usemtl red_polymer
+f 565 566 568
+usemtl red_polymer
+f 565 568 567
+usemtl red_polymer
+f 567 568 570
+usemtl red_polymer
+f 567 570 569
+usemtl red_polymer
+f 569 570 572
+usemtl red_polymer
+f 569 572 571
+usemtl red_polymer
+f 571 572 574
+usemtl red_polymer
+f 571 574 573
+usemtl red_polymer
+f 573 574 576
+usemtl red_polymer
+f 573 576 575
+usemtl red_polymer
+f 575 576 578
+usemtl red_polymer
+f 575 578 577
+usemtl red_polymer
+f 577 578 580
+usemtl red_polymer
+f 577 580 579
+usemtl red_polymer
+f 579 580 582
+usemtl red_polymer
+f 579 582 581
+usemtl red_polymer
+f 581 582 584
+usemtl red_polymer
+f 581 584 583
+usemtl red_polymer
+f 583 584 586
+usemtl red_polymer
+f 583 586 585
+usemtl red_polymer
+f 585 586 588
+usemtl red_polymer
+f 585 588 587
+usemtl red_polymer
+f 587 588 590
+usemtl red_polymer
+f 587 590 589
+usemtl red_polymer
+f 589 590 592
+usemtl red_polymer
+f 589 592 591
+usemtl red_polymer
+f 591 592 594
+usemtl red_polymer
+f 591 594 593
+usemtl red_polymer
+f 593 594 596
+usemtl red_polymer
+f 593 596 595
+usemtl red_polymer
+f 595 596 598
+usemtl red_polymer
+f 595 598 597
+usemtl red_polymer
+f 597 598 600
+usemtl red_polymer
+f 597 600 599
+usemtl red_polymer
+f 599 600 602
+usemtl red_polymer
+f 599 602 601
+usemtl red_polymer
+f 601 602 604
+usemtl red_polymer
+f 601 604 603
+usemtl red_polymer
+f 603 604 606
+usemtl red_polymer
+f 603 606 605
+usemtl red_polymer
+f 605 606 608
+usemtl red_polymer
+f 605 608 607
+usemtl red_polymer
+f 607 608 610
+usemtl red_polymer
+f 607 610 609
+usemtl red_polymer
+f 609 610 612
+usemtl red_polymer
+f 609 612 611
+usemtl red_polymer
+f 611 612 614
+usemtl red_polymer
+f 611 614 613
+usemtl red_polymer
+f 613 614 616
+usemtl red_polymer
+f 613 616 615
+usemtl red_polymer
+f 615 616 618
+usemtl red_polymer
+f 615 618 617
+usemtl red_polymer
+f 617 618 620
+usemtl red_polymer
+f 617 620 619
+usemtl red_polymer
+f 619 620 622
+usemtl red_polymer
+f 619 622 621
+usemtl red_polymer
+f 621 622 624
+usemtl red_polymer
+f 621 624 623
+usemtl red_polymer
+f 623 624 626
+usemtl red_polymer
+f 623 626 625
+usemtl red_polymer
+f 625 626 628
+usemtl red_polymer
+f 625 628 627
+usemtl red_polymer
+f 627 628 630
+usemtl red_polymer
+f 627 630 629
+usemtl red_polymer
+f 629 630 632
+usemtl red_polymer
+f 629 632 631
+usemtl red_polymer
+f 631 632 634
+usemtl red_polymer
+f 631 634 633
+usemtl red_polymer
+f 633 634 636
+usemtl red_polymer
+f 633 636 635
+usemtl red_polymer
+f 635 636 638
+usemtl red_polymer
+f 635 638 637
+usemtl red_polymer
+f 550 548 546
+usemtl red_polymer
+f 546 640 638
+usemtl red_polymer
+f 638 636 634
+usemtl red_polymer
+f 634 632 630
+usemtl red_polymer
+f 630 628 626
+usemtl red_polymer
+f 626 624 622
+usemtl red_polymer
+f 622 620 618
+usemtl red_polymer
+f 618 616 614
+usemtl red_polymer
+f 614 612 610
+usemtl red_polymer
+f 610 608 606
+usemtl red_polymer
+f 606 604 602
+usemtl red_polymer
+f 602 600 598
+usemtl red_polymer
+f 598 596 594
+usemtl red_polymer
+f 594 592 590
+usemtl red_polymer
+f 590 588 586
+usemtl red_polymer
+f 586 584 582
+usemtl red_polymer
+f 582 580 578
+usemtl red_polymer
+f 578 576 574
+usemtl red_polymer
+f 574 572 570
+usemtl red_polymer
+f 570 568 566
+usemtl red_polymer
+f 566 564 562
+usemtl red_polymer
+f 562 560 558
+usemtl red_polymer
+f 558 556 554
+usemtl red_polymer
+f 554 552 550
+usemtl red_polymer
+f 550 546 638
+usemtl red_polymer
+f 638 634 630
+usemtl red_polymer
+f 630 626 622
+usemtl red_polymer
+f 622 618 614
+usemtl red_polymer
+f 614 610 606
+usemtl red_polymer
+f 606 602 598
+usemtl red_polymer
+f 598 594 590
+usemtl red_polymer
+f 590 586 582
+usemtl red_polymer
+f 582 578 574
+usemtl red_polymer
+f 574 570 566
+usemtl red_polymer
+f 566 562 558
+usemtl red_polymer
+f 558 554 550
+usemtl red_polymer
+f 550 638 630
+usemtl red_polymer
+f 630 622 614
+usemtl red_polymer
+f 614 606 598
+usemtl red_polymer
+f 598 590 582
+usemtl red_polymer
+f 582 574 566
+usemtl red_polymer
+f 566 558 550
+usemtl red_polymer
+f 550 630 614
+usemtl red_polymer
+f 614 598 582
+usemtl red_polymer
+f 582 566 550
+usemtl red_polymer
+f 614 582 550
+usemtl red_polymer
+f 637 638 640
+usemtl red_polymer
+f 637 640 639
+usemtl red_polymer
+f 639 640 546
+usemtl red_polymer
+f 639 546 545
+usemtl red_polymer
+f 639 545 547
+usemtl red_polymer
+f 547 549 551
+usemtl red_polymer
+f 551 553 555
+usemtl red_polymer
+f 555 557 559
+usemtl red_polymer
+f 559 561 563
+usemtl red_polymer
+f 563 565 567
+usemtl red_polymer
+f 567 569 571
+usemtl red_polymer
+f 571 573 575
+usemtl red_polymer
+f 575 577 579
+usemtl red_polymer
+f 579 581 583
+usemtl red_polymer
+f 583 585 587
+usemtl red_polymer
+f 587 589 591
+usemtl red_polymer
+f 591 593 595
+usemtl red_polymer
+f 595 597 599
+usemtl red_polymer
+f 599 601 603
+usemtl red_polymer
+f 603 605 607
+usemtl red_polymer
+f 607 609 611
+usemtl red_polymer
+f 611 613 615
+usemtl red_polymer
+f 615 617 619
+usemtl red_polymer
+f 619 621 623
+usemtl red_polymer
+f 623 625 627
+usemtl red_polymer
+f 627 629 631
+usemtl red_polymer
+f 631 633 635
+usemtl red_polymer
+f 635 637 639
+usemtl red_polymer
+f 639 547 551
+usemtl red_polymer
+f 551 555 559
+usemtl red_polymer
+f 559 563 567
+usemtl red_polymer
+f 567 571 575
+usemtl red_polymer
+f 575 579 583
+usemtl red_polymer
+f 583 587 591
+usemtl red_polymer
+f 591 595 599
+usemtl red_polymer
+f 599 603 607
+usemtl red_polymer
+f 607 611 615
+usemtl red_polymer
+f 615 619 623
+usemtl red_polymer
+f 623 627 631
+usemtl red_polymer
+f 631 635 639
+usemtl red_polymer
+f 639 551 559
+usemtl red_polymer
+f 559 567 575
+usemtl red_polymer
+f 575 583 591
+usemtl red_polymer
+f 591 599 607
+usemtl red_polymer
+f 607 615 623
+usemtl red_polymer
+f 623 631 639
+usemtl red_polymer
+f 639 559 575
+usemtl red_polymer
+f 575 591 607
+usemtl red_polymer
+f 607 623 639
+usemtl red_polymer
+f 575 607 639
+o woulff_hose_barb_ridge.002
+v -0.187999994 0.153900012 0.189999998
+v -0.187999994 0.153900012 0.192000002
+v -0.18749094 0.153866634 0.189999998
+v -0.18749094 0.153866634 0.192000002
+v -0.186990604 0.153767124 0.189999998
+v -0.186990604 0.153767124 0.192000002
+v -0.186507523 0.153603137 0.189999998
+v -0.186507523 0.153603137 0.192000002
+v -0.186049998 0.153377503 0.189999998
+v -0.186049998 0.153377503 0.192000002
+v -0.185625821 0.153094083 0.189999998
+v -0.185625821 0.153094083 0.192000002
+v -0.18524228 0.152757719 0.189999998
+v -0.18524228 0.152757719 0.192000002
+v -0.184905916 0.152374178 0.189999998
+v -0.184905916 0.152374178 0.192000002
+v -0.184622496 0.151950002 0.189999998
+v -0.184622496 0.151950002 0.192000002
+v -0.184396863 0.151492476 0.189999998
+v -0.184396863 0.151492476 0.192000002
+v -0.184232876 0.151009396 0.189999998
+v -0.184232876 0.151009396 0.192000002
+v -0.184133366 0.150509059 0.189999998
+v -0.184133366 0.150509059 0.192000002
+v -0.184099987 0.150000006 0.189999998
+v -0.184099987 0.150000006 0.192000002
+v -0.184133366 0.149490952 0.189999998
+v -0.184133366 0.149490952 0.192000002
+v -0.184232876 0.148990616 0.189999998
+v -0.184232876 0.148990616 0.192000002
+v -0.184396863 0.148507535 0.189999998
+v -0.184396863 0.148507535 0.192000002
+v -0.184622496 0.14805001 0.189999998
+v -0.184622496 0.14805001 0.192000002
+v -0.184905916 0.147625834 0.189999998
+v -0.184905916 0.147625834 0.192000002
+v -0.18524228 0.147242293 0.189999998
+v -0.18524228 0.147242293 0.192000002
+v -0.185625821 0.146905929 0.189999998
+v -0.185625821 0.146905929 0.192000002
+v -0.186049998 0.146622509 0.189999998
+v -0.186049998 0.146622509 0.192000002
+v -0.186507523 0.146396875 0.189999998
+v -0.186507523 0.146396875 0.192000002
+v -0.186990604 0.146232888 0.189999998
+v -0.186990604 0.146232888 0.192000002
+v -0.18749094 0.146133378 0.189999998
+v -0.18749094 0.146133378 0.192000002
+v -0.187999994 0.1461 0.189999998
+v -0.187999994 0.1461 0.192000002
+v -0.188509047 0.146133378 0.189999998
+v -0.188509047 0.146133378 0.192000002
+v -0.189009383 0.146232888 0.189999998
+v -0.189009383 0.146232888 0.192000002
+v -0.189492464 0.146396875 0.189999998
+v -0.189492464 0.146396875 0.192000002
+v -0.189949989 0.146622509 0.189999998
+v -0.189949989 0.146622509 0.192000002
+v -0.190374166 0.146905929 0.189999998
+v -0.190374166 0.146905929 0.192000002
+v -0.190757707 0.147242293 0.189999998
+v -0.190757707 0.147242293 0.192000002
+v -0.191094071 0.147625834 0.189999998
+v -0.191094071 0.147625834 0.192000002
+v -0.191377491 0.14805001 0.189999998
+v -0.191377491 0.14805001 0.192000002
+v -0.191603124 0.148507535 0.189999998
+v -0.191603124 0.148507535 0.192000002
+v -0.191767111 0.148990616 0.189999998
+v -0.191767111 0.148990616 0.192000002
+v -0.191866621 0.149490952 0.189999998
+v -0.191866621 0.149490952 0.192000002
+v -0.1919 0.150000006 0.189999998
+v -0.1919 0.150000006 0.192000002
+v -0.191866621 0.150509059 0.189999998
+v -0.191866621 0.150509059 0.192000002
+v -0.191767111 0.151009396 0.189999998
+v -0.191767111 0.151009396 0.192000002
+v -0.191603124 0.151492476 0.189999998
+v -0.191603124 0.151492476 0.192000002
+v -0.191377491 0.151950002 0.189999998
+v -0.191377491 0.151950002 0.192000002
+v -0.191094071 0.152374178 0.189999998
+v -0.191094071 0.152374178 0.192000002
+v -0.190757707 0.152757719 0.189999998
+v -0.190757707 0.152757719 0.192000002
+v -0.190374166 0.153094083 0.189999998
+v -0.190374166 0.153094083 0.192000002
+v -0.189949989 0.153377503 0.189999998
+v -0.189949989 0.153377503 0.192000002
+v -0.189492464 0.153603137 0.189999998
+v -0.189492464 0.153603137 0.192000002
+v -0.189009383 0.153767124 0.189999998
+v -0.189009383 0.153767124 0.192000002
+v -0.188509047 0.153866634 0.189999998
+v -0.188509047 0.153866634 0.192000002
+usemtl red_polymer
+f 641 642 644
+usemtl red_polymer
+f 641 644 643
+usemtl red_polymer
+f 643 644 646
+usemtl red_polymer
+f 643 646 645
+usemtl red_polymer
+f 645 646 648
+usemtl red_polymer
+f 645 648 647
+usemtl red_polymer
+f 647 648 650
+usemtl red_polymer
+f 647 650 649
+usemtl red_polymer
+f 649 650 652
+usemtl red_polymer
+f 649 652 651
+usemtl red_polymer
+f 651 652 654
+usemtl red_polymer
+f 651 654 653
+usemtl red_polymer
+f 653 654 656
+usemtl red_polymer
+f 653 656 655
+usemtl red_polymer
+f 655 656 658
+usemtl red_polymer
+f 655 658 657
+usemtl red_polymer
+f 657 658 660
+usemtl red_polymer
+f 657 660 659
+usemtl red_polymer
+f 659 660 662
+usemtl red_polymer
+f 659 662 661
+usemtl red_polymer
+f 661 662 664
+usemtl red_polymer
+f 661 664 663
+usemtl red_polymer
+f 663 664 666
+usemtl red_polymer
+f 663 666 665
+usemtl red_polymer
+f 665 666 668
+usemtl red_polymer
+f 665 668 667
+usemtl red_polymer
+f 667 668 670
+usemtl red_polymer
+f 667 670 669
+usemtl red_polymer
+f 669 670 672
+usemtl red_polymer
+f 669 672 671
+usemtl red_polymer
+f 671 672 674
+usemtl red_polymer
+f 671 674 673
+usemtl red_polymer
+f 673 674 676
+usemtl red_polymer
+f 673 676 675
+usemtl red_polymer
+f 675 676 678
+usemtl red_polymer
+f 675 678 677
+usemtl red_polymer
+f 677 678 680
+usemtl red_polymer
+f 677 680 679
+usemtl red_polymer
+f 679 680 682
+usemtl red_polymer
+f 679 682 681
+usemtl red_polymer
+f 681 682 684
+usemtl red_polymer
+f 681 684 683
+usemtl red_polymer
+f 683 684 686
+usemtl red_polymer
+f 683 686 685
+usemtl red_polymer
+f 685 686 688
+usemtl red_polymer
+f 685 688 687
+usemtl red_polymer
+f 687 688 690
+usemtl red_polymer
+f 687 690 689
+usemtl red_polymer
+f 689 690 692
+usemtl red_polymer
+f 689 692 691
+usemtl red_polymer
+f 691 692 694
+usemtl red_polymer
+f 691 694 693
+usemtl red_polymer
+f 693 694 696
+usemtl red_polymer
+f 693 696 695
+usemtl red_polymer
+f 695 696 698
+usemtl red_polymer
+f 695 698 697
+usemtl red_polymer
+f 697 698 700
+usemtl red_polymer
+f 697 700 699
+usemtl red_polymer
+f 699 700 702
+usemtl red_polymer
+f 699 702 701
+usemtl red_polymer
+f 701 702 704
+usemtl red_polymer
+f 701 704 703
+usemtl red_polymer
+f 703 704 706
+usemtl red_polymer
+f 703 706 705
+usemtl red_polymer
+f 705 706 708
+usemtl red_polymer
+f 705 708 707
+usemtl red_polymer
+f 707 708 710
+usemtl red_polymer
+f 707 710 709
+usemtl red_polymer
+f 709 710 712
+usemtl red_polymer
+f 709 712 711
+usemtl red_polymer
+f 711 712 714
+usemtl red_polymer
+f 711 714 713
+usemtl red_polymer
+f 713 714 716
+usemtl red_polymer
+f 713 716 715
+usemtl red_polymer
+f 715 716 718
+usemtl red_polymer
+f 715 718 717
+usemtl red_polymer
+f 717 718 720
+usemtl red_polymer
+f 717 720 719
+usemtl red_polymer
+f 719 720 722
+usemtl red_polymer
+f 719 722 721
+usemtl red_polymer
+f 721 722 724
+usemtl red_polymer
+f 721 724 723
+usemtl red_polymer
+f 723 724 726
+usemtl red_polymer
+f 723 726 725
+usemtl red_polymer
+f 725 726 728
+usemtl red_polymer
+f 725 728 727
+usemtl red_polymer
+f 727 728 730
+usemtl red_polymer
+f 727 730 729
+usemtl red_polymer
+f 729 730 732
+usemtl red_polymer
+f 729 732 731
+usemtl red_polymer
+f 731 732 734
+usemtl red_polymer
+f 731 734 733
+usemtl red_polymer
+f 646 644 642
+usemtl red_polymer
+f 642 736 734
+usemtl red_polymer
+f 734 732 730
+usemtl red_polymer
+f 730 728 726
+usemtl red_polymer
+f 726 724 722
+usemtl red_polymer
+f 722 720 718
+usemtl red_polymer
+f 718 716 714
+usemtl red_polymer
+f 714 712 710
+usemtl red_polymer
+f 710 708 706
+usemtl red_polymer
+f 706 704 702
+usemtl red_polymer
+f 702 700 698
+usemtl red_polymer
+f 698 696 694
+usemtl red_polymer
+f 694 692 690
+usemtl red_polymer
+f 690 688 686
+usemtl red_polymer
+f 686 684 682
+usemtl red_polymer
+f 682 680 678
+usemtl red_polymer
+f 678 676 674
+usemtl red_polymer
+f 674 672 670
+usemtl red_polymer
+f 670 668 666
+usemtl red_polymer
+f 666 664 662
+usemtl red_polymer
+f 662 660 658
+usemtl red_polymer
+f 658 656 654
+usemtl red_polymer
+f 654 652 650
+usemtl red_polymer
+f 650 648 646
+usemtl red_polymer
+f 646 642 734
+usemtl red_polymer
+f 734 730 726
+usemtl red_polymer
+f 726 722 718
+usemtl red_polymer
+f 718 714 710
+usemtl red_polymer
+f 710 706 702
+usemtl red_polymer
+f 702 698 694
+usemtl red_polymer
+f 694 690 686
+usemtl red_polymer
+f 686 682 678
+usemtl red_polymer
+f 678 674 670
+usemtl red_polymer
+f 670 666 662
+usemtl red_polymer
+f 662 658 654
+usemtl red_polymer
+f 654 650 646
+usemtl red_polymer
+f 646 734 726
+usemtl red_polymer
+f 726 718 710
+usemtl red_polymer
+f 710 702 694
+usemtl red_polymer
+f 694 686 678
+usemtl red_polymer
+f 678 670 662
+usemtl red_polymer
+f 662 654 646
+usemtl red_polymer
+f 646 726 710
+usemtl red_polymer
+f 710 694 678
+usemtl red_polymer
+f 678 662 646
+usemtl red_polymer
+f 710 678 646
+usemtl red_polymer
+f 733 734 736
+usemtl red_polymer
+f 733 736 735
+usemtl red_polymer
+f 735 736 642
+usemtl red_polymer
+f 735 642 641
+usemtl red_polymer
+f 735 641 643
+usemtl red_polymer
+f 643 645 647
+usemtl red_polymer
+f 647 649 651
+usemtl red_polymer
+f 651 653 655
+usemtl red_polymer
+f 655 657 659
+usemtl red_polymer
+f 659 661 663
+usemtl red_polymer
+f 663 665 667
+usemtl red_polymer
+f 667 669 671
+usemtl red_polymer
+f 671 673 675
+usemtl red_polymer
+f 675 677 679
+usemtl red_polymer
+f 679 681 683
+usemtl red_polymer
+f 683 685 687
+usemtl red_polymer
+f 687 689 691
+usemtl red_polymer
+f 691 693 695
+usemtl red_polymer
+f 695 697 699
+usemtl red_polymer
+f 699 701 703
+usemtl red_polymer
+f 703 705 707
+usemtl red_polymer
+f 707 709 711
+usemtl red_polymer
+f 711 713 715
+usemtl red_polymer
+f 715 717 719
+usemtl red_polymer
+f 719 721 723
+usemtl red_polymer
+f 723 725 727
+usemtl red_polymer
+f 727 729 731
+usemtl red_polymer
+f 731 733 735
+usemtl red_polymer
+f 735 643 647
+usemtl red_polymer
+f 647 651 655
+usemtl red_polymer
+f 655 659 663
+usemtl red_polymer
+f 663 667 671
+usemtl red_polymer
+f 671 675 679
+usemtl red_polymer
+f 679 683 687
+usemtl red_polymer
+f 687 691 695
+usemtl red_polymer
+f 695 699 703
+usemtl red_polymer
+f 703 707 711
+usemtl red_polymer
+f 711 715 719
+usemtl red_polymer
+f 719 723 727
+usemtl red_polymer
+f 727 731 735
+usemtl red_polymer
+f 735 647 655
+usemtl red_polymer
+f 655 663 671
+usemtl red_polymer
+f 671 679 687
+usemtl red_polymer
+f 687 695 703
+usemtl red_polymer
+f 703 711 719
+usemtl red_polymer
+f 719 727 735
+usemtl red_polymer
+f 735 655 671
+usemtl red_polymer
+f 671 687 703
+usemtl red_polymer
+f 703 719 735
+usemtl red_polymer
+f 671 703 735
+o woulff_hose_barb.001
+v -0.164000005 0.153000012 0.170000017
+v -0.164000005 0.153000012 0.189999998
+v -0.163608432 0.152974337 0.170000017
+v -0.163608432 0.152974337 0.189999998
+v -0.16322355 0.15289779 0.170000017
+v -0.16322355 0.15289779 0.189999998
+v -0.162851959 0.152771652 0.170000017
+v -0.162851959 0.152771652 0.189999998
+v -0.162500009 0.152598083 0.170000017
+v -0.162500009 0.152598083 0.189999998
+v -0.162173718 0.152380064 0.170000017
+v -0.162173718 0.152380064 0.189999998
+v -0.16187869 0.15212132 0.170000017
+v -0.16187869 0.15212132 0.189999998
+v -0.161619946 0.151826292 0.170000017
+v -0.161619946 0.151826292 0.189999998
+v -0.161401927 0.151500002 0.170000017
+v -0.161401927 0.151500002 0.189999998
+v -0.161228359 0.151148051 0.170000017
+v -0.161228359 0.151148051 0.189999998
+v -0.16110222 0.150776461 0.170000017
+v -0.16110222 0.150776461 0.189999998
+v -0.161025673 0.150391579 0.170000017
+v -0.161025673 0.150391579 0.189999998
+v -0.160999998 0.150000006 0.170000017
+v -0.160999998 0.150000006 0.189999998
+v -0.161025673 0.149608433 0.170000017
+v -0.161025673 0.149608433 0.189999998
+v -0.16110222 0.149223551 0.170000017
+v -0.16110222 0.149223551 0.189999998
+v -0.161228359 0.148851961 0.170000017
+v -0.161228359 0.148851961 0.189999998
+v -0.161401927 0.14850001 0.170000017
+v -0.161401927 0.14850001 0.189999998
+v -0.161619946 0.14817372 0.170000017
+v -0.161619946 0.14817372 0.189999998
+v -0.16187869 0.147878692 0.170000017
+v -0.16187869 0.147878692 0.189999998
+v -0.162173718 0.147619948 0.170000017
+v -0.162173718 0.147619948 0.189999998
+v -0.162500009 0.147401929 0.170000017
+v -0.162500009 0.147401929 0.189999998
+v -0.162851959 0.14722836 0.170000017
+v -0.162851959 0.14722836 0.189999998
+v -0.16322355 0.147102222 0.170000017
+v -0.16322355 0.147102222 0.189999998
+v -0.163608432 0.147025675 0.170000017
+v -0.163608432 0.147025675 0.189999998
+v -0.164000005 0.147 0.170000017
+v -0.164000005 0.147 0.189999998
+v -0.164391577 0.147025675 0.170000017
+v -0.164391577 0.147025675 0.189999998
+v -0.164776459 0.147102222 0.170000017
+v -0.164776459 0.147102222 0.189999998
+v -0.16514805 0.14722836 0.170000017
+v -0.16514805 0.14722836 0.189999998
+v -0.1655 0.147401929 0.170000017
+v -0.1655 0.147401929 0.189999998
+v -0.165826291 0.147619948 0.170000017
+v -0.165826291 0.147619948 0.189999998
+v -0.166121319 0.147878692 0.170000017
+v -0.166121319 0.147878692 0.189999998
+v -0.166380063 0.14817372 0.170000017
+v -0.166380063 0.14817372 0.189999998
+v -0.166598082 0.14850001 0.170000017
+v -0.166598082 0.14850001 0.189999998
+v -0.16677165 0.148851961 0.170000017
+v -0.16677165 0.148851961 0.189999998
+v -0.166897789 0.149223551 0.170000017
+v -0.166897789 0.149223551 0.189999998
+v -0.166974336 0.149608433 0.170000017
+v -0.166974336 0.149608433 0.189999998
+v -0.167000011 0.150000006 0.170000017
+v -0.167000011 0.150000006 0.189999998
+v -0.166974336 0.150391579 0.170000017
+v -0.166974336 0.150391579 0.189999998
+v -0.166897789 0.150776461 0.170000017
+v -0.166897789 0.150776461 0.189999998
+v -0.16677165 0.151148051 0.170000017
+v -0.16677165 0.151148051 0.189999998
+v -0.166598082 0.151500002 0.170000017
+v -0.166598082 0.151500002 0.189999998
+v -0.166380063 0.151826292 0.170000017
+v -0.166380063 0.151826292 0.189999998
+v -0.166121319 0.15212132 0.170000017
+v -0.166121319 0.15212132 0.189999998
+v -0.165826291 0.152380064 0.170000017
+v -0.165826291 0.152380064 0.189999998
+v -0.1655 0.152598083 0.170000017
+v -0.1655 0.152598083 0.189999998
+v -0.16514805 0.152771652 0.170000017
+v -0.16514805 0.152771652 0.189999998
+v -0.164776459 0.15289779 0.170000017
+v -0.164776459 0.15289779 0.189999998
+v -0.164391577 0.152974337 0.170000017
+v -0.164391577 0.152974337 0.189999998
+usemtl graphite
+f 737 738 740
+usemtl graphite
+f 737 740 739
+usemtl graphite
+f 739 740 742
+usemtl graphite
+f 739 742 741
+usemtl graphite
+f 741 742 744
+usemtl graphite
+f 741 744 743
+usemtl graphite
+f 743 744 746
+usemtl graphite
+f 743 746 745
+usemtl graphite
+f 745 746 748
+usemtl graphite
+f 745 748 747
+usemtl graphite
+f 747 748 750
+usemtl graphite
+f 747 750 749
+usemtl graphite
+f 749 750 752
+usemtl graphite
+f 749 752 751
+usemtl graphite
+f 751 752 754
+usemtl graphite
+f 751 754 753
+usemtl graphite
+f 753 754 756
+usemtl graphite
+f 753 756 755
+usemtl graphite
+f 755 756 758
+usemtl graphite
+f 755 758 757
+usemtl graphite
+f 757 758 760
+usemtl graphite
+f 757 760 759
+usemtl graphite
+f 759 760 762
+usemtl graphite
+f 759 762 761
+usemtl graphite
+f 761 762 764
+usemtl graphite
+f 761 764 763
+usemtl graphite
+f 763 764 766
+usemtl graphite
+f 763 766 765
+usemtl graphite
+f 765 766 768
+usemtl graphite
+f 765 768 767
+usemtl graphite
+f 767 768 770
+usemtl graphite
+f 767 770 769
+usemtl graphite
+f 769 770 772
+usemtl graphite
+f 769 772 771
+usemtl graphite
+f 771 772 774
+usemtl graphite
+f 771 774 773
+usemtl graphite
+f 773 774 776
+usemtl graphite
+f 773 776 775
+usemtl graphite
+f 775 776 778
+usemtl graphite
+f 775 778 777
+usemtl graphite
+f 777 778 780
+usemtl graphite
+f 777 780 779
+usemtl graphite
+f 779 780 782
+usemtl graphite
+f 779 782 781
+usemtl graphite
+f 781 782 784
+usemtl graphite
+f 781 784 783
+usemtl graphite
+f 783 784 786
+usemtl graphite
+f 783 786 785
+usemtl graphite
+f 785 786 788
+usemtl graphite
+f 785 788 787
+usemtl graphite
+f 787 788 790
+usemtl graphite
+f 787 790 789
+usemtl graphite
+f 789 790 792
+usemtl graphite
+f 789 792 791
+usemtl graphite
+f 791 792 794
+usemtl graphite
+f 791 794 793
+usemtl graphite
+f 793 794 796
+usemtl graphite
+f 793 796 795
+usemtl graphite
+f 795 796 798
+usemtl graphite
+f 795 798 797
+usemtl graphite
+f 797 798 800
+usemtl graphite
+f 797 800 799
+usemtl graphite
+f 799 800 802
+usemtl graphite
+f 799 802 801
+usemtl graphite
+f 801 802 804
+usemtl graphite
+f 801 804 803
+usemtl graphite
+f 803 804 806
+usemtl graphite
+f 803 806 805
+usemtl graphite
+f 805 806 808
+usemtl graphite
+f 805 808 807
+usemtl graphite
+f 807 808 810
+usemtl graphite
+f 807 810 809
+usemtl graphite
+f 809 810 812
+usemtl graphite
+f 809 812 811
+usemtl graphite
+f 811 812 814
+usemtl graphite
+f 811 814 813
+usemtl graphite
+f 813 814 816
+usemtl graphite
+f 813 816 815
+usemtl graphite
+f 815 816 818
+usemtl graphite
+f 815 818 817
+usemtl graphite
+f 817 818 820
+usemtl graphite
+f 817 820 819
+usemtl graphite
+f 819 820 822
+usemtl graphite
+f 819 822 821
+usemtl graphite
+f 821 822 824
+usemtl graphite
+f 821 824 823
+usemtl graphite
+f 823 824 826
+usemtl graphite
+f 823 826 825
+usemtl graphite
+f 825 826 828
+usemtl graphite
+f 825 828 827
+usemtl graphite
+f 827 828 830
+usemtl graphite
+f 827 830 829
+usemtl graphite
+f 742 740 738
+usemtl graphite
+f 738 832 830
+usemtl graphite
+f 830 828 826
+usemtl graphite
+f 826 824 822
+usemtl graphite
+f 822 820 818
+usemtl graphite
+f 818 816 814
+usemtl graphite
+f 814 812 810
+usemtl graphite
+f 810 808 806
+usemtl graphite
+f 806 804 802
+usemtl graphite
+f 802 800 798
+usemtl graphite
+f 798 796 794
+usemtl graphite
+f 794 792 790
+usemtl graphite
+f 790 788 786
+usemtl graphite
+f 786 784 782
+usemtl graphite
+f 782 780 778
+usemtl graphite
+f 778 776 774
+usemtl graphite
+f 774 772 770
+usemtl graphite
+f 770 768 766
+usemtl graphite
+f 766 764 762
+usemtl graphite
+f 762 760 758
+usemtl graphite
+f 758 756 754
+usemtl graphite
+f 754 752 750
+usemtl graphite
+f 750 748 746
+usemtl graphite
+f 746 744 742
+usemtl graphite
+f 742 738 830
+usemtl graphite
+f 830 826 822
+usemtl graphite
+f 822 818 814
+usemtl graphite
+f 814 810 806
+usemtl graphite
+f 806 802 798
+usemtl graphite
+f 798 794 790
+usemtl graphite
+f 790 786 782
+usemtl graphite
+f 782 778 774
+usemtl graphite
+f 774 770 766
+usemtl graphite
+f 766 762 758
+usemtl graphite
+f 758 754 750
+usemtl graphite
+f 750 746 742
+usemtl graphite
+f 742 830 822
+usemtl graphite
+f 822 814 806
+usemtl graphite
+f 806 798 790
+usemtl graphite
+f 790 782 774
+usemtl graphite
+f 774 766 758
+usemtl graphite
+f 758 750 742
+usemtl graphite
+f 742 822 806
+usemtl graphite
+f 806 790 774
+usemtl graphite
+f 774 758 742
+usemtl graphite
+f 806 774 742
+usemtl graphite
+f 829 830 832
+usemtl graphite
+f 829 832 831
+usemtl graphite
+f 831 832 738
+usemtl graphite
+f 831 738 737
+usemtl graphite
+f 831 737 739
+usemtl graphite
+f 739 741 743
+usemtl graphite
+f 743 745 747
+usemtl graphite
+f 747 749 751
+usemtl graphite
+f 751 753 755
+usemtl graphite
+f 755 757 759
+usemtl graphite
+f 759 761 763
+usemtl graphite
+f 763 765 767
+usemtl graphite
+f 767 769 771
+usemtl graphite
+f 771 773 775
+usemtl graphite
+f 775 777 779
+usemtl graphite
+f 779 781 783
+usemtl graphite
+f 783 785 787
+usemtl graphite
+f 787 789 791
+usemtl graphite
+f 791 793 795
+usemtl graphite
+f 795 797 799
+usemtl graphite
+f 799 801 803
+usemtl graphite
+f 803 805 807
+usemtl graphite
+f 807 809 811
+usemtl graphite
+f 811 813 815
+usemtl graphite
+f 815 817 819
+usemtl graphite
+f 819 821 823
+usemtl graphite
+f 823 825 827
+usemtl graphite
+f 827 829 831
+usemtl graphite
+f 831 739 743
+usemtl graphite
+f 743 747 751
+usemtl graphite
+f 751 755 759
+usemtl graphite
+f 759 763 767
+usemtl graphite
+f 767 771 775
+usemtl graphite
+f 775 779 783
+usemtl graphite
+f 783 787 791
+usemtl graphite
+f 791 795 799
+usemtl graphite
+f 799 803 807
+usemtl graphite
+f 807 811 815
+usemtl graphite
+f 815 819 823
+usemtl graphite
+f 823 827 831
+usemtl graphite
+f 831 743 751
+usemtl graphite
+f 751 759 767
+usemtl graphite
+f 767 775 783
+usemtl graphite
+f 783 791 799
+usemtl graphite
+f 799 807 815
+usemtl graphite
+f 815 823 831
+usemtl graphite
+f 831 751 767
+usemtl graphite
+f 767 783 799
+usemtl graphite
+f 799 815 831
+usemtl graphite
+f 767 799 831
+o woulff_hose_barb_ridge.003
+v -0.164000005 0.153900012 0.178000003
+v -0.164000005 0.153900012 0.180000007
+v -0.163490951 0.153866634 0.178000003
+v -0.163490951 0.153866634 0.180000007
+v -0.162990615 0.153767124 0.178000003
+v -0.162990615 0.153767124 0.180000007
+v -0.162507534 0.153603137 0.178000003
+v -0.162507534 0.153603137 0.180000007
+v -0.162050009 0.153377503 0.178000003
+v -0.162050009 0.153377503 0.180000007
+v -0.161625832 0.153094083 0.178000003
+v -0.161625832 0.153094083 0.180000007
+v -0.161242291 0.152757719 0.178000003
+v -0.161242291 0.152757719 0.180000007
+v -0.160905927 0.152374178 0.178000003
+v -0.160905927 0.152374178 0.180000007
+v -0.160622507 0.151950002 0.178000003
+v -0.160622507 0.151950002 0.180000007
+v -0.160396874 0.151492476 0.178000003
+v -0.160396874 0.151492476 0.180000007
+v -0.160232887 0.151009396 0.178000003
+v -0.160232887 0.151009396 0.180000007
+v -0.160133377 0.150509059 0.178000003
+v -0.160133377 0.150509059 0.180000007
+v -0.160099998 0.150000006 0.178000003
+v -0.160099998 0.150000006 0.180000007
+v -0.160133377 0.149490952 0.178000003
+v -0.160133377 0.149490952 0.180000007
+v -0.160232887 0.148990616 0.178000003
+v -0.160232887 0.148990616 0.180000007
+v -0.160396874 0.148507535 0.178000003
+v -0.160396874 0.148507535 0.180000007
+v -0.160622507 0.14805001 0.178000003
+v -0.160622507 0.14805001 0.180000007
+v -0.160905927 0.147625834 0.178000003
+v -0.160905927 0.147625834 0.180000007
+v -0.161242291 0.147242293 0.178000003
+v -0.161242291 0.147242293 0.180000007
+v -0.161625832 0.146905929 0.178000003
+v -0.161625832 0.146905929 0.180000007
+v -0.162050009 0.146622509 0.178000003
+v -0.162050009 0.146622509 0.180000007
+v -0.162507534 0.146396875 0.178000003
+v -0.162507534 0.146396875 0.180000007
+v -0.162990615 0.146232888 0.178000003
+v -0.162990615 0.146232888 0.180000007
+v -0.163490951 0.146133378 0.178000003
+v -0.163490951 0.146133378 0.180000007
+v -0.164000005 0.1461 0.178000003
+v -0.164000005 0.1461 0.180000007
+v -0.164509058 0.146133378 0.178000003
+v -0.164509058 0.146133378 0.180000007
+v -0.165009394 0.146232888 0.178000003
+v -0.165009394 0.146232888 0.180000007
+v -0.165492475 0.146396875 0.178000003
+v -0.165492475 0.146396875 0.180000007
+v -0.16595 0.146622509 0.178000003
+v -0.16595 0.146622509 0.180000007
+v -0.166374177 0.146905929 0.178000003
+v -0.166374177 0.146905929 0.180000007
+v -0.166757718 0.147242293 0.178000003
+v -0.166757718 0.147242293 0.180000007
+v -0.167094082 0.147625834 0.178000003
+v -0.167094082 0.147625834 0.180000007
+v -0.167377502 0.14805001 0.178000003
+v -0.167377502 0.14805001 0.180000007
+v -0.167603135 0.148507535 0.178000003
+v -0.167603135 0.148507535 0.180000007
+v -0.167767122 0.148990616 0.178000003
+v -0.167767122 0.148990616 0.180000007
+v -0.167866632 0.149490952 0.178000003
+v -0.167866632 0.149490952 0.180000007
+v -0.167900011 0.150000006 0.178000003
+v -0.167900011 0.150000006 0.180000007
+v -0.167866632 0.150509059 0.178000003
+v -0.167866632 0.150509059 0.180000007
+v -0.167767122 0.151009396 0.178000003
+v -0.167767122 0.151009396 0.180000007
+v -0.167603135 0.151492476 0.178000003
+v -0.167603135 0.151492476 0.180000007
+v -0.167377502 0.151950002 0.178000003
+v -0.167377502 0.151950002 0.180000007
+v -0.167094082 0.152374178 0.178000003
+v -0.167094082 0.152374178 0.180000007
+v -0.166757718 0.152757719 0.178000003
+v -0.166757718 0.152757719 0.180000007
+v -0.166374177 0.153094083 0.178000003
+v -0.166374177 0.153094083 0.180000007
+v -0.16595 0.153377503 0.178000003
+v -0.16595 0.153377503 0.180000007
+v -0.165492475 0.153603137 0.178000003
+v -0.165492475 0.153603137 0.180000007
+v -0.165009394 0.153767124 0.178000003
+v -0.165009394 0.153767124 0.180000007
+v -0.164509058 0.153866634 0.178000003
+v -0.164509058 0.153866634 0.180000007
+usemtl red_polymer
+f 833 834 836
+usemtl red_polymer
+f 833 836 835
+usemtl red_polymer
+f 835 836 838
+usemtl red_polymer
+f 835 838 837
+usemtl red_polymer
+f 837 838 840
+usemtl red_polymer
+f 837 840 839
+usemtl red_polymer
+f 839 840 842
+usemtl red_polymer
+f 839 842 841
+usemtl red_polymer
+f 841 842 844
+usemtl red_polymer
+f 841 844 843
+usemtl red_polymer
+f 843 844 846
+usemtl red_polymer
+f 843 846 845
+usemtl red_polymer
+f 845 846 848
+usemtl red_polymer
+f 845 848 847
+usemtl red_polymer
+f 847 848 850
+usemtl red_polymer
+f 847 850 849
+usemtl red_polymer
+f 849 850 852
+usemtl red_polymer
+f 849 852 851
+usemtl red_polymer
+f 851 852 854
+usemtl red_polymer
+f 851 854 853
+usemtl red_polymer
+f 853 854 856
+usemtl red_polymer
+f 853 856 855
+usemtl red_polymer
+f 855 856 858
+usemtl red_polymer
+f 855 858 857
+usemtl red_polymer
+f 857 858 860
+usemtl red_polymer
+f 857 860 859
+usemtl red_polymer
+f 859 860 862
+usemtl red_polymer
+f 859 862 861
+usemtl red_polymer
+f 861 862 864
+usemtl red_polymer
+f 861 864 863
+usemtl red_polymer
+f 863 864 866
+usemtl red_polymer
+f 863 866 865
+usemtl red_polymer
+f 865 866 868
+usemtl red_polymer
+f 865 868 867
+usemtl red_polymer
+f 867 868 870
+usemtl red_polymer
+f 867 870 869
+usemtl red_polymer
+f 869 870 872
+usemtl red_polymer
+f 869 872 871
+usemtl red_polymer
+f 871 872 874
+usemtl red_polymer
+f 871 874 873
+usemtl red_polymer
+f 873 874 876
+usemtl red_polymer
+f 873 876 875
+usemtl red_polymer
+f 875 876 878
+usemtl red_polymer
+f 875 878 877
+usemtl red_polymer
+f 877 878 880
+usemtl red_polymer
+f 877 880 879
+usemtl red_polymer
+f 879 880 882
+usemtl red_polymer
+f 879 882 881
+usemtl red_polymer
+f 881 882 884
+usemtl red_polymer
+f 881 884 883
+usemtl red_polymer
+f 883 884 886
+usemtl red_polymer
+f 883 886 885
+usemtl red_polymer
+f 885 886 888
+usemtl red_polymer
+f 885 888 887
+usemtl red_polymer
+f 887 888 890
+usemtl red_polymer
+f 887 890 889
+usemtl red_polymer
+f 889 890 892
+usemtl red_polymer
+f 889 892 891
+usemtl red_polymer
+f 891 892 894
+usemtl red_polymer
+f 891 894 893
+usemtl red_polymer
+f 893 894 896
+usemtl red_polymer
+f 893 896 895
+usemtl red_polymer
+f 895 896 898
+usemtl red_polymer
+f 895 898 897
+usemtl red_polymer
+f 897 898 900
+usemtl red_polymer
+f 897 900 899
+usemtl red_polymer
+f 899 900 902
+usemtl red_polymer
+f 899 902 901
+usemtl red_polymer
+f 901 902 904
+usemtl red_polymer
+f 901 904 903
+usemtl red_polymer
+f 903 904 906
+usemtl red_polymer
+f 903 906 905
+usemtl red_polymer
+f 905 906 908
+usemtl red_polymer
+f 905 908 907
+usemtl red_polymer
+f 907 908 910
+usemtl red_polymer
+f 907 910 909
+usemtl red_polymer
+f 909 910 912
+usemtl red_polymer
+f 909 912 911
+usemtl red_polymer
+f 911 912 914
+usemtl red_polymer
+f 911 914 913
+usemtl red_polymer
+f 913 914 916
+usemtl red_polymer
+f 913 916 915
+usemtl red_polymer
+f 915 916 918
+usemtl red_polymer
+f 915 918 917
+usemtl red_polymer
+f 917 918 920
+usemtl red_polymer
+f 917 920 919
+usemtl red_polymer
+f 919 920 922
+usemtl red_polymer
+f 919 922 921
+usemtl red_polymer
+f 921 922 924
+usemtl red_polymer
+f 921 924 923
+usemtl red_polymer
+f 923 924 926
+usemtl red_polymer
+f 923 926 925
+usemtl red_polymer
+f 838 836 834
+usemtl red_polymer
+f 834 928 926
+usemtl red_polymer
+f 926 924 922
+usemtl red_polymer
+f 922 920 918
+usemtl red_polymer
+f 918 916 914
+usemtl red_polymer
+f 914 912 910
+usemtl red_polymer
+f 910 908 906
+usemtl red_polymer
+f 906 904 902
+usemtl red_polymer
+f 902 900 898
+usemtl red_polymer
+f 898 896 894
+usemtl red_polymer
+f 894 892 890
+usemtl red_polymer
+f 890 888 886
+usemtl red_polymer
+f 886 884 882
+usemtl red_polymer
+f 882 880 878
+usemtl red_polymer
+f 878 876 874
+usemtl red_polymer
+f 874 872 870
+usemtl red_polymer
+f 870 868 866
+usemtl red_polymer
+f 866 864 862
+usemtl red_polymer
+f 862 860 858
+usemtl red_polymer
+f 858 856 854
+usemtl red_polymer
+f 854 852 850
+usemtl red_polymer
+f 850 848 846
+usemtl red_polymer
+f 846 844 842
+usemtl red_polymer
+f 842 840 838
+usemtl red_polymer
+f 838 834 926
+usemtl red_polymer
+f 926 922 918
+usemtl red_polymer
+f 918 914 910
+usemtl red_polymer
+f 910 906 902
+usemtl red_polymer
+f 902 898 894
+usemtl red_polymer
+f 894 890 886
+usemtl red_polymer
+f 886 882 878
+usemtl red_polymer
+f 878 874 870
+usemtl red_polymer
+f 870 866 862
+usemtl red_polymer
+f 862 858 854
+usemtl red_polymer
+f 854 850 846
+usemtl red_polymer
+f 846 842 838
+usemtl red_polymer
+f 838 926 918
+usemtl red_polymer
+f 918 910 902
+usemtl red_polymer
+f 902 894 886
+usemtl red_polymer
+f 886 878 870
+usemtl red_polymer
+f 870 862 854
+usemtl red_polymer
+f 854 846 838
+usemtl red_polymer
+f 838 918 902
+usemtl red_polymer
+f 902 886 870
+usemtl red_polymer
+f 870 854 838
+usemtl red_polymer
+f 902 870 838
+usemtl red_polymer
+f 925 926 928
+usemtl red_polymer
+f 925 928 927
+usemtl red_polymer
+f 927 928 834
+usemtl red_polymer
+f 927 834 833
+usemtl red_polymer
+f 927 833 835
+usemtl red_polymer
+f 835 837 839
+usemtl red_polymer
+f 839 841 843
+usemtl red_polymer
+f 843 845 847
+usemtl red_polymer
+f 847 849 851
+usemtl red_polymer
+f 851 853 855
+usemtl red_polymer
+f 855 857 859
+usemtl red_polymer
+f 859 861 863
+usemtl red_polymer
+f 863 865 867
+usemtl red_polymer
+f 867 869 871
+usemtl red_polymer
+f 871 873 875
+usemtl red_polymer
+f 875 877 879
+usemtl red_polymer
+f 879 881 883
+usemtl red_polymer
+f 883 885 887
+usemtl red_polymer
+f 887 889 891
+usemtl red_polymer
+f 891 893 895
+usemtl red_polymer
+f 895 897 899
+usemtl red_polymer
+f 899 901 903
+usemtl red_polymer
+f 903 905 907
+usemtl red_polymer
+f 907 909 911
+usemtl red_polymer
+f 911 913 915
+usemtl red_polymer
+f 915 917 919
+usemtl red_polymer
+f 919 921 923
+usemtl red_polymer
+f 923 925 927
+usemtl red_polymer
+f 927 835 839
+usemtl red_polymer
+f 839 843 847
+usemtl red_polymer
+f 847 851 855
+usemtl red_polymer
+f 855 859 863
+usemtl red_polymer
+f 863 867 871
+usemtl red_polymer
+f 871 875 879
+usemtl red_polymer
+f 879 883 887
+usemtl red_polymer
+f 887 891 895
+usemtl red_polymer
+f 895 899 903
+usemtl red_polymer
+f 903 907 911
+usemtl red_polymer
+f 911 915 919
+usemtl red_polymer
+f 919 923 927
+usemtl red_polymer
+f 927 839 847
+usemtl red_polymer
+f 847 855 863
+usemtl red_polymer
+f 863 871 879
+usemtl red_polymer
+f 879 887 895
+usemtl red_polymer
+f 895 903 911
+usemtl red_polymer
+f 911 919 927
+usemtl red_polymer
+f 927 847 863
+usemtl red_polymer
+f 863 879 895
+usemtl red_polymer
+f 895 911 927
+usemtl red_polymer
+f 863 895 927
+o woulff_hose_barb_ridge.004
+v -0.164000005 0.153900012 0.184
+v -0.164000005 0.153900012 0.186000004
+v -0.163490951 0.153866634 0.184
+v -0.163490951 0.153866634 0.186000004
+v -0.162990615 0.153767124 0.184
+v -0.162990615 0.153767124 0.186000004
+v -0.162507534 0.153603137 0.184
+v -0.162507534 0.153603137 0.186000004
+v -0.162050009 0.153377503 0.184
+v -0.162050009 0.153377503 0.186000004
+v -0.161625832 0.153094083 0.184
+v -0.161625832 0.153094083 0.186000004
+v -0.161242291 0.152757719 0.184
+v -0.161242291 0.152757719 0.186000004
+v -0.160905927 0.152374178 0.184
+v -0.160905927 0.152374178 0.186000004
+v -0.160622507 0.151950002 0.184
+v -0.160622507 0.151950002 0.186000004
+v -0.160396874 0.151492476 0.184
+v -0.160396874 0.151492476 0.186000004
+v -0.160232887 0.151009396 0.184
+v -0.160232887 0.151009396 0.186000004
+v -0.160133377 0.150509059 0.184
+v -0.160133377 0.150509059 0.186000004
+v -0.160099998 0.150000006 0.184
+v -0.160099998 0.150000006 0.186000004
+v -0.160133377 0.149490952 0.184
+v -0.160133377 0.149490952 0.186000004
+v -0.160232887 0.148990616 0.184
+v -0.160232887 0.148990616 0.186000004
+v -0.160396874 0.148507535 0.184
+v -0.160396874 0.148507535 0.186000004
+v -0.160622507 0.14805001 0.184
+v -0.160622507 0.14805001 0.186000004
+v -0.160905927 0.147625834 0.184
+v -0.160905927 0.147625834 0.186000004
+v -0.161242291 0.147242293 0.184
+v -0.161242291 0.147242293 0.186000004
+v -0.161625832 0.146905929 0.184
+v -0.161625832 0.146905929 0.186000004
+v -0.162050009 0.146622509 0.184
+v -0.162050009 0.146622509 0.186000004
+v -0.162507534 0.146396875 0.184
+v -0.162507534 0.146396875 0.186000004
+v -0.162990615 0.146232888 0.184
+v -0.162990615 0.146232888 0.186000004
+v -0.163490951 0.146133378 0.184
+v -0.163490951 0.146133378 0.186000004
+v -0.164000005 0.1461 0.184
+v -0.164000005 0.1461 0.186000004
+v -0.164509058 0.146133378 0.184
+v -0.164509058 0.146133378 0.186000004
+v -0.165009394 0.146232888 0.184
+v -0.165009394 0.146232888 0.186000004
+v -0.165492475 0.146396875 0.184
+v -0.165492475 0.146396875 0.186000004
+v -0.16595 0.146622509 0.184
+v -0.16595 0.146622509 0.186000004
+v -0.166374177 0.146905929 0.184
+v -0.166374177 0.146905929 0.186000004
+v -0.166757718 0.147242293 0.184
+v -0.166757718 0.147242293 0.186000004
+v -0.167094082 0.147625834 0.184
+v -0.167094082 0.147625834 0.186000004
+v -0.167377502 0.14805001 0.184
+v -0.167377502 0.14805001 0.186000004
+v -0.167603135 0.148507535 0.184
+v -0.167603135 0.148507535 0.186000004
+v -0.167767122 0.148990616 0.184
+v -0.167767122 0.148990616 0.186000004
+v -0.167866632 0.149490952 0.184
+v -0.167866632 0.149490952 0.186000004
+v -0.167900011 0.150000006 0.184
+v -0.167900011 0.150000006 0.186000004
+v -0.167866632 0.150509059 0.184
+v -0.167866632 0.150509059 0.186000004
+v -0.167767122 0.151009396 0.184
+v -0.167767122 0.151009396 0.186000004
+v -0.167603135 0.151492476 0.184
+v -0.167603135 0.151492476 0.186000004
+v -0.167377502 0.151950002 0.184
+v -0.167377502 0.151950002 0.186000004
+v -0.167094082 0.152374178 0.184
+v -0.167094082 0.152374178 0.186000004
+v -0.166757718 0.152757719 0.184
+v -0.166757718 0.152757719 0.186000004
+v -0.166374177 0.153094083 0.184
+v -0.166374177 0.153094083 0.186000004
+v -0.16595 0.153377503 0.184
+v -0.16595 0.153377503 0.186000004
+v -0.165492475 0.153603137 0.184
+v -0.165492475 0.153603137 0.186000004
+v -0.165009394 0.153767124 0.184
+v -0.165009394 0.153767124 0.186000004
+v -0.164509058 0.153866634 0.184
+v -0.164509058 0.153866634 0.186000004
+usemtl red_polymer
+f 929 930 932
+usemtl red_polymer
+f 929 932 931
+usemtl red_polymer
+f 931 932 934
+usemtl red_polymer
+f 931 934 933
+usemtl red_polymer
+f 933 934 936
+usemtl red_polymer
+f 933 936 935
+usemtl red_polymer
+f 935 936 938
+usemtl red_polymer
+f 935 938 937
+usemtl red_polymer
+f 937 938 940
+usemtl red_polymer
+f 937 940 939
+usemtl red_polymer
+f 939 940 942
+usemtl red_polymer
+f 939 942 941
+usemtl red_polymer
+f 941 942 944
+usemtl red_polymer
+f 941 944 943
+usemtl red_polymer
+f 943 944 946
+usemtl red_polymer
+f 943 946 945
+usemtl red_polymer
+f 945 946 948
+usemtl red_polymer
+f 945 948 947
+usemtl red_polymer
+f 947 948 950
+usemtl red_polymer
+f 947 950 949
+usemtl red_polymer
+f 949 950 952
+usemtl red_polymer
+f 949 952 951
+usemtl red_polymer
+f 951 952 954
+usemtl red_polymer
+f 951 954 953
+usemtl red_polymer
+f 953 954 956
+usemtl red_polymer
+f 953 956 955
+usemtl red_polymer
+f 955 956 958
+usemtl red_polymer
+f 955 958 957
+usemtl red_polymer
+f 957 958 960
+usemtl red_polymer
+f 957 960 959
+usemtl red_polymer
+f 959 960 962
+usemtl red_polymer
+f 959 962 961
+usemtl red_polymer
+f 961 962 964
+usemtl red_polymer
+f 961 964 963
+usemtl red_polymer
+f 963 964 966
+usemtl red_polymer
+f 963 966 965
+usemtl red_polymer
+f 965 966 968
+usemtl red_polymer
+f 965 968 967
+usemtl red_polymer
+f 967 968 970
+usemtl red_polymer
+f 967 970 969
+usemtl red_polymer
+f 969 970 972
+usemtl red_polymer
+f 969 972 971
+usemtl red_polymer
+f 971 972 974
+usemtl red_polymer
+f 971 974 973
+usemtl red_polymer
+f 973 974 976
+usemtl red_polymer
+f 973 976 975
+usemtl red_polymer
+f 975 976 978
+usemtl red_polymer
+f 975 978 977
+usemtl red_polymer
+f 977 978 980
+usemtl red_polymer
+f 977 980 979
+usemtl red_polymer
+f 979 980 982
+usemtl red_polymer
+f 979 982 981
+usemtl red_polymer
+f 981 982 984
+usemtl red_polymer
+f 981 984 983
+usemtl red_polymer
+f 983 984 986
+usemtl red_polymer
+f 983 986 985
+usemtl red_polymer
+f 985 986 988
+usemtl red_polymer
+f 985 988 987
+usemtl red_polymer
+f 987 988 990
+usemtl red_polymer
+f 987 990 989
+usemtl red_polymer
+f 989 990 992
+usemtl red_polymer
+f 989 992 991
+usemtl red_polymer
+f 991 992 994
+usemtl red_polymer
+f 991 994 993
+usemtl red_polymer
+f 993 994 996
+usemtl red_polymer
+f 993 996 995
+usemtl red_polymer
+f 995 996 998
+usemtl red_polymer
+f 995 998 997
+usemtl red_polymer
+f 997 998 1000
+usemtl red_polymer
+f 997 1000 999
+usemtl red_polymer
+f 999 1000 1002
+usemtl red_polymer
+f 999 1002 1001
+usemtl red_polymer
+f 1001 1002 1004
+usemtl red_polymer
+f 1001 1004 1003
+usemtl red_polymer
+f 1003 1004 1006
+usemtl red_polymer
+f 1003 1006 1005
+usemtl red_polymer
+f 1005 1006 1008
+usemtl red_polymer
+f 1005 1008 1007
+usemtl red_polymer
+f 1007 1008 1010
+usemtl red_polymer
+f 1007 1010 1009
+usemtl red_polymer
+f 1009 1010 1012
+usemtl red_polymer
+f 1009 1012 1011
+usemtl red_polymer
+f 1011 1012 1014
+usemtl red_polymer
+f 1011 1014 1013
+usemtl red_polymer
+f 1013 1014 1016
+usemtl red_polymer
+f 1013 1016 1015
+usemtl red_polymer
+f 1015 1016 1018
+usemtl red_polymer
+f 1015 1018 1017
+usemtl red_polymer
+f 1017 1018 1020
+usemtl red_polymer
+f 1017 1020 1019
+usemtl red_polymer
+f 1019 1020 1022
+usemtl red_polymer
+f 1019 1022 1021
+usemtl red_polymer
+f 934 932 930
+usemtl red_polymer
+f 930 1024 1022
+usemtl red_polymer
+f 1022 1020 1018
+usemtl red_polymer
+f 1018 1016 1014
+usemtl red_polymer
+f 1014 1012 1010
+usemtl red_polymer
+f 1010 1008 1006
+usemtl red_polymer
+f 1006 1004 1002
+usemtl red_polymer
+f 1002 1000 998
+usemtl red_polymer
+f 998 996 994
+usemtl red_polymer
+f 994 992 990
+usemtl red_polymer
+f 990 988 986
+usemtl red_polymer
+f 986 984 982
+usemtl red_polymer
+f 982 980 978
+usemtl red_polymer
+f 978 976 974
+usemtl red_polymer
+f 974 972 970
+usemtl red_polymer
+f 970 968 966
+usemtl red_polymer
+f 966 964 962
+usemtl red_polymer
+f 962 960 958
+usemtl red_polymer
+f 958 956 954
+usemtl red_polymer
+f 954 952 950
+usemtl red_polymer
+f 950 948 946
+usemtl red_polymer
+f 946 944 942
+usemtl red_polymer
+f 942 940 938
+usemtl red_polymer
+f 938 936 934
+usemtl red_polymer
+f 934 930 1022
+usemtl red_polymer
+f 1022 1018 1014
+usemtl red_polymer
+f 1014 1010 1006
+usemtl red_polymer
+f 1006 1002 998
+usemtl red_polymer
+f 998 994 990
+usemtl red_polymer
+f 990 986 982
+usemtl red_polymer
+f 982 978 974
+usemtl red_polymer
+f 974 970 966
+usemtl red_polymer
+f 966 962 958
+usemtl red_polymer
+f 958 954 950
+usemtl red_polymer
+f 950 946 942
+usemtl red_polymer
+f 942 938 934
+usemtl red_polymer
+f 934 1022 1014
+usemtl red_polymer
+f 1014 1006 998
+usemtl red_polymer
+f 998 990 982
+usemtl red_polymer
+f 982 974 966
+usemtl red_polymer
+f 966 958 950
+usemtl red_polymer
+f 950 942 934
+usemtl red_polymer
+f 934 1014 998
+usemtl red_polymer
+f 998 982 966
+usemtl red_polymer
+f 966 950 934
+usemtl red_polymer
+f 998 966 934
+usemtl red_polymer
+f 1021 1022 1024
+usemtl red_polymer
+f 1021 1024 1023
+usemtl red_polymer
+f 1023 1024 930
+usemtl red_polymer
+f 1023 930 929
+usemtl red_polymer
+f 1023 929 931
+usemtl red_polymer
+f 931 933 935
+usemtl red_polymer
+f 935 937 939
+usemtl red_polymer
+f 939 941 943
+usemtl red_polymer
+f 943 945 947
+usemtl red_polymer
+f 947 949 951
+usemtl red_polymer
+f 951 953 955
+usemtl red_polymer
+f 955 957 959
+usemtl red_polymer
+f 959 961 963
+usemtl red_polymer
+f 963 965 967
+usemtl red_polymer
+f 967 969 971
+usemtl red_polymer
+f 971 973 975
+usemtl red_polymer
+f 975 977 979
+usemtl red_polymer
+f 979 981 983
+usemtl red_polymer
+f 983 985 987
+usemtl red_polymer
+f 987 989 991
+usemtl red_polymer
+f 991 993 995
+usemtl red_polymer
+f 995 997 999
+usemtl red_polymer
+f 999 1001 1003
+usemtl red_polymer
+f 1003 1005 1007
+usemtl red_polymer
+f 1007 1009 1011
+usemtl red_polymer
+f 1011 1013 1015
+usemtl red_polymer
+f 1015 1017 1019
+usemtl red_polymer
+f 1019 1021 1023
+usemtl red_polymer
+f 1023 931 935
+usemtl red_polymer
+f 935 939 943
+usemtl red_polymer
+f 943 947 951
+usemtl red_polymer
+f 951 955 959
+usemtl red_polymer
+f 959 963 967
+usemtl red_polymer
+f 967 971 975
+usemtl red_polymer
+f 975 979 983
+usemtl red_polymer
+f 983 987 991
+usemtl red_polymer
+f 991 995 999
+usemtl red_polymer
+f 999 1003 1007
+usemtl red_polymer
+f 1007 1011 1015
+usemtl red_polymer
+f 1015 1019 1023
+usemtl red_polymer
+f 1023 935 943
+usemtl red_polymer
+f 943 951 959
+usemtl red_polymer
+f 959 967 975
+usemtl red_polymer
+f 975 983 991
+usemtl red_polymer
+f 991 999 1007
+usemtl red_polymer
+f 1007 1015 1023
+usemtl red_polymer
+f 1023 943 959
+usemtl red_polymer
+f 959 975 991
+usemtl red_polymer
+f 991 1007 1023
+usemtl red_polymer
+f 959 991 1023
+o woulff_hose_barb_ridge.005
+v -0.164000005 0.153900012 0.189999998
+v -0.164000005 0.153900012 0.192000002
+v -0.163490951 0.153866634 0.189999998
+v -0.163490951 0.153866634 0.192000002
+v -0.162990615 0.153767124 0.189999998
+v -0.162990615 0.153767124 0.192000002
+v -0.162507534 0.153603137 0.189999998
+v -0.162507534 0.153603137 0.192000002
+v -0.162050009 0.153377503 0.189999998
+v -0.162050009 0.153377503 0.192000002
+v -0.161625832 0.153094083 0.189999998
+v -0.161625832 0.153094083 0.192000002
+v -0.161242291 0.152757719 0.189999998
+v -0.161242291 0.152757719 0.192000002
+v -0.160905927 0.152374178 0.189999998
+v -0.160905927 0.152374178 0.192000002
+v -0.160622507 0.151950002 0.189999998
+v -0.160622507 0.151950002 0.192000002
+v -0.160396874 0.151492476 0.189999998
+v -0.160396874 0.151492476 0.192000002
+v -0.160232887 0.151009396 0.189999998
+v -0.160232887 0.151009396 0.192000002
+v -0.160133377 0.150509059 0.189999998
+v -0.160133377 0.150509059 0.192000002
+v -0.160099998 0.150000006 0.189999998
+v -0.160099998 0.150000006 0.192000002
+v -0.160133377 0.149490952 0.189999998
+v -0.160133377 0.149490952 0.192000002
+v -0.160232887 0.148990616 0.189999998
+v -0.160232887 0.148990616 0.192000002
+v -0.160396874 0.148507535 0.189999998
+v -0.160396874 0.148507535 0.192000002
+v -0.160622507 0.14805001 0.189999998
+v -0.160622507 0.14805001 0.192000002
+v -0.160905927 0.147625834 0.189999998
+v -0.160905927 0.147625834 0.192000002
+v -0.161242291 0.147242293 0.189999998
+v -0.161242291 0.147242293 0.192000002
+v -0.161625832 0.146905929 0.189999998
+v -0.161625832 0.146905929 0.192000002
+v -0.162050009 0.146622509 0.189999998
+v -0.162050009 0.146622509 0.192000002
+v -0.162507534 0.146396875 0.189999998
+v -0.162507534 0.146396875 0.192000002
+v -0.162990615 0.146232888 0.189999998
+v -0.162990615 0.146232888 0.192000002
+v -0.163490951 0.146133378 0.189999998
+v -0.163490951 0.146133378 0.192000002
+v -0.164000005 0.1461 0.189999998
+v -0.164000005 0.1461 0.192000002
+v -0.164509058 0.146133378 0.189999998
+v -0.164509058 0.146133378 0.192000002
+v -0.165009394 0.146232888 0.189999998
+v -0.165009394 0.146232888 0.192000002
+v -0.165492475 0.146396875 0.189999998
+v -0.165492475 0.146396875 0.192000002
+v -0.16595 0.146622509 0.189999998
+v -0.16595 0.146622509 0.192000002
+v -0.166374177 0.146905929 0.189999998
+v -0.166374177 0.146905929 0.192000002
+v -0.166757718 0.147242293 0.189999998
+v -0.166757718 0.147242293 0.192000002
+v -0.167094082 0.147625834 0.189999998
+v -0.167094082 0.147625834 0.192000002
+v -0.167377502 0.14805001 0.189999998
+v -0.167377502 0.14805001 0.192000002
+v -0.167603135 0.148507535 0.189999998
+v -0.167603135 0.148507535 0.192000002
+v -0.167767122 0.148990616 0.189999998
+v -0.167767122 0.148990616 0.192000002
+v -0.167866632 0.149490952 0.189999998
+v -0.167866632 0.149490952 0.192000002
+v -0.167900011 0.150000006 0.189999998
+v -0.167900011 0.150000006 0.192000002
+v -0.167866632 0.150509059 0.189999998
+v -0.167866632 0.150509059 0.192000002
+v -0.167767122 0.151009396 0.189999998
+v -0.167767122 0.151009396 0.192000002
+v -0.167603135 0.151492476 0.189999998
+v -0.167603135 0.151492476 0.192000002
+v -0.167377502 0.151950002 0.189999998
+v -0.167377502 0.151950002 0.192000002
+v -0.167094082 0.152374178 0.189999998
+v -0.167094082 0.152374178 0.192000002
+v -0.166757718 0.152757719 0.189999998
+v -0.166757718 0.152757719 0.192000002
+v -0.166374177 0.153094083 0.189999998
+v -0.166374177 0.153094083 0.192000002
+v -0.16595 0.153377503 0.189999998
+v -0.16595 0.153377503 0.192000002
+v -0.165492475 0.153603137 0.189999998
+v -0.165492475 0.153603137 0.192000002
+v -0.165009394 0.153767124 0.189999998
+v -0.165009394 0.153767124 0.192000002
+v -0.164509058 0.153866634 0.189999998
+v -0.164509058 0.153866634 0.192000002
+usemtl red_polymer
+f 1025 1026 1028
+usemtl red_polymer
+f 1025 1028 1027
+usemtl red_polymer
+f 1027 1028 1030
+usemtl red_polymer
+f 1027 1030 1029
+usemtl red_polymer
+f 1029 1030 1032
+usemtl red_polymer
+f 1029 1032 1031
+usemtl red_polymer
+f 1031 1032 1034
+usemtl red_polymer
+f 1031 1034 1033
+usemtl red_polymer
+f 1033 1034 1036
+usemtl red_polymer
+f 1033 1036 1035
+usemtl red_polymer
+f 1035 1036 1038
+usemtl red_polymer
+f 1035 1038 1037
+usemtl red_polymer
+f 1037 1038 1040
+usemtl red_polymer
+f 1037 1040 1039
+usemtl red_polymer
+f 1039 1040 1042
+usemtl red_polymer
+f 1039 1042 1041
+usemtl red_polymer
+f 1041 1042 1044
+usemtl red_polymer
+f 1041 1044 1043
+usemtl red_polymer
+f 1043 1044 1046
+usemtl red_polymer
+f 1043 1046 1045
+usemtl red_polymer
+f 1045 1046 1048
+usemtl red_polymer
+f 1045 1048 1047
+usemtl red_polymer
+f 1047 1048 1050
+usemtl red_polymer
+f 1047 1050 1049
+usemtl red_polymer
+f 1049 1050 1052
+usemtl red_polymer
+f 1049 1052 1051
+usemtl red_polymer
+f 1051 1052 1054
+usemtl red_polymer
+f 1051 1054 1053
+usemtl red_polymer
+f 1053 1054 1056
+usemtl red_polymer
+f 1053 1056 1055
+usemtl red_polymer
+f 1055 1056 1058
+usemtl red_polymer
+f 1055 1058 1057
+usemtl red_polymer
+f 1057 1058 1060
+usemtl red_polymer
+f 1057 1060 1059
+usemtl red_polymer
+f 1059 1060 1062
+usemtl red_polymer
+f 1059 1062 1061
+usemtl red_polymer
+f 1061 1062 1064
+usemtl red_polymer
+f 1061 1064 1063
+usemtl red_polymer
+f 1063 1064 1066
+usemtl red_polymer
+f 1063 1066 1065
+usemtl red_polymer
+f 1065 1066 1068
+usemtl red_polymer
+f 1065 1068 1067
+usemtl red_polymer
+f 1067 1068 1070
+usemtl red_polymer
+f 1067 1070 1069
+usemtl red_polymer
+f 1069 1070 1072
+usemtl red_polymer
+f 1069 1072 1071
+usemtl red_polymer
+f 1071 1072 1074
+usemtl red_polymer
+f 1071 1074 1073
+usemtl red_polymer
+f 1073 1074 1076
+usemtl red_polymer
+f 1073 1076 1075
+usemtl red_polymer
+f 1075 1076 1078
+usemtl red_polymer
+f 1075 1078 1077
+usemtl red_polymer
+f 1077 1078 1080
+usemtl red_polymer
+f 1077 1080 1079
+usemtl red_polymer
+f 1079 1080 1082
+usemtl red_polymer
+f 1079 1082 1081
+usemtl red_polymer
+f 1081 1082 1084
+usemtl red_polymer
+f 1081 1084 1083
+usemtl red_polymer
+f 1083 1084 1086
+usemtl red_polymer
+f 1083 1086 1085
+usemtl red_polymer
+f 1085 1086 1088
+usemtl red_polymer
+f 1085 1088 1087
+usemtl red_polymer
+f 1087 1088 1090
+usemtl red_polymer
+f 1087 1090 1089
+usemtl red_polymer
+f 1089 1090 1092
+usemtl red_polymer
+f 1089 1092 1091
+usemtl red_polymer
+f 1091 1092 1094
+usemtl red_polymer
+f 1091 1094 1093
+usemtl red_polymer
+f 1093 1094 1096
+usemtl red_polymer
+f 1093 1096 1095
+usemtl red_polymer
+f 1095 1096 1098
+usemtl red_polymer
+f 1095 1098 1097
+usemtl red_polymer
+f 1097 1098 1100
+usemtl red_polymer
+f 1097 1100 1099
+usemtl red_polymer
+f 1099 1100 1102
+usemtl red_polymer
+f 1099 1102 1101
+usemtl red_polymer
+f 1101 1102 1104
+usemtl red_polymer
+f 1101 1104 1103
+usemtl red_polymer
+f 1103 1104 1106
+usemtl red_polymer
+f 1103 1106 1105
+usemtl red_polymer
+f 1105 1106 1108
+usemtl red_polymer
+f 1105 1108 1107
+usemtl red_polymer
+f 1107 1108 1110
+usemtl red_polymer
+f 1107 1110 1109
+usemtl red_polymer
+f 1109 1110 1112
+usemtl red_polymer
+f 1109 1112 1111
+usemtl red_polymer
+f 1111 1112 1114
+usemtl red_polymer
+f 1111 1114 1113
+usemtl red_polymer
+f 1113 1114 1116
+usemtl red_polymer
+f 1113 1116 1115
+usemtl red_polymer
+f 1115 1116 1118
+usemtl red_polymer
+f 1115 1118 1117
+usemtl red_polymer
+f 1030 1028 1026
+usemtl red_polymer
+f 1026 1120 1118
+usemtl red_polymer
+f 1118 1116 1114
+usemtl red_polymer
+f 1114 1112 1110
+usemtl red_polymer
+f 1110 1108 1106
+usemtl red_polymer
+f 1106 1104 1102
+usemtl red_polymer
+f 1102 1100 1098
+usemtl red_polymer
+f 1098 1096 1094
+usemtl red_polymer
+f 1094 1092 1090
+usemtl red_polymer
+f 1090 1088 1086
+usemtl red_polymer
+f 1086 1084 1082
+usemtl red_polymer
+f 1082 1080 1078
+usemtl red_polymer
+f 1078 1076 1074
+usemtl red_polymer
+f 1074 1072 1070
+usemtl red_polymer
+f 1070 1068 1066
+usemtl red_polymer
+f 1066 1064 1062
+usemtl red_polymer
+f 1062 1060 1058
+usemtl red_polymer
+f 1058 1056 1054
+usemtl red_polymer
+f 1054 1052 1050
+usemtl red_polymer
+f 1050 1048 1046
+usemtl red_polymer
+f 1046 1044 1042
+usemtl red_polymer
+f 1042 1040 1038
+usemtl red_polymer
+f 1038 1036 1034
+usemtl red_polymer
+f 1034 1032 1030
+usemtl red_polymer
+f 1030 1026 1118
+usemtl red_polymer
+f 1118 1114 1110
+usemtl red_polymer
+f 1110 1106 1102
+usemtl red_polymer
+f 1102 1098 1094
+usemtl red_polymer
+f 1094 1090 1086
+usemtl red_polymer
+f 1086 1082 1078
+usemtl red_polymer
+f 1078 1074 1070
+usemtl red_polymer
+f 1070 1066 1062
+usemtl red_polymer
+f 1062 1058 1054
+usemtl red_polymer
+f 1054 1050 1046
+usemtl red_polymer
+f 1046 1042 1038
+usemtl red_polymer
+f 1038 1034 1030
+usemtl red_polymer
+f 1030 1118 1110
+usemtl red_polymer
+f 1110 1102 1094
+usemtl red_polymer
+f 1094 1086 1078
+usemtl red_polymer
+f 1078 1070 1062
+usemtl red_polymer
+f 1062 1054 1046
+usemtl red_polymer
+f 1046 1038 1030
+usemtl red_polymer
+f 1030 1110 1094
+usemtl red_polymer
+f 1094 1078 1062
+usemtl red_polymer
+f 1062 1046 1030
+usemtl red_polymer
+f 1094 1062 1030
+usemtl red_polymer
+f 1117 1118 1120
+usemtl red_polymer
+f 1117 1120 1119
+usemtl red_polymer
+f 1119 1120 1026
+usemtl red_polymer
+f 1119 1026 1025
+usemtl red_polymer
+f 1119 1025 1027
+usemtl red_polymer
+f 1027 1029 1031
+usemtl red_polymer
+f 1031 1033 1035
+usemtl red_polymer
+f 1035 1037 1039
+usemtl red_polymer
+f 1039 1041 1043
+usemtl red_polymer
+f 1043 1045 1047
+usemtl red_polymer
+f 1047 1049 1051
+usemtl red_polymer
+f 1051 1053 1055
+usemtl red_polymer
+f 1055 1057 1059
+usemtl red_polymer
+f 1059 1061 1063
+usemtl red_polymer
+f 1063 1065 1067
+usemtl red_polymer
+f 1067 1069 1071
+usemtl red_polymer
+f 1071 1073 1075
+usemtl red_polymer
+f 1075 1077 1079
+usemtl red_polymer
+f 1079 1081 1083
+usemtl red_polymer
+f 1083 1085 1087
+usemtl red_polymer
+f 1087 1089 1091
+usemtl red_polymer
+f 1091 1093 1095
+usemtl red_polymer
+f 1095 1097 1099
+usemtl red_polymer
+f 1099 1101 1103
+usemtl red_polymer
+f 1103 1105 1107
+usemtl red_polymer
+f 1107 1109 1111
+usemtl red_polymer
+f 1111 1113 1115
+usemtl red_polymer
+f 1115 1117 1119
+usemtl red_polymer
+f 1119 1027 1031
+usemtl red_polymer
+f 1031 1035 1039
+usemtl red_polymer
+f 1039 1043 1047
+usemtl red_polymer
+f 1047 1051 1055
+usemtl red_polymer
+f 1055 1059 1063
+usemtl red_polymer
+f 1063 1067 1071
+usemtl red_polymer
+f 1071 1075 1079
+usemtl red_polymer
+f 1079 1083 1087
+usemtl red_polymer
+f 1087 1091 1095
+usemtl red_polymer
+f 1095 1099 1103
+usemtl red_polymer
+f 1103 1107 1111
+usemtl red_polymer
+f 1111 1115 1119
+usemtl red_polymer
+f 1119 1031 1039
+usemtl red_polymer
+f 1039 1047 1055
+usemtl red_polymer
+f 1055 1063 1071
+usemtl red_polymer
+f 1071 1079 1087
+usemtl red_polymer
+f 1087 1095 1103
+usemtl red_polymer
+f 1103 1111 1119
+usemtl red_polymer
+f 1119 1039 1055
+usemtl red_polymer
+f 1055 1071 1087
+usemtl red_polymer
+f 1087 1103 1119
+usemtl red_polymer
+f 1055 1087 1119

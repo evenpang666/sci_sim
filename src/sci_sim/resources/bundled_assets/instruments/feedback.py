@@ -29,14 +29,8 @@ REFERENCES = {
         "Eppendorf 5430",
         "https://www.eppendorf.com/es-en/Products/Centrifugation/Microcentrifuges/Centrifuge-5430-5430R-p-PF-241000",
     ),
-    "slide_cleaning": (
-        "Elmasonic S 30 H",
-        "https://www.elma-ultrasonic.com/fileadmin/downloads/Produktprofile/Produktprofile_EN/Ultraschallgeraete/Elmasonic_S/PP_Elmasonic_S30H_EN.pdf",
-    ),
-    "spin_coating": (
-        "Laurell WS-650Mz-23NPP",
-        "https://www.laurell.com/literature/brochures/Laurell-650-Advantage.pdf",
-    ),
+    "elmasonic_cleaning": ("Elma Elmasonic S60H", "ChemLab-Assets instrument asset"),
+    "ossila_coating": ("Ossila Spin Coater Standard V3", "ChemLab-Assets instrument asset"),
     "slide_drying": (
         "BINDER ED 56",
         "https://www.binder-world.com/int-en/products/drying-ovens/product/ed-56",
@@ -196,6 +190,16 @@ class Appearance:
 def build_feedback(scene, s, kind=None):
     kind = kind or s.task
     title, source = REFERENCES[kind]
+    if kind in ("elmasonic_cleaning", "ossila_coating"):
+        s.asset_metadata = s.asset_metadata or {}
+        s.asset_metadata["appearance"] = {
+            "reference_model": title,
+            "reference_url": source,
+            "fidelity": "ChemLab-Assets visual model and URDF collision geometry",
+            "feedback": "Panel artwork remains from the source asset; timed task status is a demonstration proxy",
+        }
+        s.appearance = Appearance(kind, title, None)
+        return
     imported = (s.asset_metadata or {}).get("source") == "AtomBridge local reconstruction"
     if not imported and kind == "thermal_cycler":
         title = "Bio-Rad T100"
@@ -214,6 +218,11 @@ def build_feedback(scene, s, kind=None):
         else "Reference-inspired scaled task geometry; not manufacturer CAD or dimensionally exact",
         "feedback": "Simulation-time display, button press and reset; only RUN connects to task logic",
     }
+    if kind == "mix_transfer" and s.mixer is not None:
+        s.asset_metadata["appearance"].update(
+            fidelity="AutoBio split visuals, source collisions and physical eccentric linkage",
+            feedback="Physical touch/continuous/off modes and speed detents; default touch mode at 600 rpm",
+        )
     w, d, h = s.instrument_size or (0.122, 0.165, 0.165)
     initial = sapien.Pose(s.world([0, 0, 0.76]))
     front_q = [math.sqrt(0.5), math.sqrt(0.5), 0, 0]
@@ -225,7 +234,7 @@ def build_feedback(scene, s, kind=None):
         for x in (-w * 0.39, w * 0.39):
             for y in (-d * 0.37, d * 0.37):
                 cylinder(b, 0.011, 0.004, (x, y, 0.0045), DARK, collision=False)
-        shell_h = 0.024 if kind == "fpga_test" else 0.05 if kind == "spin_coating" else h
+        shell_h = 0.024 if kind == "fpga_test" else h
         for side in (-1, 1):
             for z in np.linspace(0.009, min(0.095, shell_h * 0.8), 7):
                 box(
@@ -253,37 +262,6 @@ def build_feedback(scene, s, kind=None):
                 DARK,
                 collision=False,
             )
-        if kind == "slide_cleaning":
-            for x in (-0.105, 0.105):
-                # Analog temperature/time dials match the S-series family.
-                pose = sapien.Pose([x, -0.143, 0.083], front_q)
-                b.add_cylinder_visual(
-                    pose=pose * sapien.Pose(q=[math.sqrt(0.5), 0, math.sqrt(0.5), 0]),
-                    radius=0.012,
-                    half_length=0.004,
-                    material=material(DARK),
-                )
-                box(
-                    b,
-                    (0.0012, 0.001, 0.006),
-                    (x, -0.149, 0.088),
-                    (0.85, 0.87, 0.89, 1),
-                    collision=False,
-                )
-        if kind == "spin_coating":
-            for x in (0.04, 0.06, 0.08):
-                for z in (0.075, 0.095):
-                    box(
-                        b,
-                        (0.006, 0.001, 0.006),
-                        (x, -0.162, z),
-                        (0.65, 0.69, 0.7, 1),
-                        collision=False,
-                    )
-        if kind == "flash":
-            for x in (-0.07, 0.07):
-                box(b, (0.012, 0.009, 0.008), (x, 0.132, 0.177), STEEL, collision=False)
-
     trim_actor = actor(scene, s.prefix + "instrument_trim", trim, initial)
     app = s.appearance = Appearance(kind, title, trim_actor)
     if kind != "mix_transfer":
@@ -303,12 +281,8 @@ def build_feedback(scene, s, kind=None):
         elif kind == "centrifuge" and imported:
             p, width, height = [0.012, -0.177, 0.215], 0.155, 0.027
             q = [math.cos(0.54), math.sin(0.54), 0, 0]
-        elif kind == "slide_cleaning":
-            p, width, height = [-0.025, -0.145, 0.083], 0.066, 0.033
         elif kind == "flash":
             p = [-0.038, -0.144, 0.070]
-        elif kind == "spin_coating":
-            p, width, height = [-0.045, -0.163, 0.096], 0.098, 0.043
         elif kind == "slide_drying":
             # Follow the door, not the stationary cabinet root.
             app.screen_parent = s.lid
@@ -327,15 +301,6 @@ def build_feedback(scene, s, kind=None):
         app.badge, _ = _panel(
             scene, s.prefix + "model_label", title, min(w * 0.64, 0.15), 0.025, initial
         )
-    if kind == "slide_cleaning":
-
-        def ripples(b):
-            for r in (0.065, 0.085, 0.105):
-                ring(
-                    b, r, 0.0008, 0.00025, 0, (0.65, 0.87, 0.93, 0.4), segments=48, collision=False
-                )
-
-        app.ripple = actor(scene, s.prefix + "ultrasonic_ripples", ripples, initial)
     if s.flash:
         build_feedback(scene, s.flash, "flash")
     if s.dryer:
@@ -352,7 +317,8 @@ def update_feedback(s, state, facts=None, dt=0, reset=False):
         app.time += dt
     status = feedback_state(app.kind, state, facts)
     base = sapien.Pose(s.instrument_point([0, 0, 0]))
-    app.trim.set_pose(base)
+    if app.trim is not None:
+        app.trim.set_pose(base)
     if app.badge is not None:
         app.badge.set_pose(base * app.badge_pose)
     if app.screen:

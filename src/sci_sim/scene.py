@@ -69,6 +69,7 @@ class Station:
     machine_height: float = 0
     instrument_size: tuple | None = None
     asset_metadata: dict | None = None
+    chem: dict = field(default_factory=dict)
     hinge_frame: object = None
     handle_local: object = None
     button_local: object = None
@@ -82,6 +83,8 @@ class Station:
     lid_push_frame: object = None
     plate_bed_top: float | None = None
     mixer_local: object = None
+    mixer: object = None
+    mixer_settings: dict = field(default_factory=dict)
     target_local: dict = field(default_factory=dict)
     target_pose_local: dict = field(default_factory=dict)
     knob: object = None
@@ -129,6 +132,11 @@ class Station:
         return np.array([0, 0, 1]) if self.button_rotation is None else self.button_rotation[:, 2]
 
     def handle_pose(self, angle):
+        if self.task == "ossila_coating":
+            root_pose = self.machine.get_links()[0].pose.sp
+            hinge = self.chem["lid_hinge_root"]
+            rotation = sapien.Pose(q=[math.cos(angle / 2), -math.sin(angle / 2), 0, 0])
+            return root_pose * hinge * rotation * hinge.inv() * self.chem["handle_root"]
         if self.task == "thermal_cycler" and self.lever_joint is not None:
             return self.lever_handle_pose(self.lever_angle, lid_angle=angle)
         if self.task == "centrifuge" and self.lid_grasp_frame is not None:
@@ -236,7 +244,7 @@ class Station:
             if self.buttons:
                 for joint in self.button_joints.values():
                     joint.set_drive_target(0)
-            elif self.task != "thermal_cycler":
+            if self.task != "thermal_cycler":
                 matrix = np.eye(4)
                 if self.button_rotation is not None:
                     matrix[:3, :3] = self.button_rotation
@@ -261,16 +269,10 @@ def build_station(scene, task, origin, prefix, instruments="bundled") -> Station
 
         s._layout_reset = reset_station
         return build_fpga_test(scene, s, initial)
-    if task == "spin_coating":
-        from .spin_coating import build_spin_coating, reset_station
+    if task in ("elmasonic_cleaning", "ossila_coating"):
+        from .resources.bundled_assets.instruments.chemlab_runtime import build_task_station
 
-        s._layout_reset = reset_station
-        return build_spin_coating(scene, s, initial)
-    if task == "slide_cleaning":
-        from .slide_cleaning import build_slide_cleaning, reset_station
-
-        s._layout_reset = reset_station
-        return build_slide_cleaning(scene, s, initial)
+        return build_task_station(scene, s, task, initial)
 
     def plate_nest(b):
         box(b, (0.040, 0.022, 0.020), (0, 0, 0.020), ORANGE)

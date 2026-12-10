@@ -1,0 +1,9 @@
+newmtl elma_elmasonics60h__sample_port
+Ka 0 0 0
+Ns 20
+Kd 1.0000 1.0000 1.0000
+map_Kd ../textures/basket_perforation.png
+Ks 0.340 0.340 0.340
+Pm 0.600
+Pr 0.400
+d 1.000

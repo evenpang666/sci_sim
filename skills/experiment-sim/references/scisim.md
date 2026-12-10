@@ -4,7 +4,7 @@
 
 ## 现有能力
 
-- 任务：mix_transfer、thermal_cycler、centrifuge、slide_cleaning、spin_coating、fpga_test。
+- 任务：mix_transfer、thermal_cycler、centrifuge、elmasonic_cleaning、ossila_coating、fpga_test。
 - 机器人：ur7e、ur5e、franka、xarm6；当前均为双臂、Robotiq 2F-85。
 - 相机：frontcam、sidecam、left_wristcam、right_wristcam；默认 640×480、20 Hz。
 - 规划：RRTConnect/IK/密集碰撞检查/TOPP，实际执行验证接触与任务状态。默认 UR7e 有完整回合验证记录，其他型号不能据此声称已有完整任务验证。

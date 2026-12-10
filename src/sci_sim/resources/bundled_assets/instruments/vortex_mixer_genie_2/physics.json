@@ -1,0 +1,236 @@
+{
+  "source_density_kg_m3": 1000,
+  "links": {
+    "body": {
+      "volume_m3": 0.00223109010595471,
+      "mass_kg": 2.23109010595471,
+      "center_of_mass_m": [
+        -7.958821297879371e-06,
+        0.008979369293533207,
+        0.06097631295606621
+      ],
+      "inertia_kg_m2": [
+        [
+          0.007123669805008502,
+          -1.3807626926572825e-06,
+          1.1572434900982327e-08
+        ],
+        [
+          -1.3807626926572825e-06,
+          0.005618136071610875,
+          -0.00048033043210346884
+        ],
+        [
+          1.1572434900982327e-08,
+          -0.00048033043210346884,
+          0.0067058058934357356
+        ]
+      ]
+    },
+    "platform": {
+      "volume_m3": 8.691302424280968e-05,
+      "mass_kg": 0.08682611121856687,
+      "center_of_mass_m": [
+        -1.7062626212699018e-08,
+        -8.64237374980704e-08,
+        0.016440075155018666
+      ],
+      "inertia_kg_m2": [
+        [
+          3.366094388502144e-05,
+          -1.8692416370191672e-11,
+          -3.789480623986491e-12
+        ],
+        [
+          -1.8692416370191672e-11,
+          3.366103000743934e-05,
+          3.2757582780121776e-11
+        ],
+        [
+          -3.789480623986491e-12,
+          3.2757582780121776e-11,
+          5.89758598149603e-05
+        ]
+      ]
+    },
+    "switch": {
+      "volume_m3": 4.0318573412249376e-07,
+      "mass_kg": 0.0004031857341224938,
+      "center_of_mass_m": [
+        0.0012200733851248477,
+        -0.006309598072163934,
+        0.003285772320821029
+      ],
+      "inertia_kg_m2": [
+        [
+          1.1030365883577002e-08,
+          -2.756587993930556e-14,
+          -7.210113250600158e-14
+        ],
+        [
+          -2.756587993930556e-14,
+          3.4822958540601203e-09,
+          3.902970097052301e-09
+        ],
+        [
+          -7.210113250600158e-14,
+          3.902970097052301e-09,
+          8.947363572322197e-09
+        ]
+      ]
+    },
+    "knob": {
+      "volume_m3": 4.083269088026344e-06,
+      "mass_kg": 0.004083269088026344,
+      "center_of_mass_m": [
+        0.000697054118110271,
+        -0.009464909143366595,
+        0.0042157443610104164
+      ],
+      "inertia_kg_m2": [
+        [
+          1.8619115454808133e-07,
+          1.2106144406480496e-08,
+          1.1731969140698747e-08
+        ],
+        [
+          1.2106144406480496e-08,
+          1.5585983372417322e-07,
+          1.2611420435139203e-08
+        ],
+        [
+          1.1731969140698747e-08,
+          1.2611420435139203e-08,
+          1.852870203179845e-07
+        ]
+      ]
+    },
+    "eccentric": {
+      "mass_kg": 8.691302424280968e-05,
+      "center_of_mass_m": [
+        -1.7062626212699018e-08,
+        -0.0020000864237375,
+        0.016440075155018666
+      ],
+      "inertia_kg_m2": [
+        [
+          3.3694638523544985e-08,
+          -1.8711127497689362e-14,
+          -3.7932738978843755e-15
+        ],
+        [
+          -1.8711127497689362e-14,
+          3.369472473217151e-08,
+          3.279037315327505e-14
+        ],
+        [
+          -3.7932738978843755e-15,
+          3.279037315327505e-14,
+          5.903489470966997e-08
+        ]
+      ]
+    }
+  },
+  "collision_meshes": {
+    "body": [
+      "collision/body_00.stl"
+    ],
+    "platform": [
+      "collision/platform_00.stl",
+      "collision/platform_01.stl",
+      "collision/platform_02.stl",
+      "collision/platform_03.stl",
+      "collision/platform_04.stl",
+      "collision/platform_05.stl",
+      "collision/platform_06.stl",
+      "collision/platform_07.stl",
+      "collision/platform_08.stl",
+      "collision/platform_09.stl",
+      "collision/platform_10.stl",
+      "collision/platform_11.stl",
+      "collision/platform_12.stl",
+      "collision/platform_13.stl",
+      "collision/platform_14.stl",
+      "collision/platform_15.stl",
+      "collision/platform_16.stl",
+      "collision/platform_17.stl",
+      "collision/platform_18.stl",
+      "collision/platform_19.stl",
+      "collision/platform_20.stl",
+      "collision/platform_21.stl",
+      "collision/platform_22.stl",
+      "collision/platform_23.stl",
+      "collision/platform_24.stl",
+      "collision/platform_25.stl",
+      "collision/platform_26.stl",
+      "collision/platform_27.stl",
+      "collision/platform_28.stl",
+      "collision/platform_29.stl",
+      "collision/platform_30.stl",
+      "collision/platform_31.stl",
+      "collision/platform_32.stl",
+      "collision/platform_33.stl",
+      "collision/platform_34.stl",
+      "collision/platform_35.stl",
+      "collision/platform_36.stl",
+      "collision/platform_37.stl",
+      "collision/platform_38.stl",
+      "collision/platform_39.stl",
+      "collision/platform_40.stl",
+      "collision/platform_41.stl",
+      "collision/platform_42.stl",
+      "collision/platform_43.stl",
+      "collision/platform_44.stl",
+      "collision/platform_45.stl",
+      "collision/platform_46.stl",
+      "collision/platform_47.stl",
+      "collision/platform_48.stl",
+      "collision/platform_49.stl",
+      "collision/platform_50.stl",
+      "collision/platform_51.stl",
+      "collision/platform_52.stl",
+      "collision/platform_53.stl",
+      "collision/platform_54.stl",
+      "collision/platform_55.stl"
+    ],
+    "switch": [
+      "collision/switch_00.stl"
+    ],
+    "knob": [
+      "collision/knob_00.stl"
+    ]
+  },
+  "source_to_model": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -2.999999999999531e-06
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.005070748315434699
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      1.0000000001675335e-08
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "assumptions": [
+    "Masses use AutoBio inertia meshes at its specified density of 1000 kg/m^3; no measured total mass is available.",
+    "A 0.1 percent share of platform mass/inertia is assigned to the otherwise massless eccentric carrier required by URDF.",
+    "SAPIEN approximates source detents with position drives and the source motor with a velocity drive. Source joint armatures are not transferred. Contact friction is an engineering setting: static 0.8, dynamic 0.6, restitution 0.",
+    "Each source primitive has an individual STL inspection export. URDF retains exact primitive shapes to avoid sealing gaps with a convex hull."
+  ],
+  "total_mass_kg": 2.3224895850196683
+}

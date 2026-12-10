@@ -1,0 +1,948 @@
+# SI m; +Z; local component link coordinates
+mtllib lift_carriage.mtl
+o carriage_block
+v -0.0974999964 0.0329999998 0.253500015
+v -0.0974999964 0.0240000021 0.262500018
+v -0.1065 0.0329999998 0.262500018
+v -0.0974999964 0.0285059046 0.254702389
+v -0.101994097 0.0329999998 0.254702389
+v -0.101803899 0.0286960974 0.255870312
+v -0.101994097 0.0252023675 0.262500018
+v -0.0974999964 0.0252023675 0.258005917
+v -0.101803899 0.0263703093 0.258196115
+v -0.10529764 0.0329999998 0.258005917
+v -0.10529764 0.0285059046 0.262500018
+v -0.104129687 0.0286960974 0.258196115
+v -0.0974999964 0.0240000021 0.309500009
+v -0.0974999964 0.0329999998 0.318500012
+v -0.1065 0.0330000035 0.309500009
+v -0.0974999964 0.0252023675 0.31399411
+v -0.101994097 0.0252023693 0.309500009
+v -0.101803899 0.0263703093 0.313803911
+v -0.101994097 0.0330000035 0.317297637
+v -0.0974999964 0.0285059065 0.317297637
+v -0.101803899 0.0286960974 0.316129714
+v -0.10529764 0.0285059083 0.309500009
+v -0.10529764 0.0330000035 0.31399411
+v -0.104129687 0.0286960974 0.313803911
+v -0.0974999964 0.0570000038 0.253500015
+v -0.1065 0.057 0.262500018
+v -0.0974999964 0.0659999996 0.262500018
+v -0.101994097 0.0570000038 0.254702389
+v -0.0974999964 0.0614940971 0.254702389
+v -0.101803899 0.0613039061 0.255870312
+v -0.10529764 0.0614940971 0.262500018
+v -0.10529764 0.0570000038 0.258005917
+v -0.104129687 0.0613039061 0.258196115
+v -0.0974999964 0.0647976398 0.258005917
+v -0.101994097 0.0647976398 0.262500018
+v -0.101803899 0.0636296943 0.258196115
+v -0.0974999964 0.0570000038 0.318500012
+v -0.0974999964 0.0659999996 0.309500009
+v -0.1065 0.0570000038 0.309500009
+v -0.0974999964 0.0614940971 0.317297637
+v -0.101994097 0.0570000038 0.317297637
+v -0.101803899 0.0613039061 0.316129714
+v -0.101994097 0.0647976398 0.309500009
+v -0.0974999964 0.0647976398 0.31399411
+v -0.101803899 0.0636296943 0.313803911
+v -0.10529764 0.0570000038 0.31399411
+v -0.10529764 0.0614940971 0.309500009
+v -0.104129687 0.0613039061 0.313803911
+v -0.0105000027 0.0329999998 0.253500015
+v -0.00150000304 0.0330000035 0.262500018
+v -0.0105000027 0.0240000021 0.262500018
+v -0.00600590557 0.0329999998 0.254702389
+v -0.0105000027 0.0285059046 0.254702389
+v -0.00619610026 0.0286960956 0.255870312
+v -0.00270236656 0.0285059065 0.262500018
+v -0.00270236656 0.0329999998 0.258005917
+v -0.00387031212 0.0286960974 0.258196115
+v -0.0105000027 0.0252023656 0.258005917
+v -0.00600590557 0.0252023675 0.262500018
+v -0.00619610026 0.0263703093 0.258196115
+v -0.0105000027 0.0329999998 0.318500012
+v -0.0105000027 0.0240000021 0.309500009
+v -0.00150000304 0.0329999998 0.309500009
+v -0.0105000027 0.0285059046 0.317297637
+v -0.00600590557 0.0329999998 0.317297637
+v -0.00619610026 0.0286960974 0.316129714
+v -0.00600590557 0.0252023675 0.309500009
+v -0.0105000027 0.0252023675 0.31399411
+v -0.00619610026 0.0263703093 0.313803911
+v -0.00270236656 0.0329999998 0.31399411
+v -0.00270236656 0.0285059046 0.309500009
+v -0.00387031212 0.0286960974 0.313803911
+v -0.0105000027 0.0570000038 0.253500015
+v -0.0105000027 0.0659999996 0.262500018
+v -0.00150000304 0.0570000038 0.262500018
+v -0.0105000027 0.0614940971 0.254702389
+v -0.00600590557 0.0570000038 0.254702389
+v -0.00619610026 0.0613039061 0.255870312
+v -0.00600590557 0.0647976398 0.262500018
+v -0.0105000027 0.0647976398 0.258005917
+v -0.00619610026 0.0636296943 0.258196115
+v -0.00270236656 0.0570000038 0.258005917
+v -0.00270236656 0.0614940971 0.262500018
+v -0.00387031212 0.0613039061 0.258196115
+v -0.0105000027 0.0570000038 0.318500012
+v -0.00150000304 0.057 0.309500009
+v -0.0105000027 0.0659999996 0.309500009
+v -0.00600590557 0.0570000038 0.317297637
+v -0.0105000027 0.0614940971 0.317297637
+v -0.00619610026 0.0613039061 0.316129714
+v -0.00270236656 0.0614940971 0.309500009
+v -0.00270236656 0.0570000038 0.31399411
+v -0.00387031212 0.0613039061 0.313803911
+v -0.0105000027 0.0647976398 0.31399411
+v -0.00600590557 0.0647976398 0.309500009
+v -0.00619610026 0.0636296943 0.313803911
+usemtl graphite
+f 1 4 6
+usemtl graphite
+f 1 6 5
+usemtl graphite
+f 4 8 9
+usemtl graphite
+f 4 9 6
+usemtl graphite
+f 2 7 9
+usemtl graphite
+f 2 9 8
+usemtl graphite
+f 7 11 12
+usemtl graphite
+f 7 12 9
+usemtl graphite
+f 3 10 12
+usemtl graphite
+f 3 12 11
+usemtl graphite
+f 10 5 6
+usemtl graphite
+f 10 6 12
+usemtl graphite
+f 6 9 12
+usemtl graphite
+f 13 16 18
+usemtl graphite
+f 13 18 17
+usemtl graphite
+f 16 20 21
+usemtl graphite
+f 16 21 18
+usemtl graphite
+f 14 19 21
+usemtl graphite
+f 14 21 20
+usemtl graphite
+f 19 23 24
+usemtl graphite
+f 19 24 21
+usemtl graphite
+f 15 22 24
+usemtl graphite
+f 15 24 23
+usemtl graphite
+f 22 17 18
+usemtl graphite
+f 22 18 24
+usemtl graphite
+f 18 21 24
+usemtl graphite
+f 25 28 30
+usemtl graphite
+f 25 30 29
+usemtl graphite
+f 28 32 33
+usemtl graphite
+f 28 33 30
+usemtl graphite
+f 26 31 33
+usemtl graphite
+f 26 33 32
+usemtl graphite
+f 31 35 36
+usemtl graphite
+f 31 36 33
+usemtl graphite
+f 27 34 36
+usemtl graphite
+f 27 36 35
+usemtl graphite
+f 34 29 30
+usemtl graphite
+f 34 30 36
+usemtl graphite
+f 30 33 36
+usemtl graphite
+f 37 40 42
+usemtl graphite
+f 37 42 41
+usemtl graphite
+f 40 44 45
+usemtl graphite
+f 40 45 42
+usemtl graphite
+f 38 43 45
+usemtl graphite
+f 38 45 44
+usemtl graphite
+f 43 47 48
+usemtl graphite
+f 43 48 45
+usemtl graphite
+f 39 46 48
+usemtl graphite
+f 39 48 47
+usemtl graphite
+f 46 41 42
+usemtl graphite
+f 46 42 48
+usemtl graphite
+f 42 45 48
+usemtl graphite
+f 49 52 54
+usemtl graphite
+f 49 54 53
+usemtl graphite
+f 52 56 57
+usemtl graphite
+f 52 57 54
+usemtl graphite
+f 50 55 57
+usemtl graphite
+f 50 57 56
+usemtl graphite
+f 55 59 60
+usemtl graphite
+f 55 60 57
+usemtl graphite
+f 51 58 60
+usemtl graphite
+f 51 60 59
+usemtl graphite
+f 58 53 54
+usemtl graphite
+f 58 54 60
+usemtl graphite
+f 54 57 60
+usemtl graphite
+f 61 64 66
+usemtl graphite
+f 61 66 65
+usemtl graphite
+f 64 68 69
+usemtl graphite
+f 64 69 66
+usemtl graphite
+f 62 67 69
+usemtl graphite
+f 62 69 68
+usemtl graphite
+f 67 71 72
+usemtl graphite
+f 67 72 69
+usemtl graphite
+f 63 70 72
+usemtl graphite
+f 63 72 71
+usemtl graphite
+f 70 65 66
+usemtl graphite
+f 70 66 72
+usemtl graphite
+f 66 69 72
+usemtl graphite
+f 73 76 78
+usemtl graphite
+f 73 78 77
+usemtl graphite
+f 76 80 81
+usemtl graphite
+f 76 81 78
+usemtl graphite
+f 74 79 81
+usemtl graphite
+f 74 81 80
+usemtl graphite
+f 79 83 84
+usemtl graphite
+f 79 84 81
+usemtl graphite
+f 75 82 84
+usemtl graphite
+f 75 84 83
+usemtl graphite
+f 82 77 78
+usemtl graphite
+f 82 78 84
+usemtl graphite
+f 78 81 84
+usemtl graphite
+f 85 88 90
+usemtl graphite
+f 85 90 89
+usemtl graphite
+f 88 92 93
+usemtl graphite
+f 88 93 90
+usemtl graphite
+f 86 91 93
+usemtl graphite
+f 86 93 92
+usemtl graphite
+f 91 95 96
+usemtl graphite
+f 91 96 93
+usemtl graphite
+f 87 94 96
+usemtl graphite
+f 87 96 95
+usemtl graphite
+f 94 89 90
+usemtl graphite
+f 94 90 96
+usemtl graphite
+f 90 93 96
+usemtl graphite
+f 25 1 5
+usemtl graphite
+f 25 5 28
+usemtl graphite
+f 28 5 10
+usemtl graphite
+f 28 10 32
+usemtl graphite
+f 32 10 3
+usemtl graphite
+f 32 3 26
+usemtl graphite
+f 2 13 17
+usemtl graphite
+f 2 17 7
+usemtl graphite
+f 7 17 22
+usemtl graphite
+f 7 22 11
+usemtl graphite
+f 11 22 15
+usemtl graphite
+f 11 15 3
+usemtl graphite
+f 14 37 41
+usemtl graphite
+f 14 41 19
+usemtl graphite
+f 19 41 46
+usemtl graphite
+f 19 46 23
+usemtl graphite
+f 23 46 39
+usemtl graphite
+f 23 39 15
+usemtl graphite
+f 38 27 35
+usemtl graphite
+f 38 35 43
+usemtl graphite
+f 43 35 31
+usemtl graphite
+f 43 31 47
+usemtl graphite
+f 47 31 26
+usemtl graphite
+f 47 26 39
+usemtl graphite
+f 73 25 29
+usemtl graphite
+f 73 29 76
+usemtl graphite
+f 76 29 34
+usemtl graphite
+f 76 34 80
+usemtl graphite
+f 80 34 27
+usemtl graphite
+f 80 27 74
+usemtl graphite
+f 37 85 89
+usemtl graphite
+f 37 89 40
+usemtl graphite
+f 40 89 94
+usemtl graphite
+f 40 94 44
+usemtl graphite
+f 44 94 87
+usemtl graphite
+f 44 87 38
+usemtl graphite
+f 86 75 83
+usemtl graphite
+f 86 83 91
+usemtl graphite
+f 91 83 79
+usemtl graphite
+f 91 79 95
+usemtl graphite
+f 95 79 74
+usemtl graphite
+f 95 74 87
+usemtl graphite
+f 49 73 77
+usemtl graphite
+f 49 77 52
+usemtl graphite
+f 52 77 82
+usemtl graphite
+f 52 82 56
+usemtl graphite
+f 56 82 75
+usemtl graphite
+f 56 75 50
+usemtl graphite
+f 85 61 65
+usemtl graphite
+f 85 65 88
+usemtl graphite
+f 88 65 70
+usemtl graphite
+f 88 70 92
+usemtl graphite
+f 92 70 63
+usemtl graphite
+f 92 63 86
+usemtl graphite
+f 62 51 59
+usemtl graphite
+f 62 59 67
+usemtl graphite
+f 67 59 55
+usemtl graphite
+f 67 55 71
+usemtl graphite
+f 71 55 50
+usemtl graphite
+f 71 50 63
+usemtl graphite
+f 1 49 53
+usemtl graphite
+f 1 53 4
+usemtl graphite
+f 4 53 58
+usemtl graphite
+f 4 58 8
+usemtl graphite
+f 8 58 51
+usemtl graphite
+f 8 51 2
+usemtl graphite
+f 61 14 20
+usemtl graphite
+f 61 20 64
+usemtl graphite
+f 64 20 16
+usemtl graphite
+f 64 16 68
+usemtl graphite
+f 68 16 13
+usemtl graphite
+f 68 13 62
+usemtl graphite
+f 25 73 49
+usemtl graphite
+f 25 49 1
+usemtl graphite
+f 3 15 39
+usemtl graphite
+f 3 39 26
+usemtl graphite
+f 51 62 13
+usemtl graphite
+f 51 13 2
+usemtl graphite
+f 85 37 14
+usemtl graphite
+f 85 14 61
+usemtl graphite
+f 27 38 87
+usemtl graphite
+f 27 87 74
+usemtl graphite
+f 75 86 63
+usemtl graphite
+f 75 63 50
+o carriage_arm
+v -0.0519305803 0.0628216043 0.287972838
+v 0.00606942084 0.0578216091 0.284972787
+v -0.0520795025 0.0628964752 0.284968913
+v 0.00592049817 0.05789648 0.281968862
+v -0.0522612855 0.0625795797 0.28198263
+v 0.00573871518 0.0575795844 0.27898258
+v -0.0524728186 0.0618763417 0.279065102
+v 0.00552718202 0.0568763502 0.276065052
+v -0.0527104847 0.060798794 0.276266217
+v 0.00528951874 0.0557988025 0.273266166
+v -0.052970212 0.0593653731 0.273633868
+v 0.0050297915 0.0543653816 0.270633847
+v -0.0532475561 0.05760061 0.271213114
+v 0.0047524441 0.0526006147 0.268213093
+v -0.0535377786 0.0555346906 0.269045383
+v 0.0044622221 0.0505346991 0.266045362
+v -0.0538359098 0.0532029718 0.267167747
+v 0.00416409178 0.0482029766 0.264167696
+v -0.0541368499 0.050645344 0.265612334
+v 0.00386315328 0.0456453487 0.262612283
+v -0.0544354469 0.0479055718 0.264405757
+v 0.00356455659 0.0429055765 0.261405706
+v -0.0547265932 0.0450305305 0.26356867
+v 0.00327341026 0.040030539 0.260568619
+v -0.0550053045 0.0420694202 0.263115376
+v 0.00299469638 0.037069425 0.260115355
+v -0.0552668199 0.0390728973 0.263053656
+v 0.00273318333 0.0340729058 0.260053605
+v -0.0555066578 0.0360922404 0.263384551
+v 0.00249334588 0.031092247 0.26038453
+v -0.055720713 0.033178445 0.264102399
+v 0.0022792879 0.0281784516 0.261102378
+v -0.0559053309 0.0303813666 0.265194923
+v 0.0020946716 0.0253813732 0.262194902
+v -0.0560573451 0.0277488679 0.266643435
+v 0.00194265612 0.0227488745 0.263643414
+v -0.056174159 0.0253259912 0.26842314
+v 0.00182584231 0.020325996 0.265423119
+v -0.0562537722 0.0231541898 0.27050361
+v 0.0017462289 0.0181541964 0.26750356
+v -0.0562948249 0.0212706216 0.272849202
+v 0.00170517829 0.0162706282 0.269849151
+v -0.0562966093 0.0197075196 0.275419801
+v 0.0017033926 0.0147075271 0.27241978
+v -0.0562590994 0.0184916295 0.27817145
+v 0.00174090255 0.0134916352 0.275171399
+v -0.0561829358 0.0176437516 0.28105703
+v 0.00181706611 0.0126437573 0.278057009
+v -0.0560694225 0.0171783939 0.284027219
+v 0.00193058071 0.0121784015 0.281027168
+v -0.0559205003 0.017103523 0.287031144
+v 0.00207950315 0.0121035306 0.284031093
+v -0.0557387173 0.0174204167 0.290017426
+v 0.00226128637 0.0124204243 0.287017375
+v -0.0555271842 0.0181236546 0.292934954
+v 0.00247281929 0.0131236603 0.289934903
+v -0.0552895181 0.0192012023 0.295733839
+v 0.00271048257 0.014201208 0.292733788
+v -0.0550297908 0.0206346214 0.298366159
+v 0.00297021004 0.015634628 0.295366138
+v -0.0547524467 0.0223993883 0.300786912
+v 0.00324755721 0.017399393 0.297786891
+v -0.0544622242 0.0244653057 0.302954644
+v 0.00353777921 0.0194653124 0.299954623
+v -0.054164093 0.0267970264 0.304832309
+v 0.00383590977 0.021797033 0.301832259
+v -0.0538631529 0.0293546524 0.306387722
+v 0.0041368478 0.024354659 0.303387672
+v -0.0535645559 0.0320944265 0.307594299
+v 0.00443544472 0.0270944331 0.304594249
+v -0.0532734096 0.0349694639 0.308431387
+v 0.00472659105 0.0299694706 0.305431336
+v -0.0529946983 0.037930578 0.30888465
+v 0.0050053047 0.0329305828 0.305884629
+v -0.0527331829 0.0409270972 0.308946401
+v 0.00526681822 0.0359271057 0.30594635
+v -0.052493345 0.0439077578 0.308615476
+v 0.0055066552 0.0389077626 0.305615455
+v -0.0522792898 0.0468215533 0.307897627
+v 0.00572071364 0.041821558 0.304897606
+v -0.0520946719 0.0496186279 0.306805104
+v 0.00590532972 0.0446186364 0.303805083
+v -0.0519426577 0.0522511266 0.305356592
+v 0.00605734531 0.0472511351 0.302356571
+v -0.0518258438 0.054674007 0.303576887
+v 0.00617415924 0.0496740118 0.300576866
+v -0.0517462306 0.0568458065 0.301496446
+v 0.00625377242 0.051845815 0.298496395
+v -0.0517051779 0.0587293729 0.299150854
+v 0.00629482325 0.0537293814 0.296150804
+v -0.0517033935 0.0602924749 0.296580225
+v 0.0062966086 0.0552924834 0.293580204
+v -0.0517409034 0.0615083687 0.293828607
+v 0.00625909865 0.0565083735 0.290828556
+v -0.051817067 0.0623562448 0.290942997
+v 0.00618293509 0.0573562533 0.287942976
+usemtl light_grey
+f 97 98 100
+usemtl light_grey
+f 97 100 99
+usemtl light_grey
+f 99 100 102
+usemtl light_grey
+f 99 102 101
+usemtl light_grey
+f 101 102 104
+usemtl light_grey
+f 101 104 103
+usemtl light_grey
+f 103 104 106
+usemtl light_grey
+f 103 106 105
+usemtl light_grey
+f 105 106 108
+usemtl light_grey
+f 105 108 107
+usemtl light_grey
+f 107 108 110
+usemtl light_grey
+f 107 110 109
+usemtl light_grey
+f 109 110 112
+usemtl light_grey
+f 109 112 111
+usemtl light_grey
+f 111 112 114
+usemtl light_grey
+f 111 114 113
+usemtl light_grey
+f 113 114 116
+usemtl light_grey
+f 113 116 115
+usemtl light_grey
+f 115 116 118
+usemtl light_grey
+f 115 118 117
+usemtl light_grey
+f 117 118 120
+usemtl light_grey
+f 117 120 119
+usemtl light_grey
+f 119 120 122
+usemtl light_grey
+f 119 122 121
+usemtl light_grey
+f 121 122 124
+usemtl light_grey
+f 121 124 123
+usemtl light_grey
+f 123 124 126
+usemtl light_grey
+f 123 126 125
+usemtl light_grey
+f 125 126 128
+usemtl light_grey
+f 125 128 127
+usemtl light_grey
+f 127 128 130
+usemtl light_grey
+f 127 130 129
+usemtl light_grey
+f 129 130 132
+usemtl light_grey
+f 129 132 131
+usemtl light_grey
+f 131 132 134
+usemtl light_grey
+f 131 134 133
+usemtl light_grey
+f 133 134 136
+usemtl light_grey
+f 133 136 135
+usemtl light_grey
+f 135 136 138
+usemtl light_grey
+f 135 138 137
+usemtl light_grey
+f 137 138 140
+usemtl light_grey
+f 137 140 139
+usemtl light_grey
+f 139 140 142
+usemtl light_grey
+f 139 142 141
+usemtl light_grey
+f 141 142 144
+usemtl light_grey
+f 141 144 143
+usemtl light_grey
+f 143 144 146
+usemtl light_grey
+f 143 146 145
+usemtl light_grey
+f 145 146 148
+usemtl light_grey
+f 145 148 147
+usemtl light_grey
+f 147 148 150
+usemtl light_grey
+f 147 150 149
+usemtl light_grey
+f 149 150 152
+usemtl light_grey
+f 149 152 151
+usemtl light_grey
+f 151 152 154
+usemtl light_grey
+f 151 154 153
+usemtl light_grey
+f 153 154 156
+usemtl light_grey
+f 153 156 155
+usemtl light_grey
+f 155 156 158
+usemtl light_grey
+f 155 158 157
+usemtl light_grey
+f 157 158 160
+usemtl light_grey
+f 157 160 159
+usemtl light_grey
+f 159 160 162
+usemtl light_grey
+f 159 162 161
+usemtl light_grey
+f 161 162 164
+usemtl light_grey
+f 161 164 163
+usemtl light_grey
+f 163 164 166
+usemtl light_grey
+f 163 166 165
+usemtl light_grey
+f 165 166 168
+usemtl light_grey
+f 165 168 167
+usemtl light_grey
+f 167 168 170
+usemtl light_grey
+f 167 170 169
+usemtl light_grey
+f 169 170 172
+usemtl light_grey
+f 169 172 171
+usemtl light_grey
+f 171 172 174
+usemtl light_grey
+f 171 174 173
+usemtl light_grey
+f 173 174 176
+usemtl light_grey
+f 173 176 175
+usemtl light_grey
+f 175 176 178
+usemtl light_grey
+f 175 178 177
+usemtl light_grey
+f 177 178 180
+usemtl light_grey
+f 177 180 179
+usemtl light_grey
+f 179 180 182
+usemtl light_grey
+f 179 182 181
+usemtl light_grey
+f 181 182 184
+usemtl light_grey
+f 181 184 183
+usemtl light_grey
+f 183 184 186
+usemtl light_grey
+f 183 186 185
+usemtl light_grey
+f 185 186 188
+usemtl light_grey
+f 185 188 187
+usemtl light_grey
+f 187 188 190
+usemtl light_grey
+f 187 190 189
+usemtl light_grey
+f 102 100 98
+usemtl light_grey
+f 98 192 190
+usemtl light_grey
+f 190 188 186
+usemtl light_grey
+f 186 184 182
+usemtl light_grey
+f 182 180 178
+usemtl light_grey
+f 178 176 174
+usemtl light_grey
+f 174 172 170
+usemtl light_grey
+f 170 168 166
+usemtl light_grey
+f 166 164 162
+usemtl light_grey
+f 162 160 158
+usemtl light_grey
+f 158 156 154
+usemtl light_grey
+f 154 152 150
+usemtl light_grey
+f 150 148 146
+usemtl light_grey
+f 146 144 142
+usemtl light_grey
+f 142 140 138
+usemtl light_grey
+f 138 136 134
+usemtl light_grey
+f 134 132 130
+usemtl light_grey
+f 130 128 126
+usemtl light_grey
+f 126 124 122
+usemtl light_grey
+f 122 120 118
+usemtl light_grey
+f 118 116 114
+usemtl light_grey
+f 114 112 110
+usemtl light_grey
+f 110 108 106
+usemtl light_grey
+f 106 104 102
+usemtl light_grey
+f 102 98 190
+usemtl light_grey
+f 190 186 182
+usemtl light_grey
+f 182 178 174
+usemtl light_grey
+f 174 170 166
+usemtl light_grey
+f 166 162 158
+usemtl light_grey
+f 158 154 150
+usemtl light_grey
+f 150 146 142
+usemtl light_grey
+f 142 138 134
+usemtl light_grey
+f 134 130 126
+usemtl light_grey
+f 126 122 118
+usemtl light_grey
+f 118 114 110
+usemtl light_grey
+f 110 106 102
+usemtl light_grey
+f 102 190 182
+usemtl light_grey
+f 182 174 166
+usemtl light_grey
+f 166 158 150
+usemtl light_grey
+f 150 142 134
+usemtl light_grey
+f 134 126 118
+usemtl light_grey
+f 118 110 102
+usemtl light_grey
+f 102 182 166
+usemtl light_grey
+f 166 150 134
+usemtl light_grey
+f 134 118 102
+usemtl light_grey
+f 166 134 102
+usemtl light_grey
+f 189 190 192
+usemtl light_grey
+f 189 192 191
+usemtl light_grey
+f 191 192 98
+usemtl light_grey
+f 191 98 97
+usemtl light_grey
+f 191 97 99
+usemtl light_grey
+f 99 101 103
+usemtl light_grey
+f 103 105 107
+usemtl light_grey
+f 107 109 111
+usemtl light_grey
+f 111 113 115
+usemtl light_grey
+f 115 117 119
+usemtl light_grey
+f 119 121 123
+usemtl light_grey
+f 123 125 127
+usemtl light_grey
+f 127 129 131
+usemtl light_grey
+f 131 133 135
+usemtl light_grey
+f 135 137 139
+usemtl light_grey
+f 139 141 143
+usemtl light_grey
+f 143 145 147
+usemtl light_grey
+f 147 149 151
+usemtl light_grey
+f 151 153 155
+usemtl light_grey
+f 155 157 159
+usemtl light_grey
+f 159 161 163
+usemtl light_grey
+f 163 165 167
+usemtl light_grey
+f 167 169 171
+usemtl light_grey
+f 171 173 175
+usemtl light_grey
+f 175 177 179
+usemtl light_grey
+f 179 181 183
+usemtl light_grey
+f 183 185 187
+usemtl light_grey
+f 187 189 191
+usemtl light_grey
+f 191 99 103
+usemtl light_grey
+f 103 107 111
+usemtl light_grey
+f 111 115 119
+usemtl light_grey
+f 119 123 127
+usemtl light_grey
+f 127 131 135
+usemtl light_grey
+f 135 139 143
+usemtl light_grey
+f 143 147 151
+usemtl light_grey
+f 151 155 159
+usemtl light_grey
+f 159 163 167
+usemtl light_grey
+f 167 171 175
+usemtl light_grey
+f 175 179 183
+usemtl light_grey
+f 183 187 191
+usemtl light_grey
+f 191 103 111
+usemtl light_grey
+f 111 119 127
+usemtl light_grey
+f 127 135 143
+usemtl light_grey
+f 143 151 159
+usemtl light_grey
+f 159 167 175
+usemtl light_grey
+f 175 183 191
+usemtl light_grey
+f 191 111 127
+usemtl light_grey
+f 127 143 159
+usemtl light_grey
+f 159 175 191
+usemtl light_grey
+f 127 159 191

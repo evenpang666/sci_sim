@@ -1,0 +1,8 @@
+newmtl ika_plate_rctdigital__motor_lamp
+Kd 0.2209 0.2478 0.2934
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 20
+d 1
+Pm 0.000
+Pr 0.300

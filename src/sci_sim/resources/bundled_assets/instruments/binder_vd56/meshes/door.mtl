@@ -1,0 +1,18 @@
+# Material colors; no external textures required
+newmtl binder_vd56_warm_enamel
+Kd 0.76 0.79 0.79
+d 1
+Ns 204
+illum 2
+
+newmtl binder_vd56_brand_red
+Kd 0.72 0.055 0.08
+d 1
+Ns 180
+illum 2
+
+newmtl binder_vd56_graphite
+Kd 0.045 0.055 0.062
+d 1
+Ns 198
+illum 2

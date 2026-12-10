@@ -1,0 +1,1488 @@
+{
+  "asset_type_id": "binder_vd56",
+  "units": "m",
+  "frame": "component_local",
+  "note_zh": "按构件分解的接触代理；无整机实心包围盒；未验证接触求解或真实机器人。",
+  "components": {
+    "housing": {
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.071,
+            0.423,
+            0.795
+          ],
+          "origin_m": [
+            -0.2835,
+            0.019,
+            0.4175
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.071,
+            0.423,
+            0.795
+          ],
+          "origin_m": [
+            0.2835,
+            0.019,
+            0.4175
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.496,
+            0.423,
+            0.052
+          ],
+          "origin_m": [
+            0,
+            0.019,
+            0.789
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.496,
+            0.423,
+            0.072
+          ],
+          "origin_m": [
+            0,
+            0.019,
+            0.056
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.496,
+            0.047,
+            0.71
+          ],
+          "origin_m": [
+            0,
+            0.207,
+            0.427
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.496,
+            0.362,
+            0.21
+          ],
+          "origin_m": [
+            0,
+            0.027,
+            0.65
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "feet": {
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.026,
+          "length_m": 0.024,
+          "origin_m": [
+            -0.256,
+            -0.149,
+            0.012
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.026,
+          "length_m": 0.024,
+          "origin_m": [
+            -0.256,
+            0.172,
+            0.012
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.026,
+          "length_m": 0.024,
+          "origin_m": [
+            0.256,
+            -0.149,
+            0.012
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.026,
+          "length_m": 0.024,
+          "origin_m": [
+            0.256,
+            0.172,
+            0.012
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "chamber": {
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.008,
+            0.343,
+            0.4
+          ],
+          "origin_m": [
+            -0.204,
+            0.0024999999999999883,
+            0.33
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.008,
+            0.343,
+            0.4
+          ],
+          "origin_m": [
+            0.204,
+            0.0024999999999999883,
+            0.33
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.4,
+            0.343,
+            0.008
+          ],
+          "origin_m": [
+            0,
+            0.0024999999999999883,
+            0.126
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.4,
+            0.343,
+            0.008
+          ],
+          "origin_m": [
+            0,
+            0.0024999999999999883,
+            0.534
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.4,
+            0.008,
+            0.4
+          ],
+          "origin_m": [
+            0,
+            0.178,
+            0.33
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "door": {
+      "origin_m": [
+        0.286,
+        -0.2015,
+        0.4075
+      ],
+      "parent": "root",
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "limits_rad": [
+          0,
+          1.7453292519943295
+        ],
+        "accessor": "rotation_euler[2]",
+        "state_id": "door.angle_rad"
+      },
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.592,
+            0.038,
+            0.27
+          ],
+          "origin_m": [
+            -0.286,
+            -0.0095,
+            0.2675
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.592,
+            0.038,
+            0.123
+          ],
+          "origin_m": [
+            -0.286,
+            -0.0095,
+            -0.3265
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.088,
+            0.038,
+            0.395
+          ],
+          "origin_m": [
+            -0.538,
+            -0.0095,
+            -0.0675
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.088,
+            0.038,
+            0.395
+          ],
+          "origin_m": [
+            -0.034,
+            -0.0095,
+            -0.0675
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "window": {
+      "origin_m": [
+        -0.286,
+        -0.004,
+        -0.0675
+      ],
+      "parent": "door",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.419,
+            0.009,
+            0.415
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.012,
+            0.014,
+            0.435
+          ],
+          "origin_m": [
+            -0.216,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.012,
+            0.014,
+            0.435
+          ],
+          "origin_m": [
+            0.216,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.432,
+            0.014,
+            0.012
+          ],
+          "origin_m": [
+            0,
+            0,
+            -0.2115
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.432,
+            0.014,
+            0.012
+          ],
+          "origin_m": [
+            0,
+            0,
+            0.2115
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.01,
+          "origin_m": [
+            -0.219,
+            -0.009,
+            -0.218
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.01,
+          "origin_m": [
+            -0.219,
+            -0.009,
+            0.218
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.01,
+          "origin_m": [
+            0.219,
+            -0.009,
+            -0.218
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.01,
+          "origin_m": [
+            0.219,
+            -0.009,
+            0.218
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "handle": {
+      "origin_m": [
+        -0.549,
+        -0.057,
+        -0.0775
+      ],
+      "parent": "door",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.025,
+            0.044,
+            0.026
+          ],
+          "origin_m": [
+            0,
+            0.019,
+            -0.065
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.025,
+            0.044,
+            0.026
+          ],
+          "origin_m": [
+            0,
+            0.019,
+            0.065
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.027,
+            0.029,
+            0.166
+          ],
+          "origin_m": [
+            0,
+            -0.002,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "door_gasket": {
+      "origin_m": [
+        -0.286,
+        0.02,
+        -0.0775
+      ],
+      "parent": "door",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.013,
+            0.01,
+            0.423
+          ],
+          "origin_m": [
+            -0.209,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.013,
+            0.01,
+            0.423
+          ],
+          "origin_m": [
+            0.209,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.418,
+            0.01,
+            0.012
+          ],
+          "origin_m": [
+            0,
+            0,
+            -0.206
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.418,
+            0.01,
+            0.012
+          ],
+          "origin_m": [
+            0,
+            0,
+            0.206
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "hinges": {
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.011,
+          "length_m": 0.078,
+          "origin_m": [
+            0.286,
+            -0.2015,
+            0.15
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "radius_m": 0.011,
+          "length_m": 0.078,
+          "origin_m": [
+            0.286,
+            -0.2015,
+            0.676
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "shelf_lower": {
+      "origin_m": [
+        0,
+        0.0024999999999999883,
+        0.327
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.39,
+            0.318,
+            0.007
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.32,
+            0.018
+          ],
+          "origin_m": [
+            -0.193,
+            0,
+            -0.008
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.32,
+            0.018
+          ],
+          "origin_m": [
+            0.193,
+            0,
+            -0.008
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.367,
+            0.012,
+            0.021
+          ],
+          "origin_m": [
+            0,
+            -0.159,
+            -0.01
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "shelf_supports": {
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.176
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.249
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.322
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.395
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            -0.197,
+            0.0024999999999999883,
+            0.468
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.176
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.249
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.322
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.395
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006,
+            0.32,
+            0.008
+          ],
+          "origin_m": [
+            0.197,
+            0.0024999999999999883,
+            0.468
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "display": {
+      "origin_m": [
+        -0.502,
+        -0.031,
+        0.3245
+      ],
+      "parent": "door",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.1,
+            0.008,
+            0.061
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "control_buttons": {
+      "origin_m": [
+        -0.502,
+        -0.039,
+        0.3035
+      ],
+      "parent": "door",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.015,
+            0.004,
+            0.009
+          ],
+          "origin_m": [
+            -0.033,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.015,
+            0.004,
+            0.009
+          ],
+          "origin_m": [
+            -0.01,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.015,
+            0.004,
+            0.009
+          ],
+          "origin_m": [
+            0.014,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.015,
+            0.004,
+            0.009
+          ],
+          "origin_m": [
+            0.036,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "heater": {
+      "origin_m": [
+        0,
+        0.186,
+        0.328
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": []
+    },
+    "temperature_probe": {
+      "origin_m": [
+        0.183,
+        0.127,
+        0.478
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": []
+    },
+    "pressure_sensor": {
+      "origin_m": [
+        0.147,
+        0.197,
+        0.58
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.045,
+            0.03,
+            0.041
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "safety_limiter": {
+      "origin_m": [
+        -0.12,
+        0.18,
+        0.66
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.052,
+            0.033,
+            0.035
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "vacuum_valve": {
+      "origin_m": [
+        -0.115,
+        0.185,
+        0.603
+      ],
+      "parent": "root",
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "limits_rad": [
+          0,
+          1.5707963267948966
+        ],
+        "accessor": "rotation_euler[1]",
+        "state_id": "vacuum.valve_open"
+      },
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.018,
+          "length_m": 0.042,
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.048,
+            0.008,
+            0.01
+          ],
+          "origin_m": [
+            0,
+            0.03,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "vent_valve": {
+      "origin_m": [
+        0.115,
+        0.185,
+        0.603
+      ],
+      "parent": "root",
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "limits_rad": [
+          0,
+          1.5707963267948966
+        ],
+        "accessor": "rotation_euler[1]",
+        "state_id": "vent.valve_open"
+      },
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.018,
+          "length_m": 0.042,
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.048,
+            0.008,
+            0.01
+          ],
+          "origin_m": [
+            0,
+            0.03,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "vacuum_port": {
+      "origin_m": [
+        -0.145,
+        0.231,
+        0.14
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.009,
+          "length_m": 0.026,
+          "origin_m": [
+            0,
+            0.013,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "measurement_port": {
+      "origin_m": [
+        0.115,
+        0.231,
+        0.468
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.009,
+          "length_m": 0.026,
+          "origin_m": [
+            0,
+            0.013,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "inert_gas_port": {
+      "origin_m": [
+        0.185,
+        0.231,
+        0.22
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "radius_m": 0.006,
+          "length_m": 0.02,
+          "origin_m": [
+            0,
+            0.01,
+            0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "power_inlet": {
+      "origin_m": [
+        0.214,
+        0.234,
+        0.082
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.043,
+            0.008,
+            0.029
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "data_interfaces": {
+      "origin_m": [
+        0.22,
+        0.234,
+        0.665
+      ],
+      "parent": "root",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.05,
+            0.009,
+            0.024
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "usb_interface": {
+      "origin_m": [
+        -0.502,
+        -0.033,
+        0.2715
+      ],
+      "parent": "door",
+      "joint": null,
+      "primitives": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.021,
+            0.005,
+            0.01
+          ],
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

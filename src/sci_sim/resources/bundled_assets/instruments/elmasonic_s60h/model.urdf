@@ -1,0 +1,1102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="elma_elmasonics60h">
+  <link name="base_link" />
+  <link name="housing">
+    <inertial>
+      <origin xyz="0 0 0.13325" rpy="0 0 0" />
+      <mass value="2.924" />
+      <inertia ixx="0.0232356269167" ixy="0" ixz="0" iyy="0.0415020985833" iyz="0" izz="0.0351262556667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__housing.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0915 0.13325" rpy="0 0 0" />
+      <geometry>
+        <box size="0.331 0.003 0.2465" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0915 0.13325" rpy="0 0 0" />
+      <geometry>
+        <box size="0.331 0.003 0.2465" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.164 0 0.13325" rpy="0 0 0" />
+      <geometry>
+        <box size="0.003 0.18 0.2465" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.164 0 0.13325" rpy="0 0 0" />
+      <geometry>
+        <box size="0.003 0.18 0.2465" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.0595" rpy="0 0 0" />
+      <geometry>
+        <box size="0.325 0.18 0.099" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="housing_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="housing" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="rim">
+    <inertial>
+      <origin xyz="0 0 0.2578" rpy="0 0 0" />
+      <mass value="0.15" />
+      <inertia ixx="0.0004253065" ixy="0" ixz="0" iyy="0.001356569" iyz="0" izz="0.0017813465" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__rim.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.085 0.2578" rpy="0 0 0" />
+      <geometry>
+        <box size="0.331 0.016 0.0046" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.085 0.2578" rpy="0 0 0" />
+      <geometry>
+        <box size="0.331 0.016 0.0046" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1585 0 0.2578" rpy="0 0 0" />
+      <geometry>
+        <box size="0.014 0.154 0.0046" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1585 0 0.2578" rpy="0 0 0" />
+      <geometry>
+        <box size="0.014 0.154 0.0046" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rim_joint" type="fixed">
+    <parent link="housing" />
+    <child link="rim" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="tank">
+    <inertial>
+      <origin xyz="0 0 0.18475" rpy="0 0 0" />
+      <mass value="0.9" />
+      <inertia ixx="0.00350011875" ixy="0" ixz="0" iyy="0.00860709375" iyz="0" izz="0.008664375" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__tank.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.10975" rpy="0 0 0" />
+      <geometry>
+        <box size="0.3 0.151 0.0015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.07625 0.1855" rpy="0 0 0" />
+      <geometry>
+        <box size="0.303 0.0015 0.15" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.07625 0.1855" rpy="0 0 0" />
+      <geometry>
+        <box size="0.303 0.0015 0.15" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.15075 0 0.1855" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0015 0.151 0.15" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.15075 0 0.1855" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0015 0.151 0.15" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="tank_joint" type="fixed">
+    <parent link="housing" />
+    <child link="tank" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="bath_port">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="5.70061e-06" ixy="0" ixz="0" iyy="1.562536e-05" iyz="0" izz="2.132525e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__bath_port.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.11 -0.0752 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.0006 0.0012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.11 0.0752 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.0006 0.0012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.11 -0.0752 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.0006 0.0012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.11 0.0752 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.0006 0.0012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bath_port_joint" type="fixed">
+    <parent link="tank" />
+    <child link="bath_port" />
+    <origin xyz="0 0 0.2105" rpy="0 0 0" />
+  </joint>
+  <link name="transducers">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.6" />
+      <inertia ixx="0.000125" ixy="0" ixz="0" iyy="0.002465" iyz="0" izz="0.0025" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__transducers.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.09 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.03" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.03 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.03" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.03 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.03" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.09 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="transducers_joint" type="fixed">
+    <parent link="tank" />
+    <child link="transducers" />
+    <origin xyz="0 0 0.094" rpy="0 0 0" />
+  </joint>
+  <link name="heater">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.12" />
+      <inertia ixx="0.00028881" ixy="0" ixz="0" iyy="0.000436" iyz="0" izz="0.00065281" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__heater.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0785 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.2 0.002 0.06" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0785 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.2 0.002 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="heater_joint" type="fixed">
+    <parent link="tank" />
+    <child link="heater" />
+    <origin xyz="0 0 0.1505" rpy="0 0 0" />
+  </joint>
+  <link name="temperature_sensor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="3.4e-08" ixy="0" ixz="0" iyy="1.8e-08" iyz="0" izz="3.4e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__temperature_sensor.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.003" length="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="temperature_sensor_joint" type="fixed">
+    <parent link="tank" />
+    <child link="temperature_sensor" />
+    <origin xyz="0.12 0.0822 0.1405" rpy="0 0 0" />
+  </joint>
+  <link name="control_panel">
+    <inertial>
+      <origin xyz="0 0.00015 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0004860375" ixy="0" ixz="0" iyy="0.000846552083333" iyz="0" izz="0.000360552083333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__control_panel.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.00015 0" rpy="1.5708 -0 0" />
+      <geometry>
+        <box size="0.208 0.2415 0.0015" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="control_panel_joint" type="fixed">
+    <parent link="housing" />
+    <child link="control_panel" />
+    <origin xyz="0 -0.093 0.13475" rpy="0 0 0" />
+  </joint>
+  <link name="knob_timer">
+    <inertial>
+      <origin xyz="0 -0.00815 0.0015" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="2.48448333333e-06" ixy="0" ixz="0" iyy="3.54166666667e-06" iyz="0" izz="1.94281666667e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__knob_timer.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.005 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0128 -0.0015" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.007 0.029" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knob_timer_joint" type="fixed">
+    <parent link="control_panel" />
+    <child link="knob_timer" />
+    <origin xyz="-0.038 -0.0006 -0.08875" rpy="0 0 0" />
+  </joint>
+  <link name="knob_temperature">
+    <inertial>
+      <origin xyz="0 -0.00815 0.0015" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="2.48448333333e-06" ixy="0" ixz="0" iyy="3.54166666667e-06" iyz="0" izz="1.94281666667e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__knob_temperature.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.005 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0128 -0.0015" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.007 0.029" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knob_temperature_joint" type="fixed">
+    <parent link="control_panel" />
+    <child link="knob_temperature" />
+    <origin xyz="0.038 -0.0006 -0.08875" rpy="0 0 0" />
+  </joint>
+  <link name="led_time">
+    <inertial>
+      <origin xyz="0 0.0004 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="2.3732e-07" ixy="0" ixz="0" iyy="2.422225e-07" iyz="0" izz="5.2225e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__led_time.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0005 0" rpy="1.5708 -0 0" />
+      <geometry>
+        <box size="0.0045 0.0308 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_time_joint" type="fixed">
+    <parent link="control_panel" />
+    <child link="led_time" />
+    <origin xyz="-0.038 -0.001 -0.04635" rpy="0 0 0" />
+  </joint>
+  <link name="led_temperature">
+    <inertial>
+      <origin xyz="0 0.0004 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="2.3732e-07" ixy="0" ixz="0" iyy="2.422225e-07" iyz="0" izz="5.2225e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__led_temperature.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0005 0" rpy="1.5708 -0 0" />
+      <geometry>
+        <box size="0.0045 0.0308 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_temperature_joint" type="fixed">
+    <parent link="control_panel" />
+    <child link="led_temperature" />
+    <origin xyz="0.038 -0.001 -0.04635" rpy="0 0 0" />
+  </joint>
+  <link name="button_sweep">
+    <inertial>
+      <origin xyz="0 0.0012 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.95025e-08" ixy="0" ixz="0" iyy="1.870625e-07" iyz="0" izz="1.7044e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__button_sweep.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0012 0" rpy="1.5708 -0 0" />
+      <geometry>
+        <box size="0.026 0.0085 0.0024" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="button_sweep_joint" type="fixed">
+    <parent link="control_panel" />
+    <child link="button_sweep" />
+    <origin xyz="0 -0.0022 -0.07225" rpy="0 0 0" />
+  </joint>
+  <link name="led_mode_0">
+    <inertial>
+      <origin xyz="4.33680868994e-19 0 3.46944695195e-18" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.53e-09" ixy="0" ixz="0" iyy="2.88e-09" iyz="0" izz="1.53e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__led_mode_0.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0012" length="0.0006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_mode_0_joint" type="fixed">
+    <parent link="button_sweep" />
+    <child link="led_mode_0" />
+    <origin xyz="0.0076 -0.0004 0" rpy="0 0 0" />
+  </joint>
+  <link name="button_degas">
+    <inertial>
+      <origin xyz="0 0.0012 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.95025e-08" ixy="0" ixz="0" iyy="1.870625e-07" iyz="0" izz="1.7044e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__button_degas.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0012 0" rpy="1.5708 -0 0" />
+      <geometry>
+        <box size="0.026 0.0085 0.0024" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="button_degas_joint" type="fixed">
+    <parent link="control_panel" />
+    <child link="button_degas" />
+    <origin xyz="0 -0.0022 -0.08325" rpy="0 0 0" />
+  </joint>
+  <link name="led_mode_1">
+    <inertial>
+      <origin xyz="4.33680868994e-19 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.53e-09" ixy="0" ixz="0" iyy="2.88e-09" iyz="0" izz="1.53e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__led_mode_1.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0012" length="0.0006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_mode_1_joint" type="fixed">
+    <parent link="button_degas" />
+    <child link="led_mode_1" />
+    <origin xyz="0.0076 -0.0004 0" rpy="0 0 0" />
+  </joint>
+  <link name="button_start">
+    <inertial>
+      <origin xyz="0 0.0012 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.95025e-08" ixy="0" ixz="0" iyy="1.870625e-07" iyz="0" izz="1.7044e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__button_start.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0012 0" rpy="1.5708 -0 0" />
+      <geometry>
+        <box size="0.026 0.0085 0.0024" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="button_start_joint" type="fixed">
+    <parent link="control_panel" />
+    <child link="button_start" />
+    <origin xyz="0 -0.0022 -0.09425" rpy="0 0 0" />
+  </joint>
+  <link name="led_mode_2">
+    <inertial>
+      <origin xyz="4.33680868994e-19 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.53e-09" ixy="0" ixz="0" iyy="2.88e-09" iyz="0" izz="1.53e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__led_mode_2.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0012" length="0.0006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_mode_2_joint" type="fixed">
+    <parent link="button_start" />
+    <child link="led_mode_2" />
+    <origin xyz="0.0076 -0.0004 0" rpy="0 0 0" />
+  </joint>
+  <link name="button_power">
+    <inertial>
+      <origin xyz="0 0.0012 1.73472347598e-18" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.95025e-08" ixy="0" ixz="0" iyy="1.870625e-07" iyz="0" izz="1.7044e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__button_power.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0012 0" rpy="1.5708 -0 0" />
+      <geometry>
+        <box size="0.026 0.0085 0.0024" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="button_power_joint" type="fixed">
+    <parent link="control_panel" />
+    <child link="button_power" />
+    <origin xyz="0 -0.0022 -0.10525" rpy="0 0 0" />
+  </joint>
+  <link name="led_mode_3">
+    <inertial>
+      <origin xyz="4.33680868994e-19 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.53e-09" ixy="0" ixz="0" iyy="2.88e-09" iyz="0" izz="1.53e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__led_mode_3.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0012" length="0.0006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_mode_3_joint" type="fixed">
+    <parent link="button_power" />
+    <child link="led_mode_3" />
+    <origin xyz="0.0076 -0.0004 0" rpy="0 0 0" />
+  </joint>
+  <link name="handle_left">
+    <inertial>
+      <origin xyz="0.0055 0 -0.003" rpy="0 0 0" />
+      <mass value="0.06" />
+      <inertia ixx="5.058e-05" ixy="0" ixz="0" iyy="8.145e-06" iyz="0" izz="4.9725e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__handle_left.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0005 0 0.0075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017 0.096 0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.005 0 -0.003" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.096 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="handle_left_joint" type="fixed">
+    <parent link="housing" />
+    <child link="handle_left" />
+    <origin xyz="-0.1745 0 0.252" rpy="0 0 0" />
+  </joint>
+  <link name="handle_right">
+    <inertial>
+      <origin xyz="-0.0055 0 -0.003" rpy="0 0 0" />
+      <mass value="0.06" />
+      <inertia ixx="5.058e-05" ixy="0" ixz="0" iyy="8.145e-06" iyz="0" izz="4.9725e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__handle_right.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.0005 0 0.0075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017 0.096 0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.005 0 -0.003" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.096 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="handle_right_joint" type="fixed">
+    <parent link="housing" />
+    <child link="handle_right" />
+    <origin xyz="0.1745 0 0.252" rpy="0 0 0" />
+  </joint>
+  <link name="drain_scale">
+    <inertial>
+      <origin xyz="0.0008 0 3.46944695195e-18" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="7.68e-06" ixy="0" ixz="0" iyy="3.84426666667e-06" iyz="0" izz="3.84426666667e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__drain_scale.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0008 0 0" rpy="0 1.5708 0" />
+      <geometry>
+        <cylinder radius="0.024" length="0.0016" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="drain_scale_joint" type="fixed">
+    <parent link="housing" />
+    <child link="drain_scale" />
+    <origin xyz="0.1655 0.03 0.085" rpy="0 0 0" />
+  </joint>
+  <link name="drain_scale_face">
+    <inertial>
+      <origin xyz="0.0017 0 3.46944695195e-18" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.058e-06" ixy="0" ixz="0" iyy="5.2901e-07" iyz="0" izz="5.2901e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__drain_scale_face.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0017 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.046 0.046" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="drain_scale_face_joint" type="fixed">
+    <parent link="drain_scale" />
+    <child link="drain_scale_face" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="knob_drain">
+    <inertial>
+      <origin xyz="0.00785 0 0" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="2.99333333333e-06" ixy="0" ixz="0" iyy="5.47083333333e-07" iyz="0" izz="2.88708333333e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__knob_drain.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0081 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.04 0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.00785 0 0" rpy="0 1.5708 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.0115" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knob_drain_joint" type="revolute">
+    <parent link="drain_scale" />
+    <child link="knob_drain" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.5708" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="drain_port">
+    <inertial>
+      <origin xyz="0 0.00215 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="4.890625e-07" ixy="0" ixz="0" iyy="9.68e-07" iyz="0" izz="4.890625e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__drain_port.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.00215 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.022" length="0.0045" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="drain_port_joint" type="fixed">
+    <parent link="housing" />
+    <child link="drain_port" />
+    <origin xyz="0.11 0.093 0.042" rpy="0 0 0" />
+  </joint>
+  <link name="drain_nut">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.294375e-07" ixy="0" ixz="0" iyy="2.734375e-07" iyz="0" izz="1.685e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__drain_nut.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.007 0.0216506" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="drain_nut_joint" type="fixed">
+    <parent link="drain_port" />
+    <child link="drain_nut" />
+    <origin xyz="0 0.004 0" rpy="0 0 0" />
+  </joint>
+  <link name="inlet_bezel">
+    <inertial>
+      <origin xyz="0 0.00285 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="3.339225e-07" ixy="0" ixz="0" iyy="1.44625e-06" iyz="0" izz="1.1321725e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__inlet_bezel.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.00285 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06 0.0063 0.032" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="inlet_bezel_joint" type="fixed">
+    <parent link="housing" />
+    <child link="inlet_bezel" />
+    <origin xyz="-0.118 0.093 0.07" rpy="0 0 0" />
+  </joint>
+  <link name="power_inlet">
+    <inertial>
+      <origin xyz="-6.93889390391e-18 0.0022 -3.46944695195e-18" rpy="0 0 0" />
+      <mass value="0.04" />
+      <inertia ixx="1.38666666667e-06" ixy="0" ixz="0" iyy="3.58666666667e-06" iyz="0" izz="2.30666666667e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__power_inlet.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0021 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.0042 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="power_inlet_joint" type="fixed">
+    <parent link="inlet_bezel" />
+    <child link="power_inlet" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="nameplate">
+    <inertial>
+      <origin xyz="0 0.0001 3.46944695195e-18" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="9.000025e-07" ixy="0" ixz="0" iyy="2.925e-06" iyz="0" izz="2.0250025e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__nameplate.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-2.60209e-18 0.0001 6.93889e-18" rpy="0 0 0" />
+      <geometry>
+        <box size="0.09 0.001 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="nameplate_joint" type="fixed">
+    <parent link="housing" />
+    <child link="nameplate" />
+    <origin xyz="-0.003 0.093 0.042" rpy="0 0 0" />
+  </joint>
+  <link name="foot_0">
+    <inertial>
+      <origin xyz="0 0 0.00525" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="9.15625e-08" ixy="0" ixz="0" iyy="2.525625e-07" iyz="0" izz="2.89e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__foot_0.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.016 0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="foot_0_joint" type="fixed">
+    <parent link="housing" />
+    <child link="foot_0" />
+    <origin xyz="-0.14 -0.07 0" rpy="0 0 0" />
+  </joint>
+  <link name="foot_1">
+    <inertial>
+      <origin xyz="0 0 0.00525" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="9.15625e-08" ixy="0" ixz="0" iyy="2.525625e-07" iyz="0" izz="2.89e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__foot_1.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.016 0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="foot_1_joint" type="fixed">
+    <parent link="housing" />
+    <child link="foot_1" />
+    <origin xyz="0.14 -0.07 0" rpy="0 0 0" />
+  </joint>
+  <link name="foot_2">
+    <inertial>
+      <origin xyz="0 0 0.00525" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="9.15625e-08" ixy="0" ixz="0" iyy="2.525625e-07" iyz="0" izz="2.89e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__foot_2.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.016 0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="foot_2_joint" type="fixed">
+    <parent link="housing" />
+    <child link="foot_2" />
+    <origin xyz="-0.14 0.07 0" rpy="0 0 0" />
+  </joint>
+  <link name="foot_3">
+    <inertial>
+      <origin xyz="0 0 0.00525" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="9.15625e-08" ixy="0" ixz="0" iyy="2.525625e-07" iyz="0" izz="2.89e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__foot_3.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.016 0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="foot_3_joint" type="fixed">
+    <parent link="housing" />
+    <child link="foot_3" />
+    <origin xyz="0.14 0.07 0" rpy="0 0 0" />
+  </joint>
+  <link name="basket">
+    <inertial>
+      <origin xyz="0 0 0.04185" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.000671947791667" ixy="0" ixz="0" iyy="0.003011906625" iyz="0" izz="0.00325141716667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__basket.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0006" rpy="0 0 0" />
+      <geometry>
+        <box size="0.258 0.118 0.0012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.059 0.038" rpy="0 0 0" />
+      <geometry>
+        <box size="0.258 0.0012 0.076" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.059 0.038" rpy="0 0 0" />
+      <geometry>
+        <box size="0.258 0.0012 0.076" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.129 0 0.038" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0012 0.118 0.076" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.129 0 0.038" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0012 0.118 0.076" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.14855 0 0.0797" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0015 0.012 0.0104" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.14855 0 0.0797" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0015 0.012 0.0104" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="basket_joint" type="fixed">
+    <parent link="tank" />
+    <child link="basket" />
+    <origin xyz="0 0 0.1765" rpy="0 0 0" />
+  </joint>
+  <link name="sample_port">
+    <inertial>
+      <origin xyz="0 0 0.00015" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="1.22501e-06" ixy="0" ixz="0" iyy="5.62501e-06" iyz="0" izz="6.85e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__sample_port.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.15 0.07 0.0004" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="sample_port_joint" type="fixed">
+    <parent link="basket" />
+    <child link="sample_port" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="cover">
+    <inertial>
+      <origin xyz="0 0 0.0086" rpy="0 0 0" />
+      <mass value="0.45" />
+      <inertia ixx="0.0011906715" ixy="0" ixz="0" iyy="0.003536859" iyz="0" izz="0.0047224875" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__cover.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0121" rpy="0 0 0" />
+      <geometry>
+        <box size="0.303 0.174 0.0012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.008" rpy="0 0 0" />
+      <geometry>
+        <box size="0.288 0.139 0.007" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="cover_joint" type="prismatic">
+    <parent link="housing" />
+    <child link="cover" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="0.3" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="cover_handle">
+    <inertial>
+      <origin xyz="0 0 0.0002" rpy="0 0 0" />
+      <mass value="0.03" />
+      <inertia ixx="1.25e-06" ixy="0" ixz="0" iyy="1.625e-05" iyz="0" izz="1.7e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/elma_elmasonics60h__cover_handle.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08 0.02 0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="cover_handle_joint" type="fixed">
+    <parent link="cover" />
+    <child link="cover_handle" />
+    <origin xyz="0 0 0.0175" rpy="0 0 0" />
+  </joint>
+</robot>

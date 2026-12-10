@@ -38,9 +38,9 @@ def feedback_state(kind, state, facts=None):
         running, elapsed, required = state.running, state.run_dwell, state.run_required
         complete = (
             state.has_cleaned
-            if kind == "slide_cleaning"
+            if kind == "elmasonic_cleaning"
             else state.has_spun
-            if kind == "spin_coating"
+            if kind == "ossila_coating"
             else state.success
         )
     if complete:

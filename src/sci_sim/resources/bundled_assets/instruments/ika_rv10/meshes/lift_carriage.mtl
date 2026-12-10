@@ -1,0 +1,13 @@
+newmtl graphite
+Kd 0.03200 0.04400 0.06000
+Ks 0.3 0.3 0.3
+Ns 70
+d 1.0
+illum 2
+
+newmtl light_grey
+Kd 0.50000 0.57000 0.64000
+Ks 0.3 0.3 0.3
+Ns 70
+d 1.0
+illum 2

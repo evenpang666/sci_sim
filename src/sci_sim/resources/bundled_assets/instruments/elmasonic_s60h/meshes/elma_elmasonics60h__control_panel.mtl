@@ -1,0 +1,9 @@
+newmtl elma_elmasonics60h__control_panel
+Ka 0 0 0
+Ns 20
+Kd 1.0000 1.0000 1.0000
+map_Kd ../textures/front_panel.png
+Ks 0.040 0.040 0.040
+Pm 0.000
+Pr 0.350
+d 1.000

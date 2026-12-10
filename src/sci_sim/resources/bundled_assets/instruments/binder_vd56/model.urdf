@@ -1,0 +1,713 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="binder_vd56">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.4075" rpy="0 0 0" />
+      <mass value="96" />
+      <inertia ixx="7.013968000000001" iyy="8.570152" izz="4.95652" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <!--Whole-unit box approximation at nominal centre. Component masses unknown; fixed-base kinematics only, not articulated dynamics.-->
+  </link>
+  <link name="housing">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/housing.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.2835 0.019 0.4175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.071 0.423 0.795" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.2835 0.019 0.4175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.071 0.423 0.795" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.019 0.789" rpy="0 0 0" />
+      <geometry>
+        <box size="0.496 0.423 0.052" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.019 0.056" rpy="0 0 0" />
+      <geometry>
+        <box size="0.496 0.423 0.072" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.207 0.427" rpy="0 0 0" />
+      <geometry>
+        <box size="0.496 0.047 0.71" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.027 0.65" rpy="0 0 0" />
+      <geometry>
+        <box size="0.496 0.362 0.21" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="housing_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="housing" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="feet">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/feet.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.256 -0.149 0.012" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.024" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.256 0.172 0.012" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.024" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.256 -0.149 0.012" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.024" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.256 0.172 0.012" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.024" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="feet_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="feet" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="chamber">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/chamber.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.204 0.0024999999999999883 0.33" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.343 0.4" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.204 0.0024999999999999883 0.33" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.343 0.4" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0024999999999999883 0.126" rpy="0 0 0" />
+      <geometry>
+        <box size="0.4 0.343 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0024999999999999883 0.534" rpy="0 0 0" />
+      <geometry>
+        <box size="0.4 0.343 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.178 0.33" rpy="0 0 0" />
+      <geometry>
+        <box size="0.4 0.008 0.4" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="chamber_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="chamber" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="door">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/door.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.286 -0.0095 0.2675" rpy="0 0 0" />
+      <geometry>
+        <box size="0.592 0.038 0.27" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.286 -0.0095 -0.3265" rpy="0 0 0" />
+      <geometry>
+        <box size="0.592 0.038 0.123" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.538 -0.0095 -0.0675" rpy="0 0 0" />
+      <geometry>
+        <box size="0.088 0.038 0.395" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.034 -0.0095 -0.0675" rpy="0 0 0" />
+      <geometry>
+        <box size="0.088 0.038 0.395" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="door_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="door" />
+    <origin xyz="0.286 -0.2015 0.4075" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="1.7453292519943295" effort="1" velocity="1" />
+  </joint>
+  <link name="window">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/window.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.419 0.009 0.415" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.216 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.014 0.435" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.216 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.014 0.435" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.2115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.014 0.012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.2115" rpy="0 0 0" />
+      <geometry>
+        <box size="0.432 0.014 0.012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.219 -0.009 -0.218" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.219 -0.009 0.218" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.219 -0.009 -0.218" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.219 -0.009 0.218" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="window_joint" type="fixed">
+    <parent link="door" />
+    <child link="window" />
+    <origin xyz="-0.286 -0.004 -0.0675" rpy="0 0 0" />
+  </joint>
+  <link name="handle">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/handle.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.019 -0.065" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.044 0.026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.019 0.065" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.044 0.026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.002 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.027 0.029 0.166" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="handle_joint" type="fixed">
+    <parent link="door" />
+    <child link="handle" />
+    <origin xyz="-0.549 -0.057 -0.0775" rpy="0 0 0" />
+  </joint>
+  <link name="door_gasket">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/door_gasket.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.209 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.01 0.423" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.209 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.01 0.423" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.206" rpy="0 0 0" />
+      <geometry>
+        <box size="0.418 0.01 0.012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.206" rpy="0 0 0" />
+      <geometry>
+        <box size="0.418 0.01 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="door_gasket_joint" type="fixed">
+    <parent link="door" />
+    <child link="door_gasket" />
+    <origin xyz="-0.286 0.02 -0.0775" rpy="0 0 0" />
+  </joint>
+  <link name="hinges">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/hinges.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.286 -0.2015 0.15" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.078" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.286 -0.2015 0.676" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.078" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="hinges_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="hinges" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="shelf_lower">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/shelf_lower.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.39 0.318 0.007" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.193 0 -0.008" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.32 0.018" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.193 0 -0.008" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.32 0.018" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.159 -0.01" rpy="0 0 0" />
+      <geometry>
+        <box size="0.367 0.012 0.021" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="shelf_lower_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="shelf_lower" />
+    <origin xyz="0 0.0024999999999999883 0.327" rpy="0 0 0" />
+  </joint>
+  <link name="shelf_supports">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/shelf_supports.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.197 0.0024999999999999883 0.176" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.197 0.0024999999999999883 0.249" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.197 0.0024999999999999883 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.197 0.0024999999999999883 0.395" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.197 0.0024999999999999883 0.468" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.197 0.0024999999999999883 0.176" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.197 0.0024999999999999883 0.249" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.197 0.0024999999999999883 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.197 0.0024999999999999883 0.395" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.197 0.0024999999999999883 0.468" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.32 0.008" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="shelf_supports_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="shelf_supports" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="display">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/display.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1 0.008 0.061" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="display_joint" type="fixed">
+    <parent link="door" />
+    <child link="display" />
+    <origin xyz="-0.502 -0.031 0.3245" rpy="0 0 0" />
+  </joint>
+  <link name="control_buttons">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/control_buttons.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.033 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.004 0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.01 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.004 0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.014 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.004 0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.036 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.004 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="control_buttons_joint" type="fixed">
+    <parent link="door" />
+    <child link="control_buttons" />
+    <origin xyz="-0.502 -0.039 0.3035" rpy="0 0 0" />
+  </joint>
+  <link name="heater">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/heater.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="heater_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="heater" />
+    <origin xyz="0 0.186 0.328" rpy="0 0 0" />
+  </joint>
+  <link name="temperature_probe">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/temperature_probe.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="temperature_probe_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="temperature_probe" />
+    <origin xyz="0.183 0.127 0.478" rpy="0 0 0" />
+  </joint>
+  <link name="pressure_sensor">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/pressure_sensor.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.045 0.03 0.041" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="pressure_sensor_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="pressure_sensor" />
+    <origin xyz="0.147 0.197 0.58" rpy="0 0 0" />
+  </joint>
+  <link name="safety_limiter">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/safety_limiter.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.033 0.035" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="safety_limiter_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="safety_limiter" />
+    <origin xyz="-0.12 0.18 0.66" rpy="0 0 0" />
+  </joint>
+  <link name="vacuum_valve">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/vacuum_valve.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.018" length="0.042" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.03 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.048 0.008 0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="vacuum_valve_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="vacuum_valve" />
+    <origin xyz="-0.115 0.185 0.603" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.5707963267948966" effort="1" velocity="1" />
+  </joint>
+  <link name="vent_valve">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/vent_valve.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.018" length="0.042" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.03 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.048 0.008 0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="vent_valve_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="vent_valve" />
+    <origin xyz="0.115 0.185 0.603" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.5707963267948966" effort="1" velocity="1" />
+  </joint>
+  <link name="vacuum_port">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/vacuum_port.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.013 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.026" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="vacuum_port_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="vacuum_port" />
+    <origin xyz="-0.145 0.231 0.14" rpy="0 0 0" />
+  </joint>
+  <link name="measurement_port">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/measurement_port.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.013 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.026" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="measurement_port_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="measurement_port" />
+    <origin xyz="0.115 0.231 0.468" rpy="0 0 0" />
+  </joint>
+  <link name="inert_gas_port">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/inert_gas_port.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.01 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="inert_gas_port_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="inert_gas_port" />
+    <origin xyz="0.185 0.231 0.22" rpy="0 0 0" />
+  </joint>
+  <link name="power_inlet">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/power_inlet.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.043 0.008 0.029" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="power_inlet_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="power_inlet" />
+    <origin xyz="0.214 0.234 0.082" rpy="0 0 0" />
+  </joint>
+  <link name="data_interfaces">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/data_interfaces.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.009 0.024" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="data_interfaces_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="data_interfaces" />
+    <origin xyz="0.22 0.234 0.665" rpy="0 0 0" />
+  </joint>
+  <link name="usb_interface">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/usb_interface.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.021 0.005 0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="usb_interface_joint" type="fixed">
+    <parent link="door" />
+    <child link="usb_interface" />
+    <origin xyz="-0.502 -0.033 0.2715" rpy="0 0 0" />
+  </joint>
+</robot>

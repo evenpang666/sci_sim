@@ -7,8 +7,8 @@ source scripts/activate_wsl.sh  # 本机 WSL；其他 Linux 激活其仿真 venv
 sci-sim demo --task mix_transfer --seed 42
 sci-sim demo --task thermal_cycler --seed 42
 sci-sim demo --task centrifuge --seed 42
-sci-sim demo --task slide_cleaning --seed 42
-sci-sim demo --task spin_coating --seed 42
+sci-sim demo --task elmasonic_cleaning --seed 42
+sci-sim demo --task ossila_coating --seed 42
 ```
 
 `--render` 打开实时窗口，`--seed` 改变布局和规划随机种子。默认使用四路 RGB-D；WSL 软件渲染较慢，无图像的物理/规划验证可用下方验证脚本。
@@ -23,9 +23,9 @@ sci-sim demo --task spin_coating --seed 42
 
 热循环仪/离心机使用机器人抓盖把手、插入导向和按钮接触代理。旋紧采用转角阈值，不模拟真实扭矩；混匀不模拟液体，温控和离心运行采用计时状态机。PCR 板外廓为源模型的 114×76 mm 缩放尺寸，适配 2F-85；耗材管盖固定。管架为程序化带导向孔模型。
 
-清洗玻片：按“槽入杯 → 杯入超声槽 → 按键清洗 → 杯回桌面 → 开干燥箱 → 杯槽一起入箱 → 关门”执行。杯和清洗槽默认有水；详细判据、建模边界与复现步骤见 [清洗玻片](SLIDE_CLEANING.md)。
+清洗演示：按“打开槽盖 → 将载玻片载架放入篮筐 → 把篮筐放入 Elmasonic S60H → 关盖并启动 → 等待计时 → 取回载架”执行。清洗过程是明确标注的计时状态代理；见 [Elmasonic 清洗任务](ELMASONIC_S60H_CLEANING.md)。
 
-旋涂：按“开盖 → 玻片放入 → 取移液器吸液 → 滴一滴 → 放回移液器 → 关盖 → 启动旋涂 → 停转开盖 → 开闪蒸盖 → 转移正方形玻片 → 关闪蒸盖 → 启动闪蒸”执行。详见 [旋涂](SPIN_COATING.md)。
+旋涂演示：按“开盖 → 放置方形基片 → 移液器滴加样品 → 触按两枚程序键 → 关盖并启动旋涂 → 等待计时 → 开盖并取回基片”执行。溶剂模板不构成验证过的成膜工艺；见 [Ossila 旋涂任务](OSSILA_SPIN_COATING.md)。
 
 ## 保存实际执行证据
 

@@ -16,7 +16,7 @@ TRAY_Z = 0.145
 
 
 def build_flash_evaporator(scene, station, initial):
-    s = Station("spin_coating", station.origin, station.prefix + "flash_")
+    s = Station("flash", station.origin, station.prefix + "flash_")
     s.instrument_size = (0.28, 0.28, 0.19)
     s.lid_depth, s.lid_height = 0.28, 0.175
     s.objects = station.objects

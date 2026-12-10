@@ -1,0 +1,8 @@
+newmtl elma_elmasonics60h__temperature_sensor
+Ka 0 0 0
+Ns 20
+Kd 0.1098 0.1137 0.1216
+Ks 0.040 0.040 0.040
+Pm 0.000
+Pr 0.550
+d 1.000

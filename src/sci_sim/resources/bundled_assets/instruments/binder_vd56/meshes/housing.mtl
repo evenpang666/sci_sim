@@ -1,0 +1,6 @@
+# Material colors; no external textures required
+newmtl binder_vd56_warm_enamel
+Kd 0.76 0.79 0.79
+d 1
+Ns 204
+illum 2

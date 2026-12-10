@@ -1,0 +1,6 @@
+# Material colors; no external textures required
+newmtl binder_vd56_heater_schematic
+Kd 0.52 0.19 0.06
+d 1
+Ns 180
+illum 2

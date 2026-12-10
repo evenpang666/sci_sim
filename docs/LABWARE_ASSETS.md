@@ -48,4 +48,4 @@ SCI_SIM_INTEGRATION=1 .venv/bin/python -m pytest tests/test_simulation.py tests/
 
 六场景各 100 步静置及四路 RGB-D 检查通过，最大漂移约 1.001 mm，记录见 `outputs/labware_validation/report.json`。seed 42 的混匀转移、离心和旋涂至闪蒸完整无渲染专家流程通过，记录见 `outputs/labware_validation/completed_experts.json`；没有据此声称多种子成功率。
 
-**耗材更新后、调整布局之前的清洗至烘干完整回归未通过（历史）。** 清洗与台面回放已完成，但进入烘干柜阶段仍会出现 Cartesian IK 不连续；从真实开门检查点继续时，可以装载、释放并满足支撑稳定条件，随后空臂回撤的自碰撞检查仍可能失败。碰撞检查继续生效，未将这些回合计为成功示范。完整失败记录为 `outputs/labware_validation/cleaning_final.json`；随后按用户要求把干燥箱居中、清洗机右置，改为左臂开关门、右臂垂直夹持装载；seed 42/43 已完整通过，106 项测试通过。最新验证见 [中央干燥箱与双臂分工](SLIDE_CLEANING.md#2026-11-20-中央干燥箱与双臂分工验证)。
+**耗材更新后、调整布局之前的清洗至烘干完整回归未通过（历史）。** 清洗与台面回放已完成，但进入烘干柜阶段仍会出现 Cartesian IK 不连续；从真实开门检查点继续时，可以装载、释放并满足支撑稳定条件，随后空臂回撤的自碰撞检查仍可能失败。碰撞检查继续生效，未将这些回合计为成功示范。完整失败记录为 `outputs/labware_validation/cleaning_final.json`；随后按用户要求把干燥箱居中、清洗机右置，改为左臂开关门、右臂垂直夹持装载；seed 42/43 已完整通过，106 项测试通过。该段记录的是旧版清洗/烘干流程；当前清洗操作以 [Elmasonic S60H 任务说明](ELMASONIC_S60H_CLEANING.md) 为准。

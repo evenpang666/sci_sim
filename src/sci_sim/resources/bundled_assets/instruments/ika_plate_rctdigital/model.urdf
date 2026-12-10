@@ -1,0 +1,790 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="ika_plate_rctdigital">
+  <link name="base_link" />
+  <link name="housing">
+    <inertial>
+      <origin xyz="0 0 0.017" rpy="0 0 0" />
+      <mass value="1.392" />
+      <inertia ixx="0.00834794" ixy="0" ixz="0" iyy="0.0029377" iyz="0" izz="0.011128808" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__housing.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.16 0.27 0.026" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="housing_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="housing" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="frame">
+    <inertial>
+      <origin xyz="0 0 0.037" rpy="0 0 0" />
+      <mass value="0.18" />
+      <inertia ixx="0.00109644" ixy="0" ixz="0" iyy="0.00038694" iyz="0" izz="0.0014775" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__frame.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.037" rpy="0 0 0" />
+      <geometry>
+        <box size="0.16 0.27 0.014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="frame_joint" type="fixed">
+    <parent link="housing" />
+    <child link="frame" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="glass_top">
+    <inertial>
+      <origin xyz="0 0 0.0451" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.00117589333333" ixy="0" ixz="0" iyy="0.000403693333333" iyz="0" izz="0.00157924533333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__glass_top.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0455" rpy="0 0 0" />
+      <geometry>
+        <box size="0.156 0.266 0.003" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="glass_top_joint" type="fixed">
+    <parent link="frame" />
+    <child link="glass_top" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="glass_print">
+    <inertial>
+      <origin xyz="0 0 0.047" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="5.85208416667e-06" ixy="0" ixz="0" iyy="2.00208416667e-06" iyz="0" izz="7.85416666667e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__glass_print.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.047" rpy="0 0 0" />
+      <geometry>
+        <box size="0.155 0.265 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="glass_print_joint" type="fixed">
+    <parent link="glass_top" />
+    <child link="glass_print" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="lcd">
+    <inertial>
+      <origin xyz="0.016 -0.064 0.0472" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1.92000833333e-06" ixy="0" ixz="0" iyy="8.33334166667e-06" iyz="0" izz="1.02533333333e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__lcd.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.016 -0.064 0.04695" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1 0.048 0.0005" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lcd_joint" type="fixed">
+    <parent link="glass_top" />
+    <child link="lcd" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="heating_lamp">
+    <inertial>
+      <origin xyz="-0.03025 -0.077776 0.04735" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="6.79424266667e-09" ixy="0" ixz="0" iyy="8.45416666667e-10" iyz="0" izz="7.636326e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__heating_lamp.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.03025 -0.07744 0.04735" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0045 0.01344 0.0002" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="heating_lamp_joint" type="fixed">
+    <parent link="lcd" />
+    <child link="heating_lamp" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="motor_lamp">
+    <inertial>
+      <origin xyz="0.04015 -0.07696 0.04735" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="8.45416666667e-10" ixy="0" ixz="0" iyy="9.61666666667e-10" iyz="0" izz="1.80375e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__motor_lamp.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.04 -0.07696 0.04735" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.01248 0.0002" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="motor_lamp_joint" type="fixed">
+    <parent link="lcd" />
+    <child link="motor_lamp" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="sensor_lamp">
+    <inertial>
+      <origin xyz="0.014 -0.04355 0.04735" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="1.11968333333e-09" ixy="0" ixz="0" iyy="3.28333333333e-10" iyz="0" izz="1.44468333333e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__sensor_lamp.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.014 -0.0436 0.04735" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.00528 0.0002" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="sensor_lamp_joint" type="fixed">
+    <parent link="lcd" />
+    <child link="sensor_lamp" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="lock_lamp">
+    <inertial>
+      <origin xyz="0.0218 -0.043774 0.04735" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="4.68712666667e-10" ixy="0" ixz="0" iyy="1.21666666667e-09" iyz="0" izz="1.682046e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__lock_lamp.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.022 -0.0436 0.04735" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.00528 0.0002" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lock_lamp_joint" type="fixed">
+    <parent link="lcd" />
+    <child link="lock_lamp" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="standby_led">
+    <inertial>
+      <origin xyz="-0.04 -0.034 0.0472" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="5.46666666667e-10" ixy="0" ixz="0" iyy="5.46666666667e-10" iyz="0" izz="1.08e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__standby_led.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.04 -0.034 0.0472" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0036 0.0036 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="standby_led_joint" type="fixed">
+    <parent link="glass_top" />
+    <child link="standby_led" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="hot_lamp">
+    <inertial>
+      <origin xyz="0.062 -0.02975 0.047175" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="3.76302083333e-09" ixy="0" ixz="0" iyy="5.04427083333e-09" iyz="0" izz="8.80208333333e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__hot_lamp.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.062 -0.02975 0.047175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.011 0.0095 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="hot_lamp_joint" type="fixed">
+    <parent link="glass_top" />
+    <child link="hot_lamp" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="plate_collar">
+    <inertial>
+      <origin xyz="0 0.056 0.05855" rpy="0 0 0" />
+      <mass value="0.12" />
+      <inertia ixx="0.0002218021" ixy="0" ixz="0" iyy="0.0002218021" iyz="0" izz="0.00043218" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__plate_collar.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.056 0.0585" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0735" length="0.023" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="plate_collar_joint" type="fixed">
+    <parent link="housing" />
+    <child link="plate_collar" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="heating_plate">
+    <inertial>
+      <origin xyz="0 0.056 0.07745" rpy="0 0 0" />
+      <mass value="0.39" />
+      <inertia ixx="0.000599527825" ixy="0" ixz="0" iyy="0.000599527825" iyz="0" izz="0.001184625" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__heating_plate.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.056 0.0775" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0675" length="0.015" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="heating_plate_joint" type="fixed">
+    <parent link="plate_collar" />
+    <child link="heating_plate" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="temp_ring">
+    <inertial>
+      <origin xyz="-0.054 -0.11 0.0475" rpy="0 0 0" />
+      <mass value="0.004" />
+      <inertia ixx="4.56986666667e-07" ixy="0" ixz="0" iyy="4.56986666667e-07" iyz="0" izz="9.12666666667e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__temp_ring.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.054 -0.11 0.0475" rpy="0 0 0" />
+      <geometry>
+        <box size="0.037 0.037 0.0014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="temp_ring_joint" type="fixed">
+    <parent link="glass_top" />
+    <child link="temp_ring" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="temp_push_key">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.004" />
+      <inertia ixx="2.43333333333e-08" ixy="0" ixz="0" iyy="2.43333333333e-08" iyz="0" izz="4.26666666667e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__temp_push_key.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.004" length="0.003" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="temp_push_key_joint" type="prismatic">
+    <parent link="glass_top" />
+    <child link="temp_push_key" />
+    <origin xyz="-0.054 -0.11 0.0485" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.0015" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="knob_temperature">
+    <inertial>
+      <origin xyz="0 0 0.00785" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="1.20749e-06" ixy="0" ixz="0" iyy="1.20749e-06" iyz="0" izz="1.922e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__knob_temperature.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0085" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0155" length="0.017" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knob_temperature_joint" type="revolute">
+    <parent link="temp_push_key" />
+    <child link="knob_temperature" />
+    <origin xyz="0 0 -0.0002" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="19.4779" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="speed_ring">
+    <inertial>
+      <origin xyz="0.046 -0.11 0.0475" rpy="0 0 0" />
+      <mass value="0.004" />
+      <inertia ixx="4.56986666667e-07" ixy="0" ixz="0" iyy="4.56986666667e-07" iyz="0" izz="9.12666666667e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__speed_ring.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.046 -0.11 0.0475" rpy="0 0 0" />
+      <geometry>
+        <box size="0.037 0.037 0.0014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="speed_ring_joint" type="fixed">
+    <parent link="glass_top" />
+    <child link="speed_ring" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="speed_push_key">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.004" />
+      <inertia ixx="2.43333333333e-08" ixy="0" ixz="0" iyy="2.43333333333e-08" iyz="0" izz="4.26666666667e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__speed_push_key.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.004" length="0.003" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="speed_push_key_joint" type="prismatic">
+    <parent link="glass_top" />
+    <child link="speed_push_key" />
+    <origin xyz="0.046 -0.11 0.0485" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.0015" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="knob_speed">
+    <inertial>
+      <origin xyz="0 0 0.00785" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="1.20749e-06" ixy="0" ixz="0" iyy="1.20749e-06" iyz="0" izz="1.922e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__knob_speed.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0085" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0155" length="0.017" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knob_speed_joint" type="revolute">
+    <parent link="speed_push_key" />
+    <child link="knob_speed" />
+    <origin xyz="0 0 -0.0002" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="18.8496" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="menu_key">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="6.78e-09" ixy="0" ixz="0" iyy="6.78e-09" iyz="0" izz="1.35e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__menu_key.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.009 0.009 0.0006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="menu_key_joint" type="prismatic">
+    <parent link="glass_top" />
+    <child link="menu_key" />
+    <origin xyz="-0.03 -0.112 0.0474" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.0006" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="timer_key">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="6.78e-09" ixy="0" ixz="0" iyy="6.78e-09" iyz="0" izz="1.35e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__timer_key.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.009 0.009 0.0006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="timer_key_joint" type="prismatic">
+    <parent link="glass_top" />
+    <child link="timer_key" />
+    <origin xyz="-0.008 -0.112 0.0474" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.0006" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="lock_key">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="6.78e-09" ixy="0" ixz="0" iyy="6.78e-09" iyz="0" izz="1.35e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__lock_key.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.009 0.009 0.0006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lock_key_joint" type="prismatic">
+    <parent link="glass_top" />
+    <child link="lock_key" />
+    <origin xyz="0.014 -0.112 0.0474" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="0.0006" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="power_surround">
+    <inertial>
+      <origin xyz="0.012 -0.1325 0.017" rpy="0 0 0" />
+      <mass value="0.004" />
+      <inertia ixx="7.58533333333e-08" ixy="0" ixz="0" iyy="2.36333333333e-07" iyz="0" izz="1.62186666667e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__power_surround.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0.1325 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.0016 0.015" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="power_surround_joint" type="fixed">
+    <parent link="housing" />
+    <child link="power_surround" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="power_switch">
+    <inertial>
+      <origin xyz="0 -5e-05 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="3.09725e-08" ixy="0" ixz="0" iyy="9.425e-08" iyz="0" izz="6.47225e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__power_switch.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.016 0.0015 0.011" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="power_switch_joint" type="prismatic">
+    <parent link="housing" />
+    <child link="power_switch" />
+    <origin xyz="0.012 -0.1341 0.017" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="0.003" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="safety_screw">
+    <inertial>
+      <origin xyz="-0.014 -0.13315 0.017" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="7.10833333333e-09" ixy="0" ixz="0" iyy="1.36533333333e-08" iyz="0" izz="7.10833333333e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__safety_screw.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.014 -0.13315 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0064 0.0013 0.0064" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="safety_screw_joint" type="fixed">
+    <parent link="housing" />
+    <child link="safety_screw" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="rear_panel">
+    <inertial>
+      <origin xyz="0.0165 0.1342 0.017" rpy="0 0 0" />
+      <mass value="0.03" />
+      <inertia ixx="1.0064e-06" ixy="0" ixz="0" iyy="1.43225e-05" iyz="0" izz="1.33289e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__rear_panel.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0165 0.1342 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.073 0.0016 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_panel_joint" type="fixed">
+    <parent link="housing" />
+    <child link="rear_panel" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="rear_label">
+    <inertial>
+      <origin xyz="0 0.1338 0.016" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="3.33341666667e-08" ixy="0" ixz="0" iyy="1.31466666667e-06" iyz="0" izz="1.28133416667e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__rear_label.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.1338 0.016" rpy="0 0 0" />
+      <geometry>
+        <box size="0.124 0.001 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_label_joint" type="fixed">
+    <parent link="housing" />
+    <child link="rear_label" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="usb_port">
+    <inertial>
+      <origin xyz="0.015 0.1342 0.017" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="2.089e-08" ixy="0" ixz="0" iyy="5.625e-08" iyz="0" izz="3.664e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__usb_port.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.015 0.1342 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.0016 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="usb_port_joint" type="fixed">
+    <parent link="housing" />
+    <child link="usb_port" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="sensor_jack">
+    <inertial>
+      <origin xyz="-0.042 0.1342 0.017" rpy="0 0 0" />
+      <mass value="0.006" />
+      <inertia ixx="1.1378e-07" ixy="0" ixz="0" iyy="2.25e-07" iyz="0" izz="1.1378e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__sensor_jack.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.042 0.1342 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.0016 0.015" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="sensor_jack_joint" type="fixed">
+    <parent link="housing" />
+    <child link="sensor_jack" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="stand_cap">
+    <inertial>
+      <origin xyz="0.062 0.118 0.05" rpy="0 0 0" />
+      <mass value="0.004" />
+      <inertia ixx="1.08333333333e-07" ixy="0" ixz="0" iyy="1.08333333333e-07" iyz="0" izz="1.92666666667e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__stand_cap.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.062 0.118 0.05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017 0.017 0.006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="stand_cap_joint" type="fixed">
+    <parent link="glass_top" />
+    <child link="stand_cap" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="feet">
+    <inertial>
+      <origin xyz="0 0 0.002" rpy="0 0 0" />
+      <mass value="0.008" />
+      <inertia ixx="3.34613333333e-05" ixy="0" ixz="0" iyy="1.12773333333e-05" iyz="0" izz="4.47173333333e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ika_plate_rctdigital__feet.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.058 -0.105 0.002" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.058 0.105 0.002" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.058 -0.105 0.002" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.058 0.105 0.002" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.004" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="feet_joint" type="fixed">
+    <parent link="housing" />
+    <child link="feet" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+</robot>

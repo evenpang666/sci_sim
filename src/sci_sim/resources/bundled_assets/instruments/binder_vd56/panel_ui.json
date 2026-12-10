@@ -1,0 +1,7617 @@
+{
+ "spec_version": "0.1",
+ "asset_type_id": "instrument.binder_vd56",
+ "ui_class": "text_menu",
+ "title": "BINDER VD 56 RD4 controller: segment LCD (temperature and pressure rows, status icons) with a plain-text line, keys Up / Down / OK / Back / Standby, USB port, power plug",
+ "sources": {
+  "manual": "references/manuals/binder_vd56/operating_manual__binder_vd_e3-1_7001-0383.pdf",
+  "manual_text": "references/manuals/binder_vd56/operating_manual__binder_vd_e3-1_7001-0383.txt",
+  "datasheet": "references/manuals/binder_vd56/datasheet__binder_vd56.txt",
+  "evidence_note": "'manual p.N' is page N of the PDF (= printed page). The RD4 screens are drawn on p.37, 49, 55, 58, 60-71, 82-85, 93-97, 104-105, 132-133, 138-140 and 154; menu paths are printed with each function. Some printed paths count fewer Down presses than the text order of the functions (e.g. Functions on/off, Password User); the text order is used."
+ },
+ "timing": {
+  "long_press_s": 5.0,
+  "blink_period_s": 1.0,
+  "evidence": "manual p.38, p.49, p.85, p.154",
+  "assumption": "flash period not stated: 1 s; held arrows repeat after 0.5 s at 10 steps/s"
+ },
+ "host_values": {
+  "host.powered": "power plug in (power.mains_connected)",
+  "host.power_epoch": "count of power-ups (reboots the panel)",
+  "host.user_password / host.admin_password": "the stored passwords (0 = 00 00 = none)",
+  "host.min_setpoint_c / _f": "lowest set point the runtime accepts",
+  "host.day / month / year_hi / year_lo / hour / minute": "controller clock",
+  "host.text": "the text line message of this instant (2 s each)",
+  "host.info / host.alarm_unacknowledged / host.attention": "icon and OK-key conditions",
+  "host.service_days": "days until service",
+  "host.*_octets": "network addresses as four numbers"
+ },
+ "inputs": {
+  "key_up": {
+   "kind": "arrow_key",
+   "label": "Up",
+   "name": "Arrow-up button",
+   "component_id": "key_up",
+   "evidence": "manual p.37"
+  },
+  "key_down": {
+   "kind": "arrow_key",
+   "label": "Down",
+   "name": "Arrow-down button",
+   "component_id": "key_down",
+   "evidence": "manual p.37"
+  },
+  "key_ok": {
+   "kind": "key",
+   "label": "OK",
+   "name": "OK button",
+   "long_press_s": 5.0,
+   "component_id": "key_ok",
+   "evidence": "manual p.38, p.154"
+  },
+  "key_back": {
+   "kind": "key",
+   "label": "Back",
+   "name": "Back button",
+   "long_press_s": 5.0,
+   "component_id": "key_back",
+   "evidence": "manual p.38, p.85"
+  },
+  "key_standby": {
+   "kind": "key",
+   "label": "Standby",
+   "name": "Standby button",
+   "long_press_s": 5.0,
+   "component_id": "key_standby",
+   "evidence": "manual p.38, p.49"
+  },
+  "usb_port": {
+   "kind": "switch",
+   "label": "USB",
+   "name": "USB interface in the instrument panel (stick in / out)",
+   "positions": [
+    "empty",
+    "stick"
+   ],
+   "component_id": "usb_interface",
+   "evidence": "manual p.23, p.139, p.141"
+  },
+  "power_plug": {
+   "kind": "switch",
+   "label": "mains",
+   "name": "power plug (IEC connector at the rear)",
+   "positions": [
+    "out",
+    "in"
+   ],
+   "component_id": "power_inlet",
+   "evidence": "manual p.23, p.48, p.49",
+   "assumption": "the chamber has no mains switch; plugging in and out is the power-up / power-failure case of p.48-51"
+  }
+ },
+ "displays": {
+  "display": {
+   "kind": "segment_lcd",
+   "size": [
+    300,
+    150
+   ],
+   "component_id": "display",
+   "brightness": {
+    "cases": [
+     {
+      "when": {
+       "not": {
+        "state": "host.powered"
+       }
+      },
+      "const": 0
+     },
+     {
+      "state": "settings.brightness_percent"
+     }
+    ]
+   },
+   "colors": {
+    "background": [
+     208,
+     218,
+     200
+    ],
+    "segment": [
+     22,
+     26,
+     28
+    ],
+    "ghost": [
+     196,
+     206,
+     188
+    ]
+   },
+   "evidence": "manual p.37, p.55, p.58, p.82, p.93, p.133, p.140",
+   "assumption": "the value rows are drawn with seven-segment cells (4 per row); letters seven segments cannot draw (M of LIMI, /) stay dark; geometry drawn to scale of the manual figures, not traced",
+   "fields": {
+    "upper": {
+     "meaning": "temperature (actual or set), menu values",
+     "x": 100,
+     "y": 8,
+     "cells": 4,
+     "cell_w": 34,
+     "cell_h": 58,
+     "gap": 10,
+     "colons": [
+      2
+     ]
+    },
+    "lower": {
+     "meaning": "pressure (actual or set), menu values, USB ERR",
+     "x": 100,
+     "y": 82,
+     "cells": 4,
+     "cell_w": 34,
+     "cell_h": 58,
+     "gap": 10
+    }
+   },
+   "icons": {
+    "heating": {
+     "kind": "heater",
+     "x": 10,
+     "y": 8,
+     "w": 28,
+     "h": 26,
+     "meaning": "heating active"
+    },
+    "fn_box": {
+     "kind": "rect",
+     "x": 44,
+     "y": 40,
+     "w": 32,
+     "h": 34,
+     "meaning": "activated special functions"
+    },
+    "fn1": {
+     "kind": "text",
+     "text": "1",
+     "x": 50,
+     "y": 45,
+     "scale": 1,
+     "meaning": "Standby"
+    },
+    "fn2": {
+     "kind": "text",
+     "text": "2",
+     "x": 64,
+     "y": 45,
+     "scale": 1,
+     "meaning": "GAS/AIR 2"
+    },
+    "fn3": {
+     "kind": "text",
+     "text": "3",
+     "x": 50,
+     "y": 60,
+     "scale": 1,
+     "meaning": "all valves closed"
+    },
+    "fn4": {
+     "kind": "text",
+     "text": "4",
+     "x": 64,
+     "y": 60,
+     "scale": 1,
+     "meaning": "vacuum pump off"
+    },
+    "alarm": {
+     "kind": "label_box",
+     "text": "!",
+     "x": 10,
+     "y": 108,
+     "w": 24,
+     "h": 24,
+     "scale": 2,
+     "meaning": "collective alarm"
+    },
+    "info": {
+     "kind": "label_box",
+     "text": "i",
+     "x": 42,
+     "y": 108,
+     "w": 24,
+     "h": 24,
+     "scale": 2,
+     "meaning": "information"
+    },
+    "unit_c": {
+     "kind": "text",
+     "text": "°C",
+     "x": 274,
+     "y": 8,
+     "scale": 2,
+     "meaning": "temperature in degC"
+    },
+    "unit_f": {
+     "kind": "text",
+     "text": "°F",
+     "x": 274,
+     "y": 8,
+     "scale": 2,
+     "meaning": "temperature in degF"
+    },
+    "percent": {
+     "kind": "text",
+     "text": "%",
+     "x": 278,
+     "y": 124,
+     "scale": 2,
+     "meaning": "percent values"
+    }
+   }
+  },
+  "text_line": {
+   "kind": "char_lcd",
+   "rows": 1,
+   "cols": 21,
+   "component_id": "display",
+   "brightness": {
+    "cases": [
+     {
+      "when": {
+       "not": {
+        "state": "host.powered"
+       }
+      },
+      "const": 0
+     },
+     {
+      "state": "settings.brightness_percent"
+     }
+    ]
+   },
+   "colors": {
+    "background": [
+     208,
+     218,
+     200
+    ],
+    "text": [
+     22,
+     26,
+     28
+    ]
+   },
+   "evidence": "manual p.37, p.58, p.84, p.96, p.132",
+   "assumption": "the plain-text line of the same LCD, modelled as a 1 x 21 dot-matrix row (texts up to 21 characters are printed in the manual, longer ones are cut there too)"
+  }
+ },
+ "conversions": {
+  "unit_f": {
+   "when": {
+    "state": "settings.temperature_unit",
+    "eq": "F"
+   },
+   "scale": 1.8,
+   "offset": 32.0,
+   "evidence": "manual p.82"
+  }
+ },
+ "i18n": {
+  "language": {
+   "state": "settings.language"
+  },
+  "tables": {
+   "de": {
+    "T / pressure (mbar)": "T / Druck (mbar)",
+    "Temperature control off": "Temperaturregelung aus",
+    "Pressure control off": "Druckregelung aus",
+    "Service due!": "Service fällig!",
+    "Drying finished": "Trocknung beendet",
+    "Program started": "Programm gestartet",
+    "Program end": "Programmende",
+    "Time program active": "Zeitprogramm aktiv",
+    "Week program active": "Wochenprogramm aktiv",
+    "Safety controller": "Sicherheitsregler",
+    "Temperature range alarm": "Temp.-Toleranzalarm",
+    "Pressure range alarm": "Druck-Toleranzalarm",
+    "Interior / heating": "Innenraum / Heizung",
+    " days": " Tagen",
+    "Wrong password": "Falsches Passwort",
+    "Password": "Passwort",
+    "Ventilate": "Belüften",
+    "Temperature control": "Temperaturregelung",
+    "Drying monitoring": "Trocknungsüberwachung",
+    "Yes": "Ja",
+    "No": "Nein",
+    "On": "Ein",
+    "Off": "Aus",
+    "Cancel": "Abbruch",
+    "Setpoints": "Sollwerte",
+    "Programs": "Programme",
+    "Chamber info": "Geräteinfo",
+    "Settings": "Einstellungen",
+    "Temperature": "Temperatur",
+    "Pressure (mbar)": "Druck (mbar)",
+    "Cyclical rinsing": "Zyklisches Spülen",
+    "Functions on/off": "Funktionen ein/aus",
+    "Close all valves": "Alle Ventile zu",
+    "Vacuum pump off": "Vakuumpumpe aus",
+    "Mode": "Modus",
+    "Limit": "Grenzwert",
+    "Time program": "Zeitprogramm",
+    "Week program": "Wochenprogramm",
+    "Stop program": "Programm stoppen",
+    "Configuration": "Konfiguration",
+    "MAC address": "MAC-Adresse",
+    "IP address": "IP-Adresse",
+    "Subnet mask": "Subnetzmaske",
+    "Standard gateway": "Standardgateway",
+    "DNS server address": "DNS-Serveradresse",
+    "DNS chamber name": "DNS-Gerätename",
+    "Chamber": "Gerät",
+    "Date": "Datum",
+    "Time": "Uhrzeit",
+    "Language": "Sprache",
+    "Temperature unit": "Temperatureinheit",
+    "Language sel. at restart": "Sprachwahl b. Neustart",
+    "Chamber address": "Geräteadresse",
+    "Brightness": "Helligkeit",
+    "Audible alarm": "Akustischer Alarm",
+    "Password User": "Passwort User",
+    "Password Admin": "Passwort Admin",
+    "IP address assignment": "IP-Adressvergabe",
+    "DNS server": "DNS-Server",
+    "Data recorder": "Datenschreiber",
+    "Storage interval": "Speicherintervall",
+    "Various": "Sonstiges",
+    "Temp. alarm delay(min)": "Temp.-Alarmverz.(min)",
+    "Temperature range(°C)": "Temperaturband(°C)",
+    "Temperature range(°F)": "Temperaturband(°F)",
+    "Press. alarm delay(min)": "Druck-Alarmverz.(min)",
+    "Pressure range(mbar)": "Druckband(mbar)",
+    "Import configuration": "Konfiguration import.",
+    "Export configuration": "Konfiguration export.",
+    "Export recorder data": "Schreiberdaten export.",
+    "Export service data": "Servicedaten export."
+   },
+   "fr": {
+    "T / pressure (mbar)": "T / pression (mbar)",
+    "Standby": "Veille",
+    "Temperature control off": "Régul. temp. arrêtée",
+    "Pressure control off": "Régul. pression arrêt",
+    "Service due!": "Service requis !",
+    "Drying finished": "Séchage terminé",
+    "Program started": "Programme démarré",
+    "Program end": "Fin du programme",
+    "Time program active": "Programme temps actif",
+    "Week program active": "Prog. hebdo actif",
+    "Safety controller": "Régulateur sécurité",
+    "Temperature range alarm": "Alarme plage temp.",
+    "Pressure range alarm": "Alarme plage pression",
+    "Interior / heating": "Intérieur / chauffage",
+    "Service in ": "Service dans ",
+    " days": " jours",
+    "Wrong password": "Mot de passe erroné",
+    "Password": "Mot de passe",
+    "Ventilate": "Ventiler",
+    "Temperature control": "Régulation temp.",
+    "Drying monitoring": "Surveillance séchage",
+    "Yes": "Oui",
+    "No": "Non",
+    "On": "Marche",
+    "Off": "Arrêt",
+    "Start": "Démarrer",
+    "Cancel": "Annuler",
+    "Setpoints": "Consignes",
+    "Programs": "Programmes",
+    "Chamber info": "Info appareil",
+    "Settings": "Réglages",
+    "Temperature": "Température",
+    "Pressure (mbar)": "Pression (mbar)",
+    "Cyclical rinsing": "Rinçage cyclique",
+    "Functions on/off": "Fonctions marche/arr",
+    "Close all valves": "Fermer les vannes",
+    "Vacuum pump off": "Pompe à vide arrêt",
+    "Limit": "Limite",
+    "Offset": "Décalage",
+    "Time program": "Programme temps",
+    "Week program": "Programme hebdo",
+    "Stop program": "Arrêter programme",
+    "MAC address": "Adresse MAC",
+    "IP address": "Adresse IP",
+    "Subnet mask": "Masque sous-réseau",
+    "Standard gateway": "Passerelle standard",
+    "DNS server address": "Adresse serveur DNS",
+    "DNS chamber name": "Nom DNS appareil",
+    "Chamber": "Appareil",
+    "Time": "Heure",
+    "Language": "Langue",
+    "Temperature unit": "Unité de température",
+    "Language sel. at restart": "Choix langue démarr.",
+    "Chamber address": "Adresse appareil",
+    "Brightness": "Luminosité",
+    "Audible alarm": "Alarme sonore",
+    "Password User": "Mot de passe User",
+    "Password Admin": "Mot de passe Admin",
+    "IP address assignment": "Attribution adr. IP",
+    "DNS server": "Serveur DNS",
+    "Data recorder": "Enregistreur",
+    "Storage interval": "Intervalle mémoire",
+    "Various": "Divers",
+    "Temp. alarm delay(min)": "Délai alarme temp.",
+    "Temperature range(°C)": "Plage temp.(°C)",
+    "Temperature range(°F)": "Plage temp.(°F)",
+    "Press. alarm delay(min)": "Délai alarme pression",
+    "Pressure range(mbar)": "Plage pression(mbar)",
+    "Import configuration": "Importer config.",
+    "Export configuration": "Exporter config.",
+    "Export recorder data": "Exporter enregistr.",
+    "Export service data": "Exporter données SAV"
+   },
+   "es": {
+    "T / pressure (mbar)": "T / presión (mbar)",
+    "Temperature control off": "Control temp. apagado",
+    "Pressure control off": "Control presión apag.",
+    "Service due!": "Servicio pendiente!",
+    "Drying finished": "Secado terminado",
+    "Program started": "Programa iniciado",
+    "Program end": "Fin del programa",
+    "Time program active": "Programa tiempo activ",
+    "Week program active": "Programa semanal act.",
+    "Safety controller": "Regulador seguridad",
+    "Temperature range alarm": "Alarma rango temp.",
+    "Pressure range alarm": "Alarma rango presión",
+    "Interior / heating": "Interior / calefacc.",
+    "Service in ": "Servicio en ",
+    " days": " días",
+    "Wrong password": "Contraseña errónea",
+    "Password": "Contraseña",
+    "Ventilate": "Ventilar",
+    "Temperature control": "Control temperatura",
+    "Drying monitoring": "Control de secado",
+    "Yes": "Sí",
+    "On": "Encendido",
+    "Off": "Apagado",
+    "Start": "Iniciar",
+    "Cancel": "Cancelar",
+    "Setpoints": "Consignas",
+    "Programs": "Programas",
+    "Chamber info": "Info equipo",
+    "Settings": "Ajustes",
+    "Service": "Servicio",
+    "Temperature": "Temperatura",
+    "Pressure (mbar)": "Presión (mbar)",
+    "Cyclical rinsing": "Lavado cíclico",
+    "Functions on/off": "Funciones on/off",
+    "Close all valves": "Cerrar válvulas",
+    "Vacuum pump off": "Bomba de vacío off",
+    "Mode": "Modo",
+    "Limit": "Límite",
+    "Time program": "Programa de tiempo",
+    "Week program": "Programa semanal",
+    "Stop program": "Parar programa",
+    "Configuration": "Configuración",
+    "MAC address": "Dirección MAC",
+    "IP address": "Dirección IP",
+    "Subnet mask": "Máscara de subred",
+    "Standard gateway": "Puerta de enlace",
+    "DNS server address": "Dirección serv. DNS",
+    "DNS chamber name": "Nombre DNS equipo",
+    "Chamber": "Equipo",
+    "Date": "Fecha",
+    "Time": "Hora",
+    "Language": "Idioma",
+    "Temperature unit": "Unidad temperatura",
+    "Language sel. at restart": "Idioma al reiniciar",
+    "Chamber address": "Dirección equipo",
+    "Brightness": "Brillo",
+    "Audible alarm": "Alarma acústica",
+    "Password User": "Contraseña User",
+    "Password Admin": "Contraseña Admin",
+    "IP address assignment": "Asignación dir. IP",
+    "DNS server": "Servidor DNS",
+    "Data recorder": "Registrador",
+    "Storage interval": "Intervalo registro",
+    "Various": "Varios",
+    "Temp. alarm delay(min)": "Retardo alarma temp.",
+    "Temperature range(°C)": "Rango temp.(°C)",
+    "Temperature range(°F)": "Rango temp.(°F)",
+    "Press. alarm delay(min)": "Retardo alarma pres.",
+    "Pressure range(mbar)": "Rango presión(mbar)",
+    "Import configuration": "Importar config.",
+    "Export configuration": "Exportar config.",
+    "Export recorder data": "Exportar registro",
+    "Export service data": "Exportar datos serv."
+   },
+   "it": {
+    "T / pressure (mbar)": "T / pressione (mbar)",
+    "Temperature control off": "Regolaz. temp. off",
+    "Pressure control off": "Regolaz. press. off",
+    "Service due!": "Service necessario!",
+    "Drying finished": "Essiccazione finita",
+    "Program started": "Programma avviato",
+    "Program end": "Fine programma",
+    "Time program active": "Programma tempo attivo",
+    "Week program active": "Progr. sett. attivo",
+    "Safety controller": "Regolatore sicurezza",
+    "Temperature range alarm": "Allarme campo temp.",
+    "Pressure range alarm": "Allarme campo press.",
+    "Interior / heating": "Interno / riscald.",
+    "Service in ": "Service tra ",
+    " days": " giorni",
+    "Wrong password": "Password errata",
+    "Ventilate": "Ventilare",
+    "Temperature control": "Regolaz. temperatura",
+    "Drying monitoring": "Monitor. essiccazione",
+    "Yes": "Sì",
+    "Start": "Avvio",
+    "Cancel": "Annulla",
+    "Setpoints": "Valori nominali",
+    "Programs": "Programmi",
+    "Chamber info": "Info apparecchio",
+    "Settings": "Impostazioni",
+    "Temperature": "Temperatura",
+    "Pressure (mbar)": "Pressione (mbar)",
+    "Cyclical rinsing": "Lavaggio ciclico",
+    "Functions on/off": "Funzioni on/off",
+    "Close all valves": "Chiudi valvole",
+    "Vacuum pump off": "Pompa vuoto off",
+    "Mode": "Modo",
+    "Limit": "Limite",
+    "Time program": "Programma a tempo",
+    "Week program": "Programma settim.",
+    "Stop program": "Arresta programma",
+    "Configuration": "Configurazione",
+    "MAC address": "Indirizzo MAC",
+    "IP address": "Indirizzo IP",
+    "Standard gateway": "Gateway standard",
+    "DNS server address": "Indirizzo server DNS",
+    "DNS chamber name": "Nome DNS apparecchio",
+    "Chamber": "Apparecchio",
+    "Date": "Data",
+    "Time": "Ora",
+    "Language": "Lingua",
+    "Temperature unit": "Unità temperatura",
+    "Language sel. at restart": "Lingua al riavvio",
+    "Chamber address": "Indirizzo apparecch.",
+    "Brightness": "Luminosità",
+    "Audible alarm": "Allarme acustico",
+    "IP address assignment": "Assegnazione IP",
+    "DNS server": "Server DNS",
+    "Data recorder": "Registratore dati",
+    "Storage interval": "Intervallo memoria",
+    "Various": "Varie",
+    "Temp. alarm delay(min)": "Ritardo allarme temp.",
+    "Temperature range(°C)": "Campo temp.(°C)",
+    "Temperature range(°F)": "Campo temp.(°F)",
+    "Press. alarm delay(min)": "Ritardo allarme press.",
+    "Pressure range(mbar)": "Campo press.(mbar)",
+    "Import configuration": "Importa configuraz.",
+    "Export configuration": "Esporta configuraz.",
+    "Export recorder data": "Esporta dati registr.",
+    "Export service data": "Esporta dati service"
+   }
+  },
+  "evidence": "manual p.82",
+  "assumption": "self-written translation, not from the manual: the DE / FR / ES / IT text-line texts are written for this model; the manual shows only the English texts"
+ },
+ "vars": {
+  "info_item": {
+   "initial": null,
+   "meaning": "chamber-info line currently showing its value (OK shows, Back hides)"
+  }
+ },
+ "menus": {
+  "main": {
+   "label": "Menu",
+   "wrap": false,
+   "evidence": "manual p.38",
+   "assumption": "the arrows stop at the first and last item (manual silent)",
+   "items": [
+    {
+     "id": "setpoints",
+     "label": "Setpoints",
+     "type": "submenu",
+     "enter": [
+      {
+       "do": "if",
+       "when": {
+        "state": "host.user_password",
+        "eq": 0
+       },
+       "then": [
+        {
+         "do": "if",
+         "when": {
+          "state": "settings.temperature_unit",
+          "eq": "F"
+         },
+         "then": [
+          {
+           "do": "goto",
+           "screen": "menu",
+           "path": [
+            0,
+            1
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "goto",
+           "screen": "menu",
+           "path": [
+            0,
+            0
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "pw_setpoints"
+        }
+       ]
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "text": ""
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Setpoints"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.38, p.55",
+     "items": [
+      {
+       "id": "temperature_c",
+       "label": "Temperature",
+       "type": "number",
+       "min": 0.0,
+       "max": 220.0,
+       "step": 0.1,
+       "decimals": 1,
+       "read": {
+        "state": "thermal.target_k",
+        "scale": 1.0,
+        "offset": -273.15,
+        "round": 1
+       },
+       "write": {
+        "capability": "thermal.set_temperature",
+        "args": {
+         "temperature_K": {
+          "field": "temperature_c",
+          "offset": 273.15,
+          "round": 4
+         }
+        }
+       },
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "src": {
+            "field": "temperature_c"
+           },
+           "fmt": {
+            "decimals": 1
+           },
+           "blink": {
+            "editing": "temperature_c"
+           }
+          },
+          "lower": {
+           "text": ""
+          }
+         },
+         "icons": {
+          "unit_c": true,
+          "unit_f": false
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Temperature"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.55",
+       "visible_if": {
+        "all": [
+         {
+          "state": "settings.temperature_unit",
+          "eq": "C"
+         }
+        ]
+       },
+       "min_from": {
+        "state": "host.min_setpoint_c"
+       },
+       "assumption": "the runtime controls from ambient + 9 K (catalogue control range); the arrows stop there instead of at 0.0 C (manual setting range)"
+      },
+      {
+       "id": "temperature_f",
+       "label": "Temperature",
+       "type": "number",
+       "min": 32.0,
+       "max": 428.0,
+       "step": 0.1,
+       "decimals": 1,
+       "read": {
+        "state": "thermal.target_k",
+        "scale": 1.8,
+        "offset": -459.67,
+        "round": 1
+       },
+       "write": {
+        "capability": "thermal.set_temperature",
+        "args": {
+         "temperature_K": {
+          "field": "temperature_f",
+          "scale": 0.5555555555555556,
+          "offset": 255.37222222222223,
+          "round": 4
+         }
+        }
+       },
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "src": {
+            "field": "temperature_f"
+           },
+           "fmt": {
+            "decimals": 1
+           },
+           "blink": {
+            "editing": "temperature_f"
+           }
+          },
+          "lower": {
+           "text": ""
+          }
+         },
+         "icons": {
+          "unit_c": false,
+          "unit_f": true
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Temperature"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.55",
+       "visible_if": {
+        "all": [
+         {
+          "state": "settings.temperature_unit",
+          "eq": "F"
+         }
+        ]
+       },
+       "min_from": {
+        "state": "host.min_setpoint_f"
+       },
+       "assumption": "the runtime controls from ambient + 9 K (catalogue control range); the arrows stop there instead of at 0.0 C (manual setting range)"
+      },
+      {
+       "id": "pressure",
+       "label": "Pressure (mbar)",
+       "type": "number",
+       "min": 0,
+       "max": 1100,
+       "step": 1,
+       "decimals": 0,
+       "read": {
+        "state": "pressure.target_pa",
+        "scale": 0.01,
+        "round": 0
+       },
+       "write": {
+        "capability": "pressure.set_setpoint",
+        "args": {
+         "pressure_Pa": {
+          "field": "pressure",
+          "scale": 100
+         }
+        }
+       },
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "src": {
+            "field": "pressure"
+           },
+           "fmt": {
+            "decimals": 0
+           },
+           "blink": {
+            "editing": "pressure"
+           }
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Pressure (mbar)"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.55"
+      },
+      {
+       "id": "rinsing",
+       "label": "Cyclical rinsing",
+       "type": "number",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "decimals": 0,
+       "read": {
+        "state": "rinsing.percent"
+       },
+       "write": {
+        "capability": "rinsing.set_percent",
+        "args": {
+         "percent": {
+          "field": "rinsing"
+         }
+        }
+       },
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "src": {
+            "field": "rinsing"
+           },
+           "fmt": {
+            "decimals": 0
+           },
+           "blink": {
+            "editing": "rinsing"
+           }
+          }
+         },
+         "icons": {
+          "percent": true
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Cyclical rinsing"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.68, p.69"
+      },
+      {
+       "id": "functions",
+       "label": "Functions on/off",
+       "type": "submenu",
+       "evidence": "manual p.57, p.58",
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "parts": [
+            {
+             "src": {
+              "state": "power.enabled"
+             },
+             "map": {
+              "true": "0",
+              "false": "1"
+             }
+            },
+            {
+             "src": {
+              "state": "functions.gas_air2"
+             },
+             "map": {
+              "true": "1",
+              "false": "0"
+             }
+            },
+            {
+             "src": {
+              "state": "functions.valves_closed"
+             },
+             "map": {
+              "true": "1",
+              "false": "0"
+             }
+            },
+            {
+             "src": {
+              "state": "functions.pump_off"
+             },
+             "map": {
+              "true": "1",
+              "false": "0"
+             }
+            }
+           ]
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Functions on/off"
+          }
+         ]
+        }
+       },
+       "items": [
+        {
+         "id": "standby",
+         "label": "Standby",
+         "type": "bool",
+         "options": [
+          {
+           "value": false,
+           "text": "0"
+          },
+          {
+           "value": true,
+           "text": "1"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "power.enabled",
+          "map": {
+           "true": false,
+           "false": true
+          }
+         },
+         "write": {
+          "capability": "power.set",
+          "args": {
+           "enabled": {
+            "field": "standby",
+            "map": {
+             "true": false,
+             "false": true
+            }
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field_text": "standby"
+             },
+             "blink": {
+              "editing": "standby"
+             }
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Standby"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.49, p.58"
+        },
+        {
+         "id": "gas_air2",
+         "label": "GAS/AIR 2",
+         "type": "bool",
+         "options": [
+          {
+           "value": false,
+           "text": "0"
+          },
+          {
+           "value": true,
+           "text": "1"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "functions.gas_air2"
+         },
+         "write": {
+          "capability": "functions.configure",
+          "args": {
+           "gas_air2": {
+            "field": "gas_air2"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field_text": "gas_air2"
+             },
+             "blink": {
+              "editing": "gas_air2"
+             }
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "GAS/AIR 2"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.61, p.62"
+        },
+        {
+         "id": "close_valves",
+         "label": "Close all valves",
+         "type": "bool",
+         "options": [
+          {
+           "value": false,
+           "text": "0"
+          },
+          {
+           "value": true,
+           "text": "1"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "functions.valves_closed"
+         },
+         "write": {
+          "capability": "functions.configure",
+          "args": {
+           "close_all_valves": {
+            "field": "close_valves"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field_text": "close_valves"
+             },
+             "blink": {
+              "editing": "close_valves"
+             }
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Close all valves"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.62, p.63"
+        },
+        {
+         "id": "pump_off",
+         "label": "Vacuum pump off",
+         "type": "bool",
+         "options": [
+          {
+           "value": false,
+           "text": "0"
+          },
+          {
+           "value": true,
+           "text": "1"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "functions.pump_off"
+         },
+         "write": {
+          "capability": "functions.configure",
+          "args": {
+           "vacuum_pump_off": {
+            "field": "pump_off"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field_text": "pump_off"
+             },
+             "blink": {
+              "editing": "pump_off"
+             }
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Vacuum pump off"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.60"
+        }
+       ]
+      },
+      {
+       "id": "safety",
+       "label": "Safety controller",
+       "type": "submenu",
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Safety controller"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.93, p.94",
+       "items": [
+        {
+         "id": "safety_mode",
+         "label": "Mode",
+         "type": "enum",
+         "options": [
+          {
+           "value": "limit",
+           "text": "LIMI"
+          },
+          {
+           "value": "offset",
+           "text": "OFFS"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "safety.mode"
+         },
+         "write": {
+          "capability": "safety.configure",
+          "args": {
+           "mode": {
+            "field": "safety_mode"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field_text": "safety_mode"
+             },
+             "blink": {
+              "editing": "safety_mode"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Mode"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.93"
+        },
+        {
+         "id": "safety_limit_c",
+         "label": "Limit",
+         "type": "number",
+         "min": 0.0,
+         "max": 240.0,
+         "step": 0.1,
+         "decimals": 1,
+         "read": {
+          "state": "safety.limit_k",
+          "scale": 1.0,
+          "offset": -273.15,
+          "round": 1
+         },
+         "write": {
+          "capability": "safety.configure",
+          "args": {
+           "limit_K": {
+            "field": "safety_limit_c",
+            "offset": 273.15,
+            "round": 4
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field": "safety_limit_c"
+             },
+             "fmt": {
+              "decimals": 1
+             },
+             "blink": {
+              "editing": "safety_limit_c"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           },
+           "icons": {
+            "unit_c": true,
+            "unit_f": false
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Limit"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.93",
+         "visible_if": {
+          "all": [
+           {
+            "state": "settings.temperature_unit",
+            "eq": "C"
+           },
+           {
+            "state": "safety.mode",
+            "eq": "limit"
+           }
+          ]
+         },
+         "assumption": "setting range not stated in the manual: Limit 0-240 C, Offset 0-50 K"
+        },
+        {
+         "id": "safety_limit_f",
+         "label": "Limit",
+         "type": "number",
+         "min": 32.0,
+         "max": 464.0,
+         "step": 0.1,
+         "decimals": 1,
+         "read": {
+          "state": "safety.limit_k",
+          "scale": 1.8,
+          "offset": -459.67,
+          "round": 1
+         },
+         "write": {
+          "capability": "safety.configure",
+          "args": {
+           "limit_K": {
+            "field": "safety_limit_f",
+            "scale": 0.5555555555555556,
+            "offset": 255.37222222222223,
+            "round": 4
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field": "safety_limit_f"
+             },
+             "fmt": {
+              "decimals": 1
+             },
+             "blink": {
+              "editing": "safety_limit_f"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           },
+           "icons": {
+            "unit_c": false,
+            "unit_f": true
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Limit"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.93",
+         "visible_if": {
+          "all": [
+           {
+            "state": "settings.temperature_unit",
+            "eq": "F"
+           },
+           {
+            "state": "safety.mode",
+            "eq": "limit"
+           }
+          ]
+         },
+         "assumption": "setting range not stated in the manual: Limit 0-240 C, Offset 0-50 K"
+        },
+        {
+         "id": "safety_offset_c",
+         "label": "Offset",
+         "type": "number",
+         "min": 0.0,
+         "max": 50.0,
+         "step": 0.1,
+         "decimals": 1,
+         "read": {
+          "state": "safety.offset_k",
+          "round": 1
+         },
+         "write": {
+          "capability": "safety.configure",
+          "args": {
+           "offset_K": {
+            "field": "safety_offset_c",
+            "round": 4
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field": "safety_offset_c"
+             },
+             "fmt": {
+              "decimals": 1
+             },
+             "blink": {
+              "editing": "safety_offset_c"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           },
+           "icons": {
+            "unit_c": true,
+            "unit_f": false
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Offset"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.94",
+         "visible_if": {
+          "all": [
+           {
+            "state": "settings.temperature_unit",
+            "eq": "C"
+           },
+           {
+            "state": "safety.mode",
+            "eq": "offset"
+           }
+          ]
+         },
+         "assumption": "setting range not stated in the manual: Limit 0-240 C, Offset 0-50 K"
+        },
+        {
+         "id": "safety_offset_f",
+         "label": "Offset",
+         "type": "number",
+         "min": 0.0,
+         "max": 90.0,
+         "step": 0.1,
+         "decimals": 1,
+         "read": {
+          "state": "safety.offset_k",
+          "scale": 1.8,
+          "offset": 0.0,
+          "round": 1
+         },
+         "write": {
+          "capability": "safety.configure",
+          "args": {
+           "offset_K": {
+            "field": "safety_offset_f",
+            "scale": 0.5555555555555556,
+            "offset": 0.0,
+            "round": 4
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field": "safety_offset_f"
+             },
+             "fmt": {
+              "decimals": 1
+             },
+             "blink": {
+              "editing": "safety_offset_f"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           },
+           "icons": {
+            "unit_c": false,
+            "unit_f": true
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Offset"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.94",
+         "visible_if": {
+          "all": [
+           {
+            "state": "settings.temperature_unit",
+            "eq": "F"
+           },
+           {
+            "state": "safety.mode",
+            "eq": "offset"
+           }
+          ]
+         },
+         "assumption": "setting range not stated in the manual: Limit 0-240 C, Offset 0-50 K"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "programs",
+     "label": "Programs",
+     "type": "submenu",
+     "enter": [
+      {
+       "do": "if",
+       "when": {
+        "state": "host.user_password",
+        "eq": 0
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "menu",
+         "path": [
+          1,
+          0
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "pw_programs"
+        }
+       ]
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "text": ""
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Programs"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.104, p.105",
+     "items": [
+      {
+       "id": "time_program",
+       "label": "Time program",
+       "type": "enum",
+       "options": [
+        {
+         "value": "no",
+         "text": "NO"
+        },
+        {
+         "value": "yes",
+         "text": "YES"
+        }
+       ],
+       "wrap": true,
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "src": {
+            "field_text": "time_program"
+           },
+           "blink": {
+            "editing": "time_program"
+           }
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Time program"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.105",
+       "initial": "no",
+       "on_finish": [
+        {
+         "do": "if",
+         "when": {
+          "field": "time_program",
+          "eq": "yes"
+         },
+         "then": [
+          {
+           "do": "invoke",
+           "capability": "program.start",
+           "args": {
+            "kind": {
+             "const": "time"
+            }
+           },
+           "on_reject": {
+            "PRECONDITION_FAILED": [
+             {
+              "do": "goto",
+              "screen": "normal"
+             }
+            ]
+           }
+          },
+          {
+           "do": "goto",
+           "screen": "program_started"
+          }
+         ],
+         "else": [
+          {
+           "do": "goto",
+           "screen": "normal"
+          }
+         ]
+        }
+       ],
+       "assumption": "no message is documented when no program is stored: the display returns to Normal display"
+      },
+      {
+       "id": "week_program",
+       "label": "Week program",
+       "type": "enum",
+       "options": [
+        {
+         "value": "no",
+         "text": "NO"
+        },
+        {
+         "value": "yes",
+         "text": "YES"
+        }
+       ],
+       "wrap": true,
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "src": {
+            "field_text": "week_program"
+           },
+           "blink": {
+            "editing": "week_program"
+           }
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Week program"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.105",
+       "initial": "no",
+       "on_finish": [
+        {
+         "do": "if",
+         "when": {
+          "field": "week_program",
+          "eq": "yes"
+         },
+         "then": [
+          {
+           "do": "invoke",
+           "capability": "program.start",
+           "args": {
+            "kind": {
+             "const": "week"
+            }
+           },
+           "on_reject": {
+            "PRECONDITION_FAILED": [
+             {
+              "do": "goto",
+              "screen": "normal"
+             }
+            ]
+           }
+          },
+          {
+           "do": "goto",
+           "screen": "program_started"
+          }
+         ],
+         "else": [
+          {
+           "do": "goto",
+           "screen": "normal"
+          }
+         ]
+        }
+       ],
+       "assumption": "no message is documented when no program is stored: the display returns to Normal display"
+      },
+      {
+       "id": "stop_program",
+       "label": "Stop program",
+       "type": "enum",
+       "options": [
+        {
+         "value": "no",
+         "text": "NO"
+        },
+        {
+         "value": "yes",
+         "text": "YES"
+        }
+       ],
+       "wrap": true,
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "src": {
+            "field_text": "stop_program"
+           },
+           "blink": {
+            "editing": "stop_program"
+           }
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Stop program"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.105",
+       "initial": "no",
+       "on_finish": [
+        {
+         "do": "if",
+         "when": {
+          "field": "stop_program",
+          "eq": "yes"
+         },
+         "then": [
+          {
+           "do": "invoke",
+           "capability": "program.stop",
+           "args": {},
+           "on_reject": {
+            "PRECONDITION_FAILED": [
+             {
+              "do": "goto",
+              "screen": "normal"
+             }
+            ]
+           }
+          },
+          {
+           "do": "goto",
+           "screen": "normal"
+          }
+         ],
+         "else": [
+          {
+           "do": "goto",
+           "screen": "normal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chamber_info",
+     "label": "Chamber info",
+     "type": "submenu",
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "text": ""
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Chamber info"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.38, p.129",
+     "items": [
+      {
+       "id": "configuration",
+       "label": "Configuration",
+       "type": "info",
+       "enter": [
+        {
+         "do": "set_var",
+         "var": "info_item",
+         "value": {
+          "const": "configuration"
+         }
+        }
+       ],
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "cases": [
+            {
+             "when": {
+              "var": "info_item",
+              "eq": "configuration"
+             },
+             "src": {
+              "const": "VD 56 (E3.1) RD4"
+             }
+            },
+            {
+             "text": "Configuration"
+            }
+           ]
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.38",
+       "assumption": "the manual lists the configuration display (setup, controller hardware and software, analog inputs) without its content: one line with the model and controller"
+      },
+      {
+       "id": "ethernet_info",
+       "label": "Ethernet",
+       "type": "submenu",
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Ethernet"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.129",
+       "items": [
+        {
+         "id": "mac",
+         "label": "MAC address",
+         "type": "info",
+         "enter": [
+          {
+           "do": "set_var",
+           "var": "info_item",
+           "value": {
+            "const": "mac"
+           }
+          }
+         ],
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "cases": [
+              {
+               "when": {
+                "var": "info_item",
+                "eq": "mac"
+               },
+               "src": {
+                "state": "network.mac_address"
+               }
+              },
+              {
+               "text": "MAC address"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.129, p.130"
+        },
+        {
+         "id": "ip",
+         "label": "IP address",
+         "type": "info",
+         "enter": [
+          {
+           "do": "set_var",
+           "var": "info_item",
+           "value": {
+            "const": "ip"
+           }
+          }
+         ],
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "cases": [
+              {
+               "when": {
+                "var": "info_item",
+                "eq": "ip"
+               },
+               "src": {
+                "state": "network.ip_address"
+               }
+              },
+              {
+               "text": "IP address"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.130"
+        },
+        {
+         "id": "subnet",
+         "label": "Subnet mask",
+         "type": "info",
+         "enter": [
+          {
+           "do": "set_var",
+           "var": "info_item",
+           "value": {
+            "const": "subnet"
+           }
+          }
+         ],
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "cases": [
+              {
+               "when": {
+                "var": "info_item",
+                "eq": "subnet"
+               },
+               "src": {
+                "state": "network.subnet_mask"
+               }
+              },
+              {
+               "text": "Subnet mask"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.130"
+        },
+        {
+         "id": "gateway",
+         "label": "Standard gateway",
+         "type": "info",
+         "enter": [
+          {
+           "do": "set_var",
+           "var": "info_item",
+           "value": {
+            "const": "gateway"
+           }
+          }
+         ],
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "cases": [
+              {
+               "when": {
+                "var": "info_item",
+                "eq": "gateway"
+               },
+               "src": {
+                "state": "network.gateway"
+               }
+              },
+              {
+               "text": "Standard gateway"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.130"
+        },
+        {
+         "id": "dns",
+         "label": "DNS server address",
+         "type": "info",
+         "enter": [
+          {
+           "do": "set_var",
+           "var": "info_item",
+           "value": {
+            "const": "dns"
+           }
+          }
+         ],
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "cases": [
+              {
+               "when": {
+                "var": "info_item",
+                "eq": "dns"
+               },
+               "src": {
+                "state": "network.dns_server"
+               }
+              },
+              {
+               "text": "DNS server address"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.131"
+        },
+        {
+         "id": "dns_name",
+         "label": "DNS chamber name",
+         "type": "info",
+         "enter": [
+          {
+           "do": "set_var",
+           "var": "info_item",
+           "value": {
+            "const": "dns_name"
+           }
+          }
+         ],
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "cases": [
+              {
+               "when": {
+                "var": "info_item",
+                "eq": "dns_name"
+               },
+               "src": {
+                "state": "network.dns_name"
+               }
+              },
+              {
+               "text": "DNS chamber name"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.131"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "settings",
+     "label": "Settings",
+     "type": "submenu",
+     "enter": [
+      {
+       "do": "if",
+       "when": {
+        "state": "host.admin_password",
+        "eq": 0
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "menu",
+         "path": [
+          3,
+          0,
+          0
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "pw_settings"
+        }
+       ]
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "text": ""
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Settings"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.38, p.82",
+     "items": [
+      {
+       "id": "chamber",
+       "label": "Chamber",
+       "type": "submenu",
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Chamber"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.82, p.83, p.84, p.85, p.104",
+       "items": [
+        {
+         "id": "date",
+         "label": "Date",
+         "type": "action",
+         "evidence": "manual p.83",
+         "fields": [
+          {
+           "id": "day",
+           "label": "day",
+           "type": "number",
+           "min": 1,
+           "max": 31,
+           "step": 1,
+           "read": {
+            "state": "host.day"
+           }
+          },
+          {
+           "id": "month",
+           "label": "month",
+           "type": "number",
+           "min": 1,
+           "max": 12,
+           "step": 1,
+           "read": {
+            "state": "host.month"
+           }
+          },
+          {
+           "id": "year_hi",
+           "label": "year",
+           "type": "number",
+           "min": 20,
+           "max": 20,
+           "step": 1,
+           "read": {
+            "state": "host.year_hi"
+           }
+          },
+          {
+           "id": "year_lo",
+           "label": "year",
+           "type": "number",
+           "min": 0,
+           "max": 99,
+           "step": 1,
+           "read": {
+            "state": "host.year_lo"
+           }
+          }
+         ],
+         "write": {
+          "capability": "clock.set_date",
+          "args": {
+           "day": {
+            "field": "day",
+            "integer": true
+           },
+           "month": {
+            "field": "month",
+            "integer": true
+           },
+           "year": {
+            "sum": [
+             {
+              "field": "year_hi",
+              "scale": 100
+             },
+             {
+              "field": "year_lo"
+             }
+            ],
+            "integer": true
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "parts": [
+              {
+               "src": {
+                "field": "day"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "day"
+               }
+              },
+              {
+               "text": "."
+              },
+              {
+               "src": {
+                "field": "month"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "month"
+               }
+              },
+              {
+               "text": "."
+              }
+             ]
+            },
+            "lower": {
+             "parts": [
+              {
+               "src": {
+                "field": "year_hi"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "year_hi"
+               }
+              },
+              {
+               "src": {
+                "field": "year_lo"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "year_lo"
+               }
+              }
+             ]
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Date"
+            }
+           ]
+          }
+         },
+         "assumption": "years 2000-2099 (the left year digits stay 20); an impossible date (e.g. 31.02.) is refused and the old date stays"
+        },
+        {
+         "id": "time",
+         "label": "Time",
+         "type": "action",
+         "evidence": "manual p.84",
+         "fields": [
+          {
+           "id": "hour",
+           "label": "hours",
+           "type": "number",
+           "min": 0,
+           "max": 23,
+           "step": 1,
+           "read": {
+            "state": "host.hour"
+           }
+          },
+          {
+           "id": "minute",
+           "label": "minutes",
+           "type": "number",
+           "min": 0,
+           "max": 59,
+           "step": 1,
+           "read": {
+            "state": "host.minute"
+           }
+          }
+         ],
+         "write": {
+          "capability": "clock.set_time",
+          "args": {
+           "hour": {
+            "field": "hour",
+            "integer": true
+           },
+           "minute": {
+            "field": "minute",
+            "integer": true
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "parts": [
+              {
+               "src": {
+                "field": "hour"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "hour"
+               }
+              },
+              {
+               "text": ":"
+              },
+              {
+               "src": {
+                "field": "minute"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "minute"
+               }
+              }
+             ]
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Time"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "id": "language",
+         "label": "Language",
+         "type": "enum",
+         "options": [
+          {
+           "value": "de",
+           "text": "DEU"
+          },
+          {
+           "value": "en",
+           "text": "ENG"
+          },
+          {
+           "value": "fr",
+           "text": "FRA"
+          },
+          {
+           "value": "es",
+           "text": "ESP"
+          },
+          {
+           "value": "it",
+           "text": "ITA"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "settings.language"
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "language": {
+            "field": "language"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field_text": "language"
+             },
+             "blink": {
+              "editing": "language"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Language"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.82",
+         "assumption": "DEU / FRA / ESP / ITA by analogy with the ENG shown on p.82"
+        },
+        {
+         "id": "temp_unit",
+         "label": "Temperature unit",
+         "type": "enum",
+         "options": [
+          {
+           "value": "C",
+           "text": "°C"
+          },
+          {
+           "value": "F",
+           "text": "°F"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "settings.temperature_unit"
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "temperature_unit": {
+            "field": "temp_unit"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field_text": "temp_unit"
+             },
+             "blink": {
+              "editing": "temp_unit"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Temperature unit"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.82"
+        },
+        {
+         "id": "lang_restart",
+         "label": "Language sel. at restart",
+         "type": "bool",
+         "options": [
+          {
+           "value": false,
+           "text": "OFF"
+          },
+          {
+           "value": true,
+           "text": "ON"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "settings.language_at_restart"
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "language_at_restart": {
+            "field": "lang_restart"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field_text": "lang_restart"
+             },
+             "blink": {
+              "editing": "lang_restart"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Language sel. at restart"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.84"
+        },
+        {
+         "id": "address",
+         "label": "Chamber address",
+         "type": "number",
+         "min": 1,
+         "max": 254,
+         "step": 1,
+         "decimals": 0,
+         "read": {
+          "state": "settings.chamber_address",
+          "round": 0
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "chamber_address": {
+            "field": "address",
+            "integer": true
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field": "address"
+             },
+             "fmt": {
+              "decimals": 0
+             },
+             "blink": {
+              "editing": "address"
+             }
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Chamber address"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.85"
+        },
+        {
+         "id": "brightness",
+         "label": "Brightness",
+         "type": "number",
+         "min": 10,
+         "max": 100,
+         "step": 10,
+         "decimals": 0,
+         "read": {
+          "state": "settings.brightness_percent",
+          "round": 0
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "brightness_percent": {
+            "field": "brightness"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field": "brightness"
+             },
+             "fmt": {
+              "decimals": 0
+             },
+             "blink": {
+              "editing": "brightness"
+             }
+            }
+           },
+           "icons": {
+            "percent": true
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Brightness"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.85",
+         "assumption": "10 % steps (the manual gives only the range 10-100 %)"
+        },
+        {
+         "id": "audible",
+         "label": "Audible alarm",
+         "type": "bool",
+         "options": [
+          {
+           "value": false,
+           "text": "OFF"
+          },
+          {
+           "value": true,
+           "text": "ON"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "settings.audible_alarm"
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "audible_alarm": {
+            "field": "audible"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field_text": "audible"
+             },
+             "blink": {
+              "editing": "audible"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Audible alarm"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.104"
+        },
+        {
+         "id": "pw_user",
+         "label": "Password User",
+         "type": "action",
+         "fields": [
+          {
+           "id": "pw_user_hi",
+           "label": "left",
+           "type": "number",
+           "min": 0,
+           "max": 99,
+           "step": 1,
+           "initial": 0
+          },
+          {
+           "id": "pw_user_lo",
+           "label": "right",
+           "type": "number",
+           "min": 0,
+           "max": 99,
+           "step": 1,
+           "initial": 0
+          }
+         ],
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "parts": [
+              {
+               "src": {
+                "field": "pw_user_hi"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "pw_user_hi"
+               }
+              },
+              {
+               "src": {
+                "field": "pw_user_lo"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "pw_user_lo"
+               }
+              }
+             ]
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Password User"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.70, p.71",
+         "write": {
+          "capability": "access.set_password",
+          "args": {
+           "level": {
+            "const": "user"
+           },
+           "code": {
+            "sum": [
+             {
+              "field": "pw_user_hi",
+              "scale": 100
+             },
+             {
+              "field": "pw_user_lo"
+             }
+            ],
+            "integer": true
+           }
+          }
+         }
+        },
+        {
+         "id": "pw_admin",
+         "label": "Password Admin",
+         "type": "action",
+         "fields": [
+          {
+           "id": "pw_admin_hi",
+           "label": "left",
+           "type": "number",
+           "min": 0,
+           "max": 99,
+           "step": 1,
+           "initial": 0
+          },
+          {
+           "id": "pw_admin_lo",
+           "label": "right",
+           "type": "number",
+           "min": 0,
+           "max": 99,
+           "step": 1,
+           "initial": 0
+          }
+         ],
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "parts": [
+              {
+               "src": {
+                "field": "pw_admin_hi"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "pw_admin_hi"
+               }
+              },
+              {
+               "src": {
+                "field": "pw_admin_lo"
+               },
+               "fmt": {
+                "pattern": "{:02.0f}"
+               },
+               "blink": {
+                "editing": "pw_admin_lo"
+               }
+              }
+             ]
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Password Admin"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.71",
+         "write": {
+          "capability": "access.set_password",
+          "args": {
+           "level": {
+            "const": "admin"
+           },
+           "code": {
+            "sum": [
+             {
+              "field": "pw_admin_hi",
+              "scale": 100
+             },
+             {
+              "field": "pw_admin_lo"
+             }
+            ],
+            "integer": true
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "id": "ethernet",
+       "label": "Ethernet",
+       "type": "submenu",
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Ethernet"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.131, p.132",
+       "items": [
+        {
+         "id": "ip_assign",
+         "label": "IP address assignment",
+         "type": "enum",
+         "options": [
+          {
+           "value": "auto",
+           "text": "AUTO"
+          },
+          {
+           "value": "manual",
+           "text": "MANU"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "network.ip_mode"
+         },
+         "write": {
+          "capability": "network.configure",
+          "args": {
+           "ip_mode": {
+            "field": "ip_assign"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field_text": "ip_assign"
+             },
+             "blink": {
+              "editing": "ip_assign"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "IP address assignment"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.132"
+        },
+        {
+         "id": "dns_assign",
+         "label": "DNS server",
+         "type": "enum",
+         "options": [
+          {
+           "value": "auto",
+           "text": "AUTO"
+          },
+          {
+           "value": "manual",
+           "text": "MANU"
+          }
+         ],
+         "wrap": true,
+         "read": {
+          "state": "network.dns_mode"
+         },
+         "write": {
+          "capability": "network.configure",
+          "args": {
+           "dns_mode": {
+            "field": "dns_assign"
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "src": {
+              "field_text": "dns_assign"
+             },
+             "blink": {
+              "editing": "dns_assign"
+             }
+            },
+            "lower": {
+             "text": ""
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "DNS server"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.132",
+         "visible_if": {
+          "state": "network.ip_mode",
+          "eq": "auto"
+         }
+        },
+        {
+         "id": "ip_address",
+         "label": "IP address",
+         "type": "action",
+         "fields": [
+          {
+           "id": "ip_address1",
+           "label": "1/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.ip_octets",
+            "path": "0"
+           }
+          },
+          {
+           "id": "ip_address2",
+           "label": "2/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.ip_octets",
+            "path": "1"
+           }
+          },
+          {
+           "id": "ip_address3",
+           "label": "3/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.ip_octets",
+            "path": "2"
+           }
+          },
+          {
+           "id": "ip_address4",
+           "label": "4/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.ip_octets",
+            "path": "3"
+           }
+          }
+         ],
+         "visible_if": {
+          "state": "network.ip_mode",
+          "eq": "manual"
+         },
+         "write": {
+          "capability": "network.configure",
+          "args": {
+           "ip_address": {
+            "list": [
+             {
+              "field": "ip_address1",
+              "integer": true
+             },
+             {
+              "field": "ip_address2",
+              "integer": true
+             },
+             {
+              "field": "ip_address3",
+              "integer": true
+             },
+             {
+              "field": "ip_address4",
+              "integer": true
+             }
+            ]
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "cases": [
+              {
+               "when": {
+                "editing": "ip_address1"
+               },
+               "text": "1/4"
+              },
+              {
+               "when": {
+                "editing": "ip_address2"
+               },
+               "text": "2/4"
+              },
+              {
+               "when": {
+                "editing": "ip_address3"
+               },
+               "text": "3/4"
+              },
+              {
+               "when": {
+                "editing": "ip_address4"
+               },
+               "text": "4/4"
+              },
+              {
+               "text": "1/4"
+              }
+             ]
+            },
+            "lower": {
+             "cases": [
+              {
+               "when": {
+                "editing": "ip_address1"
+               },
+               "src": {
+                "field": "ip_address1"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "ip_address2"
+               },
+               "src": {
+                "field": "ip_address2"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "ip_address3"
+               },
+               "src": {
+                "field": "ip_address3"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "ip_address4"
+               },
+               "src": {
+                "field": "ip_address4"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "src": {
+                "field": "ip_address1"
+               },
+               "fmt": {
+                "decimals": 0
+               }
+              }
+             ]
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "IP address"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.132, p.133"
+        },
+        {
+         "id": "subnet",
+         "label": "Subnet mask",
+         "type": "action",
+         "fields": [
+          {
+           "id": "subnet1",
+           "label": "1/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.subnet_octets",
+            "path": "0"
+           }
+          },
+          {
+           "id": "subnet2",
+           "label": "2/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.subnet_octets",
+            "path": "1"
+           }
+          },
+          {
+           "id": "subnet3",
+           "label": "3/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.subnet_octets",
+            "path": "2"
+           }
+          },
+          {
+           "id": "subnet4",
+           "label": "4/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.subnet_octets",
+            "path": "3"
+           }
+          }
+         ],
+         "visible_if": {
+          "state": "network.ip_mode",
+          "eq": "manual"
+         },
+         "write": {
+          "capability": "network.configure",
+          "args": {
+           "subnet_mask": {
+            "list": [
+             {
+              "field": "subnet1",
+              "integer": true
+             },
+             {
+              "field": "subnet2",
+              "integer": true
+             },
+             {
+              "field": "subnet3",
+              "integer": true
+             },
+             {
+              "field": "subnet4",
+              "integer": true
+             }
+            ]
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "cases": [
+              {
+               "when": {
+                "editing": "subnet1"
+               },
+               "text": "1/4"
+              },
+              {
+               "when": {
+                "editing": "subnet2"
+               },
+               "text": "2/4"
+              },
+              {
+               "when": {
+                "editing": "subnet3"
+               },
+               "text": "3/4"
+              },
+              {
+               "when": {
+                "editing": "subnet4"
+               },
+               "text": "4/4"
+              },
+              {
+               "text": "1/4"
+              }
+             ]
+            },
+            "lower": {
+             "cases": [
+              {
+               "when": {
+                "editing": "subnet1"
+               },
+               "src": {
+                "field": "subnet1"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "subnet2"
+               },
+               "src": {
+                "field": "subnet2"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "subnet3"
+               },
+               "src": {
+                "field": "subnet3"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "subnet4"
+               },
+               "src": {
+                "field": "subnet4"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "src": {
+                "field": "subnet1"
+               },
+               "fmt": {
+                "decimals": 0
+               }
+              }
+             ]
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Subnet mask"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.133"
+        },
+        {
+         "id": "gateway",
+         "label": "Standard gateway",
+         "type": "action",
+         "fields": [
+          {
+           "id": "gateway1",
+           "label": "1/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.gateway_octets",
+            "path": "0"
+           }
+          },
+          {
+           "id": "gateway2",
+           "label": "2/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.gateway_octets",
+            "path": "1"
+           }
+          },
+          {
+           "id": "gateway3",
+           "label": "3/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.gateway_octets",
+            "path": "2"
+           }
+          },
+          {
+           "id": "gateway4",
+           "label": "4/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.gateway_octets",
+            "path": "3"
+           }
+          }
+         ],
+         "visible_if": {
+          "state": "network.ip_mode",
+          "eq": "manual"
+         },
+         "write": {
+          "capability": "network.configure",
+          "args": {
+           "gateway": {
+            "list": [
+             {
+              "field": "gateway1",
+              "integer": true
+             },
+             {
+              "field": "gateway2",
+              "integer": true
+             },
+             {
+              "field": "gateway3",
+              "integer": true
+             },
+             {
+              "field": "gateway4",
+              "integer": true
+             }
+            ]
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "cases": [
+              {
+               "when": {
+                "editing": "gateway1"
+               },
+               "text": "1/4"
+              },
+              {
+               "when": {
+                "editing": "gateway2"
+               },
+               "text": "2/4"
+              },
+              {
+               "when": {
+                "editing": "gateway3"
+               },
+               "text": "3/4"
+              },
+              {
+               "when": {
+                "editing": "gateway4"
+               },
+               "text": "4/4"
+              },
+              {
+               "text": "1/4"
+              }
+             ]
+            },
+            "lower": {
+             "cases": [
+              {
+               "when": {
+                "editing": "gateway1"
+               },
+               "src": {
+                "field": "gateway1"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "gateway2"
+               },
+               "src": {
+                "field": "gateway2"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "gateway3"
+               },
+               "src": {
+                "field": "gateway3"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "gateway4"
+               },
+               "src": {
+                "field": "gateway4"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "src": {
+                "field": "gateway1"
+               },
+               "fmt": {
+                "decimals": 0
+               }
+              }
+             ]
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Standard gateway"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.134"
+        },
+        {
+         "id": "dns_address",
+         "label": "DNS server address",
+         "type": "action",
+         "fields": [
+          {
+           "id": "dns_address1",
+           "label": "1/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.dns_octets",
+            "path": "0"
+           }
+          },
+          {
+           "id": "dns_address2",
+           "label": "2/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.dns_octets",
+            "path": "1"
+           }
+          },
+          {
+           "id": "dns_address3",
+           "label": "3/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.dns_octets",
+            "path": "2"
+           }
+          },
+          {
+           "id": "dns_address4",
+           "label": "4/4",
+           "type": "number",
+           "min": 0,
+           "max": 255,
+           "step": 1,
+           "read": {
+            "state": "host.dns_octets",
+            "path": "3"
+           }
+          }
+         ],
+         "visible_if": {
+          "any": [
+           {
+            "state": "network.ip_mode",
+            "eq": "manual"
+           },
+           {
+            "state": "network.dns_mode",
+            "eq": "manual"
+           }
+          ]
+         },
+         "write": {
+          "capability": "network.configure",
+          "args": {
+           "dns_server": {
+            "list": [
+             {
+              "field": "dns_address1",
+              "integer": true
+             },
+             {
+              "field": "dns_address2",
+              "integer": true
+             },
+             {
+              "field": "dns_address3",
+              "integer": true
+             },
+             {
+              "field": "dns_address4",
+              "integer": true
+             }
+            ]
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "cases": [
+              {
+               "when": {
+                "editing": "dns_address1"
+               },
+               "text": "1/4"
+              },
+              {
+               "when": {
+                "editing": "dns_address2"
+               },
+               "text": "2/4"
+              },
+              {
+               "when": {
+                "editing": "dns_address3"
+               },
+               "text": "3/4"
+              },
+              {
+               "when": {
+                "editing": "dns_address4"
+               },
+               "text": "4/4"
+              },
+              {
+               "text": "1/4"
+              }
+             ]
+            },
+            "lower": {
+             "cases": [
+              {
+               "when": {
+                "editing": "dns_address1"
+               },
+               "src": {
+                "field": "dns_address1"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "dns_address2"
+               },
+               "src": {
+                "field": "dns_address2"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "dns_address3"
+               },
+               "src": {
+                "field": "dns_address3"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "when": {
+                "editing": "dns_address4"
+               },
+               "src": {
+                "field": "dns_address4"
+               },
+               "fmt": {
+                "decimals": 0
+               },
+               "blink": true
+              },
+              {
+               "src": {
+                "field": "dns_address1"
+               },
+               "fmt": {
+                "decimals": 0
+               }
+              }
+             ]
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "DNS server address"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.134"
+        }
+       ]
+      },
+      {
+       "id": "recorder",
+       "label": "Data recorder",
+       "type": "submenu",
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Data recorder"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.138",
+       "items": [
+        {
+         "id": "interval",
+         "label": "Storage interval",
+         "type": "number",
+         "min": 1,
+         "max": 60,
+         "step": 1,
+         "decimals": 0,
+         "read": {
+          "state": "recorder.interval_s",
+          "scale": 0.016666666666666666,
+          "round": 0
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "recorder_interval_s": {
+            "field": "interval",
+            "scale": 60
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field": "interval"
+             },
+             "fmt": {
+              "decimals": 0
+             },
+             "blink": {
+              "editing": "interval"
+             }
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Storage interval"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.138"
+        }
+       ]
+      },
+      {
+       "id": "various",
+       "label": "Various",
+       "type": "submenu",
+       "display": {
+        "display": {
+         "fields": {
+          "upper": {
+           "text": ""
+          },
+          "lower": {
+           "text": ""
+          }
+         }
+        },
+        "text_line": {
+         "lines": [
+          {
+           "text": "Various"
+          }
+         ]
+        }
+       },
+       "evidence": "manual p.96, p.97",
+       "items": [
+        {
+         "id": "temp_delay",
+         "label": "Temp. alarm delay(min)",
+         "type": "number",
+         "min": 1,
+         "max": 120,
+         "step": 1,
+         "decimals": 0,
+         "read": {
+          "state": "tolerance.temperature_delay_s",
+          "scale": 0.016666666666666666,
+          "round": 0
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "temperature_alarm_delay_s": {
+            "field": "temp_delay",
+            "scale": 60
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field": "temp_delay"
+             },
+             "fmt": {
+              "decimals": 0
+             },
+             "blink": {
+              "editing": "temp_delay"
+             }
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Temp. alarm delay(min)"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.96"
+        },
+        {
+         "id": "temp_range_c",
+         "label": "Temperature range(°C)",
+         "type": "number",
+         "min": 1.0,
+         "max": 10.0,
+         "step": 0.1,
+         "decimals": 1,
+         "read": {
+          "state": "tolerance.temperature_range_k",
+          "round": 1
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "temperature_range_K": {
+            "field": "temp_range_c",
+            "round": 4
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field": "temp_range_c"
+             },
+             "fmt": {
+              "decimals": 1
+             },
+             "blink": {
+              "editing": "temp_range_c"
+             }
+            }
+           },
+           "icons": {
+            "unit_c": true,
+            "unit_f": false
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Temperature range(°C)"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.96",
+         "visible_if": {
+          "all": [
+           {
+            "state": "settings.temperature_unit",
+            "eq": "C"
+           }
+          ]
+         }
+        },
+        {
+         "id": "temp_range_f",
+         "label": "Temperature range(°F)",
+         "type": "number",
+         "min": 1.8,
+         "max": 18.0,
+         "step": 0.1,
+         "decimals": 1,
+         "read": {
+          "state": "tolerance.temperature_range_k",
+          "scale": 1.8,
+          "offset": 0.0,
+          "round": 1
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "temperature_range_K": {
+            "field": "temp_range_f",
+            "scale": 0.5555555555555556,
+            "offset": 0.0,
+            "round": 4
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field": "temp_range_f"
+             },
+             "fmt": {
+              "decimals": 1
+             },
+             "blink": {
+              "editing": "temp_range_f"
+             }
+            }
+           },
+           "icons": {
+            "unit_c": false,
+            "unit_f": true
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Temperature range(°F)"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.96",
+         "visible_if": {
+          "all": [
+           {
+            "state": "settings.temperature_unit",
+            "eq": "F"
+           }
+          ]
+         }
+        },
+        {
+         "id": "press_delay",
+         "label": "Press. alarm delay(min)",
+         "type": "number",
+         "min": 1,
+         "max": 120,
+         "step": 1,
+         "decimals": 0,
+         "read": {
+          "state": "tolerance.pressure_delay_s",
+          "scale": 0.016666666666666666,
+          "round": 0
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "pressure_alarm_delay_s": {
+            "field": "press_delay",
+            "scale": 60
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field": "press_delay"
+             },
+             "fmt": {
+              "decimals": 0
+             },
+             "blink": {
+              "editing": "press_delay"
+             }
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Press. alarm delay(min)"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.97"
+        },
+        {
+         "id": "press_range",
+         "label": "Pressure range(mbar)",
+         "type": "number",
+         "min": 10,
+         "max": 200,
+         "step": 1,
+         "decimals": 0,
+         "read": {
+          "state": "tolerance.pressure_range_pa",
+          "scale": 0.01,
+          "round": 0
+         },
+         "write": {
+          "capability": "settings.configure",
+          "args": {
+           "pressure_range_Pa": {
+            "field": "press_range",
+            "scale": 100
+           }
+          }
+         },
+         "display": {
+          "display": {
+           "fields": {
+            "upper": {
+             "text": ""
+            },
+            "lower": {
+             "src": {
+              "field": "press_range"
+             },
+             "fmt": {
+              "decimals": 0
+             },
+             "blink": {
+              "editing": "press_range"
+             }
+            }
+           }
+          },
+          "text_line": {
+           "lines": [
+            {
+             "text": "Pressure range(mbar)"
+            }
+           ]
+          }
+         },
+         "evidence": "manual p.97"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "service",
+     "label": "Service",
+     "type": "submenu",
+     "enter": [
+      {
+       "do": "goto",
+       "screen": "pw_service"
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "text": ""
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Service"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.39",
+     "unsupported": "BINDER service menu behind the service password",
+     "items": []
+    }
+   ]
+  },
+  "quick": {
+   "label": "Quick access",
+   "wrap": false,
+   "evidence": "manual p.38, p.58",
+   "items": [
+    {
+     "id": "ventilate",
+     "label": "Ventilate",
+     "type": "bool",
+     "options": [
+      {
+       "value": true,
+       "text": "Yes"
+      },
+      {
+       "value": false,
+       "text": "No"
+      }
+     ],
+     "wrap": true,
+     "read": {
+      "state": "pressure.control_enabled"
+     },
+     "write": {
+      "capability": "pressure.set_control",
+      "args": {
+       "enabled": {
+        "field": "ventilate"
+       }
+      }
+     },
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "text": ""
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "cases": [
+          {
+           "when": {
+            "editing": "ventilate"
+           },
+           "src": {
+            "field_text": "ventilate"
+           },
+           "blink": true
+          },
+          {
+           "text": "Ventilate"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.58, p.65",
+     "on_finish": [
+      {
+       "do": "goto",
+       "screen": "normal"
+      }
+     ]
+    },
+    {
+     "id": "temp_control",
+     "label": "Temperature control",
+     "type": "bool",
+     "options": [
+      {
+       "value": true,
+       "text": "On"
+      },
+      {
+       "value": false,
+       "text": "Off"
+      }
+     ],
+     "wrap": true,
+     "read": {
+      "state": "thermal.control_enabled"
+     },
+     "write": {
+      "capability": "thermal.set_control",
+      "args": {
+       "enabled": {
+        "field": "temp_control"
+       }
+      }
+     },
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "text": ""
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "cases": [
+          {
+           "when": {
+            "editing": "temp_control"
+           },
+           "src": {
+            "field_text": "temp_control"
+           },
+           "blink": true
+          },
+          {
+           "text": "Temperature control"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.58, p.63, p.64",
+     "on_finish": [
+      {
+       "do": "goto",
+       "screen": "normal"
+      }
+     ]
+    },
+    {
+     "id": "drying",
+     "label": "Drying monitoring",
+     "type": "enum",
+     "options": [
+      {
+       "value": "start",
+       "text": "Start"
+      },
+      {
+       "value": "cancel",
+       "text": "Cancel"
+      }
+     ],
+     "wrap": true,
+     "read": {
+      "state": "drying.active",
+      "map": {
+       "true": "start",
+       "false": "cancel"
+      }
+     },
+     "write": {
+      "capability": "drying.set_monitoring",
+      "args": {
+       "running": {
+        "field": "drying",
+        "map": {
+         "start": true,
+         "cancel": false
+        }
+       }
+      },
+      "on_reject": {
+       "PRECONDITION_FAILED": [
+        {
+         "do": "goto",
+         "screen": "normal"
+        }
+       ]
+      }
+     },
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "text": ""
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "cases": [
+          {
+           "when": {
+            "editing": "drying"
+           },
+           "src": {
+            "field_text": "drying"
+           },
+           "blink": true
+          },
+          {
+           "text": "Drying monitoring"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.58, p.66, p.67",
+     "on_finish": [
+      {
+       "do": "goto",
+       "screen": "normal"
+      }
+     ],
+     "assumption": "Start is refused without active pressure control or in standby (p.66: pressure control must be on); no message is documented, the display returns to Normal display"
+    }
+   ]
+  },
+  "usb": {
+   "label": "USB",
+   "wrap": false,
+   "evidence": "manual p.139, p.140",
+   "items": [
+    {
+     "id": "import",
+     "label": "Import configuration",
+     "type": "action",
+     "evidence": "manual p.139",
+     "enter": [
+      {
+       "do": "if",
+       "when": {
+        "state": "host.admin_password",
+        "eq": 0
+       },
+       "then": [
+        {
+         "do": "invoke",
+         "capability": "usb.import_configuration",
+         "args": {},
+         "on_reject": {
+          "PRECONDITION_FAILED": [
+           {
+            "do": "message",
+            "text": "ERR",
+            "duration_s": 3.0
+           }
+          ]
+         }
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "pw_usb_import"
+        }
+       ]
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": "USB"
+        },
+        "lower": {
+         "cases": [
+          {
+           "when": {
+            "message": true
+           },
+           "src": {
+            "message": true
+           }
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Import configuration"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "export_configuration",
+     "label": "Export configuration",
+     "type": "action",
+     "evidence": "manual p.140",
+     "write": {
+      "capability": "usb.export",
+      "args": {
+       "content": {
+        "const": "configuration"
+       }
+      },
+      "on_reject": {
+       "PRECONDITION_FAILED": [
+        {
+         "do": "message",
+         "text": "ERR",
+         "duration_s": 3.0
+        }
+       ]
+      }
+     },
+     "on_finish": [
+      {
+       "do": "goto",
+       "screen": "usb",
+       "path": [
+        0
+       ]
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": "USB"
+        },
+        "lower": {
+         "cases": [
+          {
+           "when": {
+            "message": true
+           },
+           "src": {
+            "message": true
+           }
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Export configuration"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "export_recorder",
+     "label": "Export recorder data",
+     "type": "action",
+     "evidence": "manual p.140",
+     "write": {
+      "capability": "usb.export",
+      "args": {
+       "content": {
+        "const": "recorder"
+       }
+      },
+      "on_reject": {
+       "PRECONDITION_FAILED": [
+        {
+         "do": "message",
+         "text": "ERR",
+         "duration_s": 3.0
+        }
+       ]
+      }
+     },
+     "on_finish": [
+      {
+       "do": "goto",
+       "screen": "usb",
+       "path": [
+        0
+       ]
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": "USB"
+        },
+        "lower": {
+         "cases": [
+          {
+           "when": {
+            "message": true
+           },
+           "src": {
+            "message": true
+           }
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Export recorder data"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "export_service",
+     "label": "Export service data",
+     "type": "action",
+     "evidence": "manual p.140",
+     "write": {
+      "capability": "usb.export",
+      "args": {
+       "content": {
+        "const": "service"
+       }
+      },
+      "on_reject": {
+       "PRECONDITION_FAILED": [
+        {
+         "do": "message",
+         "text": "ERR",
+         "duration_s": 3.0
+        }
+       ]
+      }
+     },
+     "on_finish": [
+      {
+       "do": "goto",
+       "screen": "usb",
+       "path": [
+        0
+       ]
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": "USB"
+        },
+        "lower": {
+         "cases": [
+          {
+           "when": {
+            "message": true
+           },
+           "src": {
+            "message": true
+           }
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Export service data"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "startup": {
+   "label": "Start-up",
+   "wrap": false,
+   "evidence": "manual p.51",
+   "items": [
+    {
+     "id": "startup",
+     "label": "Start-up",
+     "type": "action",
+     "evidence": "manual p.51, p.82, p.84",
+     "fields": [
+      {
+       "id": "su_language",
+       "label": "Sprache / Language",
+       "type": "enum",
+       "options": [
+        {
+         "value": "de",
+         "text": "DEU"
+        },
+        {
+         "value": "en",
+         "text": "ENG"
+        },
+        {
+         "value": "fr",
+         "text": "FRA"
+        },
+        {
+         "value": "es",
+         "text": "ESP"
+        },
+        {
+         "value": "it",
+         "text": "ITA"
+        }
+       ],
+       "read": {
+        "state": "settings.language"
+       }
+      },
+      {
+       "id": "su_unit",
+       "label": "Temperature unit",
+       "type": "enum",
+       "options": [
+        {
+         "value": "C",
+         "text": "°C"
+        },
+        {
+         "value": "F",
+         "text": "°F"
+        }
+       ],
+       "read": {
+        "state": "settings.temperature_unit"
+       }
+      },
+      {
+       "id": "day",
+       "label": "day",
+       "type": "number",
+       "min": 1,
+       "max": 31,
+       "step": 1,
+       "read": {
+        "state": "host.day"
+       }
+      },
+      {
+       "id": "month",
+       "label": "month",
+       "type": "number",
+       "min": 1,
+       "max": 12,
+       "step": 1,
+       "read": {
+        "state": "host.month"
+       }
+      },
+      {
+       "id": "year_hi",
+       "label": "year",
+       "type": "number",
+       "min": 20,
+       "max": 20,
+       "step": 1,
+       "read": {
+        "state": "host.year_hi"
+       }
+      },
+      {
+       "id": "year_lo",
+       "label": "year",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "read": {
+        "state": "host.year_lo"
+       }
+      },
+      {
+       "id": "hour",
+       "label": "hours",
+       "type": "number",
+       "min": 0,
+       "max": 23,
+       "step": 1,
+       "read": {
+        "state": "host.hour"
+       }
+      },
+      {
+       "id": "minute",
+       "label": "minutes",
+       "type": "number",
+       "min": 0,
+       "max": 59,
+       "step": 1,
+       "read": {
+        "state": "host.minute"
+       }
+      }
+     ],
+     "write": {
+      "calls": [
+       {
+        "capability": "settings.configure",
+        "args": {
+         "language": {
+          "field": "su_language"
+         },
+         "temperature_unit": {
+          "field": "su_unit"
+         }
+        }
+       },
+       {
+        "capability": "clock.set_date",
+        "args": {
+         "day": {
+          "field": "day",
+          "integer": true
+         },
+         "month": {
+          "field": "month",
+          "integer": true
+         },
+         "year": {
+          "sum": [
+           {
+            "field": "year_hi",
+            "scale": 100
+           },
+           {
+            "field": "year_lo"
+           }
+          ],
+          "integer": true
+         }
+        }
+       },
+       {
+        "capability": "clock.set_time",
+        "args": {
+         "hour": {
+          "field": "hour",
+          "integer": true
+         },
+         "minute": {
+          "field": "minute",
+          "integer": true
+         }
+        }
+       }
+      ]
+     },
+     "on_finish": [
+      {
+       "do": "goto",
+       "screen": "normal"
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "cases": [
+          {
+           "when": {
+            "editing": "su_language"
+           },
+           "src": {
+            "field_text": "su_language"
+           },
+           "blink": {
+            "editing": "su_language"
+           }
+          },
+          {
+           "when": {
+            "editing": "su_unit"
+           },
+           "src": {
+            "field_text": "su_unit"
+           },
+           "blink": {
+            "editing": "su_unit"
+           }
+          },
+          {
+           "when": {
+            "any": [
+             {
+              "editing": "hour"
+             },
+             {
+              "editing": "minute"
+             }
+            ]
+           },
+           "parts": [
+            {
+             "src": {
+              "field": "hour"
+             },
+             "fmt": {
+              "pattern": "{:02.0f}"
+             },
+             "blink": {
+              "editing": "hour"
+             }
+            },
+            {
+             "text": ":"
+            },
+            {
+             "src": {
+              "field": "minute"
+             },
+             "fmt": {
+              "pattern": "{:02.0f}"
+             },
+             "blink": {
+              "editing": "minute"
+             }
+            }
+           ]
+          },
+          {
+           "parts": [
+            {
+             "src": {
+              "field": "day"
+             },
+             "fmt": {
+              "pattern": "{:02.0f}"
+             },
+             "blink": {
+              "editing": "day"
+             }
+            },
+            {
+             "text": "."
+            },
+            {
+             "src": {
+              "field": "month"
+             },
+             "fmt": {
+              "pattern": "{:02.0f}"
+             },
+             "blink": {
+              "editing": "month"
+             }
+            },
+            {
+             "text": "."
+            }
+           ]
+          }
+         ]
+        },
+        "lower": {
+         "cases": [
+          {
+           "when": {
+            "any": [
+             {
+              "editing": "day"
+             },
+             {
+              "editing": "month"
+             },
+             {
+              "editing": "year_hi"
+             },
+             {
+              "editing": "year_lo"
+             }
+            ]
+           },
+           "parts": [
+            {
+             "src": {
+              "field": "year_hi"
+             },
+             "fmt": {
+              "pattern": "{:02.0f}"
+             },
+             "blink": {
+              "editing": "year_hi"
+             }
+            },
+            {
+             "src": {
+              "field": "year_lo"
+             },
+             "fmt": {
+              "pattern": "{:02.0f}"
+             },
+             "blink": {
+              "editing": "year_lo"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "cases": [
+          {
+           "when": {
+            "editing": "su_language"
+           },
+           "text": "Sprache / Language"
+          },
+          {
+           "when": {
+            "editing": "su_unit"
+           },
+           "text": "Temperature unit"
+          },
+          {
+           "when": {
+            "any": [
+             {
+              "editing": "hour"
+             },
+             {
+              "editing": "minute"
+             }
+            ]
+           },
+           "text": "Time"
+          },
+          {
+           "text": "Date"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "assumption": "the four start-up queries (language, unit, date, time) are one entry: OK confirms each value and goes to the next; all are applied after the last; an impossible date is refused and OK starts the queries again"
+    }
+   ]
+  },
+  "pw_setpoints": {
+   "label": "Password",
+   "wrap": false,
+   "evidence": "manual p.70",
+   "items": [
+    {
+     "id": "pw",
+     "label": "Password",
+     "type": "action",
+     "fields": [
+      {
+       "id": "pw_hi",
+       "label": "left",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      },
+      {
+       "id": "pw_lo",
+       "label": "right",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "parts": [
+          {
+           "src": {
+            "field": "pw_hi"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_hi"
+           }
+          },
+          {
+           "src": {
+            "field": "pw_lo"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_lo"
+           }
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Password"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.70",
+     "on_finish": [
+      {
+       "do": "if",
+       "when": {
+        "any": [
+         {
+          "sum": [
+           {
+            "field": "pw_hi",
+            "scale": 100
+           },
+           {
+            "field": "pw_lo"
+           }
+          ],
+          "same": {
+           "state": "host.user_password"
+          }
+         },
+         {
+          "sum": [
+           {
+            "field": "pw_hi",
+            "scale": 100
+           },
+           {
+            "field": "pw_lo"
+           }
+          ],
+          "same": {
+           "state": "host.admin_password"
+          }
+         }
+        ]
+       },
+       "then": [
+        {
+         "do": "if",
+         "when": {
+          "state": "settings.temperature_unit",
+          "eq": "F"
+         },
+         "then": [
+          {
+           "do": "goto",
+           "screen": "menu",
+           "path": [
+            0,
+            1
+           ]
+          }
+         ],
+         "else": [
+          {
+           "do": "goto",
+           "screen": "menu",
+           "path": [
+            0,
+            0
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "pw_wrong_setpoints"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "pw_programs": {
+   "label": "Password",
+   "wrap": false,
+   "evidence": "manual p.70",
+   "items": [
+    {
+     "id": "pw",
+     "label": "Password",
+     "type": "action",
+     "fields": [
+      {
+       "id": "pw_hi",
+       "label": "left",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      },
+      {
+       "id": "pw_lo",
+       "label": "right",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "parts": [
+          {
+           "src": {
+            "field": "pw_hi"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_hi"
+           }
+          },
+          {
+           "src": {
+            "field": "pw_lo"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_lo"
+           }
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Password"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.70",
+     "on_finish": [
+      {
+       "do": "if",
+       "when": {
+        "any": [
+         {
+          "sum": [
+           {
+            "field": "pw_hi",
+            "scale": 100
+           },
+           {
+            "field": "pw_lo"
+           }
+          ],
+          "same": {
+           "state": "host.user_password"
+          }
+         },
+         {
+          "sum": [
+           {
+            "field": "pw_hi",
+            "scale": 100
+           },
+           {
+            "field": "pw_lo"
+           }
+          ],
+          "same": {
+           "state": "host.admin_password"
+          }
+         }
+        ]
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "menu",
+         "path": [
+          1,
+          0
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "pw_wrong_programs"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "pw_settings": {
+   "label": "Password",
+   "wrap": false,
+   "evidence": "manual p.70",
+   "items": [
+    {
+     "id": "pw",
+     "label": "Password",
+     "type": "action",
+     "fields": [
+      {
+       "id": "pw_hi",
+       "label": "left",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      },
+      {
+       "id": "pw_lo",
+       "label": "right",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "parts": [
+          {
+           "src": {
+            "field": "pw_hi"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_hi"
+           }
+          },
+          {
+           "src": {
+            "field": "pw_lo"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_lo"
+           }
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Password"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.70",
+     "on_finish": [
+      {
+       "do": "if",
+       "when": {
+        "sum": [
+         {
+          "field": "pw_hi",
+          "scale": 100
+         },
+         {
+          "field": "pw_lo"
+         }
+        ],
+        "same": {
+         "state": "host.admin_password"
+        }
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "menu",
+         "path": [
+          3,
+          0,
+          0
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "pw_wrong_settings"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "pw_service": {
+   "label": "Password",
+   "wrap": false,
+   "evidence": "manual p.70",
+   "items": [
+    {
+     "id": "pw",
+     "label": "Password",
+     "type": "action",
+     "fields": [
+      {
+       "id": "pw_hi",
+       "label": "left",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      },
+      {
+       "id": "pw_lo",
+       "label": "right",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "parts": [
+          {
+           "src": {
+            "field": "pw_hi"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_hi"
+           }
+          },
+          {
+           "src": {
+            "field": "pw_lo"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_lo"
+           }
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Password"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.70",
+     "on_finish": [
+      {
+       "do": "if",
+       "when": false,
+       "then": [],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "pw_wrong_service"
+        }
+       ]
+      }
+     ],
+     "assumption": "the BINDER service password is not published: every entry is answered with Wrong password"
+    }
+   ]
+  },
+  "pw_usb_import": {
+   "label": "Password",
+   "wrap": false,
+   "evidence": "manual p.70",
+   "items": [
+    {
+     "id": "pw",
+     "label": "Password",
+     "type": "action",
+     "fields": [
+      {
+       "id": "pw_hi",
+       "label": "left",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      },
+      {
+       "id": "pw_lo",
+       "label": "right",
+       "type": "number",
+       "min": 0,
+       "max": 99,
+       "step": 1,
+       "initial": 0
+      }
+     ],
+     "display": {
+      "display": {
+       "fields": {
+        "upper": {
+         "text": ""
+        },
+        "lower": {
+         "parts": [
+          {
+           "src": {
+            "field": "pw_hi"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_hi"
+           }
+          },
+          {
+           "src": {
+            "field": "pw_lo"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": {
+            "editing": "pw_lo"
+           }
+          }
+         ]
+        }
+       }
+      },
+      "text_line": {
+       "lines": [
+        {
+         "text": "Password"
+        }
+       ]
+      }
+     },
+     "evidence": "manual p.70",
+     "on_finish": [
+      {
+       "do": "if",
+       "when": {
+        "sum": [
+         {
+          "field": "pw_hi",
+          "scale": 100
+         },
+         {
+          "field": "pw_lo"
+         }
+        ],
+        "same": {
+         "state": "host.admin_password"
+        }
+       },
+       "then": [
+        {
+         "do": "invoke",
+         "capability": "usb.import_configuration",
+         "args": {},
+         "on_reject": {
+          "PRECONDITION_FAILED": [
+           {
+            "do": "goto",
+            "screen": "usb",
+            "path": [
+             0
+            ]
+           },
+           {
+            "do": "message",
+            "text": "ERR",
+            "duration_s": 3.0
+           }
+          ]
+         }
+        },
+        {
+         "do": "goto",
+         "screen": "usb",
+         "path": [
+          0
+         ]
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "pw_wrong_usb_import"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "screens": {
+  "off": {
+   "style": "static",
+   "meaning": "power plug out: display dark",
+   "evidence": "manual p.48, p.49",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "text": ""
+      },
+      "lower": {
+       "text": ""
+      }
+     },
+     "icons": {
+      "heating": false,
+      "fn_box": false,
+      "fn1": false,
+      "fn2": false,
+      "fn3": false,
+      "fn4": false,
+      "alarm": false,
+      "info": false,
+      "unit_c": false,
+      "unit_f": false,
+      "percent": false
+     }
+    },
+    "text_line": {
+     "lines": []
+    }
+   }
+  },
+  "normal": {
+   "style": "static",
+   "meaning": "Normal display: actual temperature and pressure, status icons, text line T / pressure (mbar) alternating with the messages",
+   "evidence": "manual p.37, p.58, p.99, p.101",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "cases": [
+        {
+         "when": {
+          "state": "thermal.indicated_temperature_k",
+          "eq": null
+         },
+         "text": "----"
+        },
+        {
+         "src": {
+          "state": "thermal.indicated_temperature_k",
+          "offset": -273.15,
+          "convert": "unit_f"
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        }
+       ]
+      },
+      "lower": {
+       "cases": [
+        {
+         "when": {
+          "state": "pressure.indicated_pressure_pa",
+          "eq": null
+         },
+         "text": "----"
+        },
+        {
+         "when": {
+          "state": "pressure.indicated_pressure_pa",
+          "lt": 1000
+         },
+         "src": {
+          "state": "pressure.indicated_pressure_pa",
+          "scale": 0.01
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        },
+        {
+         "src": {
+          "state": "pressure.indicated_pressure_pa",
+          "scale": 0.01
+         },
+         "fmt": {
+          "decimals": 0
+         }
+        }
+       ]
+      }
+     },
+     "icons": {
+      "unit_c": {
+       "state": "settings.temperature_unit",
+       "eq": "C"
+      },
+      "unit_f": {
+       "state": "settings.temperature_unit",
+       "eq": "F"
+      }
+     }
+    },
+    "text_line": {
+     "lines": [
+      {
+       "src": {
+        "state": "host.text"
+       },
+       "map": {
+        "tp": "T / pressure (mbar)",
+        "standby": "Standby",
+        "temperature_control_off": "Temperature control off",
+        "pressure_control_off": "Pressure control off",
+        "service_due": "Service due!",
+        "drying_finished": "Drying finished",
+        "program_started": "Program started",
+        "program_end": "Program end",
+        "time_program_active": "Time program active",
+        "week_program_active": "Week program active",
+        "safety_controller": "Safety controller",
+        "temperature_range": "Temperature range alarm",
+        "pressure_range": "Pressure range alarm",
+        "overtemperature": "Overtemperature"
+       }
+      }
+     ]
+    }
+   },
+   "leave": [
+    {
+     "when": {
+      "state": "usb.stick_inserted"
+     },
+     "to": "usb"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_standby",
+      "long": true
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "power.set",
+       "args": {
+        "enabled": {
+         "state": "power.enabled",
+         "map": {
+          "true": false,
+          "false": true
+         }
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.38, p.49"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_back",
+      "long": true
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "interior"
+      }
+     ],
+     "evidence": "manual p.38, p.85"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_ok",
+      "long": true
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "service_days"
+      }
+     ],
+     "evidence": "manual p.154"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_ok"
+     },
+     "when": {
+      "state": "host.attention"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "messages.acknowledge",
+       "args": {}
+      }
+     ],
+     "evidence": "manual p.99, p.101, p.103",
+     "assumption": "while an alarm is unacknowledged or a message waits for confirmation, OK confirms it instead of opening the quick access menu"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_ok"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "quick"
+      }
+     ],
+     "evidence": "manual p.38, p.58"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_down",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "menu",
+       "path": [
+        0
+       ]
+      }
+     ],
+     "evidence": "manual p.38, p.55"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_up",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "menu",
+       "path": [
+        4
+       ]
+      }
+     ],
+     "assumption": "Up from Normal display goes to the last menu"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_standby",
+       "key_back"
+      ]
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "Standby and Back act only when held 5 s"
+    }
+   ]
+  },
+  "interior": {
+   "style": "static",
+   "meaning": "inner chamber temperature (upper) and heating element temperature (lower)",
+   "evidence": "manual p.85",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "cases": [
+        {
+         "when": {
+          "state": "thermal.indicated_temperature_k",
+          "eq": null
+         },
+         "text": "----"
+        },
+        {
+         "src": {
+          "state": "thermal.indicated_temperature_k",
+          "offset": -273.15,
+          "convert": "unit_f"
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        }
+       ]
+      },
+      "lower": {
+       "src": {
+        "state": "thermal.heater_temperature_k",
+        "offset": -273.15,
+        "convert": "unit_f"
+       },
+       "fmt": {
+        "decimals": 1
+       }
+      }
+     },
+     "icons": {
+      "unit_c": {
+       "state": "settings.temperature_unit",
+       "eq": "C"
+      },
+      "unit_f": {
+       "state": "settings.temperature_unit",
+       "eq": "F"
+      }
+     }
+    },
+    "text_line": {
+     "lines": [
+      {
+       "text": "Interior / heating"
+      }
+     ]
+    }
+   },
+   "leave": [
+    {
+     "when": {
+      "state": "usb.stick_inserted"
+     },
+     "to": "usb"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_back",
+      "long": true
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "normal"
+      }
+     ],
+     "evidence": "manual p.85"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_up",
+       "key_down",
+       "key_ok",
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "other keys do nothing until Back is held again"
+    }
+   ]
+  },
+  "service_days": {
+   "style": "static",
+   "meaning": "days until the service is due",
+   "evidence": "manual p.154",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "cases": [
+        {
+         "when": {
+          "state": "thermal.indicated_temperature_k",
+          "eq": null
+         },
+         "text": "----"
+        },
+        {
+         "src": {
+          "state": "thermal.indicated_temperature_k",
+          "offset": -273.15,
+          "convert": "unit_f"
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        }
+       ]
+      },
+      "lower": {
+       "cases": [
+        {
+         "when": {
+          "state": "pressure.indicated_pressure_pa",
+          "eq": null
+         },
+         "text": "----"
+        },
+        {
+         "when": {
+          "state": "pressure.indicated_pressure_pa",
+          "lt": 1000
+         },
+         "src": {
+          "state": "pressure.indicated_pressure_pa",
+          "scale": 0.01
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        },
+        {
+         "src": {
+          "state": "pressure.indicated_pressure_pa",
+          "scale": 0.01
+         },
+         "fmt": {
+          "decimals": 0
+         }
+        }
+       ]
+      }
+     },
+     "icons": {
+      "unit_c": {
+       "state": "settings.temperature_unit",
+       "eq": "C"
+      },
+      "unit_f": {
+       "state": "settings.temperature_unit",
+       "eq": "F"
+      }
+     }
+    },
+    "text_line": {
+     "lines": [
+      {
+       "parts": [
+        {
+         "text": "Service in "
+        },
+        {
+         "src": {
+          "state": "host.service_days"
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        },
+        {
+         "text": " days"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "leave": [
+    {
+     "when": {
+      "state": "usb.stick_inserted"
+     },
+     "to": "usb"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_ok",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "normal"
+      }
+     ],
+     "evidence": "manual p.154"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_up",
+       "key_down",
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "only OK confirms the message"
+    }
+   ]
+  },
+  "quick": {
+   "style": "arrow_menu",
+   "meaning": "quick access menu: Ventilate, Temperature control, Drying monitoring",
+   "evidence": "manual p.38, p.58",
+   "nav": {
+    "up": "key_up",
+    "down": "key_down",
+    "enter": "key_ok",
+    "back": "key_back",
+    "left_right": "none",
+    "repeat": {
+     "delay_s": 0.5,
+     "rate_hz": 10.0
+    },
+    "menu": "quick",
+    "exit_screen": "normal"
+   },
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "text": ""
+      },
+      "lower": {
+       "text": ""
+      }
+     }
+    }
+   },
+   "leave": [
+    {
+     "when": {
+      "state": "usb.stick_inserted"
+     },
+     "to": "usb"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "the Standby key acts only from Normal display"
+    }
+   ]
+  },
+  "menu": {
+   "style": "arrow_menu",
+   "meaning": "menus Setpoints, Programs, Chamber info, Settings, Service; arrows move, OK enters / edits, Back goes up",
+   "evidence": "manual p.38, p.39",
+   "nav": {
+    "up": "key_up",
+    "down": "key_down",
+    "enter": "key_ok",
+    "back": "key_back",
+    "left_right": "none",
+    "repeat": {
+     "delay_s": 0.5,
+     "rate_hz": 10.0
+    },
+    "menu": "main",
+    "exit_screen": "normal"
+   },
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "text": ""
+      },
+      "lower": {
+       "text": ""
+      }
+     }
+    }
+   },
+   "leave": [
+    {
+     "when": {
+      "state": "usb.stick_inserted"
+     },
+     "to": "usb"
+    }
+   ],
+   "on_enter": [
+    {
+     "do": "set_var",
+     "var": "info_item",
+     "value": {
+      "const": null
+     }
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_back"
+     },
+     "when": {
+      "var": "info_item",
+      "ne": null
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "info_item",
+       "value": {
+        "const": null
+       }
+      }
+     ],
+     "evidence": "manual p.130"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_down",
+      "long": "any"
+     },
+     "when": {
+      "var": "info_item",
+      "ne": null
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "info_item",
+       "value": {
+        "const": null
+       }
+      },
+      {
+       "do": "nav",
+       "op": "move",
+       "n": 1
+      }
+     ],
+     "evidence": "manual p.130"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_up",
+      "long": "any"
+     },
+     "when": {
+      "var": "info_item",
+      "ne": null
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "info_item",
+       "value": {
+        "const": null
+       }
+      },
+      {
+       "do": "nav",
+       "op": "move",
+       "n": -1
+      }
+     ],
+     "evidence": "manual p.130"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "the Standby key acts only from Normal display"
+    }
+   ]
+  },
+  "program_started": {
+   "style": "static",
+   "meaning": "Program started: OK returns to Normal display",
+   "evidence": "manual p.105",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "cases": [
+        {
+         "when": {
+          "state": "thermal.indicated_temperature_k",
+          "eq": null
+         },
+         "text": "----"
+        },
+        {
+         "src": {
+          "state": "thermal.indicated_temperature_k",
+          "offset": -273.15,
+          "convert": "unit_f"
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        }
+       ]
+      },
+      "lower": {
+       "cases": [
+        {
+         "when": {
+          "state": "pressure.indicated_pressure_pa",
+          "eq": null
+         },
+         "text": "----"
+        },
+        {
+         "when": {
+          "state": "pressure.indicated_pressure_pa",
+          "lt": 1000
+         },
+         "src": {
+          "state": "pressure.indicated_pressure_pa",
+          "scale": 0.01
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        },
+        {
+         "src": {
+          "state": "pressure.indicated_pressure_pa",
+          "scale": 0.01
+         },
+         "fmt": {
+          "decimals": 0
+         }
+        }
+       ]
+      }
+     },
+     "icons": {
+      "unit_c": {
+       "state": "settings.temperature_unit",
+       "eq": "C"
+      },
+      "unit_f": {
+       "state": "settings.temperature_unit",
+       "eq": "F"
+      }
+     }
+    },
+    "text_line": {
+     "lines": [
+      {
+       "text": "Program started"
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_ok",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "messages.acknowledge",
+       "args": {}
+      },
+      {
+       "do": "goto",
+       "screen": "normal"
+      }
+     ],
+     "evidence": "manual p.105"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_up",
+       "key_down",
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "only OK leaves the message"
+    }
+   ]
+  },
+  "usb": {
+   "style": "arrow_menu",
+   "meaning": "USB menu while a stick is inserted: Import configuration, Export configuration / recorder data / service data",
+   "evidence": "manual p.139, p.140, p.141",
+   "nav": {
+    "up": "key_up",
+    "down": "key_down",
+    "enter": "key_ok",
+    "left_right": "none",
+    "menu": "usb",
+    "exit_screen": "usb"
+   },
+   "layout": {
+    "text_line": {
+     "message_line": false
+    }
+   },
+   "leave": [
+    {
+     "when": {
+      "not": {
+       "state": "usb.stick_inserted"
+      }
+     },
+     "to": "normal"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "while the stick is inserted only the data transfer functions are available (p.139)"
+    }
+   ],
+   "assumption": "transfers are immediate (the moving arrow of p.140 is not shown); ERR stays 3 s; removing the stick returns to Normal display"
+  },
+  "startup": {
+   "style": "arrow_menu",
+   "meaning": "start-up queries: language, temperature unit, date, time (Language selection at restart ON)",
+   "evidence": "manual p.51",
+   "nav": {
+    "up": "key_up",
+    "down": "key_down",
+    "enter": "key_ok",
+    "left_right": "none",
+    "menu": "startup",
+    "exit_screen": "normal",
+    "repeat": {
+     "delay_s": 0.5,
+     "rate_hz": 10.0
+    }
+   },
+   "on_enter": [
+    {
+     "do": "nav",
+     "op": "enter"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "the queries are answered with the arrows and OK only"
+    }
+   ]
+  },
+  "pw_setpoints": {
+   "style": "arrow_menu",
+   "meaning": "password request for setpoints: left two digits, OK, right two digits, OK",
+   "evidence": "manual p.70",
+   "nav": {
+    "up": "key_up",
+    "down": "key_down",
+    "enter": "key_ok",
+    "left_right": "none",
+    "menu": "pw_setpoints",
+    "exit_screen": "menu",
+    "repeat": {
+     "delay_s": 0.5,
+     "rate_hz": 10.0
+    }
+   },
+   "on_enter": [
+    {
+     "do": "nav",
+     "op": "enter"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_back",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "menu",
+       "path": [
+        0
+       ]
+      }
+     ],
+     "evidence": "manual p.38"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "the Standby key acts only from Normal display"
+    }
+   ],
+   "leave": [
+    {
+     "when": {
+      "state": "usb.stick_inserted"
+     },
+     "to": "usb"
+    }
+   ]
+  },
+  "pw_wrong_setpoints": {
+   "style": "static",
+   "meaning": "Wrong password for 3 s, then the password entry again",
+   "evidence": "manual p.70",
+   "timeout_s": 3.0,
+   "timeout_screen": "pw_setpoints",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "text": ""
+      },
+      "lower": {
+       "text": ""
+      }
+     }
+    },
+    "text_line": {
+     "lines": [
+      {
+       "text": "Wrong password"
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_up",
+       "key_down",
+       "key_ok",
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "keys wait for the 3 s message"
+    }
+   ]
+  },
+  "pw_programs": {
+   "style": "arrow_menu",
+   "meaning": "password request for programs: left two digits, OK, right two digits, OK",
+   "evidence": "manual p.70",
+   "nav": {
+    "up": "key_up",
+    "down": "key_down",
+    "enter": "key_ok",
+    "left_right": "none",
+    "menu": "pw_programs",
+    "exit_screen": "menu",
+    "repeat": {
+     "delay_s": 0.5,
+     "rate_hz": 10.0
+    }
+   },
+   "on_enter": [
+    {
+     "do": "nav",
+     "op": "enter"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_back",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "menu",
+       "path": [
+        1
+       ]
+      }
+     ],
+     "evidence": "manual p.38"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "the Standby key acts only from Normal display"
+    }
+   ],
+   "leave": [
+    {
+     "when": {
+      "state": "usb.stick_inserted"
+     },
+     "to": "usb"
+    }
+   ]
+  },
+  "pw_wrong_programs": {
+   "style": "static",
+   "meaning": "Wrong password for 3 s, then the password entry again",
+   "evidence": "manual p.70",
+   "timeout_s": 3.0,
+   "timeout_screen": "pw_programs",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "text": ""
+      },
+      "lower": {
+       "text": ""
+      }
+     }
+    },
+    "text_line": {
+     "lines": [
+      {
+       "text": "Wrong password"
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_up",
+       "key_down",
+       "key_ok",
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "keys wait for the 3 s message"
+    }
+   ]
+  },
+  "pw_settings": {
+   "style": "arrow_menu",
+   "meaning": "password request for settings: left two digits, OK, right two digits, OK",
+   "evidence": "manual p.70",
+   "nav": {
+    "up": "key_up",
+    "down": "key_down",
+    "enter": "key_ok",
+    "left_right": "none",
+    "menu": "pw_settings",
+    "exit_screen": "menu",
+    "repeat": {
+     "delay_s": 0.5,
+     "rate_hz": 10.0
+    }
+   },
+   "on_enter": [
+    {
+     "do": "nav",
+     "op": "enter"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_back",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "menu",
+       "path": [
+        3
+       ]
+      }
+     ],
+     "evidence": "manual p.38"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "the Standby key acts only from Normal display"
+    }
+   ],
+   "leave": [
+    {
+     "when": {
+      "state": "usb.stick_inserted"
+     },
+     "to": "usb"
+    }
+   ]
+  },
+  "pw_wrong_settings": {
+   "style": "static",
+   "meaning": "Wrong password for 3 s, then the password entry again",
+   "evidence": "manual p.70",
+   "timeout_s": 3.0,
+   "timeout_screen": "pw_settings",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "text": ""
+      },
+      "lower": {
+       "text": ""
+      }
+     }
+    },
+    "text_line": {
+     "lines": [
+      {
+       "text": "Wrong password"
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_up",
+       "key_down",
+       "key_ok",
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "keys wait for the 3 s message"
+    }
+   ]
+  },
+  "pw_service": {
+   "style": "arrow_menu",
+   "meaning": "password request for service: left two digits, OK, right two digits, OK",
+   "evidence": "manual p.70",
+   "nav": {
+    "up": "key_up",
+    "down": "key_down",
+    "enter": "key_ok",
+    "left_right": "none",
+    "menu": "pw_service",
+    "exit_screen": "menu",
+    "repeat": {
+     "delay_s": 0.5,
+     "rate_hz": 10.0
+    }
+   },
+   "on_enter": [
+    {
+     "do": "nav",
+     "op": "enter"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_back",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "menu",
+       "path": [
+        4
+       ]
+      }
+     ],
+     "evidence": "manual p.38"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "the Standby key acts only from Normal display"
+    }
+   ],
+   "leave": [
+    {
+     "when": {
+      "state": "usb.stick_inserted"
+     },
+     "to": "usb"
+    }
+   ]
+  },
+  "pw_wrong_service": {
+   "style": "static",
+   "meaning": "Wrong password for 3 s, then the password entry again",
+   "evidence": "manual p.70",
+   "timeout_s": 3.0,
+   "timeout_screen": "pw_service",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "text": ""
+      },
+      "lower": {
+       "text": ""
+      }
+     }
+    },
+    "text_line": {
+     "lines": [
+      {
+       "text": "Wrong password"
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_up",
+       "key_down",
+       "key_ok",
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "keys wait for the 3 s message"
+    }
+   ]
+  },
+  "pw_usb_import": {
+   "style": "arrow_menu",
+   "meaning": "password request for usb_import: left two digits, OK, right two digits, OK",
+   "evidence": "manual p.70",
+   "nav": {
+    "up": "key_up",
+    "down": "key_down",
+    "enter": "key_ok",
+    "left_right": "none",
+    "menu": "pw_usb_import",
+    "exit_screen": "usb",
+    "repeat": {
+     "delay_s": 0.5,
+     "rate_hz": 10.0
+    }
+   },
+   "on_enter": [
+    {
+     "do": "nav",
+     "op": "enter"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_back",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "usb",
+       "path": [
+        0
+       ]
+      }
+     ],
+     "evidence": "manual p.38"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "the Standby key acts only from Normal display"
+    }
+   ],
+   "leave": [
+    {
+     "when": {
+      "not": {
+       "state": "usb.stick_inserted"
+      }
+     },
+     "to": "normal"
+    }
+   ]
+  },
+  "pw_wrong_usb_import": {
+   "style": "static",
+   "meaning": "Wrong password for 3 s, then the password entry again",
+   "evidence": "manual p.70",
+   "timeout_s": 3.0,
+   "timeout_screen": "pw_usb_import",
+   "layout": {
+    "display": {
+     "fields": {
+      "upper": {
+       "text": ""
+      },
+      "lower": {
+       "text": ""
+      }
+     }
+    },
+    "text_line": {
+     "lines": [
+      {
+       "text": "Wrong password"
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": [
+       "key_up",
+       "key_down",
+       "key_ok",
+       "key_back",
+       "key_standby"
+      ],
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "keys wait for the 3 s message"
+    }
+   ]
+  }
+ },
+ "layout_base": {
+  "display": {
+   "icons": {
+    "heating": {
+     "state": "thermal.heating_active"
+    },
+    "fn1": {
+     "not": {
+      "state": "power.enabled"
+     }
+    },
+    "fn2": {
+     "state": "functions.gas_air2"
+    },
+    "fn3": {
+     "state": "functions.valves_closed"
+    },
+    "fn4": {
+     "state": "functions.pump_off"
+    },
+    "fn_box": {
+     "any": [
+      {
+       "not": {
+        "state": "power.enabled"
+       }
+      },
+      {
+       "state": "functions.gas_air2"
+      },
+      {
+       "state": "functions.valves_closed"
+      },
+      {
+       "state": "functions.pump_off"
+      }
+     ]
+    },
+    "alarm": {
+     "on": {
+      "state": "alarm.latched",
+      "ne": []
+     },
+     "blink": {
+      "state": "host.alarm_unacknowledged"
+     }
+    },
+    "info": {
+     "on": {
+      "state": "host.info"
+     },
+     "blink": true,
+     "period_s": 2.0
+    }
+   }
+  }
+ },
+ "power": {
+  "powered": {
+   "state": "host.powered"
+  },
+  "epoch": {
+   "state": "host.power_epoch"
+  },
+  "off_screen": "off",
+  "on_screen": [
+   {
+    "when": {
+     "state": "settings.language_at_restart"
+    },
+    "screen": "startup"
+   },
+   {
+    "screen": "normal"
+   }
+  ],
+  "evidence": "manual p.49, p.51"
+ },
+ "gates": [
+  {
+   "id": "power_off",
+   "when": {
+    "not": {
+     "state": "host.powered"
+    }
+   },
+   "except": [
+    {
+     "input": "power_plug"
+    },
+    {
+     "input": "usb_port"
+    }
+   ],
+   "do": [],
+   "evidence": "manual p.48",
+   "assumption": "without mains the keys do nothing; plug and stick are mechanical"
+  }
+ ],
+ "bindings": [
+  {
+   "on": {
+    "event": "switch",
+    "input": "power_plug",
+    "position": "out"
+   },
+   "when": {
+    "state": "power.mains_connected"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "power.set_mains",
+     "args": {
+      "connected": {
+       "const": false
+      }
+     }
+    }
+   ],
+   "evidence": "manual p.48"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "power_plug",
+    "position": "in"
+   },
+   "when": {
+    "not": {
+     "state": "power.mains_connected"
+    }
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "power.set_mains",
+     "args": {
+      "connected": {
+       "const": true
+      }
+     }
+    }
+   ],
+   "evidence": "manual p.48, p.49"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "usb_port",
+    "position": "stick"
+   },
+   "when": {
+    "not": {
+     "state": "usb.stick_inserted"
+    }
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "usb.set_stick",
+     "args": {
+      "inserted": {
+       "const": true
+      }
+     }
+    }
+   ],
+   "evidence": "manual p.139"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "usb_port",
+    "position": "empty"
+   },
+   "when": {
+    "state": "usb.stick_inserted"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "usb.set_stick",
+     "args": {
+      "inserted": {
+       "const": false
+      }
+     }
+    }
+   ],
+   "evidence": "manual p.141"
+  },
+  {
+   "on": {
+    "event": "switch"
+   },
+   "do": [
+    {
+     "do": "ignore"
+    }
+   ],
+   "assumption": "a switch already in that position does nothing"
+  }
+ ],
+ "errors": {
+  "runtime": {
+   "PRECONDITION_FAILED": {
+    "indication": [],
+    "text_zh": "前提不满足（待机时设定温度、无程序、压力控制未开启时启动干燥监控等）：数值恢复，无提示（手册未写）"
+   },
+   "INVALID_ARGUMENT": {
+    "indication": [],
+    "text_zh": "参数无效（如不存在的日期）：数值恢复"
+   },
+   "DEVICE_ERROR": {
+    "indication": [],
+    "text_zh": "场景回调失败：显示不变"
+   },
+   "UNSUPPORTED": {
+    "indication": [],
+    "text_zh": "无场景后端：显示不变"
+   },
+   "ACCESS_DENIED": {
+    "indication": [
+     {
+      "do": "message",
+      "text": "Access denied",
+      "duration_s": 3.0
+     }
+    ],
+    "text_zh": "另一调用者启动的运行：停止、关机或修改被拒（负责人规则2026-10-19，仿真规则，手册无此提示），显示文字行Access denied 3 s（同Wrong password / ERR的提示方式；文字为假设：真机没有调用者概念）；拔插头是物理动作，不被拒"
+   }
+  },
+  "device": [
+   {
+    "code": "safety_controller",
+    "display": "Safety controller",
+    "meaning": "safety controller class 2 value exceeded: heating off until acknowledged and cooled below",
+    "simulated": true,
+    "evidence": "manual p.95, p.101"
+   },
+   {
+    "code": "temperature_range",
+    "display": "Temperature range alarm",
+    "meaning": "actual temperature outside the tolerance range for the delay",
+    "simulated": true,
+    "evidence": "manual p.97, p.101"
+   },
+   {
+    "code": "pressure_range",
+    "display": "Pressure range alarm",
+    "meaning": "actual pressure outside the tolerance range for the delay",
+    "simulated": true,
+    "evidence": "manual p.97, p.101"
+   },
+   {
+    "code": "overtemperature",
+    "display": "Overtemperature",
+    "meaning": "thermal switch class 2 (330 C at the switch): heating off at once; acknowledge, pull the plug for at least 10 s, restart; below 230 C the heating is released",
+    "simulated": true,
+    "injected_by": "evaluator fault.inject {code: overtemperature}",
+    "evidence": "manual p.48, p.92, p.101, p.155"
+   },
+   {
+    "code": "temperature_sensor",
+    "display": "actual temperature - - - -, collective alarm icon flashing",
+    "meaning": "Pt100 sensor defective: no reading, the chamber does not heat; BINDER service replaces it",
+    "simulated": true,
+    "injected_by": "evaluator fault.inject {code: temperature_sensor}; fault.clear = the service repair",
+    "evidence": "manual p.101, p.155, p.156"
+   },
+   {
+    "code": "pressure_sensor",
+    "display": "actual pressure - - - -, collective alarm icon flashing",
+    "meaning": "pressure sensor failure: no reading; pressure control keeps both valves shut (assumption)",
+    "simulated": true,
+    "injected_by": "evaluator fault.inject {code: pressure_sensor}; fault.clear = the service repair",
+    "evidence": "manual p.101, p.156"
+   }
+  ]
+ },
+ "rules": [
+  "Every value the panel sets goes through one runtime capability (no second copy of the logic).",
+  "Menus need the password of their level (Setpoints, Programs: User; Settings and USB import: Admin); 00 00 means no password.",
+  "A refused value returns the display to the stored value; no message is documented except Wrong password and USB ERR."
+ ],
+ "assumptions": [
+  "Value rows: four seven-segment cells each, actual temperature with one decimal, pressure in mbar (one decimal below 10 mbar); the text line is a 1 x 21 dot-matrix row.",
+  "The text line shows T / pressure (mbar) and each active message for 2 s in turn; the info icon flashes with a 2 s period while a message is active.",
+  "Up from Normal display opens the last menu (Service); the menu lists do not wrap; there is no menu time-out (none documented).",
+  "Setpoints item order follows the text (Temperature, Pressure, Cyclical rinsing, Functions on/off, Safety controller); some printed paths count fewer Down presses.",
+  "OK on Normal display confirms an unacknowledged alarm or a waiting message first; otherwise it opens the quick access menu.",
+  "The arrows stop at the runtime control range (ambient + 9 K) for the temperature set point; Limit 0-240 C and Offset 0-50 K (ranges not stated).",
+  "Start-up queries run on every power-up while Language selection at restart is ON (factory setting), including the first one.",
+  "Translations of the text line for DE / FR / ES / IT: self-written translation, not from the manual (the manual prints only English texts); segment texts (LIMI, OFFS, ENG ...) are not translated.",
+  "A gesture refused by the simulation caller rule (another caller's program or drying monitoring: stop, start over it, set points, control, rinsing, functions, import, Standby) shows Access denied on the text line for 3 s; the wording is assumed (the real chamber has no caller concept). Pulling the mains plug is physical and never refused.",
+  "Configuration info shows one line (VD 56 (E3.1) RD4); the configuration, recorder and service files are structured records on a simulated stick.",
+  "The pressure set point is used only while pressure control (quick access Ventilate) is on; it is on at delivery (p.64-65), the asset's direct valve commands work only with it off.",
+  "Faults only by the evaluator (fault.inject): the thermal switch (Overtemperature in the text line), a defective temperature or pressure sensor (the value row shows - - - -, no text: the manual lists none; drawn as four minus segments). A broken Pt100 stops the heating (p.155: chamber does not heat up); a broken pressure sensor makes pressure control keep both valves shut and suspends the pressure tolerance alarm and drying monitoring (assumption). The object temperature sensor is an option not fitted."
+ ],
+ "unsupported": [
+  {
+   "item": "Service menu",
+   "reason": "BINDER service functions behind the service password",
+   "behavior": "password request; every entry gives Wrong password"
+  },
+  {
+   "item": "LED interior lighting switch, object temperature display, MB2 touch controller",
+   "reason": "options not in the standard VD 56 (datasheet p.3-4)",
+   "behavior": "not in the panel"
+  }
+ ]
+}

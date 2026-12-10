@@ -198,17 +198,34 @@ def build_instrument(scene, station, initial):
         and "physics" in data
         and "rotor_slots" in data
     )
+    if s.task == "mix_transfer" and data.get("urdf"):
+        from .vortex_mixer_genie_2.runtime import build
+
+        return build(scene, s, folder, data, initial)
     if s.task == "mix_transfer":
-        part = "platform"
-        body_file, moving_file = split_moving_visual(folder, part)
-        s.moving_center = np.mean(data["body_bounds"][part], axis=0)
+        # Keep prepared asset overrides from before the URDF rebuild loadable.
+        body_file, moving_file = split_moving_visual(folder, "platform")
+        s.moving_center = np.mean(data["body_bounds"]["platform"], axis=0)
         s.moving_visual = actor(
             scene,
-            s.prefix + part + "_visual",
+            s.prefix + "platform_visual",
             lambda b: b.add_visual_from_file(str(moving_file)),
             initial,
         )
-    elif s.task == "centrifuge" and has_rebuilt_5430_assets:
+
+        def vortex(builder):
+            builder.add_visual_from_file(str(body_file))
+            low, high = np.array(data["body_bounds"]["body"])
+            builder.add_box_collision(
+                half_size=(high - low) / 2, pose=sapien.Pose((high + low) / 2)
+            )
+            for record in data["collisions"]:
+                add_collision(builder, record)
+
+        s.machine = actor(scene, s.prefix + data["model"], vortex, initial)
+        s.mixer_local = np.array(data["sites"]["platform-function"]) + [0, 0, .024]
+        return s
+    if s.task == "centrifuge" and has_rebuilt_5430_assets:
         body_file = folder / "urdf_visuals/body.glb"
     elif s.task == "centrifuge":
         body_file, moving_file = split_moving_visual(folder, "rotor")
@@ -219,19 +236,6 @@ def build_instrument(scene, station, initial):
             lambda b: b.add_visual_from_file(str(moving_file)),
             initial,
         )
-    if s.task == "mix_transfer":
-
-        def vortex(b):
-            b.add_visual_from_file(str(body_file))
-            low, high = np.array(data["body_bounds"]["body"])
-            b.add_box_collision(half_size=(high - low) / 2, pose=sapien.Pose((high + low) / 2))
-            for record in data["collisions"]:
-                add_collision(b, record)
-
-        s.machine = actor(scene, s.prefix + data["model"], vortex, initial)
-        s.mixer_local = np.array(data["sites"]["platform-function"]) + [0, 0, 0.024]
-        return s
-
     _w, d, h = s.instrument_size
     s.lid_depth, s.lid_height, s.machine_height = d, h, h
     builder = scene.create_articulation_builder()

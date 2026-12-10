@@ -173,14 +173,22 @@ class LabEnv(BaseEnv):
 
     def target_position(self, name):
         s = self.station
-        if self.task_name == 'spin_coating' and name == 'pipette':
-            from .spin_coating import PIPETTE_HOME
-            return s.world(np.array(s.layout['target_rack']) + PIPETTE_HOME)
-        if self.task_name == 'slide_cleaning':
-            from .slide_drying import LOAD_LOCAL
-            from .slide_cleaning import BEAKER_FLOOR
-            target = s.dryer.instrument_point(LOAD_LOCAL)
-            return target + ([0, 0, BEAKER_FLOOR] if name == 'slide_rack' else [0, 0, 0])
+        if self.task_name == "ossila_coating":
+            if name == "pipette":
+                return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .08])
+            if name == "substrate":
+                return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .008])
+            if name == "substrate_chuck":
+                return s.chem["links"]["chuck"].pose.sp * sapien.Pose([0, 0, .004])
+        if self.task_name == "elmasonic_cleaning":
+            if name == "slide_rack":
+                if self.task_state.has_cleaned:
+                    return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])
+                return s.basket.pose.sp * sapien.Pose([0, 0, .012])
+            if name == "basket_bath":
+                return s.chem["links"]["tank"].pose.sp * sapien.Pose([0, 0, .1765])
+            if name == "basket_table":
+                return sapien.Pose(s.world(np.asarray(s.layout["target_rack"])))
         if name in s.target_local:
             return s.instrument_point(s.target_local[name])
         if self.task_name == "mix_transfer":
@@ -241,17 +249,17 @@ class LabEnv(BaseEnv):
         if self.task_name == 'fpga_test':
             from .fpga_test import measure_fpga_facts
             measure_fpga_facts(self, facts)
-        elif self.task_name == 'spin_coating':
-            from .spin_coating import measure_spin_facts
-            measure_spin_facts(self, facts)
-        elif self.task_name == 'slide_cleaning':
-            from .slide_cleaning import measure_cleaning_facts
-            measure_cleaning_facts(self, facts)
+        elif self.task_name == "ossila_coating":
+            from .resources.bundled_assets.instruments.chemlab_runtime import spin_facts
+            spin_facts(self, facts)
+        elif self.task_name == "elmasonic_cleaning":
+            from .resources.bundled_assets.instruments.chemlab_runtime import cleaning_facts
+            cleaning_facts(self, facts)
         elif self.task_name == "mix_transfer":
             sample = s.objects["sample"]
             mix_point = s.mixer_local if s.mixer_local is not None else [0, 0, .189]
             facts.on_mixer = (self.close_to(sample, s.instrument_point(mix_point), .012, .009)
-                              and self.contact(sample, s.machine))
+                              and self.contact(sample, s.mixer.platform if s.mixer else s.machine))
             facts.placed = self.close_to(sample, self.target_position("sample"))
         else:
             if self.task_name == "centrifuge":
@@ -320,6 +328,16 @@ class LabEnv(BaseEnv):
                                            for link in (a.finger1_link, a.finger2_link))
         return facts
 
+    def _before_simulation_step(self):
+        from .resources.bundled_assets.instruments.vortex_mixer_genie_2.runtime import update_mechanism
+
+        for station in self.stations:
+            if station.mixer is not None:
+                update_mechanism(self.scene, station)
+            if station.task == "ossila_coating":
+                from .resources.bundled_assets.instruments.chemlab_runtime import update_mechanism as update_chem_mechanism
+                update_chem_mechanism(station, self.task_state if station is self.station else TaskState(station.task))
+
     def _after_control_step(self):
         for station in self.stations:
             if station.task == "thermal_cycler":
@@ -380,11 +398,6 @@ class LabEnv(BaseEnv):
         if self.task_name == 'fpga_test':
             from .fpga_test import update_visuals
             update_visuals(self.station, self.task_state)
-        if self.task_name == "spin_coating":
-            from .spin_coating import update_visuals
-            self.station.spin_joint.set_drive_velocity_target(
-                6.0 if self.task_state.running and not self.task_state.failed else 0.0)
-            update_visuals(self.station, self.task_state)
 
     def evaluate(self):
         state = self.task_state
@@ -411,14 +424,14 @@ class CentrifugeEnv(LabEnv):
     task_name = "centrifuge"
 
 
-@register_env(TASK_IDS['slide_cleaning'], max_episode_steps=8000)
-class SlideCleaningEnv(LabEnv):
-    task_name = 'slide_cleaning'
+@register_env(TASK_IDS["elmasonic_cleaning"], max_episode_steps=8000)
+class ElmasonicS60HCleaningEnv(LabEnv):
+    task_name = "elmasonic_cleaning"
 
 
-@register_env(TASK_IDS["spin_coating"], max_episode_steps=8000)
-class SpinCoatingEnv(LabEnv):
-    task_name = "spin_coating"
+@register_env(TASK_IDS["ossila_coating"], max_episode_steps=8000)
+class OssilaSpinCoatingEnv(LabEnv):
+    task_name = "ossila_coating"
 
 
 @register_env(TASK_IDS["fpga_test"], max_episode_steps=8000)

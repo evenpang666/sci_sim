@@ -1,0 +1,1706 @@
+{
+ "spec_version": "0.1",
+ "asset_type_id": "instrument.ika_rv10_digital_v",
+ "ui_class": "parameter_cycle",
+ "title": "IKA RV 10 digital drive panel (display, Power / L / M / Timer / Int keys, speed knob, On/Off switch, lower end stop) and an approximate HB 10 digital bath panel",
+ "sources": {
+  "manual": "references/manuals/ika_rv10_digital_v/operating_manual__rv10_basic_digital_nist.pdf",
+  "manual_text": "references/manuals/ika_rv10_digital_v/operating_manual__rv10_basic_digital_nist.txt",
+  "evidence_note": "'manual p.N' is page N of the PDF; 'datasheet' is references/manuals/ika_rv10_digital_v/datasheet__rv10_digital_dry_ice_asynt.txt"
+ },
+ "approximate": {
+  "parts": [
+   "bath display, bath knob, bath switch"
+  ],
+  "reason": "the HB 10 digital heating bath manual is not available; only the datasheet (digital display, 1 K set resolution, RT-180 C) is"
+ },
+ "timing": {
+  "blink_period_s": 1.0,
+  "evidence": "manual p.22 (TIMER / INT flash)",
+  "assumption": "flashing at 1 Hz"
+ },
+ "host_values": {
+  "host.mains": "On/Off switch on (mains.on)",
+  "host.power_epoch": "count of switch / Power changes",
+  "host.ambient_k": "room temperature",
+  "host.bath_configured": "a bath model is configured"
+ },
+ "inputs": {
+  "on_off_switch": {
+   "kind": "switch",
+   "positions": [
+    "off",
+    "on"
+   ],
+   "label": "On/Off switch (right side)",
+   "component_id": "on_off_switch",
+   "evidence": "manual p.22 (Fig. 17)"
+  },
+  "key_power": {
+   "kind": "key",
+   "label": "Power",
+   "component_id": "key_power",
+   "evidence": "manual p.3 (Fig. 2 item 1), p.22"
+  },
+  "key_lift_up": {
+   "kind": "key",
+   "label": "Lift L (up)",
+   "component_id": "key_lift_up",
+   "evidence": "manual p.3 (Fig. 2 item 2), p.22"
+  },
+  "key_lift_down": {
+   "kind": "key",
+   "label": "Lift M (down)",
+   "component_id": "key_lift_down",
+   "evidence": "manual p.3 (Fig. 2 item 3), p.22"
+  },
+  "knob": {
+   "kind": "encoder",
+   "push_input": "knob_push",
+   "label": "Rotating knob (speed, start / stop)",
+   "component_id": "speed_knob",
+   "evidence": "manual p.3 (item 4), p.22"
+  },
+  "knob_push": {
+   "kind": "key",
+   "label": "Rotating knob press (start / stop)",
+   "component_id": "speed_knob",
+   "evidence": "manual p.22"
+  },
+  "key_timer": {
+   "kind": "key",
+   "label": "Timer",
+   "component_id": "key_timer",
+   "evidence": "manual p.3 (item 5), p.22"
+  },
+  "key_int": {
+   "kind": "key",
+   "label": "Int",
+   "component_id": "key_int",
+   "evidence": "manual p.3 (item 6), p.22"
+  },
+  "end_stop": {
+   "kind": "trimmer",
+   "label": "Lower end stop (centre button, movable stop)",
+   "component_id": "end_stop",
+   "evidence": "manual p.22-23 (Fig. 18, 19)"
+  },
+  "bath_knob": {
+   "kind": "encoder",
+   "label": "HB 10 set temperature knob",
+   "component_id": "bath_knob",
+   "evidence": "manual datasheet p.1",
+   "assumption": "HB 10 digital controls are not documented here"
+  },
+  "bath_switch": {
+   "kind": "switch",
+   "positions": [
+    "off",
+    "on"
+   ],
+   "label": "HB 10 heating switch",
+   "component_id": "bath_switch",
+   "evidence": "manual p.23 (switch on the heating bath)",
+   "assumption": "HB 10 digital controls are not documented here"
+  }
+ },
+ "displays": {
+  "drive": {
+   "kind": "segment_lcd",
+   "size": [
+    240,
+    176
+   ],
+   "component_id": "display",
+   "colors": {
+    "background": [
+     214,
+     220,
+     206
+    ],
+    "segment": [
+     30,
+     34,
+     38
+    ]
+   },
+   "evidence": "manual p.3 (Fig. 3: REMOTE, 888 rpm, rotation symbol, TIMER 188 min, INT. 888 sec), p.26 (7-segment display 48 x 35 mm)",
+   "assumption": "geometry traced from Fig. 3 at 5 px/mm (240 x 176 px)",
+   "fields": {
+    "speed": {
+     "x": 46,
+     "y": 26,
+     "cells": 3,
+     "cell_w": 40,
+     "cell_h": 70,
+     "gap": 10,
+     "meaning": "20 speed (target, actual while rotating); error codes E01 / E02 (p.22, p.26)"
+    },
+    "timer": {
+     "x": 14,
+     "y": 126,
+     "cells": 3,
+     "cell_w": 16,
+     "cell_h": 32,
+     "gap": 5,
+     "meaning": "40 timer minutes (remaining while counting)"
+    },
+    "int": {
+     "x": 128,
+     "y": 126,
+     "cells": 3,
+     "cell_w": 16,
+     "cell_h": 32,
+     "gap": 5,
+     "meaning": "50 interval seconds"
+    }
+   },
+   "icons": {
+    "remote": {
+     "kind": "label_box",
+     "text": "REMOTE",
+     "x": 8,
+     "y": 6,
+     "w": 46,
+     "h": 12,
+     "scale": 1,
+     "meaning": "10 remote via labworldsoft"
+    },
+    "rotation": {
+     "kind": "ring",
+     "x": 12,
+     "y": 66,
+     "w": 22,
+     "h": 22,
+     "meaning": "30 rotation drive active"
+    },
+    "rpm": {
+     "kind": "label_box",
+     "text": "rpm",
+     "x": 196,
+     "y": 80,
+     "w": 30,
+     "h": 14,
+     "scale": 1,
+     "meaning": "speed unit"
+    },
+    "timer_label": {
+     "kind": "text",
+     "text": "TIMER",
+     "x": 14,
+     "y": 112,
+     "scale": 1,
+     "meaning": "40 TIMER (flashes while set)"
+    },
+    "min": {
+     "kind": "label_box",
+     "text": "min",
+     "x": 82,
+     "y": 146,
+     "w": 24,
+     "h": 12,
+     "scale": 1,
+     "meaning": "timer unit"
+    },
+    "int_label": {
+     "kind": "text",
+     "text": "INT.",
+     "x": 178,
+     "y": 112,
+     "scale": 1,
+     "meaning": "50 INT (flashes while set)"
+    },
+    "sec": {
+     "kind": "label_box",
+     "text": "sec",
+     "x": 196,
+     "y": 146,
+     "w": 24,
+     "h": 12,
+     "scale": 1,
+     "meaning": "interval unit"
+    }
+   }
+  },
+  "bath": {
+   "kind": "seven_segment",
+   "size": [
+    160,
+    120
+   ],
+   "component_id": "bath_display",
+   "colors": {
+    "background": [
+     10,
+     10,
+     12
+    ],
+    "segment": [
+     236,
+     238,
+     240
+    ]
+   },
+   "evidence": "manual datasheet__rv10_digital_dry_ice_asynt p.1 (HB 10 digital: digital temperature display, micro-controller; the photo shows a ~4:3 black window with white digits: the bath temperature large with one decimal, SET and the set value smaller below, C units, a heater symbol top left)",
+   "assumption": "HB 10 digital display as in the datasheet photo (2026-10-21; was 3 orange digits): bath temperature 3 digits with one decimal, set value 3 digits under a SET label, heater symbol while heating (its manual is not available; the photo shows the layout only)",
+   "fields": {
+    "temp": {
+     "x": 26,
+     "y": 10,
+     "cells": 3,
+     "cell_w": 26,
+     "cell_h": 46,
+     "gap": 8
+    },
+    "set": {
+     "x": 72,
+     "y": 72,
+     "cells": 3,
+     "cell_w": 15,
+     "cell_h": 28,
+     "gap": 5
+    }
+   },
+   "icons": {
+    "degc": {
+     "kind": "text",
+     "text": "°C",
+     "x": 128,
+     "y": 12,
+     "scale": 2
+    },
+    "set_label": {
+     "kind": "label_box",
+     "text": "SET",
+     "x": 26,
+     "y": 78,
+     "w": 34,
+     "h": 15,
+     "scale": 1
+    },
+    "degc_set": {
+     "kind": "text",
+     "text": "°C",
+     "x": 134,
+     "y": 80,
+     "scale": 1
+    },
+    "heat": {
+     "kind": "heater",
+     "x": 6,
+     "y": 10,
+     "w": 14,
+     "h": 18
+    }
+   }
+  }
+ },
+ "values": {
+  "speed": {
+   "read": {
+    "state": "rotation.target_speed_rad_s",
+    "scale": 9.549296585513721
+   },
+   "min": 20,
+   "max": 270,
+   "step": 5,
+   "max_from": {
+    "cases": [
+     {
+      "when": {
+       "state": "interval.setting_s",
+       "gt": 0
+      },
+      "const": 200
+     }
+    ]
+   },
+   "write": {
+    "capability": "rotation.set_speed",
+    "args": {
+     "speed_rad_s": {
+      "value": true,
+      "scale": 0.10471975511965977
+     }
+    }
+   },
+   "evidence": "manual p.22 (turn the knob: speed 20-270 rpm, setting accuracy +/-5 rpm; 200 rpm in interval mode)",
+   "assumption": "one detent = 5 rpm"
+  },
+  "lower_stop": {
+   "read": {
+    "state": "lift.lower_stop_m",
+    "scale": 1000.0
+   },
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "write": {
+    "capability": "lift.set_lower_stop",
+    "args": {
+     "stop_m": {
+      "value": true,
+      "scale": 0.001
+     }
+    }
+   },
+   "evidence": "manual p.22-23 (press the centre button, move the stop; path 0-6 cm)",
+   "assumption": "one detent = 1 mm of the stop"
+  },
+  "bath_set": {
+   "read": {
+    "state": "thermal.target_temperature_k",
+    "offset": -273.15
+   },
+   "min": 20,
+   "max": 180,
+   "step": 1,
+   "min_from": {
+    "state": "host.ambient_k",
+    "offset": -273.15,
+    "round": "ceil"
+   },
+   "write": {
+    "capability": "thermal.set_temperature",
+    "args": {
+     "temperature_k": {
+      "value": true,
+      "offset": 273.15
+     }
+    }
+   },
+   "evidence": "manual datasheet__rv10_digital_dry_ice_asynt p.3 (room temperature - 180 C, set resolution 1 K)",
+   "assumption": "HB 10 digital: one detent = 1 K"
+  }
+ },
+ "screens": {
+  "off": {
+   "style": "static",
+   "evidence": "manual p.22 (the device is de-energised when the On/Off switch is off)",
+   "layout": {
+    "drive": {},
+    "bath": {}
+   }
+  },
+  "standby": {
+   "style": "static",
+   "evidence": "manual p.22 (press Power once: stand-by)",
+   "layout": {
+    "drive": {},
+    "bath": {
+     "fields": {
+      "temp": {
+       "cases": [
+        {
+         "when": {
+          "message": true
+         },
+         "src": {
+          "message": true
+         }
+        },
+        {
+         "when": {
+          "state": "thermal.indicated_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.indicated_temperature_k",
+          "offset": -273.15
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      },
+      "set": {
+       "cases": [
+        {
+         "when": {
+          "var": "bath_peek_until",
+          "gt_now": true
+         },
+         "src": {
+          "value": "bath_set"
+         },
+         "blink": true
+        },
+        {
+         "when": {
+          "state": "thermal.target_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.target_temperature_k",
+          "offset": -273.15,
+          "round": "nearest"
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      }
+     },
+     "icons": {
+      "degc": true,
+      "set_label": true,
+      "degc_set": true,
+      "heat": {
+       "state": "thermal.enabled"
+      }
+     }
+    }
+   },
+   "assumption": "the drive display is dark in stand-by",
+   "leave": [
+    {
+     "when": {
+      "state": "power.enabled"
+     },
+     "to": "main"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_power",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "power.set",
+       "args": {
+        "enabled": {
+         "const": true
+        }
+       }
+      },
+      {
+       "do": "goto",
+       "screen": "version"
+      }
+     ],
+     "evidence": "manual p.22 (press Power again: device functions reactivated)"
+    }
+   ]
+  },
+  "version": {
+   "style": "static",
+   "evidence": "manual p.22 (\"Software version\" display changes to \"Parameter\" display)",
+   "layout": {
+    "drive": {
+     "fields": {
+      "speed": {
+       "text": "1.0"
+      }
+     },
+     "icons": {}
+    },
+    "bath": {
+     "fields": {
+      "temp": {
+       "cases": [
+        {
+         "when": {
+          "state": "thermal.indicated_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.indicated_temperature_k",
+          "offset": -273.15
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      },
+      "set": {
+       "cases": [
+        {
+         "when": {
+          "var": "bath_peek_until",
+          "gt_now": true
+         },
+         "src": {
+          "value": "bath_set"
+         },
+         "blink": true
+        },
+        {
+         "when": {
+          "state": "thermal.target_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.target_temperature_k",
+          "offset": -273.15,
+          "round": "nearest"
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      }
+     },
+     "icons": {
+      "degc": true,
+      "set_label": true,
+      "degc_set": true,
+      "heat": {
+       "state": "thermal.enabled"
+      }
+     }
+    }
+   },
+   "timeout_s": 2.0,
+   "timeout_screen": "main",
+   "leave": [
+    {
+     "when": {
+      "not": {
+       "state": "power.enabled"
+      }
+     },
+     "to": "standby"
+    }
+   ],
+   "assumption": "the software version is shown as 1.0 for 2 s (number and time not given)"
+  },
+  "main": {
+   "style": "static",
+   "evidence": "manual p.22 (display, knob, keys)",
+   "layout": {
+    "drive": {
+     "fields": {
+      "speed": {
+       "cases": [
+        {
+         "when": {
+          "state": "drive.error",
+          "ne": null
+         },
+         "src": {
+          "state": "drive.error"
+         }
+        },
+        {
+         "when": {
+          "message": true
+         },
+         "src": {
+          "message": true
+         }
+        },
+        {
+         "src": {
+          "cases": [
+           {
+            "when": {
+             "state": "rotation.running"
+            },
+            "state": "rotation.indicated_speed_rad_s",
+            "scale": 9.549296585513721,
+            "round": "nearest"
+           },
+           {
+            "state": "rotation.target_speed_rad_s",
+            "scale": 9.549296585513721,
+            "round": "nearest"
+           }
+          ]
+         },
+         "fmt": {
+          "decimals": 0
+         }
+        }
+       ]
+      },
+      "timer": {
+       "cases": [
+        {
+         "when": {
+          "state": "timer.remaining_s",
+          "ne": null
+         },
+         "src": {
+          "state": "timer.remaining_s",
+          "scale": 0.016666666666666666,
+          "round": "ceil"
+         }
+        },
+        {
+         "when": {
+          "state": "timer.setting_s",
+          "gt": 0
+         },
+         "src": {
+          "state": "timer.setting_s",
+          "scale": 0.016666666666666666,
+          "round": "nearest"
+         }
+        }
+       ]
+      },
+      "int": {
+       "cases": [
+        {
+         "when": {
+          "state": "interval.setting_s",
+          "gt": 0
+         },
+         "src": {
+          "state": "interval.setting_s"
+         }
+        }
+       ]
+      }
+     },
+     "icons": {
+      "rotation": {
+       "on": {
+        "state": "rotation.running"
+       },
+       "attrs": {
+        "direction": {
+         "state": "rotation.direction",
+         "map": {
+          "right": "cw",
+          "left": "ccw"
+         }
+        }
+       }
+      },
+      "rpm": true,
+      "timer_label": {
+       "any": [
+        {
+         "state": "timer.setting_s",
+         "gt": 0
+        },
+        {
+         "state": "timer.remaining_s",
+         "ne": null
+        }
+       ]
+      },
+      "min": {
+       "state": "timer.setting_s",
+       "gt": 0
+      },
+      "int_label": {
+       "state": "interval.setting_s",
+       "gt": 0
+      },
+      "sec": {
+       "state": "interval.setting_s",
+       "gt": 0
+      },
+      "remote": false
+     }
+    },
+    "bath": {
+     "fields": {
+      "temp": {
+       "cases": [
+        {
+         "when": {
+          "state": "thermal.indicated_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.indicated_temperature_k",
+          "offset": -273.15
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      },
+      "set": {
+       "cases": [
+        {
+         "when": {
+          "var": "bath_peek_until",
+          "gt_now": true
+         },
+         "src": {
+          "value": "bath_set"
+         },
+         "blink": true
+        },
+        {
+         "when": {
+          "state": "thermal.target_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.target_temperature_k",
+          "offset": -273.15,
+          "round": "nearest"
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      }
+     },
+     "icons": {
+      "degc": true,
+      "set_label": true,
+      "degc_set": true,
+      "heat": {
+       "state": "thermal.enabled"
+      }
+     }
+    }
+   },
+   "leave": [
+    {
+     "when": {
+      "not": {
+       "state": "power.enabled"
+      }
+     },
+     "to": "standby"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "turn",
+      "input": "knob"
+     },
+     "do": [
+      {
+       "do": "adjust",
+       "value": "speed"
+      }
+     ],
+     "evidence": "manual p.22 (setting the speed: turn the rotating knob)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "knob_push",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "if",
+       "when": {
+        "state": "rotation.running"
+       },
+       "then": [
+        {
+         "do": "invoke",
+         "capability": "rotation.stop",
+         "args": {}
+        }
+       ],
+       "else": [
+        {
+         "do": "invoke",
+         "capability": "rotation.start",
+         "args": {}
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.22 (press the rotating knob: rotation starts / stops)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_timer",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "timer_edit"
+      }
+     ],
+     "evidence": "manual p.22 (press Timer: the timer block appears, TIMER flashes)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_int",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "int_edit"
+      }
+     ],
+     "evidence": "manual p.22 (press Int: the interval block appears, INT flashes)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_power",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "power.set",
+       "args": {
+        "enabled": {
+         "const": false
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.22 (press Power once: stand-by)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_lift_up",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "lift.jog",
+       "args": {
+        "direction": {
+         "const": "up"
+        },
+        "duration_s": {
+         "event": "duration_s"
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.22 (press L: the lift goes up; release: it stops)",
+     "assumption": "the lift moves for the holding time at the host lift speed"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_lift_down",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "lift.jog",
+       "args": {
+        "direction": {
+         "const": "down"
+        },
+        "duration_s": {
+         "event": "duration_s"
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.22 (press M: the lift goes down; release: it stops; it stops at the lower end stop)"
+    }
+   ]
+  },
+  "timer_edit": {
+   "style": "parameter_cycle",
+   "evidence": "manual p.22 (Timer: set 1-199 min with the knob, save with Timer; 0 deactivates)",
+   "timeout_s": 10.0,
+   "timeout_screen": "main",
+   "assumption": "without the second Timer press the entry ends after 10 s unsaved (not given)",
+   "leave": [
+    {
+     "when": {
+      "not": {
+       "state": "power.enabled"
+      }
+     },
+     "to": "standby"
+    }
+   ],
+   "layout": {
+    "drive": {
+     "fields": {
+      "speed": {
+       "cases": [
+        {
+         "when": {
+          "message": true
+         },
+         "src": {
+          "message": true
+         }
+        },
+        {
+         "src": {
+          "cases": [
+           {
+            "when": {
+             "state": "rotation.running"
+            },
+            "state": "rotation.indicated_speed_rad_s",
+            "scale": 9.549296585513721,
+            "round": "nearest"
+           },
+           {
+            "state": "rotation.target_speed_rad_s",
+            "scale": 9.549296585513721,
+            "round": "nearest"
+           }
+          ]
+         },
+         "fmt": {
+          "decimals": 0
+         }
+        }
+       ]
+      },
+      "timer": {
+       "src": {
+        "current": "value"
+       },
+       "blink": true
+      },
+      "int": {
+       "cases": [
+        {
+         "when": {
+          "state": "interval.setting_s",
+          "gt": 0
+         },
+         "src": {
+          "state": "interval.setting_s"
+         }
+        }
+       ]
+      }
+     },
+     "icons": {
+      "rotation": {
+       "on": {
+        "state": "rotation.running"
+       },
+       "attrs": {
+        "direction": {
+         "state": "rotation.direction",
+         "map": {
+          "right": "cw",
+          "left": "ccw"
+         }
+        }
+       }
+      },
+      "rpm": true,
+      "timer_label": {
+       "blink": true
+      },
+      "min": true,
+      "int_label": {
+       "state": "interval.setting_s",
+       "gt": 0
+      },
+      "sec": {
+       "state": "interval.setting_s",
+       "gt": 0
+      }
+     }
+    },
+    "bath": {
+     "fields": {
+      "temp": {
+       "cases": [
+        {
+         "when": {
+          "state": "thermal.indicated_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.indicated_temperature_k",
+          "offset": -273.15
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      },
+      "set": {
+       "cases": [
+        {
+         "when": {
+          "var": "bath_peek_until",
+          "gt_now": true
+         },
+         "src": {
+          "value": "bath_set"
+         },
+         "blink": true
+        },
+        {
+         "when": {
+          "state": "thermal.target_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.target_temperature_k",
+          "offset": -273.15,
+          "round": "nearest"
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      }
+     },
+     "icons": {
+      "degc": true,
+      "set_label": true,
+      "degc_set": true,
+      "heat": {
+       "state": "thermal.enabled"
+      }
+     }
+    }
+   },
+   "nav": {
+    "params": [
+     {
+      "id": "timer",
+      "label": "Timer",
+      "type": "number",
+      "min": 0,
+      "max": 199,
+      "step": 1,
+      "unit": "min",
+      "read": {
+       "state": "timer.setting_s",
+       "scale": 0.016666666666666666
+      },
+      "write": {
+       "capability": "timer.set_duration",
+       "args": {
+        "duration_s": {
+         "value": true,
+         "scale": 60.0
+        }
+       }
+      },
+      "evidence": "manual p.22, p.26 (1-199 min)"
+     }
+    ],
+    "knob": "knob",
+    "confirm": "key_timer",
+    "after_confirm": "exit",
+    "exit_screen": "main"
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_lift_up",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "lift.jog",
+       "args": {
+        "direction": {
+         "const": "up"
+        },
+        "duration_s": {
+         "event": "duration_s"
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.22 (press L: the lift goes up; release: it stops)",
+     "assumption": "the lift moves for the holding time at the host lift speed"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_lift_down",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "lift.jog",
+       "args": {
+        "direction": {
+         "const": "down"
+        },
+        "duration_s": {
+         "event": "duration_s"
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.22 (press M: the lift goes down; release: it stops; it stops at the lower end stop)"
+    }
+   ]
+  },
+  "int_edit": {
+   "style": "parameter_cycle",
+   "evidence": "manual p.22 (Int: set the interval with the knob, save with Int; 0 deactivates), p.26 (1-60 s)",
+   "timeout_s": 10.0,
+   "timeout_screen": "main",
+   "assumption": "the entry ends after 10 s unsaved (not given)",
+   "leave": [
+    {
+     "when": {
+      "not": {
+       "state": "power.enabled"
+      }
+     },
+     "to": "standby"
+    }
+   ],
+   "layout": {
+    "drive": {
+     "fields": {
+      "speed": {
+       "cases": [
+        {
+         "when": {
+          "message": true
+         },
+         "src": {
+          "message": true
+         }
+        },
+        {
+         "src": {
+          "cases": [
+           {
+            "when": {
+             "state": "rotation.running"
+            },
+            "state": "rotation.indicated_speed_rad_s",
+            "scale": 9.549296585513721,
+            "round": "nearest"
+           },
+           {
+            "state": "rotation.target_speed_rad_s",
+            "scale": 9.549296585513721,
+            "round": "nearest"
+           }
+          ]
+         },
+         "fmt": {
+          "decimals": 0
+         }
+        }
+       ]
+      },
+      "timer": {
+       "cases": [
+        {
+         "when": {
+          "state": "timer.remaining_s",
+          "ne": null
+         },
+         "src": {
+          "state": "timer.remaining_s",
+          "scale": 0.016666666666666666,
+          "round": "ceil"
+         }
+        },
+        {
+         "when": {
+          "state": "timer.setting_s",
+          "gt": 0
+         },
+         "src": {
+          "state": "timer.setting_s",
+          "scale": 0.016666666666666666,
+          "round": "nearest"
+         }
+        }
+       ]
+      },
+      "int": {
+       "src": {
+        "current": "value"
+       },
+       "blink": true
+      }
+     },
+     "icons": {
+      "rotation": {
+       "on": {
+        "state": "rotation.running"
+       },
+       "attrs": {
+        "direction": {
+         "state": "rotation.direction",
+         "map": {
+          "right": "cw",
+          "left": "ccw"
+         }
+        }
+       }
+      },
+      "rpm": true,
+      "timer_label": {
+       "state": "timer.setting_s",
+       "gt": 0
+      },
+      "min": {
+       "state": "timer.setting_s",
+       "gt": 0
+      },
+      "int_label": {
+       "blink": true
+      },
+      "sec": true
+     }
+    },
+    "bath": {
+     "fields": {
+      "temp": {
+       "cases": [
+        {
+         "when": {
+          "state": "thermal.indicated_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.indicated_temperature_k",
+          "offset": -273.15
+         },
+         "fmt": {
+          "decimals": 1
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      },
+      "set": {
+       "cases": [
+        {
+         "when": {
+          "var": "bath_peek_until",
+          "gt_now": true
+         },
+         "src": {
+          "value": "bath_set"
+         },
+         "blink": true
+        },
+        {
+         "when": {
+          "state": "thermal.target_temperature_k",
+          "ne": null
+         },
+         "src": {
+          "state": "thermal.target_temperature_k",
+          "offset": -273.15,
+          "round": "nearest"
+         }
+        },
+        {
+         "text": "---"
+        }
+       ]
+      }
+     },
+     "icons": {
+      "degc": true,
+      "set_label": true,
+      "degc_set": true,
+      "heat": {
+       "state": "thermal.enabled"
+      }
+     }
+    }
+   },
+   "nav": {
+    "params": [
+     {
+      "id": "interval",
+      "label": "Interval",
+      "type": "number",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "read": {
+       "state": "interval.setting_s"
+      },
+      "write": {
+       "capability": "interval.set",
+       "args": {
+        "interval_s": {
+         "value": true,
+         "integer": true
+        }
+       }
+      },
+      "evidence": "manual p.22, p.26"
+     }
+    ],
+    "knob": "knob",
+    "confirm": "key_int",
+    "after_confirm": "exit",
+    "exit_screen": "main"
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_lift_up",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "lift.jog",
+       "args": {
+        "direction": {
+         "const": "up"
+        },
+        "duration_s": {
+         "event": "duration_s"
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.22 (press L: the lift goes up; release: it stops)",
+     "assumption": "the lift moves for the holding time at the host lift speed"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_lift_down",
+      "long": "any"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "lift.jog",
+       "args": {
+        "direction": {
+         "const": "down"
+        },
+        "duration_s": {
+         "event": "duration_s"
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.22 (press M: the lift goes down; release: it stops; it stops at the lower end stop)"
+    }
+   ]
+  }
+ },
+ "start_screen": "main",
+ "vars": {
+  "bath_peek_until": {
+   "initial": null
+  }
+ },
+ "power": {
+  "powered": {
+   "state": "host.mains"
+  },
+  "epoch": {
+   "state": "host.power_epoch"
+  },
+  "off_screen": "off",
+  "on_screen": [
+   {
+    "when": {
+     "not": {
+      "state": "power.enabled"
+     }
+    },
+    "screen": "standby"
+   },
+   {
+    "screen": "version"
+   }
+  ],
+  "evidence": "manual p.22"
+ },
+ "gates": [
+  {
+   "when": {
+    "not": {
+     "state": "host.mains"
+    }
+   },
+   "except": [
+    {
+     "input": "on_off_switch"
+    }
+   ],
+   "do": [],
+   "evidence": "manual p.22",
+   "assumption": "with the On/Off switch off only the switch reacts (the bath switch and knob need the drive model powered too)"
+  },
+  {
+   "when": {
+    "state": "drive.error",
+    "ne": null
+   },
+   "except": [
+    {
+     "input": [
+      "on_off_switch",
+      "key_lift_up",
+      "key_lift_down",
+      "end_stop",
+      "bath_knob",
+      "bath_switch"
+     ]
+    }
+   ],
+   "do": [],
+   "evidence": "manual p.26 (after a serious error the device can no longer be operated; the lift can be operated again)",
+   "assumption": "the HB 10 bath keeps its own controls"
+  }
+ ],
+ "bindings": [
+  {
+   "on": {
+    "event": "switch",
+    "input": "on_off_switch",
+    "position": "on"
+   },
+   "do": [
+    {
+     "do": "if",
+     "when": {
+      "state": "mains.on"
+     },
+     "then": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "else": [
+      {
+       "do": "invoke",
+       "capability": "mains.set",
+       "args": {
+        "on": {
+         "const": true
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "evidence": "manual p.22 (switch on the device on the right side: device functions activated)"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "on_off_switch",
+    "position": "off"
+   },
+   "do": [
+    {
+     "do": "if",
+     "when": {
+      "state": "mains.on"
+     },
+     "then": [
+      {
+       "do": "invoke",
+       "capability": "mains.set",
+       "args": {
+        "on": {
+         "const": false
+        }
+       }
+      }
+     ],
+     "else": [
+      {
+       "do": "ignore"
+      }
+     ]
+    }
+   ],
+   "evidence": "manual p.22, p.26 (switch off with the main switch)"
+  },
+  {
+   "on": {
+    "event": "turn",
+    "input": "bath_knob"
+   },
+   "do": [
+    {
+     "do": "adjust",
+     "value": "bath_set"
+    },
+    {
+     "do": "set_var",
+     "var": "bath_peek_until",
+     "value": {
+      "now": true,
+      "now_plus": 3.0
+     }
+    }
+   ],
+   "evidence": "manual datasheet p.1",
+   "assumption": "HB 10 digital: turning the knob sets the bath temperature; the set value shows for 3 s"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "bath_switch",
+    "position": "on"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "thermal.start",
+     "args": {}
+    }
+   ],
+   "evidence": "manual p.23 (switch on the heating bath)",
+   "assumption": "the bath switch starts / stops the bath heating of the CHEM-024 model"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "bath_switch",
+    "position": "off"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "thermal.stop",
+     "args": {}
+    }
+   ],
+   "evidence": "manual p.23"
+  },
+  {
+   "on": {
+    "event": "turn",
+    "input": "end_stop"
+   },
+   "do": [
+    {
+     "do": "adjust",
+     "value": "lower_stop"
+    }
+   ],
+   "evidence": "manual p.22-23 (move the stop to the desired position)"
+  }
+ ],
+ "errors": {
+  "runtime": {
+   "PRECONDITION_FAILED": {
+    "indication": [],
+    "evidence": "manual p.22",
+    "assumption": "the drive has no message for a refused input: nothing changes"
+   },
+   "INVALID_ARGUMENT": {
+    "indication": [],
+    "evidence": "manual p.22",
+    "assumption": "the drive has no message for a refused input: nothing changes"
+   },
+   "BUSY": {
+    "indication": [],
+    "evidence": "manual p.22",
+    "assumption": "the drive has no message for a refused input: nothing changes"
+   },
+   "DEVICE_ERROR": {
+    "indication": [],
+    "evidence": "manual p.22",
+    "assumption": "the drive has no message for a refused input: nothing changes"
+   },
+   "UNSUPPORTED": {
+    "indication": [],
+    "evidence": "manual p.22",
+    "assumption": "the drive has no message for a refused input: nothing changes"
+   },
+   "UNKNOWN_CAPABILITY": {
+    "indication": [],
+    "evidence": "manual p.22",
+    "assumption": "the drive has no message for a refused input: nothing changes"
+   },
+   "ACCESS_DENIED": {
+    "indication": [
+     {
+      "do": "message",
+      "text": "dEn",
+      "duration_s": 2.0
+     }
+    ],
+    "evidence": "manual p.22, p.26 (E01 / E02 on the speed field)",
+    "assumption": "simulation rule (lead 2026-10-19; the real drive has no caller concept): an input that would stop or change a rotation / bath run another user started is refused and shows dEn for 2 s on the speed field (the bath display in stand-by), like the error codes; text ours"
+   }
+  }
+ },
+ "rules": [
+  {
+   "id": "knob",
+   "text": "Turn the knob to set the speed (when the Timer / Int block flashes: their value); press it to start / stop the rotation.",
+   "evidence": "manual p.22"
+  },
+  {
+   "id": "timer",
+   "text": "The timer starts with the rotation; at the end a beep, the rotation stops and the lift goes up.",
+   "evidence": "manual p.22"
+  },
+  {
+   "id": "interval",
+   "text": "Interval mode changes the direction every set number of seconds and limits the speed to 200 rpm.",
+   "evidence": "manual p.22"
+  },
+  {
+   "id": "error",
+   "text": "E01 (no or too little rotation) / E02 (no communication with the bath): the rotation stops, the lift goes up, only the lift keys work; switch off at the main switch, correct the cause, switch on again.",
+   "evidence": "manual p.26"
+  }
+ ],
+ "assumptions": [
+  "Display drawn from Fig. 3 at 240 x 176 px; one knob detent = 5 rpm, 1 min, 1 s; end stop 1 mm per detent.",
+  "Held L / M keys move the lift for the holding time at the host lift speed; the lift never goes below the lower end stop.",
+  "Timer and interval entries end unsaved after 10 s; stand-by shows a dark display; the version screen shows 1.0 for 2 s.",
+  "The HB 10 digital bath panel is approximate (display, knob, switch).",
+  "Run ownership (simulation rule): the rotation / bath heating started by one user is its run; another user's inputs that would stop or change it (knob, Timer / Int save, L / M, Power stand-by key, bath knob and switch) are refused and show dEn for 2 s; the On/Off main switch is a hard switch and the lower end stop is mechanical: neither is refused (switching off ends the run)."
+ ],
+ "unsupported": [
+  {
+   "item": "REMOTE (labworldsoft)",
+   "reason": "no PC connected",
+   "behavior": "REMOTE never lit"
+  },
+  {
+   "item": "HB 10 safety circuit setting",
+   "reason": "HB 10 manual not available",
+   "behavior": "not modelled"
+  }
+ ]
+}
