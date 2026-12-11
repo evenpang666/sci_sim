@@ -440,18 +440,27 @@ class DualArmExpert:
         offsets = {
             "plate": [0, 0, .008], "slide_rack": [0, .025, .028],
             "basket": [0, -.071, .097], "substrate": [0, 0, .001],
-            "pipette": [0, 0, 0],
+            "pipette": [0, 0, 0], "cover": [0, 0, .018],
         }
         offset = np.array(offsets.get(name, [0, 0, .018]))
         target = downward(xyz(obj) + offset)
         self.gripper(arm, False)
         self.move(arm, sapien.Pose(target.p + [0, 0, .16], target.q))
-        self.move(arm, target, linear=True, touch=[obj])
+        touch = [obj]
+        if name == "cover" and self.base.task_name == "elmasonic_cleaning":
+            touch.append(s.chem["links"]["rim"])
+        elif name == "basket" and self.base.task_name == "elmasonic_cleaning":
+            touch.extend((s.chem["links"]["tank"], s.chem["links"]["rim"]))
+        self.move(arm, target, linear=True, touch=touch)
         self.gripper(arm, True)
         if not bool(self.agents[arm].is_grasping(obj, min_force=.02).item()):
             raise PlanningFailure(f"{name}: grasp_not_established")
         self.payloads[arm] = obj
         self.payload_contacts[arm] = [s.fixtures["source_rack"]]
+        if name == "cover" and self.base.task_name == "elmasonic_cleaning":
+            self.payload_contacts[arm] = [s.chem["links"]["rim"]]
+        if name == "basket" and self.base.task_name == "elmasonic_cleaning":
+            self.payload_contacts[arm].extend((s.chem["links"]["tank"], s.chem["links"]["rim"]))
         if name == "basket":
             self.payload_contacts[arm].append(s.objects["slide_rack"])
         if name == "slide_rack" and self.base.task_name == "elmasonic_cleaning":
@@ -462,7 +471,7 @@ class DualArmExpert:
         self.payload_contacts[arm] = []
         return offset
 
-    def place(self, name, target, arm=0):
+    def place(self, name, target, arm=0, support=None):
         s = self.base.station
         obj = s.objects[name]
         # Preserve the measured object-to-TCP transform rather than an idealized grasp.
@@ -492,11 +501,14 @@ class DualArmExpert:
                 self.move(arm, refined_approach, linear=True, touch=[obj, s.rotor])
             relative = sp(obj.pose).inv() * sp(self.agents[arm].tcp.pose)
             goal = target_pose * relative
-        support = (s.fixtures["target_rack"] if self.base.task_name == "mix_transfer"
-                   else s.rotor if self.base.task_name == "centrifuge" and s.rotor is not None
-                   else s.basket if name == "slide_rack" and self.base.task_name == "elmasonic_cleaning"
-                   else s.chem["links"]["chuck"] if name == "substrate" and self.base.task_name == "ossila_coating"
-                   else s.machine.get_links()[0])
+        if support is None:
+            support = (
+                s.fixtures["target_rack"] if self.base.task_name == "mix_transfer"
+                else s.rotor if self.base.task_name == "centrifuge" and s.rotor is not None
+                else s.basket if name == "slide_rack" and self.base.task_name == "elmasonic_cleaning"
+                else s.chem["links"]["chuck"] if name == "substrate" and self.base.task_name == "ossila_coating"
+                else s.machine.get_links()[0]
+            )
         self.payload_contacts[arm] = [support]
         # Keep the finger pads above the cycler's rim, release over the reaction
         # block, then require the plate to settle into the measured target pose.
@@ -519,7 +531,7 @@ class DualArmExpert:
             arm,
             release_goal,
             linear=self.base.task_name == "centrifuge",
-            touch=insertion_touch,
+            touch=[*insertion_touch, support],
         )
         self.gripper(arm, False)
         self.payloads[arm] = None
@@ -528,11 +540,12 @@ class DualArmExpert:
             arm,
             sapien.Pose(goal.p + approach_vector, goal.q),
             linear=True,
-            touch=insertion_touch,
+            touch=[*insertion_touch, support],
         )
         self.hold(.4)
+        target_position = target_pose.p
         in_target = (self.base.target_matches(name, obj) if self.base.task_name == 'centrifuge'
-                     else self.base.close_to(obj, target))
+                     else self.base.close_to(obj, target_position))
         if not in_target:
             actual = xyz(obj)
             upright = float(array(obj.pose.to_transformation_matrix())[0, 2, 2])

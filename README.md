@@ -19,7 +19,7 @@
 | 操作热循环仪 | `SciSim-ThermalCycler-v0` | Bio-Rad C1000；开盖、放 PCR 板、关盖、旋紧旋钮、接触屏幕启动按钮、完成抽象计时 |
 | 操作离心机 | `SciSim-Centrifuge-v0` | Eppendorf 5430；开盖、放样品管和配平管到对置孔位、关盖、启动 |
 | Ossila 旋涂演示 | `SciSim-OssilaCoating-v0` | 场景含 Ossila 旋涂仪与 BINDER VD 56 真空干燥箱；本任务仍只执行旋涂并取回基片，未模拟抽真空、加热或干燥过程 |
-| Elmasonic S60H 清洗演示 | `SciSim-ElmasonicCleaning-v0` | 装载载玻片载架、操作篮筐与滑盖、启动定时清洗代理并取回载架；不包含干燥箱步骤 |
+| Elmasonic S60H 清洗演示 | `SciSim-ElmasonicCleaning-v0` | 拿下并停放可拆盖，装载载架和独立篮筐，放回盖子后启动定时清洗代理；结束后取回载架，不包含干燥箱步骤 |
 
 默认 **UR7e + Robotiq 2F-85**，可切换 `ur5e`、`franka`（Panda）、`xarm6`；四种机械臂均装配同一 2F-85。UR7e 使用 Universal Robots 官方 `config/ur7e`，官方该配置复用 UR5e 外观网格，不是把 UR5e 类改名。
 

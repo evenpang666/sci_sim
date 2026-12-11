@@ -181,6 +181,12 @@ class LabEnv(BaseEnv):
             if name == "substrate_chuck":
                 return s.chem["links"]["chuck"].pose.sp * sapien.Pose([0, 0, .004])
         if self.task_name == "elmasonic_cleaning":
+            if name == "cover_rest":
+                from .resources.bundled_assets.instruments.chemlab_runtime import cover_rest_pose
+                return cover_rest_pose(s).p
+            if name == "cover_home":
+                from .resources.bundled_assets.instruments.chemlab_runtime import cover_home_pose
+                return cover_home_pose(s).p
             if name == "slide_rack":
                 if self.task_state.has_cleaned:
                     return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])

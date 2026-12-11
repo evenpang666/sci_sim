@@ -18,7 +18,7 @@ INSTRUCTIONS = {
     "mix_transfer": "Pick the sample tube, vortex mix it, then place it in the destination rack.",
     "thermal_cycler": "Open the thermal cycler, insert the PCR plate, close the lid, tighten the knob and press start on the screen.",
     "centrifuge": "Open the centrifuge, load sample and balance tubes into opposite slots, close and start.",
-    "elmasonic_cleaning": "Load the slide carrier into the Elmasonic basket, lower the basket into the ultrasonic bath, operate the cover and start control, wait for the timed cleaning demonstration, then retrieve the carrier and return it to the output rack.",
+    "elmasonic_cleaning": "Remove and park the Elmasonic cover, load the slide carrier into the basket, lower the basket into the bath, replace the cover, and start the timed cleaning demonstration. After it finishes, remove the cover, return the basket, and place the carrier in the output rack.",
 }
 ROBOTS = ("ur7e", "ur5e", "franka", "xarm6")
 CAMERAS = ("frontcam", "sidecam", "left_wristcam", "right_wristcam")
@@ -164,8 +164,9 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
         sizes.update(source_rack=(.16, .10), target_rack=(.16, .10))
     if task == 'elmasonic_cleaning':
         nominal = {'source_rack': (-.37, -.32), 'target_rack': (.37, -.32),
-                   'instrument': (0., -.04)}
+                   'instrument': (0., -.04), 'cover_rest': (0., .28)}
         sizes.update(source_rack=(.11, .09), target_rack=(.11, .09))
+        sizes.update(cover_rest=(.33, .19))
     if task == 'ossila_coating':
         # Rotate the VD 56 so its front door opens across the bench, not off
         # the front edge. Its rotated tabletop footprint is 461 x 638 mm.

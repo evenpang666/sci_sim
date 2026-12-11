@@ -44,6 +44,13 @@ def articulation(scene, station, task, initial):
         "license": "CC BY-NC 4.0",
         "physics": "URDF geometry and collision proxies; process outcome is a timed task-state proxy",
     }
+    if task == "elmasonic_cleaning":
+        station.asset_metadata["manipulable_parts"] = {
+            "cover": {"visual": "model.glb:elma_elmasonics60h__cover + cover_handle",
+                      "simulation_mass_kg": 0.45, "mass_status": "engineering estimate"},
+            "basket": {"visual": "model.glb:elma_elmasonics60h__basket",
+                       "simulation_mass_kg": 0.35, "mass_status": "engineering estimate"},
+        }
     station.instrument_size = ((0.331, 0.2465, 0.25) if task == "elmasonic_cleaning"
                                else (0.171, 0.23395, 0.139873))
     for joint in joints.values():
@@ -67,16 +74,13 @@ def articulation(scene, station, task, initial):
             station.button_frames[key] = local_link_pose(station, key)
             station.button_specifications[key] = {"size_m": [0.0105, 0.0095, 0.001]}
     else:
-        station.lid = links["cover"]
-        station.lid_joint = joints["cover_joint"]
-        station.chem["cover_handle"] = links["cover_handle"]
-        station.chem["cover_axis"] = np.array([0., 0., 1.])
-        station.lid_closed_angle = 0.0
         station.button = links["button_start"]
         station.button_names = ("button_power", "button_sweep", "button_degas", "button_start")
         station.button_frames["start"] = local_link_pose(station, "button_start")
         station.button_specifications["start"] = {"size_m": [0.026, 0.0085, 0.0024]}
         station.basket = _basket(scene, station, folder, initial)
+        station.cover = _cover(scene, station, folder, initial)
+        station.lid = station.cover
     return station
 
 
@@ -143,7 +147,7 @@ def draw_cleaning_carrier(builder):
 
 
 def _basket(scene, station, folder, initial):
-    mesh = folder / "meshes/elma_elmasonics60h__basket.obj"
+    mesh = folder / "task_parts/basket.glb"
 
     def draw(builder):
         builder.add_visual_from_file(str(mesh))
@@ -158,9 +162,48 @@ def _basket(scene, station, folder, initial):
         box(builder, (.075, .008, .006), (0, -.071, .103), BLUE, density=350)
         for x in (-.068, .068):
             box(builder, (.007, .008, .012), (x, -.071, .097), BLUE, density=350)
+        # Source URDF values are engineering estimates, not measured dynamics.
+        builder.set_mass_and_inertia(
+            .35, sapien.Pose([0, 0, .04185]),
+            [.000671947791667, .003011906625, .00325141716667],
+        )
 
     basket = actor(scene, station.prefix + "basket", draw, initial, dynamic=True)
     return basket
+
+
+def _cover(scene, station, folder, initial):
+    cover_mesh = folder / "task_parts/cover.glb"
+    handle_mesh = folder / "task_parts/cover_handle.glb"
+
+    def draw(builder):
+        builder.add_visual_from_file(str(cover_mesh))
+        builder.add_visual_from_file(
+            str(handle_mesh), pose=sapien.Pose([0, 0, .0175])
+        )
+        builder.add_box_collision(
+            pose=sapien.Pose([0, 0, .008]), half_size=(.1515, .087, .0035), density=900
+        )
+        builder.add_box_collision(
+            pose=sapien.Pose([0, 0, .0177]), half_size=(.04, .01, .005), density=350
+        )
+        # The source asset marks this as an engineering estimate, not a measured mass.
+        builder.set_mass_and_inertia(
+            .45, sapien.Pose([0, 0, .0086]),
+            [.0011906715, .003536859, .0047224875],
+        )
+
+    return actor(scene, station.prefix + "cover", draw, initial, dynamic=True)
+
+
+def cover_home_pose(station):
+    return station.machine.get_links()[0].pose.sp * sapien.Pose([0, 0, .25])
+
+
+def cover_rest_pose(station):
+    point = np.asarray(station.world(station.layout["cover_rest"]), dtype=float)
+    point[2] -= .0045
+    return sapien.Pose(point)
 
 
 def build_task_station(scene, station, task, initial):
@@ -179,6 +222,7 @@ def build_task_station(scene, station, task, initial):
             scene, station.prefix + "slide_rack", draw_cleaning_carrier, initial, dynamic=True
         )
         station.objects["basket"] = station.basket
+        station.objects["cover"] = station.cover
     else:
         folder = asset_folder(task)
         substrate_mesh = folder / "meshes/ossila_spincoater__substrate.obj"
@@ -242,6 +286,9 @@ def reset_station(station, layout):
         station.basket.set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]) + [0, .22, 0])))
         station.basket.set_linear_velocity(np.zeros((1, 3)))
         station.basket.set_angular_velocity(np.zeros((1, 3)))
+        station.cover.set_pose(cover_home_pose(station))
+        station.cover.set_linear_velocity(np.zeros((1, 3)))
+        station.cover.set_angular_velocity(np.zeros((1, 3)))
     else:
         substrate = station.objects["substrate"]
         substrate.set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]) + [0, 0, .008])))
@@ -269,18 +316,20 @@ def cleaning_facts(env, facts):
     s, state = env.station, env.task_state
     rack = s.objects["slide_rack"]
     basket = s.basket
+    cover = s.cover
     bath = s.chem["links"]["tank"]
     facts.rack_in_basket = _near(rack, basket, .07, .09)
     target_basket = bath.pose.sp * sapien.Pose([0, 0, .1765])
     facts.basket_in_bath = np.linalg.norm(np.asarray(basket.pose.p)[0] - target_basket.p) < .055
     facts.basket_on_table = np.linalg.norm(np.asarray(basket.pose.p)[0] - (s.world(np.asarray(s.layout["target_rack"]) + [0, 0, 0]))) < .08
-    q = np.asarray(s.machine.get_qpos()).reshape(-1)
-    facts.cover_open = q[list(s.chem["joints"]).index("cover_joint")] > .13
-    facts.cover_closed = q[list(s.chem["joints"]).index("cover_joint")] < .015
+    facts.cover_open = _pose_near(cover.pose.sp, cover_rest_pose(s), .025) and not env.is_held(cover)
+    facts.cover_closed = _pose_near(cover.pose.sp, cover_home_pose(s), .025) and not env.is_held(cover)
     facts.button_contact = _touch_link(env, s.chem["links"]["button_start"])
-    facts.released = not env.is_held(rack) and not env.is_held(basket)
-    facts.stable = max(np.linalg.norm(np.asarray(rack.linear_velocity)[0]), np.linalg.norm(np.asarray(basket.linear_velocity)[0])) < .025
-    facts.dropped = min(float(rack.pose.p[0, 2].item()), float(basket.pose.p[0, 2].item())) < .68
+    facts.released = not any(env.is_held(obj) for obj in (rack, basket, cover))
+    facts.stable = max(
+        np.linalg.norm(np.asarray(obj.linear_velocity)[0]) for obj in (rack, basket, cover)
+    ) < .025
+    facts.dropped = min(float(obj.pose.p[0, 2].item()) for obj in (rack, basket, cover)) < .68
     facts.cleaned = state.has_cleaned
     facts.carrier_target = np.linalg.norm(np.asarray(rack.pose.p)[0] - s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])) < .10
     facts.substrate_target = np.linalg.norm(np.asarray(rack.pose.p)[0] - s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])) < .10
@@ -322,40 +371,6 @@ def update_mechanism(station, state):
     joint.set_drive_velocity_target(24.0 if state.running else 0.0)
 
 
-def operate_elmasonic_cover(expert, opening, arm=1):
-    station = expert.base.station
-    handle = station.chem["cover_handle"].pose.sp
-    direction = np.array([0., 0., 1. if opening else -1.])
-    start_q = handle.q
-    # The left carry handle occupies the -X end of the cover rail. Approach
-    # from the opposite end, then translate vertically to slide the cover.
-    approach = sapien.Pose(handle.p + [0, .05, .035], start_q)
-    contact = sapien.Pose(handle.p + [0, 0, .035], start_q)
-    expert.grippers[arm] = expert.OPEN
-    expert.hold(.25)
-    fixed_handle = station.chem["links"].get("handle_left")
-    approach_touch = [station.chem["cover_handle"], station.lid]
-    if fixed_handle is not None:
-        approach_touch.append(fixed_handle)
-    expert.move(arm, approach, linear=True, touch=approach_touch)
-    expert.move(arm, contact, linear=True, touch=[station.chem["cover_handle"], station.lid])
-    expert.grippers[arm] = expert.CLOSED
-    expert.hold(.25)
-    travel = .27 if opening else -.27
-    for fraction in np.linspace(0, 1, 14)[1:]:
-        target = contact.p + direction * travel * fraction
-        expert.move(arm, sapien.Pose(target, start_q), linear=True,
-                    touch=[station.chem["cover_handle"], station.lid])
-    expert.grippers[arm] = expert.OPEN
-    expert.hold(.3)
-    qpos = np.asarray(station.machine.get_qpos()).reshape(-1)
-    idx = list(station.chem["joints"]).index("cover_joint")
-    opened = qpos[idx] > .13
-    closed = qpos[idx] < .025
-    if (opening and not opened) or (not opening and not closed):
-        raise RuntimeError(f"Elmasonic cover did not {'open' if opening else 'close'}: {qpos[idx]:.3f} m")
-
-
 def tap_ossila_key(expert, name, arm=1):
     station = expert.base.station
     link = station.chem["links"][name]
@@ -382,19 +397,22 @@ def tap_ossila_key(expert, name, arm=1):
 
 def run_elmasonic_cleaning(expert):
     station = expert.base.station
-    operate_elmasonic_cover(expert, True, arm=0)
+    expert.pick("cover", arm=0)
+    expert.place("cover", cover_rest_pose(station), arm=0, support=station.furniture[0])
     expert.pick("slide_rack", arm=1)
     carrier_target = station.basket.pose.sp * sapien.Pose([0, 0, .030])
     expert.place("slide_rack", carrier_target, arm=1)
     expert.pick("basket", arm=1)
     bath_target = station.chem["links"]["tank"].pose.sp * sapien.Pose([0, 0, .1765])
-    expert.place("basket", bath_target, arm=1)
-    operate_elmasonic_cover(expert, False, arm=0)
+    expert.place("basket", bath_target, arm=1, support=station.chem["links"]["tank"])
+    expert.pick("cover", arm=0)
+    expert.place("cover", cover_home_pose(station), arm=0, support=station.chem["links"]["rim"])
     expert.press_start(arm=0)
-    operate_elmasonic_cover(expert, True, arm=0)
+    expert.pick("cover", arm=0)
+    expert.place("cover", cover_rest_pose(station), arm=0, support=station.furniture[0])
     expert.pick("basket", arm=1)
     table_target = sapien.Pose(station.world(np.asarray(station.layout["target_rack"])))
-    expert.place("basket", table_target, arm=1)
+    expert.place("basket", table_target, arm=1, support=station.furniture[0])
     expert.pick("slide_rack", arm=1)
     output = sapien.Pose(station.world(np.asarray(station.layout["target_rack"]) + [0, 0, .01]))
     expert.place("slide_rack", output, arm=1)
@@ -435,3 +453,9 @@ def _touch_link(env, link):
 def _near(a, b, xy, z):
     pa, pb = np.asarray(a.pose.p)[0], np.asarray(b.pose.p)[0]
     return np.linalg.norm(pa[:2] - pb[:2]) < xy and abs(pa[2] - pb[2]) < z
+
+
+def _pose_near(actual, target, tolerance):
+    delta = np.asarray(actual.p) - np.asarray(target.p)
+    upright = actual.to_transformation_matrix()[2, 2] > .97
+    return np.linalg.norm(delta) < tolerance and upright

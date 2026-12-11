@@ -136,6 +136,7 @@ class TaskState:
             self.phase = "place" if self.has_mixed else "mix" if facts.grasped else "grasp"
             complete = self.has_mixed and facts.placed and facts.released and facts.stable
         elif self.task == "elmasonic_cleaning":
+            # For Elmasonic, open means the detached cover is parked; closed means it is seated.
             self.has_rack_loaded |= facts.rack_in_basket and facts.released and facts.stable
             ready = self.has_rack_loaded and facts.rack_in_basket and facts.basket_in_bath
             self.has_basket_loaded |= ready and facts.cover_open and facts.released and facts.stable
@@ -152,12 +153,13 @@ class TaskState:
             self.has_basket_returned |= self.has_cleaned and facts.basket_on_table and facts.released and facts.stable
             self.phase = (
                 "retrieve_carrier" if self.has_basket_returned else
+                "remove_cover" if self.has_cleaned and not facts.cover_open and not facts.basket_on_table else
                 "return_basket" if self.has_cleaned else
                 "clean" if self.running else
                 "start_cleaning" if self.has_basket_loaded and facts.cover_closed else
-                "close_cover" if self.has_basket_loaded else
+                "replace_cover" if self.has_basket_loaded else
                 "load_bath" if self.has_rack_loaded else
-                "load_carrier" if facts.cover_open else "open_cover"
+                "load_carrier" if facts.cover_open else "remove_cover"
             )
             complete = self.has_cleaned and self.has_basket_returned and facts.carrier_target and facts.released and facts.stable
         elif self.task == "ossila_coating":
