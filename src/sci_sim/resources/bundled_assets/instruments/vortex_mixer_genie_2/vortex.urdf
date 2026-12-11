@@ -1,0 +1,443 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="vortex_mixer_genie_2">
+  <link name="body">
+    <visual>
+      <geometry>
+        <mesh filename="body.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="collision/body_00.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-7.95882129788e-06 0.00897936929353 0.0609763129561" rpy="0 0 0" />
+      <mass value="2.23109010595471" />
+      <inertia ixx="0.007123669805008502" ixy="-1.3807626926572825e-06" ixz="1.1572434900982327e-08" iyy="0.005618136071610875" iyz="-0.00048033043210346884" izz="0.0067058058934357356" />
+    </inertial>
+  </link>
+  <link name="platform">
+    <visual>
+      <geometry>
+        <mesh filename="platform.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.0281749" length="0.01468096" />
+      </geometry>
+      <origin xyz="-9.477e-05 9.29e-05 0.00721162" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <cylinder radius="0.04139786" length="0.0112605" />
+      </geometry>
+      <origin xyz="-2e-08 -2.00000000006e-07 0.01972051" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0 -0.03251056 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.00841436 -0.03140279 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.01625528 -0.02815497 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.02298844 -0.02298844 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.02815498 -0.01625528 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.03140279 -0.00841435 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.03251056 -3.46944695195e-18 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.0314028 0.00841435 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.02815498 0.01625528 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.02298844 0.02298843 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.01625528 0.02815497 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="-0.00841436 0.03140279 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0 0.03251056 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.00841435 0.03140279 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.01625528 0.02815497 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.02298843 0.02298843 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.02815497 0.01625528 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.03140278 0.00841435 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.03251055 -3.46944695195e-18 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.03140278 -0.00841435 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.02815497 -0.01625528 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.02298843 -0.02298844 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.01625528 -0.02815497 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.0036043" />
+      </geometry>
+      <origin xyz="0.00841435 -0.03140279 0.02534941" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0 -0.02339472 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.01169736 -0.02026043 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.02026043 -0.01169736 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.02339473 -3.46944695195e-18 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.02026043 0.01169736 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.01169736 0.02026042 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0 0.02339472 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.01169735 0.02026042 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.02026042 0.01169736 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.02339471 -3.46944695195e-18 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.02026042 -0.01169736 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.01169735 -0.02026043 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0 -0.01457852 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.00728926 -0.01262537 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.01262537 -0.00728926 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.01457852 -3.46944695195e-18 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.01262537 0.00728925 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.00728926 0.01262536 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0 0.01457851 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.00728925 0.01262536 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.01262536 0.00728925 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.01457851 -3.46944695195e-18 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.01262536 -0.00728926 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.00728925 -0.01262537 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0 -0.005551 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.00480731 -0.0027755 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="-0.00480731 0.0027755 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0 0.005551 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.0048073 0.0027755 0.02534773" rpy="0 0 0" />
+    </collision>
+    <collision>
+      <geometry>
+        <sphere radius="0.00241874" />
+      </geometry>
+      <origin xyz="0.0048073 -0.0027755 0.02534773" rpy="0 0 0" />
+    </collision>
+    <inertial>
+      <origin xyz="-1.70626262127e-08 -8.64237374981e-08 0.016440075155" rpy="0 0 0" />
+      <mass value="0.08682611121856687" />
+      <inertia ixx="3.366094388502144e-05" ixy="-1.8692416370191672e-11" ixz="-3.789480623986491e-12" iyy="3.366103000743934e-05" iyz="3.2757582780121776e-11" izz="5.89758598149603e-05" />
+    </inertial>
+  </link>
+  <link name="switch">
+    <visual>
+      <geometry>
+        <mesh filename="switch.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.002632" length="0.01886134" />
+      </geometry>
+      <origin xyz="0.00122323 -0.00580831 0.00302341" rpy="1.08999181875 -0.00109660097032 -0.0006648046174" />
+    </collision>
+    <inertial>
+      <origin xyz="0.00122007338512 -0.00630959807216 0.00328577232082" rpy="0 0 0" />
+      <mass value="0.0004031857341224938" />
+      <inertia ixx="1.1030365883577002e-08" ixy="-2.756587993930556e-14" ixz="-7.210113250600158e-14" iyy="3.4822958540601203e-09" iyz="3.902970097052301e-09" izz="8.947363572322197e-09" />
+    </inertial>
+  </link>
+  <link name="knob">
+    <visual>
+      <geometry>
+        <mesh filename="knob.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="collision/knob_00.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.00069705411811 -0.00946490914337 0.00421574436101" rpy="0 0 0" />
+      <mass value="0.004083269088026344" />
+      <inertia ixx="1.8619115454808133e-07" ixy="1.2106144406480496e-08" ixz="1.1731969140698747e-08" iyy="1.5585983372417322e-07" iyz="1.2611420435139203e-08" izz="1.852870203179845e-07" />
+    </inertial>
+  </link>
+  <link name="eccentric">
+    <inertial>
+      <origin xyz="-1.70626262127e-08 -0.00200008642374 0.016440075155" rpy="0 0 0" />
+      <mass value="8.691302424280968e-05" />
+      <inertia ixx="3.3694638523544985e-08" ixy="-1.8711127497689362e-14" ixz="-3.7932738978843755e-15" iyy="3.369472473217151e-08" iyz="3.279037315327505e-14" izz="5.903489470966997e-08" />
+    </inertial>
+  </link>
+  <joint name="platform_pivot" type="continuous">
+    <parent link="body" />
+    <child link="eccentric" />
+    <origin xyz="4.6935220573e-19 0.0490006683154 0.1321138" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="400" />
+    <dynamics damping="0.01" friction="0" />
+  </joint>
+  <joint name="platform_orbit" type="continuous">
+    <parent link="eccentric" />
+    <child link="platform" />
+    <origin xyz="0 -0.002 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="400" />
+    <dynamics damping="0.01" friction="0" />
+    <mimic joint="platform_pivot" multiplier="-1" offset="0" />
+  </joint>
+  <joint name="switch" type="revolute">
+    <parent link="body" />
+    <child link="switch" />
+    <origin xyz="-0.03191668 -0.0716237941153 0.0630716461572" rpy="-2.04401256834 0 3.14159265359" />
+    <axis xyz="1 0 0" />
+    <limit effort="10" velocity="400" lower="-0.4" upper="0.4" />
+    <dynamics damping="0.01" friction="0" />
+  </joint>
+  <joint name="knob" type="revolute">
+    <parent link="body" />
+    <child link="knob" />
+    <origin xyz="0.0243999812165 -0.0676567407832 0.0615350553889" rpy="-1.23224682572 1.08549664114 -1.73045849477" />
+    <axis xyz="-0.00000022 0.88697783 -0.461812" />
+    <limit effort="10" velocity="400" lower="0.0" upper="4.6" />
+    <dynamics damping="0.01" friction="0" />
+  </joint>
+</robot>

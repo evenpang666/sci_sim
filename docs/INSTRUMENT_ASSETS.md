@@ -6,7 +6,7 @@
 
 | 仪器 | 参考与实际实现 |
 |---|---|
-| 混匀仪 | [Scientific Industries Vortex-Genie 2](https://www.scientificindustries.com/products/vortex-genie-2)：保留带纹理的机身、开关和旋钮，从原始 GLB 拆出橡胶混匀头。该型号采用接触/持续运行模式，本任务使用接触模式；没有人为增加 LCD。 |
+| 混匀仪 | [Scientific Industries Vortex-Genie 2](https://www.scientificindustries.com/products/vortex-genie-2)：按 AutoBio 分体源网格重建机身、橡胶混匀头、开关和旋钮，接入源碰撞与惯性、URDF 偏心机构。任务默认接触模式，详见资产目录的 `README.md`。 |
 | 热循环仪 | [Bio-Rad C1000](https://www.bio-rad.com/webroot/web/pdf/lsr/literature/PN_10010305.pdf)：保留外壳、翻盖、压力旋钮，按源控制面板方向安装独立发光屏幕。程序化备用模型仍标为 T100。 |
 | 离心机 | [Eppendorf 5430](https://www.eppendorf.com/es-en/Products/Centrifugation/Microcentrifuges/Centrifuge-5430-5430R-p-PF-241000)：保留外壳、翻盖与 30 孔转子网格，将转子独立为可动画组件；屏幕沿倾斜面板布置。备用模型为 5425。 |
 | 超声清洗槽 | [Elmasonic S 30 H](https://www.elma-ultrasonic.com/fileadmin/downloads/Produktprofile/Produktprofile_EN/Ultraschallgeraete/Elmasonic_S/PP_Elmasonic_S30H_EN.pdf)：参考不锈钢槽体、蓝色控制面和双旋钮。原任务的 280×280×180 mm 槽体保留，**不是**厂家 300×179×214 mm 外廓；动态进度屏是任务界面，并非原厂面板复刻。 |
@@ -23,7 +23,7 @@
 - 补充防滑脚、通风格栅、紧固件、后侧电源接口、面板边框及型号参考铭牌；装饰几何无碰撞。
 - 耗材补充管盖防滑筋、管身/烧杯刻度、管架孔位标记、移液器显示窗和退吸头杆、PCB 焊盘与走线。
 - 屏幕初始为暗屏；有效启动后显示亮屏、程序进度、完成、互锁故障。FPGA 按电源状态显示上电、配置、就绪和测试，关电后熄屏及运行指示。界面不伪造测得温度、压力、转速或液体状态。
-- 混匀仪在“夹持且接触混匀头”时做 1.2 mm 偏心运动，离开即停。3.7 Hz 是适配 20 Hz 录像的可见演示频率，**不是**实机 600–3200 rpm。
+- 重建混匀仪通过两条反向联动的物理关节产生 2 mm 偏心运动，接触模式下样品接触混匀头时启动，离开后停止。默认速度目标 600 rpm，实际转速明显较低且有波动，驱动参数尚需标定。程序化备用模型及旧资产覆盖副本保留原有演示动画。
 - 离心机转子在闭盖有效运行时以 6 rad/s 演示速度转动；开盖互锁、故障或完成后停转。转子动画仅作用于网格，槽位碰撞和样品管不会被传送或强制旋转。闭合的不透明盖会遮住转子，符合外部观察实机的情况。
 - 旋涂仪仍采用原有物理电机和接触摩擦驱动托盘/玻片；清洗槽运行时显示轻微水面涟漪；闪蒸显示运行指示及进度。
 - 干燥任务只要求装载及关门，因此不会自动亮屏加热。保留这一流程边界，避免把“关门”误表示为启动烘干。
@@ -45,6 +45,12 @@ SCI_SIM_INTEGRATION=1 .venv/bin/python -m pytest tests/test_simulation.py tests/
 
 拆分网格按源 GLB 的 SHA256 缓存到 `assets/generated/`，原始导入 GLB 和清单不改写，也不需要重新访问 AtomBridge 原仓库。额外修复了关闭布局随机化时，导入 5430 外廓超出台面安全边界而无法 reset 的问题。
 
+### 5430 模型资产修正已完成，demo 路径待修正
+
+本阶段完成了 5430 转子视觉与手工碰撞网格接入、碰撞网格封闭性修复，以及目标孔位对齐数据整理。5430 的两个任务孔位取自 AutoBio slot 0 和 slot 15。几何核对表明 `model.json` 中的目标位姿与对应源碰撞孔轴线一致，两条孔轴都相对竖直方向倾斜约 50.4°。当前管身碰撞半径为 5.0 mm；对源 STL 孔道截面的检查发现局部有效半径约 4.8–5.0 mm，部分截面仍可能与管身碰撞代理相交。STL 来自凸分解，数值是几何诊断近似，不能当作厂家标称孔径。
+
+此前 seed 42 demo 的插入失败包括夹爪失持、管子松爪后偏斜，以及后插入管子接触转子后影响已放置管。单纯减速或浅插后松爪没有通过放置容差。当前运行时将转子建为被动转动 link，暂未建立离心任务的转速控制；插入接触仍可能使转子转动。机械臂插管和松爪路径尚未完成修正，本次模型资产修正后也未完成端到端 demo 验收。
+
 本次验证：81 项非集成测试通过；16 项 SAPIEN 集成测试通过（包含六场景 RGB-D、FPGA 复位和九项反馈/备用模型检查）；统一透明材质路径后，六场景 RGB-D 再次通过。六场景各 100 步静置检查无失败，最大物体漂移约 1.001 mm，四路相机 RGB 和深度均有效。报告位于 `outputs/asset_validation/report.json`。
 
-六个任务均已通过 seed 42 的完整规划与实际接触操作：混匀转移、热循环、离心、清洗入干燥箱、旋涂转闪蒸、FPGA 测试。除混匀外，其余完整流程采用无渲染模式；渲染另行验证。所有回合成功结束时 `running=false`，旋涂回合的 `flash_running=false`，FPGA 回合的 `powered=false`。结果汇总为 `outputs/asset_validation/completed_experts.json`。这是一组固定种子的回归结果，不代表随机种子总体成功率。
+下列结果是上一轮模型调整前的验证记录，不代表本次 5430 转子和试管模型修改后的状态。六个任务此前曾通过 seed 42 的完整规划与实际接触操作：混匀转移、热循环、离心、清洗入干燥箱、旋涂转闪蒸、FPGA 测试。除混匀外，其余完整流程采用无渲染模式；渲染另行验证。所有回合成功结束时 `running=false`，旋涂回合的 `flash_running=false`，FPGA 回合的 `powered=false`。结果汇总为 `outputs/asset_validation/completed_experts.json`。这是一组固定种子的回归结果，不代表随机种子总体成功率。

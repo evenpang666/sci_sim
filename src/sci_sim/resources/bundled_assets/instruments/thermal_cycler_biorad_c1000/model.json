@@ -915,5 +915,17 @@
         0.7986354925413073
       ]
     ]
+  },
+  "articulation": {
+    "urdf": "c1000.urdf",
+    "physics": "c1000_physics.json",
+    "visual_links": {
+      "body": "body.glb",
+      "lid": "lid.glb",
+      "lid-lever": "lid-lever.glb",
+      "lid-force-knob": "knob.glb",
+      "reaction-block": "reaction-block.glb"
+    },
+    "collision_directory": "collision/"
   }
 }

@@ -1,0 +1,759 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="ika_rv10_digital_v">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0 0.0 0.3411000072956085" rpy="0 0 0" />
+      <mass value="32.36" />
+      <inertia ixx="1.7770948598947671" iyy="1.929186865552599" izz="1.1962413276755015" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <!--Whole-system engineering box inertia only; unknown part masses omitted. Fixed-base kinematic use; not validated articulated rigid-body dynamics.-->
+  <link name="base_frame">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/base_frame.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.027" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5 0.44 0.032" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.15 -0.065 0.047" rpy="0 0 0" />
+      <geometry>
+        <box size="0.18 0.245 0.014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_frame_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="base_frame" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="support_feet">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/support_feet.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.211 -0.182 0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.021" length="0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.211 0.182 0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.021" length="0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.211 -0.182 0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.021" length="0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.211 0.182 0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.021" length="0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="support_feet_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="support_feet" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="lift_column">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/lift_column.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.054 0.108 0.232" rpy="0 0 0" />
+      <geometry>
+        <box size="0.126 0.101 0.396" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.055 0.054 0.241" rpy="0 0 0" />
+      <geometry>
+        <box size="0.093 0.009 0.351" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0820000022649765 0.04500000178813934 0.25" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.31599998293949033" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.026000000536441803 0.04500000178813934 0.25" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.31599998293949033" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.054 0.108 0.422" rpy="0 0 0" />
+      <geometry>
+        <box size="0.12 0.097 0.016" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lift_column_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="lift_column" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="lift_carriage">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/lift_carriage.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.054 0.045 0.286" rpy="0 0 0" />
+      <geometry>
+        <box size="0.105 0.042 0.065" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02500000037252903 0.03750000149011612 0.28450000286102295" rpy="-1.0303711891174316 1.6709935665130615 -1.1185810565948486" />
+      <geometry>
+        <cylinder radius="0.023" length="0.05829236959257742" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lift_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="lift_carriage" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper=".14" effort="1" velocity=".02" />
+  </joint>
+  <link name="drive_head">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/drive_head.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.025" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.09" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.074" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.044" length="0.014" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.024" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.043" length="0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="drive_head_fixed" type="fixed">
+    <parent link="lift_carriage" />
+    <child link="drive_head" />
+    <origin xyz="-0.003 0.035 0.28" rpy="0 2.0943951023931953 0" />
+  </joint>
+  <link name="rotary_spindle">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/rotary_spindle.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.049" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rotation_joint" type="continuous">
+    <parent link="drive_head" />
+    <child link="rotary_spindle" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="1" velocity="29.321531433504735" />
+  </joint>
+  <link name="evaporating_flask">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/evaporating_flask.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.064" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.086" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.014" length="0.061" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="evaporating_flask_fixed" type="fixed">
+    <parent link="rotary_spindle" />
+    <child link="evaporating_flask" />
+    <origin xyz="0 0 0.18" rpy="0 0 0" />
+  </joint>
+  <link name="vapor_duct">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/vapor_duct.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.09549999982118607 0.03500000014901161 0.3240000009536743" rpy="-0.0 1.570796251296997 0.0" />
+      <geometry>
+        <cylinder radius="0.012" length="0.04899999411343276" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.05849999934434891 0.03500000014901161 0.31800001859664917" rpy="-0.0 2.0183162689208984 -0.0" />
+      <geometry>
+        <cylinder radius="0.012" length="0.027730848825300126" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.028999999165534973 0.03500000014901161 0.3019999861717224" rpy="-0.0 2.1025209426879883 -0.0" />
+      <geometry>
+        <cylinder radius="0.012" length="0.03944617215469463" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="vapor_duct_fixed" type="fixed">
+    <parent link="lift_carriage" />
+    <child link="vapor_duct" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="vacuum_seal">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/vacuum_seal.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="vacuum_seal_fixed" type="fixed">
+    <parent link="drive_head" />
+    <child link="vacuum_seal" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="vertical_condenser">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/vertical_condenser.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.044" length="0.3" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.04349999874830246 0.0 -0.10499999672174454" rpy="0.0 -1.570796251296997 0.0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.03700000085510514" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.06499999761581421 0.0 -0.08749999850988388" rpy="0.0 -0.1697784662246704 0.0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.035510559521655265" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.06499999761581421 0.0 -0.07999999821186066" rpy="-0.0 1.570796251296997 0.0" />
+      <geometry>
+        <cylinder radius="0.005" length="0.020000003385357273" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="vertical_condenser_fixed" type="fixed">
+    <parent link="lift_carriage" />
+    <child link="vertical_condenser" />
+    <origin xyz="-0.15 0.035 0.475" rpy="0 0 0" />
+  </joint>
+  <link name="receiving_flask">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/receiving_flask.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.062" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.086" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.035" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="receiving_flask_fixed" type="fixed">
+    <parent link="lift_carriage" />
+    <child link="receiving_flask" />
+    <origin xyz="-0.15 0.035 0.211" rpy="0 0 0" />
+  </joint>
+  <link name="glass_clamps">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/glass_clamps.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.175 0.035 0.313" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.01 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1080000028014183 0.06499999761581421 0.4050000011920929" rpy="1.5707967281341553 -0.9505469799041748 -0.9505472183227539" />
+      <geometry>
+        <cylinder radius="0.006" length="0.10322790827242376" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="glass_clamps_fixed" type="fixed">
+    <parent link="lift_carriage" />
+    <child link="glass_clamps" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="support_pole">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/support_pole.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.09600000083446503 0.12600000202655792 0.4650000333786011" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <cylinder radius="0.006" length="0.27000000867578705" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.096 0.126 0.425" rpy="0 0 0" />
+      <geometry>
+        <box size="0.026 0.022 0.028" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="support_pole_fixed" type="fixed">
+    <parent link="lift_carriage" />
+    <child link="support_pole" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="heating_bath">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/heating_bath.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.13 0.035 0.08" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1" length="0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.237 0.035 0.157" rpy="0 0 0.0" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.2333540634129303 0.06269363782596972 0.157" rpy="0 0 0.2617993877991494" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.22266471820493494 0.0885 0.157" rpy="0 0 0.5235987755982988" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.2056604255869606 0.11066042558696058 0.157" rpy="0 0 0.7853981633974483" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.18350000000000002 0.1276647182049349 0.157" rpy="0 0 1.0471975511965976" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.15769363782596973 0.13835406341293033 0.157" rpy="0 0 1.3089969389957472" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.13 0.14200000000000002 0.157" rpy="0 0 1.5707963267948966" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1023063621740303 0.13835406341293033 0.157" rpy="0 0 1.832595714594046" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.07650000000000003 0.12766471820493494 0.157" rpy="0 0 2.0943951023931953" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.054339574413039424 0.1106604255869606 0.157" rpy="0 0 2.356194490192345" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.03733528179506507 0.0885 0.157" rpy="0 0 2.6179938779914944" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.026645936587069707 0.06269363782596975 0.157" rpy="0 0 2.8797932657906435" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.023000000000000007 0.03500000000000002 0.157" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.026645936587069693 0.00730636217403028 0.157" rpy="0 0 3.4033920413889427" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.03733528179506505 -0.018499999999999975 0.157" rpy="0 0 3.665191429188092" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.05433957441303938 -0.040660425586960536 0.157" rpy="0 0 3.926990816987241" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.07649999999999996 -0.057664718204934906 0.157" rpy="0 0 4.1887902047863905" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1023063621740303 -0.06835406341293031 0.157" rpy="0 0 4.4505895925855405" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.12999999999999998 -0.072 0.157" rpy="0 0 4.71238898038469" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.15769363782596968 -0.06835406341293032 0.157" rpy="0 0 4.974188368183839" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.18350000000000002 -0.05766471820493492 0.157" rpy="0 0 5.235987755982989" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.20566042558696057 -0.04066042558696059 0.157" rpy="0 0 5.497787143782138" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.2226647182049349 -0.018500000000000044 0.157" rpy="0 0 5.759586531581287" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.2333540634129303 0.007306362174030197 0.157" rpy="0 0 6.021385919380436" />
+      <geometry>
+        <box size="0.014 0.029 0.164" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="heating_bath_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="heating_bath" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="bath_heater">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/bath_heater.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.13 0.187 0.194" rpy="0 0 0" />
+      <geometry>
+        <box size="0.129 0.058 0.259" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.13 0.187 0.327" rpy="0 0 0" />
+      <geometry>
+        <box size="0.129 0.06 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bath_heater_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="bath_heater" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="drive_control">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/drive_control.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.15 -0.145 0.052" rpy="0 0 0" />
+      <geometry>
+        <box size="0.163 0.127 0.035" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.15 -0.184 0.09" rpy="-0.3839724354387525 0 0" />
+      <geometry>
+        <box size="0.15 0.009 0.07" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.198 -0.205 0.075" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.007" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.102 -0.205 0.075" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.007" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="drive_control_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="drive_control" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="bath_control">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/bath_control.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.13 -0.15 0.044" rpy="0 0 0" />
+      <geometry>
+        <box size="0.161 0.122 0.03" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.13 -0.185 0.08" rpy="-0.3839724354387525 0 0" />
+      <geometry>
+        <box size="0.148 0.008 0.06" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.184 -0.192 0.067" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.012" length="0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bath_control_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="bath_control" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="display">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/display.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="display_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="display" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="vacuum_port">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/vacuum_port.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.15000000596046448 0.03500000014901161 0.652999997138977" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <cylinder radius="0.018" length="0.024000048930784477" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.15 0.035 0.666" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.021" length="0.012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.15000000596046448 0.048500001430511475 0.6769999861717224" rpy="-1.570796251296997 0.0 0.0" />
+      <geometry>
+        <cylinder radius="0.004" length="0.026999999315374418" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="vacuum_port_fixed" type="fixed">
+    <parent link="lift_carriage" />
+    <child link="vacuum_port" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="coolant_inlet">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/coolant_inlet.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.10799999535083771 0.03500000014901161 0.3619999885559082" rpy="-0.0 1.570796251296997 0.0" />
+      <geometry>
+        <cylinder radius="0.004" length="0.028000004739500182" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="coolant_inlet_fixed" type="fixed">
+    <parent link="lift_carriage" />
+    <child link="coolant_inlet" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="coolant_outlet">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/coolant_outlet.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.10799999535083771 0.03500000014901161 0.5960000157356262" rpy="-0.0 1.570796251296997 0.0" />
+      <geometry>
+        <cylinder radius="0.004" length="0.028000004739500182" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="coolant_outlet_fixed" type="fixed">
+    <parent link="lift_carriage" />
+    <child link="coolant_outlet" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="woulff_bottle">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/woulff_bottle.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.177 0.15 0.164" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.18799999356269836 0.15000000596046448 0.18000000715255737" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <cylinder radius="0.003" length="0.019999996109399565" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.164000004529953 0.15000000596046448 0.18000000715255737" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <cylinder radius="0.003" length="0.019999996109399565" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.177 0.15 0.105" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.033" length="0.11" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="woulff_bottle_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="woulff_bottle" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="power_and_data">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/power_and_data.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.07 0.161 0.071" rpy="0 0 0" />
+      <geometry>
+        <box size="0.029 0.005 0.021" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.132 0.217 0.102" rpy="0 0 0" />
+      <geometry>
+        <box size="0.029 0.005 0.021" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.029 0.161 0.071" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.005 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="power_and_data_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="power_and_data" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+</robot>

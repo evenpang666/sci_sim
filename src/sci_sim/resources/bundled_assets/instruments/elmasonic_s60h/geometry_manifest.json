@@ -1,0 +1,3872 @@
+{
+  "asset_type_id": "instrument.elma_elmasonics60h",
+  "catalog_id": "CHEM-013",
+  "name_zh": "Elma Elmasonic S 60 H 超声波清洗器",
+  "created_at": "2026-10-05T14:12:53Z",
+  "builder": "outputs/expansion_batch03/t4_measure/elma_elmasonics60h/build_geometry.py",
+  "builder_backend": "trimesh detail_kit: brushed stainless open-top housing with a rim frame and an open stainless tank (filling line), blue textured front panel with two knobs, two 11-lamp LED scales and four keys with LEDs, blue carrying handles, side drain knob on its printed scale, rear drain duct with cap / IEC C14 inlet in an oval bezel / rating label, perforated basket hanging on strip hooks over the tank lips, optional stainless lid resting on the hooks; PBR materials and textures in GLB and OBJ/MTL; primitive collisions with an open tank; Blender pass adds model.blend and previews",
+  "coordinate_system": {
+    "unit": "m",
+    "angle_unit": "rad",
+    "up_axis": "+Z",
+    "back_axis": "+Y",
+    "root_origin_zh": "台面底面中心",
+    "handedness": "right",
+    "glb_coordinate_conversion_zh": "GLB 按本项目 +Z 向上约定导出，无 Y-up 转换；节点层级与 URDF link 一一对应。"
+  },
+  "overall_dimensions_m": [
+    0.36500000075995925,
+    0.21040000035837292,
+    0.2727000000141561
+  ],
+  "total_mass_kg": 5.93,
+  "mass_evidence": "manufacturer_datasheet",
+  "component_mass_evidence": "engineering_split",
+  "sources": [
+    {
+      "source_id": "user_workbook",
+      "type": "publication",
+      "reference": "大学化学仪器资产调研_200种.xlsx",
+      "locator": "仪器总表第18行；参数与来源第18行；设置与输入输出第18行 CHEM-013",
+      "notes_zh": "用户清单；型号与规格为硬要求"
+    },
+    {
+      "source_id": "manufacturer_primary",
+      "type": "web",
+      "reference": "Elmasonic S60H Product Profile",
+      "locator": "Technical data；01/07原厂版本",
+      "url": "https://www.elma-ultrasonic.com/fileadmin/downloads/Produktprofile/Produktprofile_EN/Ultraschallgeraete/Elmasonic_S/PP_Elmasonic_S60H_EN.pdf",
+      "accessed": "2026-09-09",
+      "notes_zh": "厂家主来源（规格、尺寸、质量）"
+    },
+    {
+      "source_id": "manufacturer_manual",
+      "type": "manufacturer",
+      "reference": "https://www.bergeon.swiss/downloads/dl/file/id/1792/product/0/6975-H_BA_Elmasonic_S_EN.pdf",
+      "locator": "Elma 1009438, 03.2018, pp.10–15,18–23,28–29",
+      "notes_zh": "厂家编写说明书的公开镜像；布局、旋钮档位、互斥、Auto-Degas、温控混合与12h安全关机；不是2007序列号逐台确认"
+    },
+    {
+      "source_id": "simulation_assumption",
+      "type": "code",
+      "reference": "scripts/asset_runtime/elma_elmasonics60h.py",
+      "locator": "step and energy ledger",
+      "notes_zh": "UA/热化率/脱气占空/排液系数/混合/数值安全域代理，不能替代真实设备安全评估"
+    }
+  ],
+  "components": [
+    {
+      "id": "housing",
+      "name_zh": "不锈钢机壳",
+      "function_zh": "承载槽体、换能器与电子学的拉丝不锈钢外壳",
+      "physical_meaning_zh": "不锈钢机壳（331×186 mm）",
+      "parent": "root",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "外形365×186×264 mm（含提手）为厂家数据；机壳宽331 mm为工程解读。",
+      "objects": [
+        "elma_elmasonics60h__housing"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.331,
+            0.0030000000000000027,
+            0.2465
+          ],
+          "origin_m": [
+            0.0,
+            -0.0915,
+            0.13325
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.331,
+            0.0030000000000000027,
+            0.2465
+          ],
+          "origin_m": [
+            0.0,
+            0.0915,
+            0.13325
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0030000000000000027,
+            0.18,
+            0.2465
+          ],
+          "origin_m": [
+            -0.164,
+            0.0,
+            0.13325
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0030000000000000027,
+            0.18,
+            0.2465
+          ],
+          "origin_m": [
+            0.164,
+            0.0,
+            0.13325
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.325,
+            0.18,
+            0.09900000000000002
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.059500000000000004
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.5840784178911641,
+          0.6104955708078648,
+          0.6307571363461468
+        ],
+        "metallic": 0.9,
+        "roughness": 0.34,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 2.924,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.13325
+      ],
+      "simulation_inertia_kg_m2": [
+        0.02323562691666667,
+        0.041502098583333334,
+        0.03512625566666667
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "rim",
+      "name_zh": "槽口框",
+      "function_zh": "机壳顶面不锈钢框（连接槽口与外壳）",
+      "physical_meaning_zh": "不锈钢槽口框",
+      "parent": "housing",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "elma_elmasonics60h__rim"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.331,
+            0.016,
+            0.004599999999999993
+          ],
+          "origin_m": [
+            0.0,
+            -0.08499999999999999,
+            0.25780000000000003
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.331,
+            0.016,
+            0.004599999999999993
+          ],
+          "origin_m": [
+            0.0,
+            0.08499999999999999,
+            0.25780000000000003
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.014000000000000012,
+            0.154,
+            0.004599999999999993
+          ],
+          "origin_m": [
+            -0.1585,
+            0.0,
+            0.25780000000000003
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.014000000000000012,
+            0.154,
+            0.004599999999999993
+          ],
+          "origin_m": [
+            0.1585,
+            0.0,
+            0.25780000000000003
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.5840784178911641,
+          0.6104955708078648,
+          0.6307571363461468
+        ],
+        "metallic": 0.9,
+        "roughness": 0.34,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.15,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.25780000000000003
+      ],
+      "simulation_inertia_kg_m2": [
+        0.0004253065,
+        0.0013565690000000002,
+        0.0017813465000000002
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "tank",
+      "name_zh": "清洗槽",
+      "function_zh": "耐空蚀不锈钢槽，内腔300×151×150 mm（最大5.75 L）",
+      "physical_meaning_zh": "不锈钢清洗槽（开口）",
+      "parent": "housing",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "槽内腔尺寸与容量为厂家数据；圆角为照片估计。",
+      "objects": [
+        "elma_elmasonics60h__tank"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.3,
+            0.151,
+            0.0015000000000000013
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.10975000000000001
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.303,
+            0.0015000000000000013,
+            0.15
+          ],
+          "origin_m": [
+            0.0,
+            -0.07625,
+            0.1855
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.303,
+            0.0015000000000000013,
+            0.15
+          ],
+          "origin_m": [
+            0.0,
+            0.07625,
+            0.1855
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0015000000000000013,
+            0.151,
+            0.15
+          ],
+          "origin_m": [
+            -0.15075,
+            0.0,
+            0.1855
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0015000000000000013,
+            0.151,
+            0.15
+          ],
+          "origin_m": [
+            0.15075,
+            0.0,
+            0.1855
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.6514056374198242,
+          0.6724431569576875,
+          0.6866853124353135
+        ],
+        "metallic": 0.95,
+        "roughness": 0.22,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.9,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.18475000000000005
+      ],
+      "simulation_inertia_kg_m2": [
+        0.0035001187500000005,
+        0.008607093750000001,
+        0.008664375
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "bath_port",
+      "name_zh": "注液线标记",
+      "function_zh": "槽壁上推荐最高注液位标记（约2/3槽深，浴液接口）",
+      "physical_meaning_zh": "槽壁压印注液线",
+      "parent": "tank",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.21050000000000002
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "注液线为厂家功能（手册4.5 A）；高度按约2/3槽深估计。",
+      "objects": [
+        "elma_elmasonics60h__bath_port"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.03,
+            0.0006000000000000033,
+            0.0011999999999999789
+          ],
+          "origin_m": [
+            -0.11,
+            -0.07519999999999999,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.03,
+            0.0006000000000000033,
+            0.0011999999999999789
+          ],
+          "origin_m": [
+            -0.11,
+            0.07519999999999999,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.03,
+            0.0006000000000000033,
+            0.0011999999999999789
+          ],
+          "origin_m": [
+            0.11,
+            -0.07519999999999999,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.03,
+            0.0006000000000000033,
+            0.0011999999999999789
+          ],
+          "origin_m": [
+            0.11,
+            0.07519999999999999,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.3277780980565422,
+          0.3564001441459435,
+          0.38132601143253014
+        ],
+        "metallic": 0.9,
+        "roughness": 0.3,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        5.700609999999999e-06,
+        1.5625360000000002e-05,
+        2.132525e-05
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "transducers",
+      "name_zh": "超声换能器组",
+      "function_zh": "粘接在槽底的37 kHz压电换能器（集中参数）",
+      "physical_meaning_zh": "换能器（不可见）",
+      "parent": "tank",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.09400000000000001
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "elma_elmasonics60h__transducers"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.02,
+            0.03
+          ],
+          "origin_m": [
+            -0.09,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.02,
+            0.03
+          ],
+          "origin_m": [
+            -0.03,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.02,
+            0.03
+          ],
+          "origin_m": [
+            0.03,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.02,
+            0.03
+          ],
+          "origin_m": [
+            0.09,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.20507873639031693,
+          0.2232279573168085,
+          0.24620132670783548
+        ],
+        "metallic": 0.6,
+        "roughness": 0.35,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.6,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        0.000125,
+        0.0024649999999999997,
+        0.0024999999999999996
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "heater",
+      "name_zh": "加热片",
+      "function_zh": "贴在槽壁外的400 W加热片（集中参数）",
+      "physical_meaning_zh": "加热片（不可见）",
+      "parent": "tank",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.15050000000000002
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "elma_elmasonics60h__heater"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.2,
+            0.0020000000000000018,
+            0.06000000000000001
+          ],
+          "origin_m": [
+            0.0,
+            -0.0785,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.2,
+            0.0020000000000000018,
+            0.06000000000000001
+          ],
+          "origin_m": [
+            0.0,
+            0.0785,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.25415209433082675,
+          0.15292615199615017,
+          0.06124605423161761
+        ],
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.12,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        0.00028881,
+        0.0004360000000000001,
+        0.0006528100000000001
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "temperature_sensor",
+      "name_zh": "浴液温度传感器",
+      "function_zh": "槽壁外温度探头（显示与控温，集中参数）",
+      "physical_meaning_zh": "温度探头（不可见）",
+      "parent": "tank",
+      "origin_m": [
+        0.12,
+        0.0822,
+        0.1405
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "elma_elmasonics60h__temperature_sensor"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.003,
+            0.01
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.011612245179743885,
+          0.012286488356915872,
+          0.013702083047289686
+        ],
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        3.400000000000006e-08,
+        1.8000000000000032e-08,
+        3.400000000000006e-08
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "control_panel",
+      "name_zh": "蓝色前面板",
+      "function_zh": "正面操作面板（型号标签、LED刻度数字、时间与温度图标）",
+      "physical_meaning_zh": "蓝色前面板（印刷）",
+      "parent": "housing",
+      "origin_m": [
+        0.0,
+        -0.093,
+        0.13475
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "面板元件布局按手册4.8图与S 30 H正视照片。",
+      "objects": [
+        "elma_elmasonics60h__control_panel"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.208,
+            0.2415,
+            0.0015
+          ],
+          "origin_m": [
+            0.0,
+            0.00014999999999999736,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.35,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/front_panel.png"
+      },
+      "simulation_mass_kg": 0.1,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.00014999999999999736,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        0.0004860375,
+        0.0008465520833333333,
+        0.00036055208333333333
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "knob_timer",
+      "name_zh": "清洗时间旋钮",
+      "function_zh": "设定清洗时间（1–30 min或∞连续）（顺时针设定，逆时针复位）",
+      "physical_meaning_zh": "灰白旋钮（鳍形握柄兼指针）",
+      "parent": "control_panel",
+      "origin_m": [
+        -0.038,
+        -0.0006000000000000033,
+        -0.08875000000000001
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "旋钮功能按手册4.8；外形（光面圆盘＋鳍形握柄）与直径按照片估计。",
+      "objects": [
+        "elma_elmasonics60h__knob_timer"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.015,
+            0.01
+          ],
+          "origin_m": [
+            0.0,
+            -0.0050000000000000044,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006000000000000005,
+            0.006999999999999992,
+            0.028999999999999998
+          ],
+          "origin_m": [
+            0.0,
+            -0.012799999999999992,
+            -0.0015000000000000013
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.8148465722161012,
+          0.83879901174074,
+          0.8549926081242338
+        ],
+        "metallic": 0.0,
+        "roughness": 0.35,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.02,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        -0.008150000000000004,
+        0.001500000000000003
+      ],
+      "simulation_inertia_kg_m2": [
+        2.4844833333333342e-06,
+        3.5416666666666673e-06,
+        1.9428166666666674e-06
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "knob_temperature",
+      "name_zh": "温度旋钮",
+      "function_zh": "设定浴温（30–80 °C，5 °C一档）（顺时针设定，逆时针复位）",
+      "physical_meaning_zh": "灰白旋钮（鳍形握柄兼指针）",
+      "parent": "control_panel",
+      "origin_m": [
+        0.038,
+        -0.0006000000000000033,
+        -0.08875000000000001
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "旋钮功能按手册4.8；外形（光面圆盘＋鳍形握柄）与直径按照片估计。",
+      "objects": [
+        "elma_elmasonics60h__knob_temperature"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.015,
+            0.01
+          ],
+          "origin_m": [
+            0.0,
+            -0.0050000000000000044,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006000000000000005,
+            0.006999999999999992,
+            0.028999999999999998
+          ],
+          "origin_m": [
+            0.0,
+            -0.012799999999999992,
+            -0.0015000000000000013
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.8148465722161012,
+          0.83879901174074,
+          0.8549926081242338
+        ],
+        "metallic": 0.0,
+        "roughness": 0.35,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.02,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        -0.008150000000000004,
+        0.001500000000000003
+      ],
+      "simulation_inertia_kg_m2": [
+        2.4844833333333342e-06,
+        3.5416666666666673e-06,
+        1.9428166666666674e-06
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "led_time",
+      "name_zh": "时间LED刻度",
+      "function_zh": "设定值与当前值的11灯LED刻度（Matterix灯组读数替换）",
+      "physical_meaning_zh": "LED刻度条（熄灭）",
+      "parent": "control_panel",
+      "origin_m": [
+        -0.038,
+        -0.0010000000000000009,
+        -0.046350000000000016
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__led_time"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0045,
+            0.0308,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0005000000000000004,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/led_time.png"
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0003999999999999976,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        2.373199999999999e-07,
+        2.422224999999999e-07,
+        5.2225000000000076e-09
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "led_temperature",
+      "name_zh": "温度LED刻度",
+      "function_zh": "设定值与当前值的11灯LED刻度（Matterix灯组读数替换）",
+      "physical_meaning_zh": "LED刻度条（熄灭）",
+      "parent": "control_panel",
+      "origin_m": [
+        0.038,
+        -0.0010000000000000009,
+        -0.046350000000000016
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__led_temperature"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0045,
+            0.0308,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0005000000000000004,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/led_temperature.png"
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0003999999999999976,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        2.373199999999999e-07,
+        2.422224999999999e-07,
+        5.2225000000000076e-09
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "button_sweep",
+      "name_zh": "Sweep键",
+      "function_zh": "优化声场分布（sweep LED）",
+      "physical_meaning_zh": "灰白按键（带LED窗）",
+      "parent": "control_panel",
+      "origin_m": [
+        0.0,
+        -0.0022000000000000075,
+        -0.07225000000000001
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__button_sweep"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.026,
+            0.0085,
+            0.0024
+          ],
+          "origin_m": [
+            0.0,
+            0.0012000000000000066,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_sweep.png"
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0011999999999999997,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.9502500000000032e-08,
+        1.8706250000000002e-07,
+        1.7043999999999998e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "led_mode_0",
+      "name_zh": "Sweep指示灯",
+      "function_zh": "sweep LED",
+      "physical_meaning_zh": "按键LED（熄灭）",
+      "parent": "button_sweep",
+      "origin_m": [
+        0.0076,
+        -0.0003999999999999976,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__led_mode_0"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0012,
+            0.0006
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.012286488356915872,
+          0.042311410620809675,
+          0.02315336617811041
+        ],
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        4.336808689942018e-19,
+        0.0,
+        3.469446951953614e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        1.5300000000000044e-09,
+        2.8800000000000083e-09,
+        1.529999999999997e-09
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "button_degas",
+      "name_zh": "Degas键",
+      "function_zh": "新液脱气（手动/自动；degas LED）",
+      "physical_meaning_zh": "灰白按键（带LED窗）",
+      "parent": "control_panel",
+      "origin_m": [
+        0.0,
+        -0.0022000000000000075,
+        -0.08325000000000002
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__button_degas"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.026,
+            0.0085,
+            0.0024
+          ],
+          "origin_m": [
+            0.0,
+            0.0012000000000000066,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_degas.png"
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0011999999999999997,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.9502499999999972e-08,
+        1.8706249999999995e-07,
+        1.7043999999999998e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "led_mode_1",
+      "name_zh": "Degas指示灯",
+      "function_zh": "手动/自动；degas LED",
+      "physical_meaning_zh": "按键LED（熄灭）",
+      "parent": "button_degas",
+      "origin_m": [
+        0.0076,
+        -0.0003999999999999976,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__led_mode_1"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0012,
+            0.0006
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.012286488356915872,
+          0.042311410620809675,
+          0.02315336617811041
+        ],
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        4.336808689942018e-19,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.529999999999996e-09,
+        2.8799999999999996e-09,
+        1.529999999999997e-09
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "button_start",
+      "name_zh": "超声启停键",
+      "function_zh": "超声启动/停止（超声LED）",
+      "physical_meaning_zh": "灰白按键（带LED窗）",
+      "parent": "control_panel",
+      "origin_m": [
+        0.0,
+        -0.0022000000000000075,
+        -0.09425
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__button_start"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.026,
+            0.0085,
+            0.0024
+          ],
+          "origin_m": [
+            0.0,
+            0.0012000000000000066,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_start.png"
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0011999999999999997,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.9502499999999972e-08,
+        1.8706249999999995e-07,
+        1.7043999999999998e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "led_mode_2",
+      "name_zh": "超声启停指示灯",
+      "function_zh": "超声LED",
+      "physical_meaning_zh": "按键LED（熄灭）",
+      "parent": "button_start",
+      "origin_m": [
+        0.0076,
+        -0.0003999999999999976,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__led_mode_2"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0012,
+            0.0006
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.012286488356915872,
+          0.042311410620809675,
+          0.02315336617811041
+        ],
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        4.336808689942018e-19,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.529999999999996e-09,
+        2.8799999999999996e-09,
+        1.529999999999997e-09
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "button_power",
+      "name_zh": "开关键",
+      "function_zh": "整机开/关（on/off LED）",
+      "physical_meaning_zh": "灰白按键（带LED窗）",
+      "parent": "control_panel",
+      "origin_m": [
+        0.0,
+        -0.0022000000000000075,
+        -0.10525000000000001
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__button_power"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.026,
+            0.0085,
+            0.0024
+          ],
+          "origin_m": [
+            0.0,
+            0.0012000000000000066,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_power.png"
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0011999999999999997,
+        1.734723475976807e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        1.950250000000002e-08,
+        1.870625e-07,
+        1.7043999999999998e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "led_mode_3",
+      "name_zh": "开关指示灯",
+      "function_zh": "on/off LED",
+      "physical_meaning_zh": "按键LED（熄灭）",
+      "parent": "button_power",
+      "origin_m": [
+        0.0076,
+        -0.0003999999999999976,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__led_mode_3"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0012,
+            0.0006
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.012286488356915872,
+          0.042311410620809675,
+          0.02315336617811041
+        ],
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        4.336808689942018e-19,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.529999999999996e-09,
+        2.8799999999999996e-09,
+        1.529999999999997e-09
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "handle_left",
+      "name_zh": "提手（左）",
+      "function_zh": "塑料提手（机壳发热时也可安全搬运）",
+      "physical_meaning_zh": "蓝色塑料提手",
+      "parent": "housing",
+      "origin_m": [
+        -0.17450000000000002,
+        0.0,
+        0.252
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "提手为厂家部件（手册4.5 B）；外形按照片估计。",
+      "objects": [
+        "elma_elmasonics60h__handle_left"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.016999999999999987,
+            0.096,
+            0.009000000000000008
+          ],
+          "origin_m": [
+            0.0005000000000000282,
+            0.0,
+            0.007500000000000007
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006000000000000005,
+            0.096,
+            0.011999999999999983
+          ],
+          "origin_m": [
+            -0.004999999999999977,
+            0.0,
+            -0.0030000000000000027
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.01520851442291271,
+          0.06480326669290577,
+          0.43415363617474895
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.06,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.005500000000000005,
+        0.0,
+        -0.0030000000000000027
+      ],
+      "simulation_inertia_kg_m2": [
+        5.058000000000001e-05,
+        8.145000000000014e-06,
+        4.9725000000000016e-05
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "handle_right",
+      "name_zh": "提手（右）",
+      "function_zh": "塑料提手（机壳发热时也可安全搬运）",
+      "physical_meaning_zh": "蓝色塑料提手",
+      "parent": "housing",
+      "origin_m": [
+        0.17450000000000002,
+        0.0,
+        0.252
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "提手为厂家部件（手册4.5 B）；外形按照片估计。",
+      "objects": [
+        "elma_elmasonics60h__handle_right"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.016999999999999987,
+            0.096,
+            0.009000000000000008
+          ],
+          "origin_m": [
+            -0.0005000000000000282,
+            0.0,
+            0.007500000000000007
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.006000000000000005,
+            0.096,
+            0.011999999999999983
+          ],
+          "origin_m": [
+            0.004999999999999977,
+            0.0,
+            -0.0030000000000000027
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.01520851442291271,
+          0.06480326669290577,
+          0.43415363617474895
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.06,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -0.005500000000000005,
+        0.0,
+        -0.0030000000000000027
+      ],
+      "simulation_inertia_kg_m2": [
+        5.058000000000001e-05,
+        8.145000000000014e-06,
+        4.9725000000000016e-05
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "drain_scale",
+      "name_zh": "排液旋钮刻度盘",
+      "function_zh": "排液旋钮底座与开/关刻度（竖开横关）",
+      "physical_meaning_zh": "浅灰刻度盘",
+      "parent": "housing",
+      "origin_m": [
+        0.1655,
+        0.03,
+        0.085
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__drain_scale"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.024,
+            0.0016
+          ],
+          "origin_m": [
+            0.0007999999999999952,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            1.5707963267948966,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.6104955708078648,
+          0.6444796819705821,
+          0.6724431569576875
+        ],
+        "metallic": 0.0,
+        "roughness": 0.4,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.02,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0007999999999999952,
+        0.0,
+        3.469446951953614e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        7.680000000000003e-06,
+        3.844266666666668e-06,
+        3.844266666666667e-06
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "drain_scale_face",
+      "name_zh": "排液刻度面",
+      "function_zh": "刻度盘上的开/关弧线与水龙头图标",
+      "physical_meaning_zh": "印刷刻度",
+      "parent": "drain_scale",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__drain_scale_face"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.001,
+            0.046,
+            0.046000000000000006
+          ],
+          "origin_m": [
+            0.001700000000000007,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.35,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/drain_scale.png"
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0016999999999999932,
+        0.0,
+        3.469446951953614e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        1.058e-06,
+        5.290100000000002e-07,
+        5.2901e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "knob_drain",
+      "name_zh": "排液旋钮",
+      "function_zh": "槽体快速排液阀（竖直开、水平关；由运行层权威）",
+      "physical_meaning_zh": "灰色排液旋柄",
+      "parent": "drain_scale",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          0.0,
+          1.5707963267948966
+        ],
+        "state_id": "drain.angle_rad",
+        "evidence": "manufacturer_datasheet"
+      },
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "旋钮外形与竖开横关按手册4.7；位置按侧视照片估计。",
+      "objects": [
+        "elma_elmasonics60h__knob_drain"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.008000000000000007,
+            0.04000000000000001,
+            0.009000000000000008
+          ],
+          "origin_m": [
+            0.008099999999999996,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.007,
+            0.0115
+          ],
+          "origin_m": [
+            0.007849999999999996,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            1.5707963267948966,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.4851499400560704,
+          0.5149176653765214,
+          0.5394794890121072
+        ],
+        "metallic": 0.0,
+        "roughness": 0.35,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.02,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.007849999999999996,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        2.9933333333333353e-06,
+        5.470833333333344e-07,
+        2.8870833333333353e-06
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "drain_port",
+      "name_zh": "排液口",
+      "function_zh": "背面排液管口的黑色橡胶圈（接排液软管）",
+      "physical_meaning_zh": "黑色橡胶圈（Ø44 mm）",
+      "parent": "housing",
+      "origin_m": [
+        0.11,
+        0.093,
+        0.042
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "位置按手册4.6背视图（从后看在左）；尺寸按照片估计。",
+      "objects": [
+        "elma_elmasonics60h__drain_port"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.022,
+            0.0045
+          ],
+          "origin_m": [
+            0.0,
+            0.002149999999999999,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.02315336617811041,
+          0.02518685962736163,
+          0.027320891639074894
+        ],
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.002149999999999999,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        4.890624999999999e-07,
+        9.680000000000003e-07,
+        4.890625000000002e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "drain_nut",
+      "name_zh": "排液口盖",
+      "function_zh": "排液管口的白色六角螺帽",
+      "physical_meaning_zh": "白色六角螺帽",
+      "parent": "drain_port",
+      "origin_m": [
+        0.0,
+        0.0040000000000000036,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__drain_nut"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.024999999999999994,
+            0.007000000000000006,
+            0.021650635094610973
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.83879901174074,
+          0.8549926081242338,
+          0.8631572134541023
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.2943750000000012e-07,
+        2.7343750000000003e-07,
+        1.6849999999999995e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "inlet_bezel",
+      "name_zh": "电源插座框",
+      "function_zh": "电源插座外的深蓝椭圆塑料框",
+      "physical_meaning_zh": "深蓝椭圆框",
+      "parent": "housing",
+      "origin_m": [
+        -0.118,
+        0.093,
+        0.07
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "尺寸按厂家资料；局部细节为工程近似。",
+      "objects": [
+        "elma_elmasonics60h__inlet_bezel"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.06,
+            0.0063,
+            0.032
+          ],
+          "origin_m": [
+            0.0,
+            0.0028500000000000053,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.012286488356915872,
+          0.03560131487502034,
+          0.162029375639111
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0028500000000000053,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        3.339225000000001e-07,
+        1.4462500000000003e-06,
+        1.1321725000000003e-06
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "power_inlet",
+      "name_zh": "电源插座",
+      "function_zh": "可拔下电源线的IEC C14插座（硬件未连接）",
+      "physical_meaning_zh": "黑色IEC C14插座（凹入键形口与三针）",
+      "parent": "inlet_bezel",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "位置与椭圆框按手册4.6背视图（约在机壳底上方62 mm）。",
+      "objects": [
+        "elma_elmasonics60h__power_inlet"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.02600000000000001,
+            0.004199999999999995,
+            0.019999999999999997
+          ],
+          "origin_m": [
+            0.0,
+            0.0020999999999999908,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.011612245179743885,
+          0.012286488356915872,
+          0.013702083047289686
+        ],
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.04,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -6.938893903907228e-18,
+        0.0022000000000000006,
+        -3.469446951953614e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        1.386666666666666e-06,
+        3.586666666666668e-06,
+        2.306666666666668e-06
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "nameplate",
+      "name_zh": "铭牌",
+      "function_zh": "背面铭牌（型号、编号、电压、频率、功率、防护等级）",
+      "physical_meaning_zh": "白色铭牌",
+      "parent": "housing",
+      "origin_m": [
+        -0.003,
+        0.093,
+        0.042
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "铭牌内容与位置按手册4.6背视图（S 60 H）；字样为通用字体重绘。",
+      "objects": [
+        "elma_elmasonics60h__nameplate"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.09,
+            0.001,
+            0.060000000000000005
+          ],
+          "origin_m": [
+            -2.6020852139652106e-18,
+            9.999999999998899e-05,
+            6.938893903907228e-18
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.35,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/nameplate.png"
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        9.999999999999593e-05,
+        3.469446951953614e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        9.000025000000002e-07,
+        2.925e-06,
+        2.0250025e-06
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "foot_0",
+      "name_zh": "支脚",
+      "function_zh": "台面支撑（橡胶脚）",
+      "physical_meaning_zh": "黑色橡胶脚",
+      "parent": "housing",
+      "origin_m": [
+        -0.14,
+        -0.07,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "elma_elmasonics60h__foot_0"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.030000000000000027,
+            0.016000000000000007,
+            0.01
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.02315336617811041,
+          0.02518685962736163,
+          0.027320891639074894
+        ],
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.00525
+      ],
+      "simulation_inertia_kg_m2": [
+        9.156250000000012e-08,
+        2.525625000000004e-07,
+        2.8900000000000054e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "foot_1",
+      "name_zh": "支脚",
+      "function_zh": "台面支撑（橡胶脚）",
+      "physical_meaning_zh": "黑色橡胶脚",
+      "parent": "housing",
+      "origin_m": [
+        0.14,
+        -0.07,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "elma_elmasonics60h__foot_1"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.030000000000000027,
+            0.016000000000000007,
+            0.01
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.02315336617811041,
+          0.02518685962736163,
+          0.027320891639074894
+        ],
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.00525
+      ],
+      "simulation_inertia_kg_m2": [
+        9.156250000000012e-08,
+        2.525625000000004e-07,
+        2.8900000000000054e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "foot_2",
+      "name_zh": "支脚",
+      "function_zh": "台面支撑（橡胶脚）",
+      "physical_meaning_zh": "黑色橡胶脚",
+      "parent": "housing",
+      "origin_m": [
+        -0.14,
+        0.07,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "elma_elmasonics60h__foot_2"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.030000000000000027,
+            0.016000000000000007,
+            0.01
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.02315336617811041,
+          0.02518685962736163,
+          0.027320891639074894
+        ],
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.00525
+      ],
+      "simulation_inertia_kg_m2": [
+        9.156250000000012e-08,
+        2.525625000000004e-07,
+        2.8900000000000054e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "foot_3",
+      "name_zh": "支脚",
+      "function_zh": "台面支撑（橡胶脚）",
+      "physical_meaning_zh": "黑色橡胶脚",
+      "parent": "housing",
+      "origin_m": [
+        0.14,
+        0.07,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "elma_elmasonics60h__foot_3"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.030000000000000027,
+            0.016000000000000007,
+            0.01
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.02315336617811041,
+          0.02518685962736163,
+          0.027320891639074894
+        ],
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.00525
+      ],
+      "simulation_inertia_kg_m2": [
+        9.156250000000012e-08,
+        2.525625000000004e-07,
+        2.8900000000000054e-07
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "basket",
+      "name_zh": "清洗网篮",
+      "function_zh": "挂在槽内的不锈钢冲孔网篮（内255×115×75 mm），工件不得直接接触槽底",
+      "physical_meaning_zh": "不锈钢冲孔网篮",
+      "parent": "tank",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.1765
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "网篮内尺寸为厂家数据；冲孔为贴图表现；两端条形挂钩搭在槽口为工程估计。",
+      "objects": [
+        "elma_elmasonics60h__basket"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.258,
+            0.118,
+            0.0012000000000000066
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            -0.0005999999999999894
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.258,
+            0.0012000000000000066,
+            0.07600000000000001
+          ],
+          "origin_m": [
+            0.0,
+            -0.059,
+            0.038000000000000006
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.258,
+            0.0012000000000000066,
+            0.07600000000000001
+          ],
+          "origin_m": [
+            0.0,
+            0.059,
+            0.038000000000000006
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0011999999999999789,
+            0.118,
+            0.07600000000000001
+          ],
+          "origin_m": [
+            -0.129,
+            0.0,
+            0.038000000000000006
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0011999999999999789,
+            0.118,
+            0.07600000000000001
+          ],
+          "origin_m": [
+            0.129,
+            0.0,
+            0.038000000000000006
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0015000000000000013,
+            0.012,
+            0.01040000000000002
+          ],
+          "origin_m": [
+            -0.14855,
+            0.0,
+            0.0797
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0015000000000000013,
+            0.012,
+            0.01040000000000002
+          ],
+          "origin_m": [
+            0.14855,
+            0.0,
+            0.0797
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.6,
+        "roughness": 0.4,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/basket_perforation.png"
+      },
+      "simulation_mass_kg": 0.35,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.041850000000000054
+      ],
+      "simulation_inertia_kg_m2": [
+        0.0006719477916666669,
+        0.003011906625,
+        0.003251417166666666
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "sample_port",
+      "name_zh": "篮中工件接口",
+      "function_zh": "网篮底面上的工件放置区（工件由宿主/机器人放入；与网篮底同一冲孔外观）",
+      "physical_meaning_zh": "网篮底面放置区",
+      "parent": "basket",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "elma_elmasonics60h__sample_port"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.15,
+            0.07,
+            0.00040000000000001146
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.00020000000000000573
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.6,
+        "roughness": 0.4,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/basket_perforation.png"
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.00015000000000001124
+      ],
+      "simulation_inertia_kg_m2": [
+        1.2250100000000002e-06,
+        5.62501e-06,
+        6.8500000000000005e-06
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "cover",
+      "name_zh": "盖（可选附件）",
+      "function_zh": "可移除不锈钢盖，减少挥发与噪声；抬升仅表示宿主搬离",
+      "physical_meaning_zh": "不锈钢盖",
+      "parent": "housing",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint": {
+        "type": "prismatic",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "limits": [
+          0.0,
+          0.3
+        ],
+        "state_id": "cover.lift_m",
+        "evidence": "engineering_assumption"
+      },
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "盖为可选附件；外形为工程估计；搁在网篮挂钩上（比槽口高1 mm）；关节原点z 0.25 m保持与现有场景检查一致。",
+      "objects": [
+        "elma_elmasonics60h__cover"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.303,
+            0.174,
+            0.0011999999999999789
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0121
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.288,
+            0.13899999999999998,
+            0.007000000000000006
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.008000000000000007
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.6514056374198242,
+          0.6724431569576875,
+          0.6866853124353135
+        ],
+        "metallic": 0.95,
+        "roughness": 0.22,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.45,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.008599999999999997
+      ],
+      "simulation_inertia_kg_m2": [
+        0.0011906714999999999,
+        0.003536859,
+        0.0047224875
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    },
+    {
+      "id": "cover_handle",
+      "name_zh": "盖把手",
+      "function_zh": "盖顶塑料把手",
+      "physical_meaning_zh": "蓝色把手",
+      "parent": "cover",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.017500000000000016
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "elma_elmasonics60h__cover_handle"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.08000000000000002,
+            0.02,
+            0.010000000000000009
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.00019999999999997797
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.01520851442291271,
+          0.06480326669290577,
+          0.43415363617474895
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.03,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.00019999999999997797
+      ],
+      "simulation_inertia_kg_m2": [
+        1.2500000000000005e-06,
+        1.625000000000001e-05,
+        1.7000000000000007e-05
+      ],
+      "simulation_mass_note": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+    }
+  ],
+  "root_object": "elma_elmasonics60h__root",
+  "joint_definitions": {
+    "knob_drain": {
+      "type": "revolute",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits_rad": [
+        0.0,
+        1.5707963267948966
+      ],
+      "accessor": "joint[knob_drain_joint]",
+      "state_id": "drain.angle_rad",
+      "range_evidence": "manufacturer_datasheet"
+    },
+    "cover": {
+      "type": "prismatic",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits_m": [
+        0.0,
+        0.3
+      ],
+      "accessor": "joint[cover_joint]",
+      "state_id": "cover.lift_m",
+      "range_evidence": "engineering_assumption"
+    }
+  },
+  "artifacts": {
+    "model_glb": "model.glb",
+    "model_urdf": "model.urdf",
+    "meshes_dir": "meshes",
+    "model_blend": "model.blend"
+  },
+  "limitations_zh": [
+    "S 60 H：槽内腔300×151×150 mm（5.75 L）、外形365×186×264 mm、网篮内255×115×75 mm、5.1 kg、37 kHz、有效150 W/峰值600 W超声、400 W加热；不锈钢机壳与槽、注液线、蓝色前面板（清洗时间旋钮与01–30 min/∞ LED刻度、温度旋钮与30–80 °C LED刻度、sweep/degas/启停/开关键及LED）、塑料提手、侧面排液旋钮（竖开横关）、背面排液口与电源插座、铭牌为厂家手册数据。",
+    "外观（拉丝不锈钢机壳与槽口框、两侧留不锈钢竖条的满高蓝色前面板、带鳍形握柄的灰白旋钮、两侧蓝色提手、侧面排液旋钮与刻度、背面黑圈白盖排液口与蓝色椭圆框电源插座、黑色支脚）按手册照片（S 30 H正/侧视、背视、操作面板）估计；字样为通用字体重绘，不复制Elma标志。",
+    "工程近似：365 mm宽解读为机壳331 mm＋两侧提手各17 mm；面板宽约208 mm、控制区布局按S 30 H/S 60照片比例；提手形状、排液旋钮位置、网篮冲孔（贴图）与两端搭在槽口的挂钩、机内换能器/加热片/温度传感器为不可见功能块；可选盖按不锈钢盖（塑料提手）建模，搁在网篮挂钩上，盖关节原点保持z 0.25 m以兼容现有Matterix场景检查。",
+    "参考姿态：盖放在槽口（搁在网篮挂钩上）、两旋钮指针朝12点（关节零位＝行程中点；关/0档为逆时针止点−150°）、排液旋钮横置（关）、按键弹起、LED熄灭、网篮挂在槽内；液体与工件不在几何内（运行层状态）。",
+    "质量：主机5.1 kg为厂家数据（不含附件）；网篮0.35 kg与盖0.48 kg为可选附件的工程估计，另加在主机之上（合计约5.93 kg）；构件质量为工程拆分，机壳取余量，单件质量不是称量值。"
+  ],
+  "visual_mesh_open_components": [],
+  "model_bounds_m": [
+    [
+      -0.18250000037997963,
+      -0.10990000025033951,
+      0.0
+    ],
+    [
+      0.18250000037997963,
+      0.10050000010803342,
+      0.2727000000141561
+    ]
+  ],
+  "reference_pose_zh": "参考姿态：盖放在槽口（搁在网篮挂钩上）、两旋钮指针朝12点（关节零位＝行程中点；关/0档为逆时针止点−150°）、排液旋钮横置（关）、按键弹起、LED熄灭、网篮挂在槽内；液体与工件不在几何内（运行层状态）。",
+  "textures": {
+    "front_panel": "textures/front_panel.png",
+    "led_time": "textures/led_time.png",
+    "led_temperature": "textures/led_temperature.png",
+    "key_sweep": "textures/key_sweep.png",
+    "key_degas": "textures/key_degas.png",
+    "key_start": "textures/key_start.png",
+    "key_power": "textures/key_power.png",
+    "drain_scale": "textures/drain_scale.png",
+    "nameplate": "textures/nameplate.png",
+    "basket_perforation": "textures/basket_perforation.png"
+  },
+  "geometry_evidence_by_component": {
+    "housing": "manufacturer_datasheet",
+    "rim": "photo_estimate",
+    "tank": "manufacturer_datasheet",
+    "bath_port": "manufacturer_datasheet",
+    "transducers": "engineering_assumption",
+    "heater": "engineering_assumption",
+    "temperature_sensor": "engineering_assumption",
+    "control_panel": "manufacturer_datasheet",
+    "knob_timer": "manufacturer_datasheet",
+    "knob_temperature": "manufacturer_datasheet",
+    "led_time": "manufacturer_datasheet",
+    "led_temperature": "manufacturer_datasheet",
+    "button_sweep": "manufacturer_datasheet",
+    "led_mode_0": "manufacturer_datasheet",
+    "button_degas": "manufacturer_datasheet",
+    "led_mode_1": "manufacturer_datasheet",
+    "button_start": "manufacturer_datasheet",
+    "led_mode_2": "manufacturer_datasheet",
+    "button_power": "manufacturer_datasheet",
+    "led_mode_3": "manufacturer_datasheet",
+    "handle_left": "manufacturer_datasheet",
+    "handle_right": "manufacturer_datasheet",
+    "drain_scale": "manufacturer_datasheet",
+    "drain_scale_face": "manufacturer_datasheet",
+    "knob_drain": "manufacturer_datasheet",
+    "drain_port": "manufacturer_datasheet",
+    "drain_nut": "manufacturer_datasheet",
+    "inlet_bezel": "manufacturer_datasheet",
+    "power_inlet": "manufacturer_datasheet",
+    "nameplate": "manufacturer_datasheet",
+    "foot_0": "photo_estimate",
+    "foot_1": "photo_estimate",
+    "foot_2": "photo_estimate",
+    "foot_3": "photo_estimate",
+    "basket": "manufacturer_datasheet",
+    "sample_port": "engineering_assumption",
+    "cover": "engineering_assumption",
+    "cover_handle": "engineering_assumption"
+  },
+  "role_zh_by_component": {
+    "housing": "承载槽体、换能器与电子学的拉丝不锈钢外壳",
+    "rim": "机壳顶面不锈钢框（连接槽口与外壳）",
+    "tank": "耐空蚀不锈钢槽，内腔300×151×150 mm（最大5.75 L）",
+    "bath_port": "槽壁上推荐最高注液位标记（约2/3槽深，浴液接口）",
+    "transducers": "粘接在槽底的37 kHz压电换能器（集中参数）",
+    "heater": "贴在槽壁外的400 W加热片（集中参数）",
+    "temperature_sensor": "槽壁外温度探头（显示与控温，集中参数）",
+    "control_panel": "正面操作面板（型号标签、LED刻度数字、时间与温度图标）",
+    "knob_timer": "设定清洗时间（1–30 min或∞连续）（顺时针设定，逆时针复位）",
+    "knob_temperature": "设定浴温（30–80 °C，5 °C一档）（顺时针设定，逆时针复位）",
+    "led_time": "设定值与当前值的11灯LED刻度（Matterix灯组读数替换）",
+    "led_temperature": "设定值与当前值的11灯LED刻度（Matterix灯组读数替换）",
+    "button_sweep": "优化声场分布（sweep LED）",
+    "led_mode_0": "sweep LED",
+    "button_degas": "新液脱气（手动/自动；degas LED）",
+    "led_mode_1": "手动/自动；degas LED",
+    "button_start": "超声启动/停止（超声LED）",
+    "led_mode_2": "超声LED",
+    "button_power": "整机开/关（on/off LED）",
+    "led_mode_3": "on/off LED",
+    "handle_left": "塑料提手（机壳发热时也可安全搬运）",
+    "handle_right": "塑料提手（机壳发热时也可安全搬运）",
+    "drain_scale": "排液旋钮底座与开/关刻度（竖开横关）",
+    "drain_scale_face": "刻度盘上的开/关弧线与水龙头图标",
+    "knob_drain": "槽体快速排液阀（竖直开、水平关；由运行层权威）",
+    "drain_port": "背面排液管口的黑色橡胶圈（接排液软管）",
+    "drain_nut": "排液管口的白色六角螺帽",
+    "inlet_bezel": "电源插座外的深蓝椭圆塑料框",
+    "power_inlet": "可拔下电源线的IEC C14插座（硬件未连接）",
+    "nameplate": "背面铭牌（型号、编号、电压、频率、功率、防护等级）",
+    "foot_0": "台面支撑（橡胶脚）",
+    "foot_1": "台面支撑（橡胶脚）",
+    "foot_2": "台面支撑（橡胶脚）",
+    "foot_3": "台面支撑（橡胶脚）",
+    "basket": "挂在槽内的不锈钢冲孔网篮（内255×115×75 mm），工件不得直接接触槽底",
+    "sample_port": "网篮底面上的工件放置区（工件由宿主/机器人放入；与网篮底同一冲孔外观）",
+    "cover": "可移除不锈钢盖，减少挥发与噪声；抬升仅表示宿主搬离",
+    "cover_handle": "盖顶塑料把手"
+  },
+  "world_origins_m": {
+    "housing": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rim": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tank": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bath_port": [
+      0.0,
+      0.0,
+      0.21050000000000002
+    ],
+    "transducers": [
+      0.0,
+      0.0,
+      0.09400000000000001
+    ],
+    "heater": [
+      0.0,
+      0.0,
+      0.15050000000000002
+    ],
+    "temperature_sensor": [
+      0.12,
+      0.0822,
+      0.1405
+    ],
+    "control_panel": [
+      0.0,
+      -0.093,
+      0.13475
+    ],
+    "knob_timer": [
+      -0.038,
+      -0.0936,
+      0.046
+    ],
+    "knob_temperature": [
+      0.038,
+      -0.0936,
+      0.046
+    ],
+    "led_time": [
+      -0.038,
+      -0.094,
+      0.08839999999999999
+    ],
+    "led_temperature": [
+      0.038,
+      -0.094,
+      0.08839999999999999
+    ],
+    "button_sweep": [
+      0.0,
+      -0.0952,
+      0.0625
+    ],
+    "led_mode_0": [
+      0.0076,
+      -0.0956,
+      0.0625
+    ],
+    "button_degas": [
+      0.0,
+      -0.0952,
+      0.0515
+    ],
+    "led_mode_1": [
+      0.0076,
+      -0.0956,
+      0.0515
+    ],
+    "button_start": [
+      0.0,
+      -0.0952,
+      0.0405
+    ],
+    "led_mode_2": [
+      0.0076,
+      -0.0956,
+      0.0405
+    ],
+    "button_power": [
+      0.0,
+      -0.0952,
+      0.0295
+    ],
+    "led_mode_3": [
+      0.0076,
+      -0.0956,
+      0.0295
+    ],
+    "handle_left": [
+      -0.17450000000000002,
+      0.0,
+      0.252
+    ],
+    "handle_right": [
+      0.17450000000000002,
+      0.0,
+      0.252
+    ],
+    "drain_scale": [
+      0.1655,
+      0.03,
+      0.085
+    ],
+    "drain_scale_face": [
+      0.1655,
+      0.03,
+      0.085
+    ],
+    "knob_drain": [
+      0.1655,
+      0.03,
+      0.085
+    ],
+    "drain_port": [
+      0.11,
+      0.093,
+      0.042
+    ],
+    "drain_nut": [
+      0.11,
+      0.097,
+      0.042
+    ],
+    "inlet_bezel": [
+      -0.118,
+      0.093,
+      0.07
+    ],
+    "power_inlet": [
+      -0.118,
+      0.093,
+      0.07
+    ],
+    "nameplate": [
+      -0.003,
+      0.093,
+      0.042
+    ],
+    "foot_0": [
+      -0.14,
+      -0.07,
+      0.0
+    ],
+    "foot_1": [
+      0.14,
+      -0.07,
+      0.0
+    ],
+    "foot_2": [
+      -0.14,
+      0.07,
+      0.0
+    ],
+    "foot_3": [
+      0.14,
+      0.07,
+      0.0
+    ],
+    "basket": [
+      0.0,
+      0.0,
+      0.1765
+    ],
+    "sample_port": [
+      0.0,
+      0.0,
+      0.1765
+    ],
+    "cover": [
+      0.0,
+      0.0,
+      0.25
+    ],
+    "cover_handle": [
+      0.0,
+      0.0,
+      0.2675
+    ]
+  },
+  "manufacturer_dimensions_m": {
+    "W_D_H": [
+      0.365,
+      0.186,
+      0.264
+    ],
+    "tank_inner": [
+      0.3,
+      0.151,
+      0.15
+    ],
+    "basket_inner": [
+      0.255,
+      0.115,
+      0.075
+    ]
+  },
+  "simulation_mass_budget": {
+    "total_mass_kg": 5.93,
+    "note_zh": "主机5.1 kg（厂家，不含附件）＋可选网篮0.35 kg与盖0.48 kg（工程估计）；主机按构件工程拆分，机壳取余量；单件质量不是称量值"
+  }
+}

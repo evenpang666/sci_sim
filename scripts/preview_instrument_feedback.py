@@ -52,9 +52,9 @@ def main():
             delta = [0.35, -0.56, 0.32]
             if task == "mix_transfer":
                 delta = [0.19, -0.32, 0.18]
-            elif task in ("slide_cleaning", "spin_coating"):
-                center += [0.17, 0, 0.08 if task == "slide_cleaning" else 0]
-                delta = [0.33, -0.78, 0.42]
+            elif task in ("elmasonic_cleaning", "ossila_coating"):
+                center += [0.10, 0, 0.08 if task == "elmasonic_cleaning" else 0]
+                delta = [0.42, -0.72, 0.48]
             elif task == "fpga_test":
                 center += [0.10, 0.06, -0.02]
                 delta = [0.33, -0.55, 0.48]
@@ -84,10 +84,6 @@ def main():
                     from sci_sim.fpga_test import update_visuals
 
                     update_visuals(s, state)
-                elif task == "spin_coating":
-                    from sci_sim.flash_evaporation import update_flash_visual
-
-                    update_flash_visual(s, state)
                 frame = _registered.array(env.render())[0]
                 iio.imwrite(args.output / f"{task}_{mode}.png", frame)
                 if mode in ("off", "run"):

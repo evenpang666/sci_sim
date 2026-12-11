@@ -1,0 +1,1287 @@
+{
+ "spec_version": "0.1",
+ "asset_type_id": "instrument.esco_efa5uduvw",
+ "ui_class": "parameter_cycle",
+ "approximate": true,
+ "approximate_reasons": [
+  "no Sentinel XL or Frontier Acela user manual is saved: only the sell sheet (front view of the keypad, feature list) and the brochure",
+  "key sequences, LCD texts, PIN entry and time-outs are engineering choices"
+ ],
+ "title": "Esco Frontier Acela fume hood with Sentinel XL monitor: LCD, SAFE / UNSAFE / MUTE LEDs, keypad MENU / up / down / SET / TEST / MUTE, rocker switches, sash key lock",
+ "sources": {
+  "manual": "references/manuals/esco_efa5uduvw/datasheet__sentinel_xl_fume_hood_monitor.pdf",
+  "manual_text": "references/manuals/esco_efa5uduvw/datasheet__sentinel_xl_fume_hood_monitor.txt",
+  "brochure": "references/manuals/esco_efa5uduvw/datasheet__frontier_acela_brochure_us.pdf",
+  "evidence_note": "'sentinel sheet p.N' is page N of the Sentinel XL sell sheet PDF; 'brochure p.N' of the Frontier Acela brochure."
+ },
+ "timing": {
+  "blink_period_s": 1.0,
+  "assumption": "flash period 1 s; no long presses"
+ },
+ "host_values": {
+  "host.powered": "the hood (and the Sentinel XL) has mains supply",
+  "host.power_epoch": "count of power-ups"
+ },
+ "conversions": {
+  "fpm": {
+   "when": {
+    "state": "monitor.settings",
+    "path": "units",
+    "eq": "imperial"
+   },
+   "scale": 196.85039370078738,
+   "offset": 0.0,
+   "evidence": "sentinel sheet p.1 (US / metric units)"
+  }
+ },
+ "inputs": {
+  "key_menu": {
+   "kind": "key",
+   "label": "MENU",
+   "name": "MENU key",
+   "component_id": "key_menu",
+   "evidence": "sentinel sheet p.2 (front view: MENU key)"
+  },
+  "key_up": {
+   "kind": "arrow_key",
+   "label": "up",
+   "name": "up key",
+   "component_id": "key_up",
+   "evidence": "sentinel sheet p.2 (front view: up triangle key)"
+  },
+  "key_down": {
+   "kind": "arrow_key",
+   "label": "down",
+   "name": "down key",
+   "component_id": "key_down",
+   "evidence": "sentinel sheet p.2 (front view: down triangle key)"
+  },
+  "key_set": {
+   "kind": "key",
+   "label": "SET",
+   "name": "SET key",
+   "component_id": "key_set",
+   "evidence": "sentinel sheet p.2 (front view: SET key)"
+  },
+  "key_test": {
+   "kind": "key",
+   "label": "TEST",
+   "name": "TEST key",
+   "component_id": "key_test",
+   "evidence": "sentinel sheet p.2 (front view: TEST key), p.1 (self-test procedure)"
+  },
+  "key_mute": {
+   "kind": "key",
+   "label": "MUTE",
+   "name": "MUTE key",
+   "component_id": "key_mute",
+   "evidence": "sentinel sheet p.2 (front view: MUTE key), p.1 (audible alarm, mutable)"
+  },
+  "light_switch": {
+   "kind": "switch",
+   "label": "light",
+   "name": "light rocker switch",
+   "positions": [
+    "off",
+    "on"
+   ],
+   "component_id": "light_switch",
+   "evidence": "brochure p.6 item 8, p.7 (controller: rocker switches)"
+  },
+  "fan_switch": {
+   "kind": "switch",
+   "label": "fan",
+   "name": "fan rocker switch",
+   "positions": [
+    "off",
+    "on"
+   ],
+   "component_id": "fan_switch",
+   "evidence": "brochure p.6 item 8, p.7"
+  },
+  "keylock": {
+   "kind": "switch",
+   "label": "sash lock",
+   "name": "sash key lock",
+   "positions": [
+    "off",
+    "limit",
+    "closed"
+   ],
+   "component_id": "keylock",
+   "evidence": "brochure p.4, p.6 item 1 (key lock restricts the sash)",
+   "assumption": "three key positions: free, limited to the 457 mm stop, locked closed"
+  }
+ },
+ "displays": {
+  "lcd": {
+   "kind": "char_lcd",
+   "rows": 2,
+   "cols": 16,
+   "component_id": "monitor_lcd",
+   "colors": {
+    "background": [
+     150,
+     190,
+     90
+    ],
+    "text": [
+     20,
+     40,
+     10
+    ]
+   },
+   "evidence": "sentinel sheet p.2 (front view: LCD; 1. LCD of the mounting position drawing), p.1 (real time monitor of face velocity)",
+   "assumption": "a backlit 2 x 16 character LCD (the size is not stated): line 1 face velocity, line 2 status"
+  },
+  "led_safe": {
+   "kind": "led",
+   "size": [
+    24,
+    24
+   ],
+   "component_id": "led_safe",
+   "colors": {
+    "on": [
+     60,
+     200,
+     70
+    ]
+   },
+   "evidence": "sentinel sheet p.1 (SAFE green), p.2"
+  },
+  "led_unsafe": {
+   "kind": "led",
+   "size": [
+    24,
+    24
+   ],
+   "component_id": "led_unsafe",
+   "colors": {
+    "on": [
+     230,
+     50,
+     40
+    ]
+   },
+   "evidence": "sentinel sheet p.1 (UNSAFE red), p.2"
+  },
+  "led_mute": {
+   "kind": "led",
+   "size": [
+    24,
+    24
+   ],
+   "component_id": "led_mute",
+   "colors": {
+    "on": [
+     250,
+     200,
+     40
+    ]
+   },
+   "evidence": "sentinel sheet p.1 (MUTE yellow), p.2"
+  }
+ },
+ "layout_base": {
+  "led_safe": {
+   "on": {
+    "state": "indicator.safe"
+   }
+  },
+  "led_unsafe": {
+   "on": {
+    "state": "indicator.unsafe"
+   }
+  },
+  "led_mute": {
+   "on": {
+    "state": "indicator.mute"
+   }
+  }
+ },
+ "vars": {
+  "pin": {
+   "initial": null
+  }
+ },
+ "screens": {
+  "off": {
+   "style": "static",
+   "meaning": "no power: LCD and LEDs dark",
+   "layout": {
+    "lcd": {
+     "lines": [
+      "",
+      ""
+     ]
+    }
+   },
+   "evidence": "sentinel sheet p.1 (100-240 VAC supply)",
+   "assumption": "the monitor is fed from the hood supply"
+  },
+  "home": {
+   "style": "static",
+   "meaning": "run display: face velocity and SAFE / LOW AIRFLOW / HIGH AIRFLOW / SELF TEST",
+   "layout": {
+    "lcd": {
+     "lines": [
+      {
+       "cases": [
+        {
+         "when": {
+          "state": "display.velocity",
+          "ne": null
+         },
+         "src": {
+          "state": "display.velocity"
+         },
+         "fmt": {
+          "pattern": {
+           "cases": [
+            {
+             "when": {
+              "state": "monitor.settings",
+              "path": "units",
+              "eq": "imperial"
+             },
+             "const": "{:.0f} fpm"
+            },
+            {
+             "const": "{:.2f} m/s"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "text": ""
+        }
+       ]
+      },
+      {
+       "cases": [
+        {
+         "when": {
+          "message": true
+         },
+         "src": {
+          "message": true
+         }
+        },
+        {
+         "src": {
+          "state": "display.text"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_menu"
+     },
+     "do": [
+      {
+       "do": "if",
+       "when": {
+        "state": "monitor.settings",
+        "path": "pin_set"
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "pin_entry"
+        }
+       ],
+       "else": [
+        {
+         "do": "set_var",
+         "var": "pin",
+         "value": {
+          "const": null
+         }
+        },
+        {
+         "do": "goto",
+         "screen": "menu"
+        }
+       ]
+      }
+     ],
+     "evidence": "sentinel sheet p.1 (PIN restricts unauthorized configuration)",
+     "assumption": "MENU opens the settings; with a PIN set it asks for the PIN first"
+    }
+   ],
+   "evidence": "sentinel sheet p.1 (real time monitor of face velocity; audible and visual alarm)"
+  },
+  "pin_entry": {
+   "style": "parameter_cycle",
+   "meaning": "PIN entry before the settings",
+   "timeout_s": 30.0,
+   "timeout_screen": "home",
+   "nav": {
+    "inc": "key_up",
+    "dec": "key_down",
+    "confirm": "key_set",
+    "after_confirm": "next",
+    "exit": "key_menu",
+    "exit_screen": "home",
+    "params": [
+     {
+      "id": "e1",
+      "label": "digit 1",
+      "type": "number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "initial": 0,
+      "wrap": true,
+      "evidence": "sentinel sheet p.1 (user-configurable PIN)",
+      "assumption": "the PIN is four digits set one by one with up / down, SET moves on"
+     },
+     {
+      "id": "e2",
+      "label": "digit 2",
+      "type": "number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "initial": 0,
+      "wrap": true,
+      "evidence": "sentinel sheet p.1 (user-configurable PIN)",
+      "assumption": "the PIN is four digits set one by one with up / down, SET moves on"
+     },
+     {
+      "id": "e3",
+      "label": "digit 3",
+      "type": "number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "initial": 0,
+      "wrap": true,
+      "evidence": "sentinel sheet p.1 (user-configurable PIN)",
+      "assumption": "the PIN is four digits set one by one with up / down, SET moves on"
+     },
+     {
+      "id": "e4",
+      "label": "digit 4",
+      "type": "number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "initial": 0,
+      "wrap": true,
+      "evidence": "sentinel sheet p.1 (user-configurable PIN)",
+      "assumption": "the PIN is four digits set one by one with up / down, SET moves on",
+      "write": {
+       "capability": "monitor.configure",
+       "args": {
+        "pin": {
+         "hook": "sxl_pin",
+         "fields": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+         ]
+        }
+       },
+       "on_reject": {
+        "PIN_INVALID": [
+         {
+          "do": "goto",
+          "screen": "home"
+         },
+         {
+          "do": "message",
+          "duration_s": 2.0,
+          "text": "WRONG PIN"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "layout": {
+    "lcd": {
+     "lines": [
+      {
+       "text": "ENTER PIN"
+      },
+      {
+       "parts": [
+        {
+         "text": "PIN "
+        },
+        {
+         "src": {
+          "field": "e1"
+         },
+         "blink": {
+          "editing": "e1"
+         }
+        },
+        {
+         "src": {
+          "field": "e2"
+         },
+         "blink": {
+          "editing": "e2"
+         }
+        },
+        {
+         "src": {
+          "field": "e3"
+         },
+         "blink": {
+          "editing": "e3"
+         }
+        },
+        {
+         "src": {
+          "field": "e4"
+         },
+         "blink": {
+          "editing": "e4"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_set"
+     },
+     "when": {
+      "editing": "e4"
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "pin",
+       "value": {
+        "hook": "sxl_pin",
+        "fields": [
+         "e1",
+         "e2",
+         "e3",
+         "e4"
+        ]
+       }
+      },
+      {
+       "do": "nav",
+       "op": "confirm"
+      },
+      {
+       "do": "goto",
+       "screen": "menu"
+      }
+     ],
+     "assumption": "the fourth digit checks the PIN (monitor.configure with the PIN only); a wrong PIN shows WRONG PIN and returns"
+    }
+   ],
+   "evidence": "sentinel sheet p.1 (user-configurable PIN)"
+  },
+  "menu": {
+   "style": "parameter_cycle",
+   "meaning": "settings: low alarm, high alarm, units, calibration, new PIN; MENU steps, up / down change, SET stores",
+   "timeout_s": 30.0,
+   "timeout_screen": "home",
+   "nav": {
+    "inc": "key_up",
+    "dec": "key_down",
+    "select": "key_menu",
+    "confirm": "key_set",
+    "after_confirm": "stay",
+    "exit_screen": "home",
+    "params": [
+     {
+      "id": "low",
+      "label": "LOW ALARM SET",
+      "type": "number",
+      "min": 0.2,
+      "max": 0.9,
+      "step": 0.01,
+      "read": {
+       "state": "monitor.settings",
+       "path": "low_alarm_m_s"
+      },
+      "write": {
+       "capability": "monitor.configure",
+       "args": {
+        "low_alarm_m_s": {
+         "value": true,
+         "round": 2
+        },
+        "pin": {
+         "var": "pin"
+        }
+       },
+       "on_reject": {
+        "OUT_OF_RANGE": [
+         {
+          "do": "message",
+          "duration_s": 2.0,
+          "text": "INVALID"
+         }
+        ]
+       }
+      },
+      "evidence": "sentinel sheet p.1 (low alarm point default 0.3 m/s, adjustable)"
+     },
+     {
+      "id": "high",
+      "label": "HIGH ALARM SET",
+      "type": "number",
+      "min": 0.2,
+      "max": 0.9,
+      "step": 0.01,
+      "read": {
+       "state": "monitor.settings",
+       "path": "high_alarm_m_s"
+      },
+      "write": {
+       "capability": "monitor.configure",
+       "args": {
+        "high_alarm_m_s": {
+         "value": true,
+         "round": 2
+        },
+        "pin": {
+         "var": "pin"
+        }
+       },
+       "on_reject": {
+        "OUT_OF_RANGE": [
+         {
+          "do": "message",
+          "duration_s": 2.0,
+          "text": "INVALID"
+         }
+        ]
+       }
+      },
+      "evidence": "sentinel sheet p.1 (high alarm point default 0.7 m/s, adjustable)"
+     },
+     {
+      "id": "units",
+      "label": "UNITS",
+      "type": "enum",
+      "options": [
+       {
+        "value": "metric",
+        "text": "METRIC m/s"
+       },
+       {
+        "value": "imperial",
+        "text": "US fpm"
+       }
+      ],
+      "wrap": true,
+      "read": {
+       "state": "monitor.settings",
+       "path": "units"
+      },
+      "write": {
+       "capability": "monitor.configure",
+       "args": {
+        "units": {
+         "value": true
+        },
+        "pin": {
+         "var": "pin"
+        }
+       }
+      },
+      "evidence": "sentinel sheet p.1 (display units selectable between US (imperial) and metric)"
+     },
+     {
+      "id": "cal",
+      "label": "CALIBRATE",
+      "type": "number",
+      "min": 0.2,
+      "max": 0.9,
+      "step": 0.01,
+      "read": {
+       "state": "monitor.reading_m_s"
+      },
+      "write": {
+       "capability": "monitor.calibrate",
+       "args": {
+        "reference_m_s": {
+         "value": true,
+         "round": 2
+        },
+        "pin": {
+         "var": "pin"
+        }
+       },
+       "on_reject": {
+        "NOT_CALIBRATABLE": [
+         {
+          "do": "message",
+          "duration_s": 2.0,
+          "text": "CAL FAILED"
+         }
+        ]
+       }
+      },
+      "evidence": "sentinel sheet p.1 (simple to calibrate); brochure p.8 (requires field calibration)",
+      "assumption": "the reading is set to the reference face velocity measured with an anemometer (up / down, SET)"
+     },
+     {
+      "id": "newpin",
+      "label": "NEW PIN",
+      "type": "enum",
+      "options": [
+       {
+        "value": "set",
+        "text": "SET TO CHANGE"
+       }
+      ],
+      "evidence": "sentinel sheet p.1 (user-configurable PIN)"
+     }
+    ]
+   },
+   "layout": {
+    "lcd": {
+     "lines": [
+      {
+       "src": {
+        "current": "label"
+       }
+      },
+      {
+       "cases": [
+        {
+         "when": {
+          "message": true
+         },
+         "src": {
+          "message": true
+         }
+        },
+        {
+         "when": {
+          "editing": "low"
+         },
+         "src": {
+          "field": "low",
+          "convert": "fpm"
+         },
+         "fmt": {
+          "pattern": {
+           "cases": [
+            {
+             "when": {
+              "state": "monitor.settings",
+              "path": "units",
+              "eq": "imperial"
+             },
+             "const": "{:.0f} fpm"
+            },
+            {
+             "const": "{:.2f} m/s"
+            }
+           ]
+          }
+         },
+         "blink": true
+        },
+        {
+         "when": {
+          "editing": "high"
+         },
+         "src": {
+          "field": "high",
+          "convert": "fpm"
+         },
+         "fmt": {
+          "pattern": {
+           "cases": [
+            {
+             "when": {
+              "state": "monitor.settings",
+              "path": "units",
+              "eq": "imperial"
+             },
+             "const": "{:.0f} fpm"
+            },
+            {
+             "const": "{:.2f} m/s"
+            }
+           ]
+          }
+         },
+         "blink": true
+        },
+        {
+         "when": {
+          "editing": "cal"
+         },
+         "src": {
+          "field": "cal",
+          "convert": "fpm"
+         },
+         "fmt": {
+          "pattern": {
+           "cases": [
+            {
+             "when": {
+              "state": "monitor.settings",
+              "path": "units",
+              "eq": "imperial"
+             },
+             "const": "{:.0f} fpm"
+            },
+            {
+             "const": "{:.2f} m/s"
+            }
+           ]
+          }
+         },
+         "blink": true
+        },
+        {
+         "src": {
+          "current": "text"
+         },
+         "blink": true
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_set"
+     },
+     "when": {
+      "editing": "newpin"
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "new_pin"
+      }
+     ]
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "key_set"
+     },
+     "when": {
+      "any": [
+       {
+        "all": [
+         {
+          "editing": "low"
+         },
+         {
+          "field": "low",
+          "ge": {
+           "src": {
+            "state": "monitor.settings",
+            "path": "high_alarm_m_s"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "editing": "high"
+         },
+         {
+          "field": "high",
+          "le": {
+           "src": {
+            "state": "monitor.settings",
+            "path": "low_alarm_m_s"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "do": [
+      {
+       "do": "reject",
+       "indication": [
+        {
+         "do": "message",
+         "duration_s": 2.0,
+         "text": "INVALID"
+        }
+       ]
+      }
+     ],
+     "assumption": "a low alarm not below the high alarm (or the reverse) shows INVALID and is not stored; the item stays open"
+    }
+   ],
+   "evidence": "sentinel sheet p.1 (field adjustable alarm set points, units, calibration, PIN)",
+   "assumption": "one MENU key steps through the items and leaves after the last; SET stores the shown value; no key for 30 s leaves without storing"
+  },
+  "new_pin": {
+   "style": "parameter_cycle",
+   "meaning": "new PIN (0000 removes the PIN)",
+   "timeout_s": 30.0,
+   "timeout_screen": "home",
+   "nav": {
+    "inc": "key_up",
+    "dec": "key_down",
+    "confirm": "key_set",
+    "after_confirm": "next",
+    "exit": "key_menu",
+    "exit_screen": "home",
+    "params": [
+     {
+      "id": "n1",
+      "label": "digit 1",
+      "type": "number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "initial": 0,
+      "wrap": true,
+      "evidence": "sentinel sheet p.1 (user-configurable PIN)",
+      "assumption": "the PIN is four digits set one by one with up / down, SET moves on"
+     },
+     {
+      "id": "n2",
+      "label": "digit 2",
+      "type": "number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "initial": 0,
+      "wrap": true,
+      "evidence": "sentinel sheet p.1 (user-configurable PIN)",
+      "assumption": "the PIN is four digits set one by one with up / down, SET moves on"
+     },
+     {
+      "id": "n3",
+      "label": "digit 3",
+      "type": "number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "initial": 0,
+      "wrap": true,
+      "evidence": "sentinel sheet p.1 (user-configurable PIN)",
+      "assumption": "the PIN is four digits set one by one with up / down, SET moves on"
+     },
+     {
+      "id": "n4",
+      "label": "digit 4",
+      "type": "number",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "initial": 0,
+      "wrap": true,
+      "evidence": "sentinel sheet p.1 (user-configurable PIN)",
+      "assumption": "the PIN is four digits set one by one with up / down, SET moves on",
+      "write": {
+       "capability": "monitor.configure",
+       "args": {
+        "pin": {
+         "var": "pin"
+        },
+        "new_pin": {
+         "hook": "sxl_pin",
+         "fields": [
+          "n1",
+          "n2",
+          "n3",
+          "n4"
+         ]
+        }
+       },
+       "on_reject": {
+        "PIN_INVALID": [
+         {
+          "do": "goto",
+          "screen": "home"
+         },
+         {
+          "do": "message",
+          "duration_s": 2.0,
+          "text": "WRONG PIN"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "layout": {
+    "lcd": {
+     "lines": [
+      {
+       "text": "NEW PIN"
+      },
+      {
+       "parts": [
+        {
+         "text": "PIN "
+        },
+        {
+         "src": {
+          "field": "n1"
+         },
+         "blink": {
+          "editing": "n1"
+         }
+        },
+        {
+         "src": {
+          "field": "n2"
+         },
+         "blink": {
+          "editing": "n2"
+         }
+        },
+        {
+         "src": {
+          "field": "n3"
+         },
+         "blink": {
+          "editing": "n3"
+         }
+        },
+        {
+         "src": {
+          "field": "n4"
+         },
+         "blink": {
+          "editing": "n4"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "key_set"
+     },
+     "when": {
+      "editing": "n4"
+     },
+     "do": [
+      {
+       "do": "nav",
+       "op": "confirm"
+      },
+      {
+       "do": "goto",
+       "screen": "home"
+      },
+      {
+       "do": "message",
+       "duration_s": 2.0,
+       "text": "PIN STORED"
+      }
+     ]
+    }
+   ],
+   "evidence": "sentinel sheet p.1 (user-configurable PIN)",
+   "assumption": "0000 removes the PIN"
+  }
+ },
+ "power": {
+  "powered": {
+   "state": "host.powered"
+  },
+  "epoch": {
+   "state": "host.power_epoch"
+  },
+  "off_screen": "off",
+  "on_screen": [
+   {
+    "screen": "home"
+   }
+  ]
+ },
+ "gates": [
+  {
+   "id": "power_off",
+   "when": {
+    "not": {
+     "state": "host.powered"
+    }
+   },
+   "except": [
+    {
+     "event": "switch"
+    }
+   ],
+   "do": [],
+   "assumption": "without supply the keys do nothing; the rocker switches and the key lock are mechanical"
+  }
+ ],
+ "bindings": [
+  {
+   "on": {
+    "event": "press",
+    "input": "key_test"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "monitor.press",
+     "args": {
+      "key": {
+       "const": "test"
+      }
+     }
+    }
+   ],
+   "evidence": "sentinel sheet p.1 (hassle-free self-test procedure)"
+  },
+  {
+   "on": {
+    "event": "press",
+    "input": "key_mute"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "monitor.press",
+     "args": {
+      "key": {
+       "const": "mute"
+      }
+     }
+    }
+   ],
+   "evidence": "sentinel sheet p.1 (audible alarm, mutable; MUTE LED yellow)"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "light_switch",
+    "position": "off"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "light.set",
+     "args": {
+      "on": {
+       "const": false
+      }
+     }
+    }
+   ],
+   "evidence": "brochure p.6-7 (rocker switches)"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "light_switch",
+    "position": "on"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "light.set",
+     "args": {
+      "on": {
+       "const": true
+      }
+     }
+    }
+   ],
+   "evidence": "brochure p.6-7 (rocker switches)"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "fan_switch",
+    "position": "off"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "fan.set",
+     "args": {
+      "on": {
+       "const": false
+      }
+     }
+    }
+   ],
+   "evidence": "brochure p.6-7 (rocker switches)"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "fan_switch",
+    "position": "on"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "fan.set",
+     "args": {
+      "on": {
+       "const": true
+      }
+     }
+    }
+   ],
+   "evidence": "brochure p.6-7 (rocker switches)"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "keylock",
+    "position": "off"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "keylock.set",
+     "args": {
+      "mode": {
+       "const": "off"
+      }
+     }
+    }
+   ],
+   "evidence": "brochure p.4 (key lock)"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "keylock",
+    "position": "limit"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "keylock.set",
+     "args": {
+      "mode": {
+       "const": "limit"
+      }
+     }
+    }
+   ],
+   "evidence": "brochure p.4 (key lock)"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "keylock",
+    "position": "closed"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "keylock.set",
+     "args": {
+      "mode": {
+       "const": "closed"
+      }
+     }
+    }
+   ],
+   "evidence": "brochure p.4 (key lock)"
+  }
+ ],
+ "errors": {
+  "runtime": {
+   "MONITOR_OFF": {
+    "indication": [],
+    "text_zh": "监视器无电"
+   },
+   "PLANT_REQUIRED": {
+    "indication": [],
+    "text_zh": "未声明环境"
+   },
+   "PIN_INVALID": {
+    "indication": [
+     {
+      "do": "message",
+      "duration_s": 2.0,
+      "text": "WRONG PIN"
+     }
+    ],
+    "text_zh": "PIN错误"
+   },
+   "OUT_OF_RANGE": {
+    "indication": [
+     {
+      "do": "message",
+      "duration_s": 2.0,
+      "text": "INVALID"
+     }
+    ],
+    "text_zh": "低报警须低于高报警"
+   },
+   "NOT_CALIBRATABLE": {
+    "indication": [
+     {
+      "do": "message",
+      "duration_s": 2.0,
+      "text": "CAL FAILED"
+     }
+    ],
+    "text_zh": "读数不在量程，不能校准"
+   },
+   "SASH_NOT_CLOSED": {
+    "indication": [],
+    "text_zh": "移门没关：钥匙转不到锁闭位置"
+   },
+   "SASH_ABOVE_STOP": {
+    "indication": [],
+    "text_zh": "移门高于限位"
+   }
+  },
+  "device": [
+   {
+    "display": "LOW AIRFLOW",
+    "meaning": "face velocity below the low alarm point (85 dBA, UNSAFE LED)",
+    "simulated": true,
+    "evidence": "sentinel sheet p.1"
+   },
+   {
+    "display": "HIGH AIRFLOW",
+    "meaning": "face velocity above the high alarm point",
+    "simulated": true,
+    "evidence": "sentinel sheet p.1"
+   }
+  ]
+ },
+ "assumptions": [
+  "Approximate panel: the sell sheet shows the keys and LEDs but no menu; MENU steps LOW ALARM SET, HIGH ALARM SET, UNITS, CALIBRATE, NEW PIN and back to the run display; up / down change the value (0.01 m/s, shown in fpm with US units); SET stores; no key for 30 s leaves without storing.",
+  "With a PIN set, MENU asks for the four PIN digits first; a wrong PIN shows WRONG PIN for 2 s; 0000 as new PIN removes it.",
+  "TEST and MUTE call the runtime keys (self test 3 s, mute); the runtime menu of monitor.press stays for the API, the panel keeps its own menu state (the scene LCD shows the runtime text).",
+  "The rocker switches and the key lock act through the runtime commands; a key lock turn the runtime refuses does not move."
+ ],
+ "unsupported": []
+}

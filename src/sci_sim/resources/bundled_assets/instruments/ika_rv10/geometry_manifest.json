@@ -1,0 +1,2416 @@
+{
+  "asset_type_id": "instrument.ika_rv10_digital_v",
+  "catalog_id": "CHEM-024",
+  "created_at": "2026-09-09T20:08:20.132966+00:00",
+  "coordinate_system": {
+    "length_unit": "m",
+    "up_axis": "+Z",
+    "back_axis": "+Y",
+    "handedness": "right",
+    "origin": "table projection centre",
+    "axes": "X=W500mm,Y=D440mm,Z=H430mm without glass; GLB +Z export_yup=False"
+  },
+  "overall_dimensions_m": [
+    0.5,
+    0.44,
+    0.43
+  ],
+  "source_dimensions_whd_m": [
+    0.5,
+    0.43,
+    0.44
+  ],
+  "total_mass_kg": 32.36,
+  "actual_assembled_maximum_height_m": null,
+  "assembled_height_evidence": "unknown manufacturer envelope; evaluated model is photo estimate only",
+  "evaluated_bounds_m": {
+    "min": [
+      -0.25,
+      -0.2199999988079071,
+      0.0
+    ],
+    "max": [
+      0.25,
+      0.2199999988079071,
+      0.682200014591217
+    ],
+    "size": [
+      0.5,
+      0.4399999976158142,
+      0.682200014591217
+    ]
+  },
+  "raised_bounds_m": {
+    "min": [
+      -0.25,
+      -0.2199999988079071,
+      0.0
+    ],
+    "max": [
+      0.25,
+      0.2199999988079071,
+      0.8222000002861023
+    ],
+    "size": [
+      0.5,
+      0.4399999976158142,
+      0.8222000002861023
+    ]
+  },
+  "components": [
+    {
+      "id": "base_frame",
+      "name_zh": "公共底座",
+      "function_zh": "支撑旋蒸主机及独立加热浴。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "base_plate",
+        "left_base_inset"
+      ],
+      "root_object": "base_frame",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "box",
+          "origin_m": [
+            0,
+            0,
+            0.027
+          ],
+          "size_m": [
+            0.5,
+            0.44,
+            0.032
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.15,
+            -0.065,
+            0.047
+          ],
+          "size_m": [
+            0.18,
+            0.245,
+            0.014
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "support_feet",
+      "name_zh": "支脚",
+      "function_zh": "台面支撑；摩擦和阻尼未知。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "foot",
+        "foot.001",
+        "foot.002",
+        "foot.003"
+      ],
+      "root_object": "support_feet",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.211,
+            -0.182,
+            0.01
+          ],
+          "radius_m": 0.021,
+          "length_m": 0.02,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.211,
+            0.182,
+            0.01
+          ],
+          "radius_m": 0.021,
+          "length_m": 0.02,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0.211,
+            -0.182,
+            0.01
+          ],
+          "radius_m": 0.021,
+          "length_m": 0.02,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0.211,
+            0.182,
+            0.01
+          ],
+          "radius_m": 0.021,
+          "length_m": 0.02,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "lift_column",
+      "name_zh": "电动升降塔",
+      "function_zh": "140 mm轴向升降，厂家主机高度430 mm。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "column",
+        "column_blue_strip",
+        "guide_rail",
+        "guide_rail.001",
+        "top_lid"
+      ],
+      "root_object": "lift_column",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.054,
+            0.108,
+            0.232
+          ],
+          "size_m": [
+            0.126,
+            0.101,
+            0.396
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.055,
+            0.054,
+            0.241
+          ],
+          "size_m": [
+            0.093,
+            0.009,
+            0.351
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.0820000022649765,
+            0.04500000178813934,
+            0.25
+          ],
+          "radius_m": 0.007,
+          "length_m": 0.31599998293949033,
+          "rpy_rad": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.026000000536441803,
+            0.04500000178813934,
+            0.25
+          ],
+          "radius_m": 0.007,
+          "length_m": 0.31599998293949033,
+          "rpy_rad": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.054,
+            0.108,
+            0.422
+          ],
+          "size_m": [
+            0.12,
+            0.097,
+            0.016
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "lift_carriage",
+      "name_zh": "升降滑座",
+      "function_zh": "运行状态为唯一权威，带动驱动头与玻璃装配。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "carriage_block",
+        "carriage_arm"
+      ],
+      "root_object": "lift_joint",
+      "joint": {
+        "id": "lift_joint",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "limits_m": [
+          0,
+          0.14
+        ],
+        "velocity_m_s": 0.02,
+        "effort_n": 1,
+        "limit_evidence": "stroke manufacturer_spec; speed and parser effort engineering_assumption"
+      },
+      "collisions": [
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.054,
+            0.045,
+            0.286
+          ],
+          "size_m": [
+            0.105,
+            0.042,
+            0.065
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.02500000037252903,
+            0.03750000149011612,
+            0.28450000286102295
+          ],
+          "radius_m": 0.023,
+          "length_m": 0.05829236959257742,
+          "rpy_rad": [
+            -1.0303711891174316,
+            1.6709935665130615,
+            -1.1185810565948486
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "drive_head",
+      "name_zh": "旋转驱动头",
+      "function_zh": "电机外壳与倾斜蒸气轴支座。",
+      "parent": "lift_carriage",
+      "origin_m": [
+        -0.003,
+        0.035,
+        0.28
+      ],
+      "rpy_rad": [
+        0,
+        2.0943951023931953,
+        0
+      ],
+      "objects": [
+        "drive_motor",
+        "drive_end",
+        "drive_front",
+        "motor_vent",
+        "motor_vent.001",
+        "motor_vent.002",
+        "motor_vent.003",
+        "motor_vent.004",
+        "motor_vent.005",
+        "motor_vent.006",
+        "motor_vent.007",
+        "motor_vent.008",
+        "motor_vent.009",
+        "motor_vent.010",
+        "motor_vent.011"
+      ],
+      "root_object": "drive_head",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0,
+            0,
+            -0.025
+          ],
+          "radius_m": 0.05,
+          "length_m": 0.09,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0,
+            0,
+            -0.074
+          ],
+          "radius_m": 0.044,
+          "length_m": 0.014,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0,
+            0,
+            0.024
+          ],
+          "radius_m": 0.043,
+          "length_m": 0.012,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "rotary_spindle",
+      "name_zh": "旋转蒸气轴",
+      "function_zh": "5至280 rpm连续旋转，仅带动蒸发瓶。",
+      "parent": "drive_head",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "spindle_sleeve",
+        "spindle_blue_lock",
+        "rotation_witness"
+      ],
+      "root_object": "rotation_joint",
+      "joint": {
+        "id": "rotation_joint",
+        "type": "continuous",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "velocity_rad_s": 29.321531433504735,
+        "effort_nm": 1,
+        "limit_evidence": "velocity manufacturer_spec; effort parser engineering_assumption"
+      },
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0,
+            0,
+            0.049
+          ],
+          "radius_m": 0.026,
+          "length_m": 0.04,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "evaporating_flask",
+      "name_zh": "蒸发瓶",
+      "function_zh": "容纳含挥发溶剂样品；几何不充当标定容量。",
+      "parent": "rotary_spindle",
+      "origin_m": [
+        0,
+        0,
+        0.18
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "evaporating_glass",
+        "flask_joint_rim",
+        "flask_rotation_marker"
+      ],
+      "root_object": "evaporating_flask",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "sphere",
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "radius_m": 0.064,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0,
+            0,
+            -0.086
+          ],
+          "radius_m": 0.014,
+          "length_m": 0.061,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "vapor_duct",
+      "name_zh": "RV10.70 蒸气管 NS29/32",
+      "function_zh": "玻璃蒸气连通冷凝器，转轴密封内部结构未解析。",
+      "parent": "lift_carriage",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "vapor_glass"
+      ],
+      "root_object": "vapor_duct",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.09549999982118607,
+            0.03500000014901161,
+            0.3240000009536743
+          ],
+          "radius_m": 0.012,
+          "length_m": 0.04899999411343276,
+          "rpy_rad": [
+            -0.0,
+            1.570796251296997,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.05849999934434891,
+            0.03500000014901161,
+            0.31800001859664917
+          ],
+          "radius_m": 0.012,
+          "length_m": 0.027730848825300126,
+          "rpy_rad": [
+            -0.0,
+            2.0183162689208984,
+            -0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.028999999165534973,
+            0.03500000014901161,
+            0.3019999861717224
+          ],
+          "radius_m": 0.012,
+          "length_m": 0.03944617215469463,
+          "rpy_rad": [
+            -0.0,
+            2.1025209426879883,
+            -0.0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "vacuum_seal",
+      "name_zh": "RV10.8001 真空密封",
+      "function_zh": "蒸气轴密封；摩擦和漏率未知。",
+      "parent": "drive_head",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "PTFE_vacuum_seal"
+      ],
+      "root_object": "vacuum_seal",
+      "joint": null,
+      "collisions": [],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "vertical_condenser",
+      "name_zh": "RV10.1 垂直冷凝器",
+      "function_zh": "1500 cm²冷凝面积；盘管示意不作为换热系数。",
+      "parent": "lift_carriage",
+      "origin_m": [
+        -0.15,
+        0.035,
+        0.475
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "condenser_jacket",
+        "condenser_ring",
+        "condenser_ring.001",
+        "condenser_coil",
+        "coil_return",
+        "feed_tap_glass",
+        "feed_valve_bar"
+      ],
+      "root_object": "vertical_condenser",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "radius_m": 0.044,
+          "length_m": 0.3,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.04349999874830246,
+            0.0,
+            -0.10499999672174454
+          ],
+          "radius_m": 0.006,
+          "length_m": 0.03700000085510514,
+          "rpy_rad": [
+            0.0,
+            -1.570796251296997,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.06499999761581421,
+            0.0,
+            -0.08749999850988388
+          ],
+          "radius_m": 0.006,
+          "length_m": 0.035510559521655265,
+          "rpy_rad": [
+            0.0,
+            -0.1697784662246704,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.06499999761581421,
+            0.0,
+            -0.07999999821186066
+          ],
+          "radius_m": 0.005,
+          "length_m": 0.020000003385357273,
+          "rpy_rad": [
+            -0.0,
+            1.570796251296997,
+            0.0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "receiving_flask",
+      "name_zh": "冷凝溶剂接收瓶",
+      "function_zh": "容纳冷凝产物；容量未由球体尺寸推定。",
+      "parent": "lift_carriage",
+      "origin_m": [
+        -0.15,
+        0.035,
+        0.211
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "receiving_glass",
+        "receiver_neck_proxy"
+      ],
+      "root_object": "receiving_flask",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "sphere",
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "radius_m": 0.062,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0,
+            0,
+            0.086
+          ],
+          "radius_m": 0.015,
+          "length_m": 0.035,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "glass_clamps",
+      "name_zh": "玻璃接口夹具",
+      "function_zh": "可识别固定夹，装卸机器人动作未实现。",
+      "parent": "lift_carriage",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "receiver_clamp",
+        "receiver_clamp_tab",
+        "condenser_bracket",
+        "condenser_bracket_loop"
+      ],
+      "root_object": "glass_clamps",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.175,
+            0.035,
+            0.313
+          ],
+          "size_m": [
+            0.025,
+            0.01,
+            0.008
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.1080000028014183,
+            0.06499999761581421,
+            0.4050000011920929
+          ],
+          "radius_m": 0.006,
+          "length_m": 0.10322790827242376,
+          "rpy_rad": [
+            1.5707967281341553,
+            -0.9505469799041748,
+            -0.9505472183227539
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "support_pole",
+      "name_zh": "RV3.1 支杆",
+      "function_zh": "玻璃组件支撑杆。",
+      "parent": "lift_carriage",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "support_rod",
+        "support_clamp"
+      ],
+      "root_object": "support_pole",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.09600000083446503,
+            0.12600000202655792,
+            0.4650000333786011
+          ],
+          "radius_m": 0.006,
+          "length_m": 0.27000000867578705,
+          "rpy_rad": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.096,
+            0.126,
+            0.425
+          ],
+          "size_m": [
+            0.026,
+            0.022,
+            0.028
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "heating_bath",
+      "name_zh": "HB digital S099 加热浴",
+      "function_zh": "独立浴温过程，最大加液4 L；可视浴液仅示意。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "bath_shell",
+        "bath_stainless_rim",
+        "bath_bottom",
+        "bath_fluid_illustration"
+      ],
+      "root_object": "heating_bath",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0.13,
+            0.035,
+            0.08
+          ],
+          "radius_m": 0.1,
+          "length_m": 0.008,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.237,
+            0.035,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.2333540634129303,
+            0.06269363782596972,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0.2617993877991494
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.22266471820493494,
+            0.0885,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0.5235987755982988
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.2056604255869606,
+            0.11066042558696058,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0.7853981633974483
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.18350000000000002,
+            0.1276647182049349,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            1.0471975511965976
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.15769363782596973,
+            0.13835406341293033,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            1.3089969389957472
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.13,
+            0.14200000000000002,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.1023063621740303,
+            0.13835406341293033,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            1.832595714594046
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.07650000000000003,
+            0.12766471820493494,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            2.0943951023931953
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.054339574413039424,
+            0.1106604255869606,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            2.356194490192345
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.03733528179506507,
+            0.0885,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            2.6179938779914944
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.026645936587069707,
+            0.06269363782596975,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            2.8797932657906435
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.023000000000000007,
+            0.03500000000000002,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            3.141592653589793
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.026645936587069693,
+            0.00730636217403028,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            3.4033920413889427
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.03733528179506505,
+            -0.018499999999999975,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            3.665191429188092
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.05433957441303938,
+            -0.040660425586960536,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            3.926990816987241
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.07649999999999996,
+            -0.057664718204934906,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            4.1887902047863905
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.1023063621740303,
+            -0.06835406341293031,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            4.4505895925855405
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.12999999999999998,
+            -0.072,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            4.71238898038469
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.15769363782596968,
+            -0.06835406341293032,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            4.974188368183839
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.18350000000000002,
+            -0.05766471820493492,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            5.235987755982989
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.20566042558696057,
+            -0.04066042558696059,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            5.497787143782138
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.2226647182049349,
+            -0.018500000000000044,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            5.759586531581287
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.2333540634129303,
+            0.007306362174030197,
+            0.157
+          ],
+          "size_m": [
+            0.014,
+            0.029,
+            0.164
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            6.021385919380436
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "bath_heater",
+      "name_zh": "加热模块",
+      "function_zh": "1350 W为厂家额定加热上限；浴介质热容由宿主显式配置。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "bath_rear_heater",
+        "heater_top"
+      ],
+      "root_object": "bath_heater",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "box",
+          "origin_m": [
+            0.13,
+            0.187,
+            0.194
+          ],
+          "size_m": [
+            0.129,
+            0.058,
+            0.259
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.13,
+            0.187,
+            0.327
+          ],
+          "size_m": [
+            0.129,
+            0.06,
+            0.009
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "drive_control",
+      "name_zh": "转速与升降控制盒",
+      "function_zh": "独立转速设定与升降控制；计时功能登记边界。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "drive_control_housing",
+        "drive_control_face",
+        "drive_button",
+        "drive_button.001"
+      ],
+      "root_object": "drive_control",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.15,
+            -0.145,
+            0.052
+          ],
+          "size_m": [
+            0.163,
+            0.127,
+            0.035
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.15,
+            -0.184,
+            0.09
+          ],
+          "size_m": [
+            0.15,
+            0.009,
+            0.07
+          ],
+          "rpy_rad": [
+            -0.3839724354387525,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.198,
+            -0.205,
+            0.075
+          ],
+          "radius_m": 0.009,
+          "length_m": 0.007,
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.102,
+            -0.205,
+            0.075
+          ],
+          "radius_m": 0.009,
+          "length_m": 0.007,
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "bath_control",
+      "name_zh": "浴温控制盒",
+      "function_zh": "独立设置温度和加热开关。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "bath_control_housing",
+        "bath_control_face",
+        "bath_control_knob"
+      ],
+      "root_object": "bath_control",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "box",
+          "origin_m": [
+            0.13,
+            -0.15,
+            0.044
+          ],
+          "size_m": [
+            0.161,
+            0.122,
+            0.03
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.13,
+            -0.185,
+            0.08
+          ],
+          "size_m": [
+            0.148,
+            0.008,
+            0.06
+          ],
+          "rpy_rad": [
+            -0.3839724354387525,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            0.184,
+            -0.192,
+            0.067
+          ],
+          "radius_m": 0.012,
+          "length_m": 0.012,
+          "rpy_rad": [
+            1.5707963267948966,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "display",
+      "name_zh": "两套显示屏",
+      "function_zh": "分别显示转速/升降和浴温工程观测。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "drive_lcd",
+        "drive_display_digits",
+        "bath_lcd",
+        "bath_display_digits",
+        "drive_brand",
+        "bath_brand"
+      ],
+      "root_object": "display",
+      "joint": null,
+      "collisions": [],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "vacuum_port",
+      "name_zh": "外部真空接口",
+      "function_zh": "顶部接口经Woulff瓶接外部共用真空源。",
+      "parent": "lift_carriage",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "vacuum_neck",
+        "vacuum_red_cap",
+        "vacuum_barb",
+        "vacuum_barb_ridge",
+        "vacuum_barb_ridge.001",
+        "vacuum_barb_ridge.002"
+      ],
+      "root_object": "vacuum_port",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.15000000596046448,
+            0.03500000014901161,
+            0.652999997138977
+          ],
+          "radius_m": 0.018,
+          "length_m": 0.024000048930784477,
+          "rpy_rad": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.15,
+            0.035,
+            0.666
+          ],
+          "radius_m": 0.021,
+          "length_m": 0.012,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.15000000596046448,
+            0.048500001430511475,
+            0.6769999861717224
+          ],
+          "radius_m": 0.004,
+          "length_m": 0.026999999315374418,
+          "rpy_rad": [
+            -1.570796251296997,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "coolant_inlet",
+      "name_zh": "冷却入口",
+      "function_zh": "连接外部冷源；冷却流量尚未实测。",
+      "parent": "lift_carriage",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "coolant_inlet_barb",
+        "coolant_inlet_barb_ridge",
+        "coolant_inlet_barb_ridge.001",
+        "coolant_inlet_barb_ridge.002"
+      ],
+      "root_object": "coolant_inlet",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.10799999535083771,
+            0.03500000014901161,
+            0.3619999885559082
+          ],
+          "radius_m": 0.004,
+          "length_m": 0.028000004739500182,
+          "rpy_rad": [
+            -0.0,
+            1.570796251296997,
+            0.0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "coolant_outlet",
+      "name_zh": "冷却出口",
+      "function_zh": "连接外部回水；按空间端口管理。",
+      "parent": "lift_carriage",
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "coolant_outlet_barb",
+        "coolant_outlet_barb_ridge",
+        "coolant_outlet_barb_ridge.001",
+        "coolant_outlet_barb_ridge.002"
+      ],
+      "root_object": "coolant_outlet",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.10799999535083771,
+            0.03500000014901161,
+            0.5960000157356262
+          ],
+          "radius_m": 0.004,
+          "length_m": 0.028000004739500182,
+          "rpy_rad": [
+            -0.0,
+            1.570796251296997,
+            0.0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "woulff_bottle",
+      "name_zh": "RV3.4 Woulff瓶",
+      "function_zh": "供货缓冲分离瓶；仅登记被动通路，不在仪器内创建真空泵。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "woulff_glass",
+        "woulff_cap",
+        "woulff_hose_barb",
+        "woulff_hose_barb_ridge",
+        "woulff_hose_barb_ridge.001",
+        "woulff_hose_barb_ridge.002",
+        "woulff_hose_barb.001",
+        "woulff_hose_barb_ridge.003",
+        "woulff_hose_barb_ridge.004",
+        "woulff_hose_barb_ridge.005"
+      ],
+      "root_object": "woulff_bottle",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.177,
+            0.15,
+            0.164
+          ],
+          "radius_m": 0.026,
+          "length_m": 0.012,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.18799999356269836,
+            0.15000000596046448,
+            0.18000000715255737
+          ],
+          "radius_m": 0.003,
+          "length_m": 0.019999996109399565,
+          "rpy_rad": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.164000004529953,
+            0.15000000596046448,
+            0.18000000715255737
+          ],
+          "radius_m": 0.003,
+          "length_m": 0.019999996109399565,
+          "rpy_rad": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "origin_m": [
+            -0.177,
+            0.15,
+            0.105
+          ],
+          "radius_m": 0.033,
+          "length_m": 0.11,
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    },
+    {
+      "id": "power_and_data",
+      "name_zh": "电源和数据接口",
+      "function_zh": "真实硬件通信与电气行为未接入。",
+      "parent": null,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ],
+      "objects": [
+        "drive_power_socket",
+        "bath_power_socket",
+        "data_socket"
+      ],
+      "root_object": "power_and_data",
+      "joint": null,
+      "collisions": [
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.07,
+            0.161,
+            0.071
+          ],
+          "size_m": [
+            0.029,
+            0.005,
+            0.021
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            0.132,
+            0.217,
+            0.102
+          ],
+          "size_m": [
+            0.029,
+            0.005,
+            0.021
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "origin_m": [
+            -0.029,
+            0.161,
+            0.071
+          ],
+          "size_m": [
+            0.02,
+            0.005,
+            0.012
+          ],
+          "rpy_rad": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "局部几何来自官方图片比例的工程重建，不是实测CAD。",
+      "properties": {
+        "mass": {
+          "value": null,
+          "unit": "kg",
+          "evidence": "unknown"
+        },
+        "inertia": {
+          "value": null,
+          "unit": "kg*m^2",
+          "evidence": "unknown"
+        }
+      }
+    }
+  ],
+  "whole_machine_inertia": {
+    "value": [
+      1.7770948598947671,
+      1.929186865552599,
+      1.1962413276755015
+    ],
+    "unit": "kg*m^2",
+    "evidence": "engineering_assumption",
+    "formula": "uniform rest-pose model bounding box I=m*(a^2+b^2)/12",
+    "dimensions_m": [
+      0.5,
+      0.4399999976158142,
+      0.682200014591217
+    ],
+    "com_m": [
+      0.0,
+      0.0,
+      0.3411000072956085
+    ],
+    "component_allocation": null
+  },
+  "ports": {
+    "vacuum_port": {
+      "position_m": [
+        -0.15,
+        0.062,
+        0.677
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "moves_with": "lift_joint",
+      "external_source_asset_type_id": "instrument.vacuubrand_pc3001_vario_select"
+    },
+    "coolant_inlet": {
+      "position_m": [
+        -0.094,
+        0.035,
+        0.362
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "moves_with": "lift_joint"
+    },
+    "coolant_outlet": {
+      "position_m": [
+        -0.094,
+        0.035,
+        0.596
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "moves_with": "lift_joint"
+    },
+    "power_inlet": {
+      "position_m": [
+        -0.07,
+        0.164,
+        0.071
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "data_port": {
+      "position_m": [
+        -0.029,
+        0.164,
+        0.071
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "runtime_targets": {
+    "lift": {
+      "object": "lift_joint",
+      "property": "location.z",
+      "state": "lift.position_m",
+      "offset_m": 0,
+      "scale": 1
+    },
+    "rotation": {
+      "object": "rotation_joint",
+      "property": "rotation_euler.z",
+      "state": "rotation.angle_rad",
+      "parent": "drive_head",
+      "scale": 1
+    },
+    "display": [
+      "drive_display_digits",
+      "bath_display_digits"
+    ]
+  },
+  "limitations": [
+    "玻璃真实装配最高包络未知；模型包络仅工程重建，不作安装净空认证。",
+    "局部尺寸、倾角、瓶形和控制细节为照片估计，瓶容量和摩擦未知。",
+    "GLB静态文件保持Z向上；原生blend保留关节和动态文字。",
+    "整机质量仅计一次，部件质量和惯量null；未验证真实接触动力学。",
+    "瓶/冷凝器碰撞采用保守球柱包络；浴槽分段壁保留开口，不具备玻璃破碎模拟。"
+  ]
+}

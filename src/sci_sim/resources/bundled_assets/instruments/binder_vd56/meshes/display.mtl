@@ -1,0 +1,18 @@
+# Material colors; no external textures required
+newmtl binder_vd56_graphite
+Kd 0.045 0.055 0.062
+d 1
+Ns 198
+illum 2
+
+newmtl binder_vd56_LCD_background
+Kd 0.025 0.068 0.085
+d 1
+Ns 234
+illum 2
+
+newmtl binder_vd56_LCD_digits
+Kd 0.48 0.91 0.95
+d 1
+Ns 210
+illum 2

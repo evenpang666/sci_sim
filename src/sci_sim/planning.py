@@ -17,6 +17,7 @@ from scipy.spatial.transform import Rotation, Slerp
 from .collision import collision_object
 
 from .env import array, xyz
+from .scene import CENTRIFUGE_OPEN_ANGLE
 
 
 class PlanningFailure(RuntimeError):
@@ -54,6 +55,18 @@ def downward(point):
     return sapien.Pose(point, [0, 1, 0, 0])
 
 
+def nearest_equivalent_joint_value(value, reference, limits):
+    """Choose the closest 2π-equivalent joint value inside its limits."""
+    period = 2 * math.pi
+    lower, upper = limits
+    first = math.ceil((lower - value) / period)
+    last = math.floor((upper - value) / period)
+    if first > last:
+        return value
+    turns = int(np.clip(round((reference - value) / period), first, last))
+    return value + turns * period
+
+
 def cartesian_path(planner, goal, qpos, dt):
     """Masked Cartesian IK with dense collision checks and TOPP time scaling."""
     model = planner.pinocchio_model
@@ -78,18 +91,28 @@ def cartesian_path(planner, goal, qpos, dt):
         solution, success, _ = model.compute_IK_CLIK(link, mplib.Pose(target), previous, mask)
         if not success or not planner.wrap_joint_limit(solution):
             return {'status': 'Cartesian IK failed'}
-        for j in np.flatnonzero(planner.equiv_joint_mask):
-            nearest = solution[j]+2*np.pi*round((previous[j]-solution[j])/(2*np.pi))
-            if planner.joint_limits[j, 0] <= nearest <= planner.joint_limits[j, 1]:
-                solution[j] = nearest
+        wrap_mask = planner.equiv_joint_mask | (
+            np.diff(planner.joint_limits, axis=1)[:, 0] >= 2 * np.pi - 1e-5
+        )
+        for j in np.flatnonzero(wrap_mask):
+            solution[j] = nearest_equivalent_joint_value(
+                solution[j], previous[j], planner.joint_limits[j]
+            )
         if np.max(np.abs(solution[group]-previous[group])) > .5:
-            return {'status': 'Cartesian IK discontinuity'}
+            delta = np.round(solution[group]-previous[group], 3).tolist()
+            limits = planner.joint_limits[group].round(3).tolist()
+            wrapped = wrap_mask[group].tolist()
+            names = [planner.user_joint_names[j] for j in group]
+            states = np.round(np.column_stack((previous[group], solution[group])), 3).tolist()
+            return {'status': f'Cartesian IK discontinuity {delta} rad; joints={names}; states={states}; wrap={wrapped}; limits={limits}'}
         checks = max(1, math.ceil(np.max(np.abs(solution[group]-previous[group]))/.015))
         for beta in np.linspace(0, 1, checks+1)[1:]:
             point = (1-beta)*previous+beta*solution
             planner.planning_world.set_qpos_all(point[group])
             if planner.planning_world.is_state_colliding():
-                return {'status': 'Cartesian collision'}
+                collisions = planner.planning_world.check_collision()
+                details = [(item.link_name1, item.link_name2) for item in collisions]
+                return {'status': f'Cartesian collision: {details}'}
             path.append(point[group].copy())
         previous = solution
     times, positions, velocity, acceleration, duration = planner.TOPP(np.array(path), dt)
@@ -164,15 +187,15 @@ class DualArmExpert:
         self.grippers[arm] = self.CLOSED if closed else self.OPEN
         self.hold(.65)
 
-    def planner(self, arm, touch=(), clearance=()):
+    def planner(self, arm, touch=(), clearance=(), speed_scale=1.0):
         agent = self.agents[arm]
         planner = mplib.Planner(
             urdf=agent.urdf_path, srdf=str(Path(agent.urdf_path).with_suffix(".srdf")),
             move_group=agent.ee_link_name,
             user_link_names=[link.name for link in agent.robot.get_links()],
             user_joint_names=[joint.name for joint in agent.robot.get_active_joints()],
-            joint_vel_limits=np.full(len(agent.arm_joint_names), .45),
-            joint_acc_limits=np.full(len(agent.arm_joint_names), .8))
+            joint_vel_limits=np.full(len(agent.arm_joint_names), .45 * speed_scale),
+            joint_acc_limits=np.full(len(agent.arm_joint_names), .8 * speed_scale))
         # MPlib 0.2.1 attached-body poses omit the articulation's world base offset.
         # Express the entire planning world in this arm's base frame consistently.
         world_to_base = sp(agent.robot.pose).inv()
@@ -181,9 +204,18 @@ class DualArmExpert:
         for articulation in self.base.scene.articulations.values():
             if articulation is not agent.robot:
                 wrappers.extend(articulation.get_links())
+        ossila_lid_links = set()
+        if payload is self.base.station.lid and self.base.task_name == "ossila_coating":
+            # The instrument loader disables self collisions. Do not re-enable
+            # lid-versus-body collisions in MPlib while carrying its lid.
+            ossila_lid_links = {id(link) for link in self.base.station.chem["links"].values()}
         object_names = {}
         for obstacle_index, wrapper in enumerate(wrappers):
             if wrapper is payload or any(wrapper is obj for obj in self.carried_contents[arm]):
+                continue
+            if id(wrapper) in ossila_lid_links:
+                continue
+            if payload is self.base.station.lid and wrapper is self.base.station.lever:
                 continue
             if payload is self.base.station.lid and wrapper is self.base.station.knob:
                 continue  # Child knob travels with the lid; included in its payload bound below.
@@ -197,8 +229,18 @@ class DualArmExpert:
             planner.planning_world.add_object(fcl)
             object_names[id(wrapper)] = fcl.name
             if any(wrapper is obj for obj in touch):
-                for finger in ("left_inner_finger_pad", "right_inner_finger_pad",
-                               "left_inner_finger", "right_inner_finger"):
+                finger_links = [
+                    "left_inner_finger_pad",
+                    "right_inner_finger_pad",
+                    "left_inner_finger",
+                    "right_inner_finger",
+                ]
+                if (
+                    self.base.task_name == "centrifuge"
+                    and any(wrapper is button for button in self.base.station.buttons.values())
+                ):
+                    finger_links.extend(("left_inner_knuckle", "right_inner_knuckle"))
+                for finger in finger_links:
                     planner.acm.set_entry(finger, fcl.name, True)
             if wrapper is self.base.station.furniture[1]:
                 for link in ("base_link", "base_link_inertia", "base", "link_base", "panda_link0"):
@@ -206,8 +248,13 @@ class DualArmExpert:
                         planner.acm.set_entry(link, fcl.name, True)
         if payload is not None:
             parts = [payload, *self.carried_contents[arm]]
+            if payload is self.base.station.lid and self.base.station.lever is not None:
+                parts.append(self.base.station.lever)
             if payload is self.base.station.lid and self.base.station.knob is not None:
                 parts.append(self.base.station.knob)
+            if payload is self.base.station.lid and self.base.task_name == "ossila_coating":
+                parts.extend(self.base.station.chem["links"][name] for name in
+                             ("lid_handle", "lid_hinge_screws", "lid_glass", "lid_marker", "lid_magnet"))
             names = []
             tcp_inverse = mp(sp(agent.tcp.pose).inv())
             for part in parts:
@@ -229,9 +276,9 @@ class DualArmExpert:
                             planner.acm.set_entry(name, object_names[id(obj)], True)
         return planner
 
-    def move(self, arm, pose, linear=False, touch=(), center_wrist=False, cartesian_after=(), clearance=(), preview_carried=()):
+    def move(self, arm, pose, linear=False, touch=(), center_wrist=False, cartesian_after=(), clearance=(), preview_carried=(), speed_scale=1.0):
         print(f'move step={self.steps} arm={arm} linear={linear} xyz={pose.p.tolist()}', flush=True)
-        planner = self.planner(arm, touch, clearance)
+        planner = self.planner(arm, touch, clearance, speed_scale)
         planning_pose = sp(self.agents[arm].robot.pose).inv() * pose
         qpos = array(self.agents[arm].robot.get_qpos())[0]
         # PhysX linkage constraints can leave passive fingers microradians beyond
@@ -252,10 +299,14 @@ class DualArmExpert:
                                            return_closest=False, n_init_qpos=40)
                 if status == 'Success':
                     goals = np.asarray(goals)
-                    for j in np.flatnonzero(planner.equiv_joint_mask):
-                        candidate = goals[:, j]+2*np.pi*np.round((qpos[j]-goals[:, j])/(2*np.pi))
-                        legal = (candidate >= planner.joint_limits[j, 0]) & (candidate <= planner.joint_limits[j, 1])
-                        goals[:, j] = np.where(legal, candidate, goals[:, j])
+                    wrap_mask = planner.equiv_joint_mask | (
+                        np.diff(planner.joint_limits, axis=1)[:, 0] >= 2 * np.pi - 1e-5
+                    )
+                    for j in np.flatnonzero(wrap_mask):
+                        goals[:, j] = [
+                            nearest_equivalent_joint_value(value, qpos[j], planner.joint_limits[j])
+                            for value in goals[:, j]
+                        ]
                     if center_wrist and 'wrist_3_joint' in planner.user_joint_names:
                         j = planner.user_joint_names.index('wrist_3_joint')
                         goals[:, j] = (goals[:, j]+np.pi) % (2*np.pi)-np.pi
@@ -386,117 +437,309 @@ class DualArmExpert:
     def pick(self, name, arm=0):
         s = self.base.station
         obj = s.objects[name]
-        offset = np.array([0, 0, .008]) if name == "plate" else np.array([0, 0, .018])
+        offsets = {
+            "plate": [0, 0, .008], "slide_rack": [0, .025, .028],
+            "basket": [0, -.071, .097], "substrate": [0, 0, .001],
+            "pipette": [0, 0, 0], "cover": [0, 0, .018],
+        }
+        offset = np.array(offsets.get(name, [0, 0, .018]))
         target = downward(xyz(obj) + offset)
         self.gripper(arm, False)
         self.move(arm, sapien.Pose(target.p + [0, 0, .16], target.q))
-        self.move(arm, target, linear=True, touch=[obj])
+        touch = [obj]
+        if name == "cover" and self.base.task_name == "elmasonic_cleaning":
+            touch.append(s.chem["links"]["rim"])
+        elif name == "basket" and self.base.task_name == "elmasonic_cleaning":
+            touch.extend((s.chem["links"]["tank"], s.chem["links"]["rim"]))
+        self.move(arm, target, linear=True, touch=touch)
         self.gripper(arm, True)
         if not bool(self.agents[arm].is_grasping(obj, min_force=.02).item()):
             raise PlanningFailure(f"{name}: grasp_not_established")
         self.payloads[arm] = obj
         self.payload_contacts[arm] = [s.fixtures["source_rack"]]
+        if name == "cover" and self.base.task_name == "elmasonic_cleaning":
+            self.payload_contacts[arm] = [s.chem["links"]["rim"]]
+        if name == "basket" and self.base.task_name == "elmasonic_cleaning":
+            self.payload_contacts[arm].extend((s.chem["links"]["tank"], s.chem["links"]["rim"]))
+        if name == "basket":
+            self.payload_contacts[arm].append(s.objects["slide_rack"])
+        if name == "slide_rack" and self.base.task_name == "elmasonic_cleaning":
+            self.payload_contacts[arm].append(s.basket)
+        if name == "substrate" and self.base.task_name == "ossila_coating":
+            self.payload_contacts[arm].append(s.chem["links"]["chuck"])
         self.move(arm, sapien.Pose(target.p + [0, 0, .18], target.q), linear=True)
         self.payload_contacts[arm] = []
         return offset
 
-    def place(self, name, target, arm=0):
+    def place(self, name, target, arm=0, support=None):
         s = self.base.station
         obj = s.objects[name]
         # Preserve the measured object-to-TCP transform rather than an idealized grasp.
         object_to_tcp = sp(obj.pose).inv() * sp(self.agents[arm].tcp.pose)
-        goal = sapien.Pose(target) * object_to_tcp
-        clearance = .06 if name == 'plate' else .15
-        self.move(arm, sapien.Pose(goal.p + [0, 0, clearance], goal.q), linear=name == 'plate')
+        target_pose = target if isinstance(target, sapien.Pose) else sapien.Pose(target)
+        goal = target_pose * object_to_tcp
+        clearance = .06 if name in ('plate', 'substrate') else .15
+        centrifuge_axis = target_pose.to_transformation_matrix()[:3, 2]
+        approach_vector = centrifuge_axis * .065 if self.base.task_name == 'centrifuge' else np.array([0, 0, clearance])
+        if self.base.task_name == 'centrifuge':
+            # Route the tube around the front of the open centrifuge, then
+            # approach the rotor from above. A direct rack-to-slot plan runs
+            # through the open lid and the central stand after the layout shift.
+            current_tcp = sp(self.agents[arm].tcp.pose)
+            front_clearance = s.instrument_point([0, -.40, .65])
+            self.move(arm, sapien.Pose(front_clearance, current_tcp.q))
+            self.move(arm, sapien.Pose(goal.p + [0, 0, .45], goal.q))
+        self.move(arm, sapien.Pose(goal.p + approach_vector, goal.q), linear=name == 'plate')
         if self.base.task_name == 'centrifuge':
             # A tube can settle within the compliant fingers during transfer.
             # Re-estimate its grasp before entering the close-fitting rotor well.
             relative = sp(obj.pose).inv() * sp(self.agents[arm].tcp.pose)
-            goal = sapien.Pose(target) * relative
-            self.move(arm, sapien.Pose(goal.p+[0, 0, .065], goal.q), linear=True)
+            goal = target_pose * relative
+            approach_vector = target_pose.to_transformation_matrix()[:3, 2] * .065
+            refined_approach = sapien.Pose(goal.p + approach_vector, goal.q)
+            if np.linalg.norm(xyz(self.agents[arm].tcp) - refined_approach.p) > .002:
+                self.move(arm, refined_approach, linear=True, touch=[obj, s.rotor])
             relative = sp(obj.pose).inv() * sp(self.agents[arm].tcp.pose)
-            goal = sapien.Pose(target) * relative
-        support = (s.fixtures["target_rack"] if self.base.task_name == "mix_transfer"
-                   else s.machine.get_links()[0])
+            goal = target_pose * relative
+        if support is None:
+            support = (
+                s.fixtures["target_rack"] if self.base.task_name == "mix_transfer"
+                else s.rotor if self.base.task_name == "centrifuge" and s.rotor is not None
+                else s.basket if name == "slide_rack" and self.base.task_name == "elmasonic_cleaning"
+                else s.chem["links"]["chuck"] if name == "substrate" and self.base.task_name == "ossila_coating"
+                else s.machine.get_links()[0]
+            )
         self.payload_contacts[arm] = [support]
         # Keep the finger pads above the cycler's rim, release over the reaction
         # block, then require the plate to settle into the measured target pose.
         release = sapien.Pose(goal.p + [0, 0, .024], goal.q) if name == 'plate' else goal
-        self.move(arm, release, linear=True)
+        insertion_touch = (
+            [obj, s.rotor]
+            if self.base.task_name == 'centrifuge' and s.rotor is not None
+            else [obj]
+        )
+        # Engage the tube tip with the measured well axis, then release it to
+        # settle under gravity instead of forcing the full barrel to the bottom.
+        release_pose = (
+            target_pose * sapien.Pose([0, 0, .006])
+            if self.base.task_name == "centrifuge"
+            else target_pose
+        )
+        relative = sp(obj.pose).inv() * sp(self.agents[arm].tcp.pose)
+        release_goal = release_pose * relative
+        self.move(
+            arm,
+            release_goal,
+            linear=self.base.task_name == "centrifuge",
+            touch=[*insertion_touch, support],
+        )
         self.gripper(arm, False)
         self.payloads[arm] = None
         self.payload_contacts[arm] = []
-        self.move(arm, sapien.Pose(goal.p + [0, 0, clearance], goal.q), linear=True, touch=[obj])
+        self.move(
+            arm,
+            sapien.Pose(goal.p + approach_vector, goal.q),
+            linear=True,
+            touch=[*insertion_touch, support],
+        )
         self.hold(.4)
-        if not self.base.close_to(obj, target):
-            raise PlanningFailure(f"{name}: placement_outside_tolerance")
+        target_position = target_pose.p
+        in_target = (self.base.target_matches(name, obj) if self.base.task_name == 'centrifuge'
+                     else self.base.close_to(obj, target_position))
+        if not in_target:
+            actual = xyz(obj)
+            upright = float(array(obj.pose.to_transformation_matrix())[0, 2, 2])
+            raise PlanningFailure(
+                f"{name}: placement_outside_tolerance actual={actual.tolist()} "
+                f"target={target_pose.p.tolist()} upright={upright:.3f}"
+            )
 
-    def release_lid(self, instrument=None):
+    def operate_lever(self, angle, instrument=None, arm=0):
         s = instrument or self.base.station
-        arm = 1
-        self.grippers[arm] = .15 if self.base.task_name in ('centrifuge', 'spin_coating') else .4
+        if s.lever is None or s.lever_joint is None:
+            raise PlanningFailure("thermal_cycler_requires_operable_lid_lever")
+        start = s.lever_angle
+        if abs(start - angle) < .04:
+            return
+        handle = s.lever_handle_pose(start)
+        grasp = downward(handle.p)
+        approach = grasp.to_transformation_matrix()[:3, 2]
+        self.grippers[arm] = .4
+        self.hold(.4)
+        self.move(arm, sapien.Pose(grasp.p - .045 * approach, grasp.q))
+        self.move(arm, grasp, linear=True, touch=[s.lever])
+        self.gripper(arm, True)
+        if not self.base.is_held(s.lever):
+            raise PlanningFailure("lid_lever_grasp_failed")
+        self.payloads[arm] = s.lever
+        self.payload_contacts[arm] = [s.lid]
+        for theta in np.linspace(start, angle, 18)[1:]:
+            target = s.lever_handle_pose(float(theta))
+            self.move(arm, sapien.Pose(target.p, grasp.q),
+                      linear=True, touch=[s.lever])
+        self.gripper(arm, False)
+        self.payloads[arm] = None
+        self.payload_contacts[arm] = []
+        current = sp(self.agents[arm].tcp.pose)
+        self.move(arm, sapien.Pose(current.p - .06 * approach, current.q),
+                  linear=True, touch=[s.lever])
+        self.hold(.3)
+        measured = s.lever_angle
+        if abs(measured - angle) > .12:
+            raise PlanningFailure(f"lid_lever_position_error_{measured:.3f}")
+
+    def release_lid(self, instrument=None, arm=1):
+        s = instrument or self.base.station
+        self.grippers[arm] = .15 if self.base.task_name in ('centrifuge', 'ossila_coating') else .4
         self.hold(.65)
         self.payloads[arm] = None
         self.payload_contacts[arm] = []
         current = sp(self.agents[arm].tcp.pose)
+        if s.task == "centrifuge" and s.lid_angle <= CENTRIFUGE_OPEN_ANGLE:
+            self.hold(.35)
+            return
         outward = -current.to_transformation_matrix()[:3, 2]
         if s.lid_angle > -.07:
             outward = np.array([0, 0, 1])
+        touch = [s.lid]
+        if s.task == "centrifuge":
+            touch.append(s.machine.get_links()[0])
+        if s.lever is not None:
+            touch.append(s.lever)
         self.move(arm, sapien.Pose(current.p + .08*outward, current.q), linear=True,
-                  touch=[s.lid])
+                  touch=touch)
         self.hold(.35)
 
-    def operate_lid(self, opening, instrument=None):
+    def operate_lid(self, opening, instrument=None, arm=1):
         s = instrument or self.base.station
-        arm = 1
         angle = s.lid_angle
         # Grasp the real handle and follow its hinge arc; no qpos setter here.
         handle = s.handle_pose(angle)
         # Front approach keeps the wrist in reach as the lid rotates upward.
         grasp = handle * sapien.Pose(q=[math.sqrt(.5), -math.sqrt(.5), 0, 0])
-        if s.task in ('centrifuge', 'spin_coating'):
+        if s.task == 'thermal_cycler':
+            grasp = downward(handle.p)
+        if s.task in ('centrifuge', 'ossila_coating'):
             grasp = handle * sapien.Pose(q=[.5, -.5, -.5, -.5])
+            if s.task == "centrifuge" and opening:
+                grasp = handle * sapien.Pose(
+                    [0.0, 0.0, -0.005], [0.0, 1.0, 0.0, 0.0]
+                )
         # Spin-coater closure preserves the opening handle frame to keep the
         # forearm clear of the stand at the end of the hinge arc.
-        if not opening and s.task != 'spin_coating':
+        if not opening and s.task != 'ossila_coating':
             grasp = downward(handle.p)
             if s.task == 'centrifuge':
                 grasp = sapien.Pose(handle.p, [0, math.sqrt(.5), -math.sqrt(.5), 0])
         approach = grasp.to_transformation_matrix()[:3, 2]
-        self.grippers[arm] = .15 if s.task in ('centrifuge', 'spin_coating') else .4
+        self.grippers[arm] = .15 if s.task in ('centrifuge', 'ossila_coating') else .4
         self.hold(.4)
-        if opening:
+        if s.task == "ossila_coating":
+            # Reach a high staging pose through a collision-checked joint
+            # path, then approach the real lid handle vertically. A direct
+            # Cartesian segment from the robot's park pose clips the stand.
+            staging = sapien.Pose(handle.p + [0, 0, .16], grasp.q)
+            self.move(arm, staging)
+            self.move(arm, sapien.Pose(handle.p + [0, 0, .035], grasp.q))
+        elif opening and s.task == "centrifuge":
             self.move(arm, sapien.Pose(s.world([.35, -.31, 1.25]), grasp.q))
-        approach_distance = .04
-        if not opening and s.task in ('centrifuge', 'spin_coating'):
-            approach_distance = .08 if s.task == 'spin_coating' else .12
-        self.move(arm, sapien.Pose(grasp.p - approach_distance*approach, grasp.q))
-        self.move(arm, grasp, linear=True, touch=[s.lid])
-        if not opening and s.lid_angle > -.07:
+        elif opening and s.task != 'thermal_cycler':
+            self.move(arm, sapien.Pose(s.world([.35, -.31, 1.25]), grasp.q))
+        if s.task != "ossila_coating":
+            approach_distance = .04
+            if not opening and s.task == 'centrifuge':
+                approach_distance = .12
+            self.move(arm, sapien.Pose(grasp.p - approach_distance*approach, grasp.q))
+        touch = [s.lid]
+        if s.task == "ossila_coating":
+            touch.append(s.chem["links"]["lid_handle"])
+        if s.lever is not None:
+            touch.append(s.lever)
+        if s.task == "centrifuge":
+            touch.append(s.machine.get_links()[0])
+        self.move(arm, grasp, linear=s.task != "ossila_coating", touch=touch)
+        already_closed = (
+            s.lid_angle >= s.lid_closed_angle - .08
+            if s.task == "centrifuge" else
+            s.lid_angle < .08 if s.task == "ossila_coating" else
+            s.lid_angle > -.07
+        )
+        if not opening and already_closed:
             # The approaching fingers may push the lid fully shut before a pinch
             # is established. Accept the measured closure and withdraw normally.
             self.gripper(arm, False)
             return
         self.gripper(arm, True)
-        if not self.base.is_held(s.lid):
-            raise PlanningFailure("lid_handle_grasp_failed")
+        grasped_link = s.lever if s.task == 'thermal_cycler' and s.lever is not None else s.lid
+        if s.task == "ossila_coating":
+            grasped_link = s.chem["links"]["lid_handle"]
+        held = self.base.is_held(grasped_link)
+        if s.task == "ossila_coating":
+            held = held or any(
+                self.base.contact(finger, grasped_link)
+                for finger in (self.agents[arm].finger1_link, self.agents[arm].finger2_link)
+            )
+        centrifuge_rim_contact = (
+            s.task == "centrifuge"
+            and any(
+                self.base.contact(finger, s.lid)
+                for finger in (self.agents[arm].finger1_link, self.agents[arm].finger2_link)
+            )
+        )
+        if not held and not centrifuge_rim_contact:
+            raise PlanningFailure("lid_handle_grasp_or_rim_contact_failed")
         self.payloads[arm] = s.lid
         self.payload_contacts[arm] = [s.machine.get_links()[0], *s.objects.values()]
+        if s.task == "ossila_coating":
+            self.payload_contacts[arm].extend(s.chem["links"][name] for name in
+                                               ("lid_hinge_screws", "lid_glass", "lid_marker", "lid_magnet", "lid_sensor", "bowl"))
         relative = handle.inv() * sp(self.agents[arm].tcp.pose)
         # The flash lid is already closed within 0.07 rad. Release just before
         # the hard stop; gravity completes closure without winding wrist 1 past
         # its limit on the rightmost instrument.
         closing_angle = -.045 if s is self.base.station.flash else -.005
-        for theta in np.linspace(angle, -1.63 if opening else closing_angle, 28)[1:]:
-            self.move(arm, s.handle_pose(float(theta)) * relative, linear=True)
-        self.release_lid(instrument=s)
-        if opening and s.lid_angle > -1.25:
-            raise PlanningFailure("lid_not_open")
-        if not opening and s.lid_angle < -.07:
+        target_angle = (
+            0.0 if opening and s.task == "centrifuge"
+            else 1.63 if opening and s.task == "ossila_coating"
+            else -1.63 if opening
+            else s.lid_closed_angle if s.task == "centrifuge"
+            else 0.0 if s.task == "ossila_coating"
+            else closing_angle
+        )
+        arc_target = target_angle
+        for theta in np.linspace(angle, arc_target, 28)[1:]:
+            target = s.handle_pose(float(theta))
+            pose = (sapien.Pose(target.p, grasp.q)
+                    if s.task == 'thermal_cycler' else target * relative)
+            self.move(
+                arm,
+                pose,
+                linear=s.task != "centrifuge",
+                touch=touch,
+                speed_scale=.35 if s.task == "ossila_coating" else 1.0,
+            )
+            if (opening and s.task == "centrifuge"
+                    and s.lid_angle <= CENTRIFUGE_OPEN_ANGLE):
+                break
+        self.release_lid(instrument=s, arm=arm)
+        if opening:
+            if (s.task == "centrifuge"
+                    and s.lid_angle > CENTRIFUGE_OPEN_ANGLE):
+                raise PlanningFailure("lid_not_open")
+            if s.task == "ossila_coating" and s.lid_angle < 1.2:
+                raise PlanningFailure("lid_not_open")
+            if s.task not in ("centrifuge", "ossila_coating") and s.lid_angle > -1.25:
+                raise PlanningFailure("lid_not_open")
+        elif (s.task == "centrifuge"
+              and s.lid_angle < s.lid_closed_angle - 0.08):
+            raise PlanningFailure("lid_not_closed")
+        elif s.task == "ossila_coating" and s.lid_angle > .08:
+            raise PlanningFailure("lid_not_closed")
+        elif s.task not in ("centrifuge", "ossila_coating") and s.lid_angle < -.07:
             raise PlanningFailure("lid_not_closed")
 
-    def tighten_knob(self):
-        s, arm = self.base.station, 1
+    def tighten_knob(self, arm=1):
+        s = self.base.station
         if s.knob is None:
             raise PlanningFailure('thermal_cycler_requires_operable_knob')
         frame = s.knob_pose()
@@ -506,47 +749,140 @@ class DualArmExpert:
         self.grippers[arm] = .25
         self.hold(.4)
         self.move(arm, sapien.Pose(grasp.p + [0, 0, .12], grasp.q))
-        self.move(arm, grasp, linear=True, touch=[s.knob])
+        touch = [s.knob, s.lid]
+        if s.lever is not None:
+            touch.append(s.lever)
+        self.move(arm, grasp, linear=True, touch=touch)
         self.gripper(arm, True)
         if not self.base.is_held(s.knob):
             raise PlanningFailure('knob_grasp_failed')
         relative = frame.inv() * sp(self.agents[arm].tcp.pose)
         for theta in np.linspace(0, 1.65, 18)[1:]:
             rotation = sapien.Pose(q=[math.cos(theta/2), math.sin(theta/2), 0, 0])
-            self.move(arm, frame * rotation * relative, linear=True, touch=[s.knob])
+            self.move(arm, frame * rotation * relative, linear=True, touch=touch)
         # Release only enough to clear the knob before lifting past the lid lever.
         names = [joint.name for joint in self.agents[arm].robot.get_active_joints()]
         measured = array(self.agents[arm].robot.get_qpos())[0, names.index('left_outer_knuckle_joint')]
         self.grippers[arm] = max(self.OPEN, float(measured)-.06)
         self.hold(.4)
         self.move(arm, sapien.Pose(xyz(self.agents[arm].tcp)+[0, 0, .12],
-                                  sp(self.agents[arm].tcp.pose).q), linear=True, touch=[s.knob])
+                                  sp(self.agents[arm].tcp.pose).q), linear=True, touch=touch)
         if s.knob_angle < 1.4:
             raise PlanningFailure(f'knob_not_tightened_{s.knob_angle:.3f}')
 
-    def press_start(self, instrument=None):
+    def press_start(self, instrument=None, arm=1):
         s = instrument or self.base.station
+        if s.task == "centrifuge":
+            specification = s.button_specifications["start"]
+            frame = s.button_frames["start"]
+            normal = frame.to_transformation_matrix()[:3, 0]
+            width_axis = frame.to_transformation_matrix()[:3, 1]
+            tcp_z = -normal
+            tcp_x = np.cross(width_axis, tcp_z)
+            rotation = np.column_stack((tcp_x, width_axis, tcp_z))
+            surface = s.instrument_point(
+                frame.p + normal * specification["size_m"][2]
+            )
+            # The TCP +Z axis points into the panel, and the closed fingertips
+            # extend about 13 mm along it. Advance 2.5 mm beyond first contact
+            # so the pads drive the cap through its short prismatic stroke.
+            target = sapien.Pose(
+                surface + normal * .0105,
+                Rotation.from_matrix(rotation).as_quat()[[3, 0, 1, 2]],
+            )
+            self.gripper(arm, True)
+            self.move(arm, sapien.Pose(target.p + normal * .03, target.q))
+            self.move(arm, target, linear=True, touch=[s.buttons["start"]])
+            self.hold(.3)
+            if not self.base.task_state.running:
+                raise PlanningFailure("start_button_or_interlock_failed")
+            self.move(arm, sapien.Pose(target.p + normal * .12, target.q), linear=True,
+                      touch=[s.buttons["start"]])
+            self.hold(self.base.lab_config.run_seconds + .6)
+            return
         normal = s.button_normal
         rotation = np.eye(4)
         rotation[:3, :3] = (s.button_rotation if s.button_rotation is not None else np.eye(3)) @ np.diag([1, -1, -1])
         # Closed fingertips extend 13 mm beyond the nominal TCP; press with
-        # their tips, keeping the pads and instrument shell out of overlap.
-        rotation[:3, 3] = s.button_point + normal*.015
+        # their tips. The C1000 needs 1 mm of extra preload to reach its
+        # mechanical switch threshold after the tip first contacts the cap.
+        tcp_clearance = .014 if s.task == 'thermal_cycler' else .015
+        rotation[:3, 3] = s.button_point + normal*tcp_clearance
         target = sapien.Pose(rotation)
-        self.gripper(1, True)
-        self.move(1, sapien.Pose(target.p + normal*.12, target.q))
-        self.move(1, target, linear=True, touch=[s.button])
+        self.gripper(arm, True)
+        self.move(arm, sapien.Pose(target.p + normal*.12, target.q))
+        self.move(arm, target, linear=True, touch=[s.button])
         self.hold(.3)
         state = self.base.task_state
         started = (state.flash_running if s is self.base.station.flash else
                    state.running or state.has_cleaned or state.has_spun)
         if not started:
             raise PlanningFailure("start_button_or_interlock_failed")
-        self.move(1, sapien.Pose(target.p + normal*.12, target.q), linear=True,
+        self.move(arm, sapien.Pose(target.p + normal*.12, target.q), linear=True,
                   touch=[s.button])
         seconds = (self.base.lab_config.flash_seconds if s is self.base.station.flash
                    else self.base.lab_config.run_seconds)
         self.hold(seconds + .6)
+
+    def press_open(self, arm=1):
+        s = self.base.station
+        specification = s.button_specifications["open"]
+        frame = s.button_frames["open"]
+        frame_matrix = frame.to_transformation_matrix()
+        normal, width_axis = frame_matrix[:3, 0], frame_matrix[:3, 1]
+        tcp_z = -normal
+        tcp_x = np.cross(width_axis, tcp_z)
+        tcp_rotation = np.column_stack((tcp_x, width_axis, tcp_z))
+        surface = s.instrument_point(frame.p + normal * specification["size_m"][2])
+        target = sapien.Pose(
+            surface + normal * .0105,
+            Rotation.from_matrix(tcp_rotation).as_quat()[[3, 0, 1, 2]],
+        )
+        self.gripper(arm, True)
+        self.move(arm, sapien.Pose(target.p + normal * .03, target.q))
+        self.move(arm, target, linear=True, touch=[s.buttons["open"]])
+        self.hold(1.0)
+        if not self.base.task_state.has_unlocked:
+            raise PlanningFailure("open_button_did_not_unlock_lid")
+        if s.lid_angle > 1.50:
+            raise PlanningFailure(f"open_button_did_not_pop_lid_{s.lid_angle:.3f}")
+        self.move(arm, sapien.Pose(target.p + normal * .03, target.q), linear=True,
+                  touch=[s.buttons["open"]])
+
+    def push_centrifuge_lid_closed(self, arm=1):
+        s = self.base.station
+        angle = s.lid_angle
+        first_frame = s.lid_push_pose(angle)
+        first_transform = first_frame.to_transformation_matrix()
+        normal = first_transform[:3, 0]
+        width_axis = first_transform[:3, 1]
+        tcp_z = -normal
+        tcp_x = np.cross(width_axis, tcp_z)
+        tcp_rotation = np.column_stack((tcp_x, width_axis, tcp_z))
+        tcp_quaternion = Rotation.from_matrix(tcp_rotation).as_quat()[[3, 0, 1, 2]]
+        self.gripper(arm, True)
+        self.hold(.3)
+        self.move(arm, sapien.Pose(first_frame.p + normal * .12, tcp_quaternion))
+        self.move(arm, sapien.Pose(first_frame.p + normal * .014, tcp_quaternion),
+                  linear=True, touch=[s.lid])
+        for theta in np.linspace(angle, s.lid_closed_angle, 30)[1:]:
+            surface = s.lid_push_pose(float(theta))
+            transform = surface.to_transformation_matrix()
+            normal = transform[:3, 0]
+            width_axis = transform[:3, 1]
+            tcp_z = -normal
+            tcp_x = np.cross(width_axis, tcp_z)
+            tcp_rotation = np.column_stack((tcp_x, width_axis, tcp_z))
+            tcp_quaternion = Rotation.from_matrix(tcp_rotation).as_quat()[[3, 0, 1, 2]]
+            self.move(arm, sapien.Pose(surface.p + normal * .014, tcp_quaternion),
+                      linear=True, touch=[s.lid])
+        self.hold(.45)
+        if not s.lid_locked or s.lid_angle < s.lid_closed_angle - 0.08:
+            raise PlanningFailure(
+                f"lid_did_not_lock_after_press_close_angle_{s.lid_angle:.3f}"
+            )
+        self.move(arm, sapien.Pose(surface.p + normal * .10, tcp_quaternion),
+                  linear=True, touch=[s.lid])
 
     def run(self):
         self.hold(.3)
@@ -555,12 +891,12 @@ class DualArmExpert:
         if task == 'fpga_test':
             from .fpga_test import run_fpga_test
             run_fpga_test(self)
-        elif task == 'spin_coating':
-            from .spin_coating import run_spin_coating
-            run_spin_coating(self)
-        elif task == 'slide_cleaning':
-            from .slide_cleaning import run_cleaning
-            run_cleaning(self)
+        elif task == "ossila_coating":
+            from .resources.bundled_assets.instruments.chemlab_runtime import run_ossila_coating
+            run_ossila_coating(self)
+        elif task == "elmasonic_cleaning":
+            from .resources.bundled_assets.instruments.chemlab_runtime import run_elmasonic_cleaning
+            run_elmasonic_cleaning(self)
         elif task == "mix_transfer":
             # Clear the target rack workspace before the left arm crosses the table.
             self.move(1, downward(s.world([.45, -.25, 1.20])))
@@ -571,7 +907,7 @@ class DualArmExpert:
             mix_point = np.array(s.mixer_local if s.mixer_local is not None else [0, 0, .189])
             mixer = sapien.Pose(s.instrument_point(mix_point - [0, 0, .003])) * relative
             self.move(0, sapien.Pose(mixer.p + [0, 0, .12], mixer.q))
-            self.payload_contacts[0] = [s.machine]
+            self.payload_contacts[0] = [s.mixer.platform if s.mixer else s.machine]
             self.move(0, mixer, linear=True)
             self.hold(self.base.lab_config.mix_seconds + .25)
             if not self.base.task_state.has_mixed:
@@ -580,18 +916,50 @@ class DualArmExpert:
             self.payload_contacts[0] = []
             self.place("sample", self.base.target_position("sample"))
         else:
-            self.move(0, downward(s.world([-.45, -.25, 1.20])))
-            self.operate_lid(True)
-            self.move(1, downward(s.world([.45, -.25, 1.20])))
-            # Right arm operates the lid, left arm loads; both remain collision obstacles.
-            for name in s.objects:
-                self.pick(name)
-                self.place(name, self.base.target_position(name))
-            self.move(0, downward(s.world([-.45, -.25, 1.20])))
-            self.operate_lid(False)
             if task == 'thermal_cycler':
-                self.tighten_knob()
-            self.press_start()
+                self.move(0, downward(s.world([-.45, -.25, 1.20])))
+                self.move(1, downward(s.world([.45, -.05, 1.30])))
+                # C1000 unlocks through its physical lid lever. Keep the same
+                # arm on this compact instrument to avoid a cross-body handoff.
+                self.operate_lever(-0.94, arm=0)
+                self.operate_lid(True, arm=0)
+                for name in s.objects:
+                    self.pick(name, arm=0)
+                    self.place(name, self.base.target_position(name), arm=0)
+                self.operate_lid(False, arm=0)
+                self.operate_lever(0.0, arm=0)
+                self.tighten_knob(arm=0)
+                self.move(0, downward(s.world([-.45, -.25, 1.20])))
+                # Keep the final press on the same left arm that operated the
+                # compact C1000. The right arm's approach crosses the stand.
+                self.press_start(arm=0)
+            else:
+                if task == "centrifuge":
+                    # The panel and lid rim are on the instrument's right side.
+                    # Keep those interactions on the right arm while the left
+                    # arm handles the tubes from the left source rack.
+                    self.press_open(arm=1)
+                    self.operate_lid(True, arm=1)
+                    # Clear the rotor approach corridor before the left arm
+                    # carries a tube to the insertion waypoint.
+                    self.move(1, downward(s.world([.55, -.25, 1.25])))
+                    for name in s.objects:
+                        self.pick(name, arm=0)
+                        self.place(name, self.base.target_pose(name), arm=0)
+                    self.move(0, downward(s.world([-.60, -.12, 1.20])))
+                    self.push_centrifuge_lid_closed(arm=1)
+                    self.press_start(arm=1)
+                else:
+                    self.move(0, downward(s.world([-.45, -.25, 1.20])))
+                    self.operate_lid(True)
+                    self.move(1, downward(s.world([.45, -.25, 1.20])))
+                    # The right arm operates the lid while the left arm loads.
+                    for name in s.objects:
+                        self.pick(name)
+                        self.place(name, self.base.target_position(name))
+                    self.move(0, downward(s.world([-.45, -.25, 1.20])))
+                    self.operate_lid(False)
+                    self.press_start()
         self.hold(.6)
         if not self.base.task_state.success:
             raise PlanningFailure("expert_finished_without_task_success")

@@ -1,0 +1,10 @@
+newmtl ossila_spincoater__display_digits
+Ka 0 0 0
+Ns 20
+Kd 1.0000 1.0000 1.0000
+map_Kd ../textures/lcd_screen.png
+Ks 0.040 0.040 0.040
+Ke 0.0800 0.0800 0.0900
+Pm 0.000
+Pr 0.200
+d 1.000

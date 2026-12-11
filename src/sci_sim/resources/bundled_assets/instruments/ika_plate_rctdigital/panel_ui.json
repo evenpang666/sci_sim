@@ -1,0 +1,621 @@
+{
+  "spec_version": "0.1",
+  "asset_type_id": "instrument.ika_plate_rctdigital",
+  "ui_class": "text_menu",
+  "title": "IKA Plate (RCT digital) front panel: segment LCD, knobs C / D, keys Menu / Timer / Lock, power switch, safety screw",
+  "sources": {
+    "manual": "references/manuals/ika_plate_rctdigital/operating_manual__ika_plate_rct_digital_2018.pdf",
+    "manual_text": "references/manuals/ika_plate_rctdigital/operating_manual__ika_plate_rct_digital_2018.txt",
+    "evidence_note": "'manual p.N' is page N of the PDF (= the N-th form-feed page of the .txt; the PDF is laid out as 2-up spreads, printed pages 2N-2 / 2N-1). Display thumbnails of the menu items are on p.15-16 (right column), timer screens on p.20-21, lock on p.22, the LCD map on p.6."
+  },
+  "timing": {
+    "long_press_s": 2.0,
+    "blink_period_s": 1.0,
+    "evidence": "manual p.19-22 ('press ... for 2 seconds'); the flash period is not given: 1 s (0.5 s on / 0.5 s off) assumed"
+  },
+  "host_values": {
+    "host.powered": "mains present and the power switch on (the LCD is live)",
+    "host.power_epoch": "count of power-ups (a power cycle between two gestures is still seen as one)",
+    "host.heating_mode": "stored temperature-control mode pid / 2p (menu setting; heating.control reads 'plate' while no sensor is plugged)",
+    "host.sensor_stable": "the external sensor reading has stayed within 0.1 K for 60 s, within 1 K of the set temperature (SAFE symbol of the calibration screens)"
+  },
+  "inputs": {
+    "knob_temperature": {"kind": "encoder", "label": "C", "name": "rotating knob 'temperature'", "push_input": "temp_push_key", "component_id": "knob_temperature",
+                         "evidence": "manual p.6 (C), p.12 (turn: set temperature; push: start heating)"},
+    "temp_push_key": {"kind": "key", "label": "C push", "name": "push on knob C", "component_id": "temp_push_key", "evidence": "manual p.12"},
+    "knob_speed": {"kind": "encoder", "label": "D", "name": "rotating knob 'speed'", "push_input": "speed_push_key", "component_id": "knob_speed",
+                   "evidence": "manual p.6 (D), p.12 (turn: set speed; push: start stirring; in the menu turn to select, push to confirm)"},
+    "speed_push_key": {"kind": "key", "label": "D push", "name": "push on knob D", "component_id": "speed_push_key", "evidence": "manual p.12, p.16, p.20"},
+    "menu_key": {"kind": "key", "label": "E", "name": "Menu key", "long_press_s": 2.0, "component_id": "menu_key",
+                 "evidence": "manual p.6 (E), p.12 (enter / exit the menu), p.19 (hold 2 s: viscosity trend back to 100 %)"},
+    "timer_key": {"kind": "key", "label": "F", "name": "Timer key", "long_press_s": 2.0, "component_id": "timer_key",
+                  "evidence": "manual p.6 (F), p.20-21 (hold 2 s: timer / counter on and off; press: start / pause / restart)"},
+    "lock_key": {"kind": "key", "label": "G", "name": "Lock key", "long_press_s": 2.0, "component_id": "lock_key", "evidence": "manual p.6 (G), p.22 (hold 2 s: lock / unlock)"},
+    "power_switch": {"kind": "switch", "label": "A", "name": "power button (left on, right off)", "positions": ["off", "on"], "component_id": "power_switch",
+                     "evidence": "manual p.6 (A), p.12"},
+    "safety_screw": {"kind": "trimmer", "label": "B", "name": "safety-circuit setting screw (screwdriver)", "component_id": "safety_screw", "detent_unit": "1 K per detent",
+                     "evidence": "manual p.6 (B), p.13 (screwdriver, clockwise raises, 50 C to max set + 60 C, do not force past the stops)",
+                     "assumption": "the potentiometer is continuous; a screwdriver turn is quantised to 1 K per detent and stops at 50 / 370 C"}
+  },
+  "displays": {
+    "lcd": {
+      "kind": "segment_lcd", "size": [656, 168], "component_id": "lcd",
+      "colors": {"background": [206, 214, 200], "segment": [34, 38, 42]},
+      "evidence": "manual p.6 (display map 01-18), p.15-16 / p.20-22 (screens)",
+      "assumption": "geometry traced from the p.6 display map at 656 x 168 px; segments drawn as plain seven-segment cells",
+      "fields": {
+        "f07": {"meaning": "07 actual temperature (hotplate, or medium with a sensor)", "x": 14, "y": 14, "cells": 4, "cell_w": 36, "cell_h": 64, "gap": 10},
+        "f11": {"meaning": "11 safety-circuit temperature (SAFE) / 12 viscosity trend (VISC)", "x": 280, "y": 34, "cells": 3, "cell_w": 16, "cell_h": 40, "gap": 5},
+        "f08": {"meaning": "08 actual speed; also the message field (HOt, Err. codes as Enn, SAFE of watchdog 2)", "x": 446, "y": 14, "cells": 4, "cell_w": 36, "cell_h": 64, "gap": 10},
+        "f02": {"meaning": "02 set temperature", "x": 44, "y": 104, "cells": 4, "cell_w": 24, "cell_h": 48, "gap": 7},
+        "f04": {"meaning": "04 timer / counter hh:mm:ss (day:hour above 100 h)", "x": 226, "y": 104, "cells": 6, "cell_w": 22, "cell_h": 48, "gap": 6, "colons": [2, 4], "colon_gap": 8},
+        "f01": {"meaning": "01 set speed", "x": 478, "y": 104, "cells": 4, "cell_w": 24, "cell_h": 48, "gap": 7}
+      },
+      "icons": {
+        "sensor_1": {"meaning": "13 PT1000 connected (sensor number 1)", "kind": "text", "text": "1", "x": 194, "y": 16, "scale": 2},
+        "sensor_probe": {"meaning": "13 / 14 sensor symbol", "kind": "probe", "x": 194, "y": 40, "w": 16, "h": 32, "component_id": "sensor_lamp"},
+        "ctrl_2p": {"meaning": "09 2P control", "kind": "text", "text": "2P", "x": 222, "y": 14, "scale": 2},
+        "ctrl_pid": {"meaning": "09 PID control", "kind": "text", "text": "PID", "x": 234, "y": 14, "scale": 2},
+        "mode_a": {"meaning": "10 operating mode A", "kind": "text", "text": "A", "x": 280, "y": 14, "scale": 2},
+        "mode_b": {"meaning": "10 operating mode B", "kind": "text", "text": "B", "x": 292, "y": 14, "scale": 2},
+        "mode_c": {"meaning": "10 mode letter C (printed, not used by this model)", "kind": "text", "text": "C", "x": 304, "y": 14, "scale": 2},
+        "mode_d": {"meaning": "10 operating mode D", "kind": "text", "text": "D", "x": 316, "y": 14, "scale": 2},
+        "lock": {"meaning": "15 all parameters locked", "kind": "key", "x": 334, "y": 15, "w": 22, "h": 12, "component_id": "lock_lamp"},
+        "pc": {"meaning": "17 connection with PC established", "kind": "text", "text": "PC", "x": 362, "y": 14, "scale": 2},
+        "usb": {"meaning": "16 USB connection with PC", "kind": "usb", "x": 390, "y": 13, "w": 26, "h": 14},
+        "safe_label": {"meaning": "SAFE label of field 11", "kind": "label_box", "text": "SAFE", "x": 222, "y": 36, "w": 52, "h": 18},
+        "visc_label": {"meaning": "VISC label of field 12", "kind": "label_box", "text": "VISC", "x": 222, "y": 58, "w": 52, "h": 18},
+        "unit_c_top": {"meaning": "degC of field 11", "kind": "text", "text": "°C", "x": 344, "y": 34, "scale": 2},
+        "unit_f_top": {"meaning": "degF of field 11", "kind": "text", "text": "°F", "x": 372, "y": 34, "scale": 2},
+        "percent": {"meaning": "% of field 12", "kind": "text", "text": "%", "x": 344, "y": 60, "scale": 2},
+        "heater": {"meaning": "06 heating function activated", "kind": "heater", "x": 14, "y": 106, "w": 22, "h": 44, "component_id": "heating_lamp"},
+        "unit_c_set": {"meaning": "05 degC of the set temperature", "kind": "text", "text": "°C", "x": 166, "y": 104, "scale": 2},
+        "unit_f_set": {"meaning": "05 degF of the set temperature", "kind": "text", "text": "°F", "x": 194, "y": 104, "scale": 2},
+        "set_temp_label": {"meaning": "SET label of field 02", "kind": "label_box", "text": "SET", "x": 166, "y": 130, "w": 44, "h": 18},
+        "timer_t": {"meaning": "T: timer (count down)", "kind": "text", "text": "T", "x": 410, "y": 104, "scale": 2},
+        "counter_c": {"meaning": "C: counter (count up)", "kind": "text", "text": "C", "x": 410, "y": 136, "scale": 2},
+        "motor_ring": {"meaning": "03 motor running / rotation direction", "kind": "ring", "x": 428, "y": 112, "w": 34, "h": 34, "component_id": "motor_lamp"},
+        "intermittent_dot": {"meaning": "18 intermittent mode activated (point before the first digit of 01)", "kind": "dot", "x": 469, "y": 144, "w": 6, "h": 6},
+        "rpm": {"meaning": "rpm label", "kind": "text", "text": "rpm", "x": 600, "y": 104, "scale": 2},
+        "set_speed_label": {"meaning": "SET label of field 01", "kind": "label_box", "text": "SET", "x": 598, "y": 130, "w": 44, "h": 18}
+      }
+    },
+    "standby_led": {"kind": "led", "size": [32, 32], "component_id": "standby_led", "colors": {"on": [90, 220, 90]},
+                    "evidence": "manual p.6 (I standby LED)", "assumption": "LED colour not stated: green"},
+    "hot_lamp": {"kind": "led", "size": [32, 32], "component_id": "hot_lamp", "colors": {"on": [230, 70, 40]},
+                 "evidence": "datasheet (SmartTemp hot-surface warning); runtime indicator.hot", "assumption": "warning colour red"}
+  },
+  "conversions": {
+    "temp_unit": {"when": {"state": "menu.state", "path": "unit", "eq": "F"}, "scale": 1.8, "offset": 32.0,
+                  "evidence": "manual p.18 (temperature unit C / F for displaying the temperature)"}
+  },
+  "vars": {
+    "safe_peek_until": {"initial": null, "meaning": "while the screw is being adjusted on the VISC screen, field 11 shows SAFE until this time"},
+    "cal_point": {"initial": null, "meaning": "probe calibration: point 1 or 2 being taken"},
+    "cal_dev1_c": {"initial": null, "meaning": "probe calibration: device reading at point 1 (degC, as displayed when D was pushed)"},
+    "cal_ext1_c": {"initial": null, "meaning": "probe calibration: EXT (reference) temperature of point 1 (degC)"},
+    "cal_dev2_c": {"initial": null, "meaning": "probe calibration: device reading at point 2 (degC)"}
+  },
+  "values": {
+    "set_temperature": {
+      "meaning": "set temperature 02, knob C", "unit": "degC", "read": {"state": "heating.set_k", "offset": -273.15},
+      "min": 0, "max": 310, "step": 1, "max_from": {"state": "safety.limit_k", "offset": -288.15, "round": "floor"},
+      "write": {"capability": "heating.set_temperature", "args": {"temperature_k": {"value": true, "offset": 273.15}}},
+      "confirm_when": {"state": "menu.state", "path": "operating_mode", "eq": "D"}, "confirm_timeout_s": 5.0,
+      "evidence": "manual p.12 (turn C), p.13 (maximum set temperature 15 K below the safety limit), p.17 (mode D: the new value flashes 5 s and must be confirmed by pressing the knob, otherwise it skips back), p.29 (0-310 C, 1 K)"
+    },
+    "set_speed": {
+      "meaning": "set speed 01, knob D", "unit": "rpm", "read": {"state": "stirring.set_rad_s", "scale": 9.549296585513721},
+      "min": 50, "max": 1500, "step": 10, "extra": [0],
+      "write": {"capability": "stirring.set_speed", "args": {"speed_rad_s": {"value": true, "scale": 0.10471975511965977}}},
+      "confirm_when": {"state": "menu.state", "path": "operating_mode", "eq": "D"}, "confirm_timeout_s": 5.0,
+      "evidence": "manual p.12 (turn D), p.17 (mode D confirmation), p.29 (0 / 50-1500 rpm, 10 rpm)"
+    },
+    "safe_limit": {
+      "meaning": "safety-circuit limit 11, screw B", "unit": "degC", "read": {"state": "safety.limit_k", "offset": -273.15},
+      "min": 50, "max": 370, "step": 1,
+      "write": {"capability": "safety.set_limit", "args": {"limit_k": {"value": true, "offset": 273.15}}},
+      "evidence": "manual p.13 (screwdriver; 50 C to max set + 60 C), p.29 (50-370 C)"
+    },
+    "cal_temperature": {
+      "meaning": "set temperature of a calibration point, knob C (no mode-D confirmation inside the calibration)", "unit": "degC",
+      "read": {"state": "heating.set_k", "offset": -273.15}, "min": 0, "max": 310, "step": 1,
+      "max_from": {"state": "safety.limit_k", "offset": -288.15, "round": "floor"},
+      "write": {"capability": "heating.set_temperature", "args": {"temperature_k": {"value": true, "offset": 273.15}}},
+      "evidence": "manual p.20 ('Set the 1st temperature and speed' with C and D; '2nd temperature' with C)"
+    },
+    "cal_speed": {
+      "meaning": "set speed of a calibration point, knob D", "unit": "rpm", "read": {"state": "stirring.set_rad_s", "scale": 9.549296585513721},
+      "min": 50, "max": 1500, "step": 10, "extra": [0],
+      "write": {"capability": "stirring.set_speed", "args": {"speed_rad_s": {"value": true, "scale": 0.10471975511965977}}},
+      "evidence": "manual p.19 (select an appropriate speed before calibrating), p.20"
+    }
+  },
+  "menus": {
+    "main": {
+      "label": "Menu",
+      "wrap": false,
+      "evidence": "manual p.15-16 (menu structure and the LCD of each item), p.12 (enter with Menu, turn D, push D, Menu exits from each state)",
+      "assumption": "the item list does not wrap around at its ends (manual silent); entering the menu starts at the first item",
+      "items": [
+        {"id": "operating_mode", "label": "Operating mode", "type": "enum",
+         "options": [{"value": "A", "text": "A"}, {"value": "B", "text": "B"}, {"value": "D", "text": "D"}],
+         "read": {"state": "menu.state", "path": "operating_mode"},
+         "write": {"capability": "menu.configure", "args": {"operating_mode": {"field": "operating_mode"}}},
+         "display": {"lcd": {"icons": {
+           "mode_a": {"on": {"field": "operating_mode", "eq": "A"}, "blink": {"editing": "operating_mode"}},
+           "mode_b": {"on": {"field": "operating_mode", "eq": "B"}, "blink": {"editing": "operating_mode"}},
+           "mode_d": {"on": {"field": "operating_mode", "eq": "D"}, "blink": {"editing": "operating_mode"}}}}},
+         "evidence": "manual p.15 (A / B / D, factory A, LCD shows the mode letter), p.17"},
+        {"id": "temperature_control", "label": "Temperature control mode", "type": "enum",
+         "options": [{"value": "pid", "text": "PID"}, {"value": "2p", "text": "2P"}],
+         "read": {"state": "host.heating_mode"},
+         "write": {"capability": "heating.set_mode", "args": {"mode": {"field": "temperature_control"}}},
+         "display": {"lcd": {"icons": {
+           "ctrl_pid": {"on": {"field": "temperature_control", "eq": "pid"}, "blink": {"editing": "temperature_control"}},
+           "ctrl_2p": {"on": {"field": "temperature_control", "eq": "2p"}, "blink": {"editing": "temperature_control"}}}}},
+         "evidence": "manual p.15 (PID / 2P, factory PID, LCD shows PID), p.17"},
+        {"id": "intermittent", "label": "Intermittent mode / Rotation direction", "type": "submenu", "entry": "sequence",
+         "fields": [
+           {"id": "run_s", "label": "Run time", "type": "number", "min": 0, "max": 600, "step": 10, "unit": "s",
+            "read": {"state": "stirring.pattern", "path": "run_s"}, "evidence": "manual p.18 (0 / 10 s - 10 min, 10 s steps)"},
+           {"id": "direction", "label": "Rotation direction", "type": "enum", "options": [{"value": "cw", "text": "cw"}, {"value": "ccw", "text": "ccw"}],
+            "read": {"state": "stirring.pattern", "path": "direction"}, "visible_if": {"field": "run_s", "eq": 0},
+            "evidence": "manual p.18 (continuous rotation: time 00:00:00, then the direction is chosen by turning D)"},
+           {"id": "pause_s", "label": "Pause time", "type": "number", "min": 3, "max": 300, "step": 1, "unit": "s",
+            "read": {"state": "stirring.pattern", "path": "pause_s"}, "visible_if": {"field": "run_s", "gt": 0}, "evidence": "manual p.18 (3 s - 5 min, 1 s steps)"},
+           {"id": "auto_reverse", "label": "Automatic reverse rotation", "type": "bool", "options": [{"value": false, "text": "OFF"}, {"value": true, "text": "ON"}],
+            "read": {"state": "stirring.pattern", "path": "auto_reverse"}, "visible_if": {"field": "run_s", "gt": 0},
+            "evidence": "manual p.15 (On / Off, factory Off), p.18 (the direction changes after each pause)"}
+         ],
+         "write": {"capability": "stirring.configure", "args": {
+           "run_s": {"field": "run_s"},
+           "pause_s": {"field": "pause_s", "when": {"field": "run_s", "gt": 0}},
+           "direction": {"field": "direction", "when": {"field": "run_s", "eq": 0}},
+           "auto_reverse": {"cases": [{"when": {"field": "run_s", "eq": 0}, "const": false}, {"field": "auto_reverse"}]}}},
+         "display": {"lcd": {
+           "fields": {
+             "f04": {"cases": [
+               {"when": {"editing": "pause_s"}, "src": {"field": "pause_s"}, "fmt": {"duration": "{H:02}:{M:02}:{S:02}"}, "blink": true},
+               {"when": {"editing": "run_s"}, "src": {"field": "run_s"}, "fmt": {"duration": "{H:02}:{M:02}:{S:02}"}, "blink": true},
+               {"src": {"field": "run_s"}, "fmt": {"duration": "{H:02}:{M:02}:{S:02}"}}]},
+             "f01": {"cases": [{"when": {"editing": "auto_reverse"}, "src": {"field": "auto_reverse"}, "map": {"true": "ON", "false": "OFF"}, "blink": true}]}},
+           "icons": {
+             "motor_ring": {"on": true, "blink": {"editing": "direction"}, "attrs": {"direction": {"field": "direction"}}},
+             "intermittent_dot": {"on": {"field": "run_s", "gt": 0}}}}},
+         "evidence": "manual p.15 (run / pause time mm:ss, rotation direction, automatic reverse; LCD 00:00:00 with the motor ring), p.18",
+         "assumption": "field order run time -> (run 0: direction) / (run > 0: pause time -> automatic reverse); all fields are written together after the last push (the manual does not say when each takes effect); the pause and run times are shown as 00:mm:ss in field 04, automatic reverse ON / OFF in field 01"},
+        {"id": "beep", "label": "Beep", "type": "bool", "options": [{"value": false, "text": "OFF"}, {"value": true, "text": "ON"}],
+         "read": {"state": "menu.state", "path": "beep"},
+         "write": {"capability": "menu.configure", "args": {"beep": {"field": "beep"}}},
+         "display": {"lcd": {"fields": {"f07": {"text": "BEEP"}, "f02": {"src": {"field": "beep"}, "map": {"true": "ON", "false": "OFF"}, "blink": {"editing": "beep"}}}}},
+         "evidence": "manual p.15 (On / Off, factory On; LCD 'BEEP On'), p.18"},
+        {"id": "temperature_unit", "label": "Temperature unit", "type": "enum", "options": [{"value": "C", "text": "°C"}, {"value": "F", "text": "°F"}],
+         "read": {"state": "menu.state", "path": "unit"},
+         "write": {"capability": "menu.configure", "args": {"unit": {"field": "temperature_unit"}}},
+         "display": {"lcd": {"icons": {
+           "unit_c_set": {"on": {"field": "temperature_unit", "eq": "C"}, "blink": {"editing": "temperature_unit"}},
+           "unit_f_set": {"on": {"field": "temperature_unit", "eq": "F"}, "blink": {"editing": "temperature_unit"}}}}},
+         "evidence": "manual p.15 (C / F, factory C; LCD shows the unit symbol), p.18"},
+        {"id": "err5", "label": "Err. 5", "type": "number", "min": 0, "max": 30, "step": 1, "unit": "min",
+         "read": {"state": "menu.state", "path": "err5_timeout_s", "scale": 0.016666666666666666},
+         "write": {"capability": "menu.configure", "args": {"err5_timeout_s": {"field": "err5", "scale": 60.0}}},
+         "display": {"lcd": {"fields": {"f07": {"text": "Err.5"}, "f04": {"src": {"field": "err5"}, "fmt": {"pattern": "{:02.0f}:00"}, "blink": {"editing": "err5"}}}}},
+         "evidence": "manual p.15 (LCD 'Err.5  05:00'), p.18 (1-30 min, 0 = detection off)"},
+        {"id": "timer_expired", "label": "Timer expired", "type": "submenu", "entry": "sequence",
+         "fields": [
+           {"id": "stop_heating", "label": "Stop heating", "type": "bool", "options": [{"value": false, "text": "no"}, {"value": true, "text": "YES"}],
+            "read": {"state": "menu.state", "path": "expiry_stop_heating"}, "evidence": "manual p.16 (yes / no, factory no)"},
+           {"id": "stop_stirring", "label": "Stop stirring", "type": "bool", "options": [{"value": false, "text": "no"}, {"value": true, "text": "YES"}],
+            "read": {"state": "menu.state", "path": "expiry_stop_stirring"}, "evidence": "manual p.16 (yes / no, factory no)"}
+         ],
+         "write": {"capability": "menu.configure", "args": {"expiry_stop_heating": {"field": "stop_heating"}, "expiry_stop_stirring": {"field": "stop_stirring"}}},
+         "display": {"lcd": {
+           "fields": {"f07": {"text": "StOP"}, "f08": {"text": "StOP"}, "f04": {"text": "00:00:00"},
+                      "f02": {"src": {"field": "stop_heating"}, "map": {"true": "YES", "false": "no"}, "blink": {"editing": "stop_heating"}},
+                      "f01": {"src": {"field": "stop_stirring"}, "map": {"true": "YES", "false": "no"}, "blink": {"editing": "stop_stirring"}}},
+           "icons": {"heater": true, "timer_t": true, "counter_c": true, "motor_ring": true}}},
+         "evidence": "manual p.16 (LCD 'StOP no 00:00:00 T C StOP no'), p.18",
+         "assumption": "stop heating first, then stop stirring; both written after the second push"},
+        {"id": "safe_visc", "label": "Safe / Visc", "type": "enum", "options": [{"value": "safe", "text": "SAFE"}, {"value": "visc", "text": "VISC"}],
+         "read": {"state": "menu.state", "path": "display"},
+         "write": {"capability": "menu.configure", "args": {"display": {"field": "safe_visc"}}},
+         "display": {"lcd": {"icons": {
+           "safe_label": {"on": {"field": "safe_visc", "eq": "safe"}, "blink": {"editing": "safe_visc"}},
+           "visc_label": {"on": {"field": "safe_visc", "eq": "visc"}, "blink": {"editing": "safe_visc"}}}}},
+         "evidence": "manual p.16 (Safe / Visc, factory Safe; LCD shows the SAFE label), p.19"},
+        {"id": "factory_reset", "label": "Factory reset", "type": "action",
+         "fields": [{"id": "confirm", "label": "Factory reset", "type": "bool", "options": [{"value": false, "text": "no"}, {"value": true, "text": "YES"}], "initial": false,
+                     "evidence": "manual p.16 (yes / no)"}],
+         "write": {"when": {"field": "confirm", "eq": true}, "calls": [
+           {"capability": "menu.configure", "args": {"operating_mode": {"const": "A"}, "beep": {"const": true}, "unit": {"const": "C"}, "err5_timeout_s": {"const": 300.0},
+                                                      "expiry_stop_heating": {"const": false}, "expiry_stop_stirring": {"const": false}, "display": {"const": "safe"}}},
+           {"capability": "heating.set_mode", "args": {"mode": {"const": "pid"}}},
+           {"capability": "stirring.configure", "args": {"direction": {"const": "cw"}, "auto_reverse": {"const": false}, "run_s": {"const": 0.0}, "pause_s": {"const": 3.0}}}]},
+         "display": {"lcd": {"fields": {"f02": {"text": "FACt"}, "f04": {"text": "rESEt"},
+                                        "f01": {"cases": [{"when": {"editing": "confirm"}, "src": {"field": "confirm"}, "map": {"true": "YES", "false": "no"}, "blink": true}]}}}},
+         "evidence": "manual p.16 (LCD 'FACt rESEt'; factory column of p.15-16), p.19 (reset all system settings to the values at dispatch)",
+         "assumption": "factory values from the p.15-16 factory column: mode A, PID, run 00:00 (continuous), clockwise, automatic reverse off, beep on, degC, Err. 5 05:00 (figure; the text layer reads 0:00), timer-expired no / no, SAFE; pause time 00:00 is below its 3 s minimum, so 3 s is used; the yes / no choice is shown in field 01"},
+        {"id": "probe_calibration", "label": "Probe calibration", "type": "action",
+         "fields": [
+           {"id": "set", "label": "SEt", "type": "bool", "options": [{"value": false, "text": "no"}, {"value": true, "text": "YES"}], "initial": false,
+            "visible_if": {"state": "sensor.calibration", "path": "calibrated", "eq": false},
+            "evidence": "manual p.16 ((default) - set: no / yes, 2 Point), p.20 (CAL -> push D -> 'SEt no', turn D -> 'SEt YES', push D)"},
+           {"id": "reset", "label": "rESEt", "type": "bool", "options": [{"value": false, "text": "no"}, {"value": true, "text": "YES"}], "initial": false,
+            "visible_if": {"state": "sensor.calibration", "path": "calibrated"},
+            "evidence": "manual p.16 ((not default) - re-set: no / yes), p.19 (a customer calibration can simply be reset)"}],
+         "write": {"when": {"field": "reset", "eq": true}, "capability": "sensor.reset_calibration"},
+         "on_finish": [{"do": "if", "when": {"field": "set", "eq": true},
+                        "then": [{"do": "if", "when": {"state": "sensor.state", "path": "connected"},
+                                  "then": [{"do": "set_var", "var": "cal_point", "value": {"const": 1}}, {"do": "goto", "screen": "cal_set"}],
+                                  "else": [{"do": "ignore"}]}]}],
+         "display": {"lcd": {"fields": {"f07": {"text": "CAL"},
+                                        "f04": {"cases": [{"when": {"editing": "set"}, "text": "SEt"}, {"when": {"editing": "reset"}, "text": "rESEt"}]},
+                                        "f01": {"cases": [{"when": {"editing": "set"}, "src": {"field": "set"}, "map": {"true": "YES", "false": "no"}, "blink": true},
+                                                          {"when": {"editing": "reset"}, "src": {"field": "reset"}, "map": {"true": "YES", "false": "no"}, "blink": true}]}},
+                             "icons": {"sensor_probe": true}}},
+         "evidence": "manual p.16 (set / re-set), p.19-20 (2-point calibration flow: set point and speed, wait for the SAFE symbol, enter EXT with C; twice)",
+         "assumption": "re-set is shown as 'rESEt no / YES' (the manual only names it); without an external sensor plugged in, YES does not start the flow"},
+        {"id": "software_version", "label": "Software version", "type": "info",
+         "display": {"lcd": {"fields": {"f08": {"text": "1.00"}}}},
+         "evidence": "manual p.16, p.20 (turn D to 'Software version'; LCD shows 1.00)",
+         "assumption": "the version string is the manual's illustration (1.00); the simulated unit has no firmware"}
+      ]
+    }
+  },
+  "editors": {
+    "timer": {
+      "meaning": "timer / counter entry hh -> mm -> ss with knob D (all 00 = counter)",
+      "fields": [
+        {"id": "hh", "label": "hh", "type": "number", "min": 0, "max": 99, "step": 1, "initial": 0},
+        {"id": "mm", "label": "mm", "type": "number", "min": 0, "max": 59, "step": 1, "initial": 0},
+        {"id": "ss", "label": "ss", "type": "number", "min": 0, "max": 59, "step": 1, "initial": 0}
+      ],
+      "write": {"capability": "timer.set", "args": {"duration_s": {"sum": [{"field": "hh", "scale": 3600}, {"field": "mm", "scale": 60}, {"field": "ss"}]}}},
+      "then": [{"do": "goto", "screen": "home"}],
+      "evidence": "manual p.20-21 (turn D to select hh, push: jumps to mm, then ss; after ss the timer is ready to start; all 00:00:00 = counter mode)",
+      "assumption": "entry starts at 00:00:00 every time (the manual shows 00:00:00); values do not wrap (hh 0-99, mm / ss 0-59)"
+    },
+    "cal_ext": {
+      "meaning": "probe calibration: the EXT temperature read on the reference thermometer, entered with knob C (0.1 K per detent) and accepted with D",
+      "fields": [
+        {"id": "ext", "label": "EXt", "type": "number", "min": 0, "max": 310, "step": 0.1, "decimals": 1,
+         "read": {"cases": [{"when": {"var": "cal_point", "eq": 1}, "var": "cal_dev1_c"}, {"var": "cal_dev2_c"}]}}
+      ],
+      "then": [{"do": "if", "when": {"var": "cal_point", "eq": 1},
+                "then": [{"do": "set_var", "var": "cal_ext1_c", "value": {"field": "ext"}}, {"do": "set_var", "var": "cal_point", "value": {"const": 2}},
+                         {"do": "goto", "screen": "cal_set"}],
+                "else": [{"do": "invoke", "capability": "heating.set", "args": {"on": {"const": false}}},
+                         {"do": "invoke", "capability": "stirring.set", "args": {"on": {"const": false}}},
+                         {"do": "goto", "screen": "menu", "path": [9]},
+                         {"do": "invoke", "capability": "sensor.calibrate_two_point",
+                          "args": {"device_1_k": {"var": "cal_dev1_c", "offset": 273.15}, "reference_1_k": {"var": "cal_ext1_c", "offset": 273.15},
+                                   "device_2_k": {"var": "cal_dev2_c", "offset": 273.15}, "reference_2_k": {"field": "ext", "offset": 273.15}}}]}],
+      "evidence": "manual p.20 ('Set the EXT temperature' after each stable point; after the second the display returns to CAL)",
+      "assumption": "the EXT entry starts at the displayed reading; after the second point heating and stirring stop and the menu shows CAL again; a refused calibration (points closer than 10 K, implausible slope) leaves the factory calibration and shows nothing else"
+    }
+  },
+  "screens": {
+    "off": {
+      "style": "static",
+      "meaning": "power switch off or no mains: LCD dark except HOT! with the plate temperature; standby LED",
+      "layout": {
+        "lcd": {"fields": {"f07": {"src": {"state": "display.temperature", "convert": "temp_unit"}, "fmt": {"decimals": 1}},
+                           "f08": {"src": {"state": "display.message"}}}},
+        "standby_led": {"on": {"state": "indicator.standby"}}
+      },
+      "evidence": "manual p.6 (I standby LED), p.12 (switched off above 50 C: HOT! and the current temperature 07)",
+      "assumption": "HOT! is drawn as 'HOt' in field 08 (seven segments cannot draw T or !), next to the temperature in field 07"
+    },
+    "home": {
+      "style": "static",
+      "meaning": "working display: actual / set temperature and speed, safety temperature or viscosity trend, timer, icons",
+      "layout": {
+        "lcd": {
+          "fields": {
+            "f07": {"src": {"state": "display.temperature", "convert": "temp_unit"}, "fmt": {"decimals": 1}},
+            "f11": {"cases": [
+              {"when": {"any": [{"state": "menu.state", "path": "display", "eq": "safe"}, {"var": "safe_peek_until", "gt_now": true}]},
+               "src": {"state": "safety.limit_k", "offset": -273.15, "convert": "temp_unit", "round": "nearest"}},
+              {"src": {"state": "display.visc_trend", "round": "nearest"}}]},
+            "f08": {"cases": [{"when": {"state": "display.message", "ne": ""}, "src": {"state": "display.message"}},
+                              {"src": {"state": "display.speed"}, "fmt": {"decimals": 0}}]},
+            "f02": {"cases": [{"when": {"pending": "set_temperature"}, "src": {"value": "set_temperature", "convert": "temp_unit", "round": "nearest"}, "blink": true},
+                              {"src": {"state": "display.set_temperature", "convert": "temp_unit", "round": "nearest"}}]},
+            "f04": {"cases": [
+              {"when": {"state": "timer.state", "path": "mode", "eq": "timer"}, "src": {"state": "timer.state", "path": "remaining_s", "round": "ceil"},
+               "fmt": {"duration": "{H:02}:{M:02}:{S:02}", "overflow": [{"at_s": 360000, "duration": " d{D:02}:{h:02}"}]},
+               "blink": {"state": "timer.state", "path": "expired"}},
+              {"when": {"state": "timer.state", "path": "mode", "eq": "counter"}, "src": {"state": "timer.state", "path": "elapsed_s", "round": "floor"},
+               "fmt": {"duration": "{H:02}:{M:02}:{S:02}", "overflow": [{"at_s": 360000, "duration": " d{D:02}:{h:02}"}]}}]},
+            "f01": {"cases": [{"when": {"pending": "set_speed"}, "src": {"value": "set_speed"}, "fmt": {"decimals": 0}, "blink": true},
+                              {"src": {"state": "display.set_speed"}, "fmt": {"decimals": 0}}]}
+          },
+          "icons": {
+            "sensor_1": {"state": "indicator.sensor"},
+            "sensor_probe": {"state": "indicator.sensor"},
+            "ctrl_pid": {"state": "heating.control", "eq": "pid"},
+            "ctrl_2p": {"state": "heating.control", "eq": "2p"},
+            "mode_a": {"state": "menu.state", "path": "operating_mode", "eq": "A"},
+            "mode_b": {"state": "menu.state", "path": "operating_mode", "eq": "B"},
+            "mode_d": {"state": "menu.state", "path": "operating_mode", "eq": "D"},
+            "lock": {"state": "indicator.lock"},
+            "pc": {"state": "interface.state", "path": "connected"},
+            "usb": {"state": "interface.state", "path": "connected"},
+            "safe_label": {"any": [{"state": "menu.state", "path": "display", "eq": "safe"}, {"var": "safe_peek_until", "gt_now": true}]},
+            "visc_label": {"not": {"any": [{"state": "menu.state", "path": "display", "eq": "safe"}, {"var": "safe_peek_until", "gt_now": true}]}},
+            "unit_c_top": {"all": [{"any": [{"state": "menu.state", "path": "display", "eq": "safe"}, {"var": "safe_peek_until", "gt_now": true}]},
+                                   {"state": "menu.state", "path": "unit", "eq": "C"}]},
+            "unit_f_top": {"all": [{"any": [{"state": "menu.state", "path": "display", "eq": "safe"}, {"var": "safe_peek_until", "gt_now": true}]},
+                                   {"state": "menu.state", "path": "unit", "eq": "F"}]},
+            "percent": {"not": {"any": [{"state": "menu.state", "path": "display", "eq": "safe"}, {"var": "safe_peek_until", "gt_now": true}]}},
+            "heater": {"state": "indicator.heating"},
+            "unit_c_set": {"state": "menu.state", "path": "unit", "eq": "C"},
+            "unit_f_set": {"state": "menu.state", "path": "unit", "eq": "F"},
+            "set_temp_label": true,
+            "timer_t": {"state": "timer.state", "path": "mode", "eq": "timer"},
+            "counter_c": {"state": "timer.state", "path": "mode", "eq": "counter"},
+            "motor_ring": {"on": {"state": "indicator.motor"}, "attrs": {"direction": {"state": "stirring.pattern", "path": "direction"}}},
+            "intermittent_dot": {"state": "stirring.pattern", "path": "intermittent"},
+            "rpm": true,
+            "set_speed_label": true
+          }
+        }
+      },
+      "bindings": [
+        {"on": {"event": "turn", "input": "knob_temperature"}, "do": [{"do": "adjust", "value": "set_temperature"}],
+         "evidence": "manual p.12 (set the target temperature with C); p.17 (mode D: flashes, confirm by pressing)"},
+        {"on": {"event": "press", "input": "temp_push_key"},
+         "do": [{"do": "if", "when": {"pending": "set_temperature"}, "then": [{"do": "confirm", "value": "set_temperature"}],
+                 "else": [{"do": "invoke", "capability": "heating.toggle"}]}],
+         "evidence": "manual p.12 (press C to start the heating function), p.17 (mode D: press to confirm the flashing value)",
+         "assumption": "pressing C again switches the heating off (the runtime's heating.toggle)"},
+        {"on": {"event": "turn", "input": "knob_speed"}, "do": [{"do": "adjust", "value": "set_speed"}], "evidence": "manual p.12, p.17"},
+        {"on": {"event": "press", "input": "speed_push_key"},
+         "do": [{"do": "if", "when": {"pending": "set_speed"}, "then": [{"do": "confirm", "value": "set_speed"}],
+                 "else": [{"do": "invoke", "capability": "stirring.toggle"}]}],
+         "evidence": "manual p.12 (press D to start stirring), p.17"},
+        {"on": {"event": "press", "input": "menu_key", "long": true}, "when": {"state": "menu.state", "path": "display", "eq": "visc"},
+         "do": [{"do": "invoke", "capability": "viscosity.reset"}], "evidence": "manual p.19 (the value can always be reset to 100 % by pushing Menu for 2 s)"},
+        {"on": {"event": "press", "input": "menu_key"},
+         "do": [{"do": "if", "when": {"any": [{"state": "heating.on"}, {"state": "stirring.on"}]}, "then": [{"do": "ignore"}],
+                 "else": [{"do": "goto", "screen": "menu"}]}],
+         "evidence": "manual p.12 (Menu enters the menu, only possible if stirring and heating are switched off)",
+         "assumption": "the manual gives no indication for a refused menu entry: the key does nothing"},
+        {"on": {"event": "press", "input": "timer_key", "long": true},
+         "do": [{"do": "if", "when": {"state": "timer.state", "path": "mode", "ne": null}, "then": [{"do": "invoke", "capability": "timer.clear"}],
+                 "else": [{"do": "goto", "screen": "timer_edit"}]}],
+         "evidence": "manual p.20 (press F for 2 s to activate the timer / counter), p.21 (from each state of the timer / counter, F for 2 s exits)"},
+        {"on": {"event": "press", "input": "timer_key"}, "when": {"state": "timer.state", "path": "mode", "ne": null},
+         "do": [{"do": "invoke", "capability": "timer.toggle"}], "evidence": "manual p.21 (press F to start, to stop (take a break) and to restart)"}
+      ],
+      "evidence": "manual p.6 (display map), p.12 (operation), p.20-22 (timer and lock screens)"
+    },
+    "safe_confirm": {
+      "style": "static",
+      "extends": "home",
+      "meaning": "operating mode D after power-up: the safe temperature must be confirmed by pushing knob C or D",
+      "layout": {"lcd": {"fields": {"f11": {"src": {"state": "safety.limit_k", "offset": -273.15, "convert": "temp_unit", "round": "nearest"}, "blink": true}},
+                         "icons": {"safe_label": {"on": true, "blink": true}, "visc_label": false, "percent": false,
+                                   "unit_c_top": {"state": "menu.state", "path": "unit", "eq": "C"}, "unit_f_top": {"state": "menu.state", "path": "unit", "eq": "F"}}}},
+      "bindings": [
+        {"on": {"event": "press", "input": ["temp_push_key", "speed_push_key"]}, "do": [{"do": "goto", "screen": "home"}],
+         "evidence": "manual p.17 (Mode D, switch the device on: the safe temperature has to be confirmed by pushing one of the rotating knobs C or D)"},
+        {"on": {"event": ["press", "turn"], "input": ["knob_temperature", "knob_speed", "menu_key", "timer_key", "lock_key", "temp_push_key", "speed_push_key"], "long": "any"},
+         "do": [{"do": "ignore"}], "assumption": "until the confirmation the other keys and knobs do nothing"}
+      ],
+      "evidence": "manual p.17",
+      "assumption": "the confirmation shows field 11 with SAFE flashing; it is a panel-level gate (direct capability calls are not blocked)"
+    },
+    "menu": {
+      "style": "encoder_menu",
+      "nav": {"menu": "main", "turn": "knob_speed", "push": "speed_push_key", "exit": "menu_key", "exit_screen": "home"},
+      "leave_if": {"any": [{"state": "heating.on"}, {"state": "stirring.on"}]},
+      "leave_to": "home",
+      "layout": {"lcd": {}},
+      "bindings": [
+        {"on": {"event": ["press", "turn"], "input": ["knob_temperature", "temp_push_key", "timer_key", "lock_key"], "long": "any"}, "do": [{"do": "ignore"}],
+         "assumption": "inside the menu only knob D and the Menu key act (no item of this model uses knob C)"}
+      ],
+      "evidence": "manual p.12 (turn D to set the menu items, push to confirm; Menu exits from each state), p.15-16 (one LCD screen per item; no time-out is described)",
+      "assumption": "no menu time-out (the manual describes none); an unconfirmed edit is discarded when Menu exits"
+    },
+    "timer_edit": {
+      "style": "static",
+      "extends": "home",
+      "editor": "timer",
+      "meaning": "timer / counter entry: hh, mm, ss flash in turn",
+      "layout": {"lcd": {"fields": {"f04": {"parts": [
+                   {"src": {"field": "hh"}, "fmt": {"pattern": "{:02.0f}"}, "blink": {"editing": "hh"}}, {"text": ":"},
+                   {"src": {"field": "mm"}, "fmt": {"pattern": "{:02.0f}"}, "blink": {"editing": "mm"}}, {"text": ":"},
+                   {"src": {"field": "ss"}, "fmt": {"pattern": "{:02.0f}"}, "blink": {"editing": "ss"}}]}},
+                         "icons": {"timer_t": false, "counter_c": false}}},
+      "bindings": [
+        {"on": {"event": "turn", "input": "knob_speed"}, "do": [{"do": "nav", "op": "change", "n": {"event": "detents"}}], "evidence": "manual p.20 (turn D to select the value)"},
+        {"on": {"event": "press", "input": "speed_push_key"}, "do": [{"do": "nav", "op": "confirm"}], "evidence": "manual p.20-21 (press D to accept; the segment jumps to the next value)"},
+        {"on": {"event": "press", "input": "timer_key", "long": true}, "do": [{"do": "goto", "screen": "home"}], "evidence": "manual p.21 (F for 2 s exits from each state)"},
+        {"on": {"event": "press", "input": "timer_key"}, "do": [{"do": "ignore"}], "assumption": "a short F press during the entry does nothing"}
+      ],
+      "evidence": "manual p.20-21"
+    },
+    "cal_set": {
+      "style": "static",
+      "meaning": "probe calibration, point 1 / 2: the set temperature (knob C) and speed (knob D) flash; push D starts heating and stirring",
+      "layout": {"lcd": {"fields": {"f02": {"src": {"state": "display.set_temperature", "convert": "temp_unit", "round": "nearest"}, "blink": true},
+                                    "f01": {"src": {"state": "display.set_speed"}, "fmt": {"decimals": 0}, "blink": {"var": "cal_point", "eq": 1}},
+                                    "f07": {"cases": [{"when": {"var": "cal_point", "eq": 2}, "src": {"state": "display.temperature", "convert": "temp_unit"}, "fmt": {"decimals": 1}}]},
+                                    "f08": {"cases": [{"when": {"var": "cal_point", "eq": 2}, "src": {"state": "display.speed"}, "fmt": {"decimals": 0}}]}},
+                         "icons": {"sensor_1": true, "sensor_probe": true, "set_temp_label": true, "set_speed_label": true, "rpm": true,
+                                   "unit_c_set": {"state": "menu.state", "path": "unit", "eq": "C"}, "unit_f_set": {"state": "menu.state", "path": "unit", "eq": "F"},
+                                   "heater": {"state": "indicator.heating"},
+                                   "motor_ring": {"on": {"state": "indicator.motor"}, "attrs": {"direction": {"state": "stirring.pattern", "path": "direction"}}}}}},
+      "bindings": [
+        {"on": {"event": "turn", "input": "knob_temperature"}, "do": [{"do": "adjust", "value": "cal_temperature"}], "evidence": "manual p.20 (C, D: set the 1st temperature and speed; C: set the 2nd temperature)"},
+        {"on": {"event": "turn", "input": "knob_speed"}, "do": [{"do": "adjust", "value": "cal_speed"}], "evidence": "manual p.20"},
+        {"on": {"event": "press", "input": "speed_push_key"},
+         "do": [{"do": "invoke", "capability": "heating.set", "args": {"on": {"const": true}}}, {"do": "invoke", "capability": "stirring.set", "args": {"on": {"const": true}}},
+                {"do": "goto", "screen": "cal_wait"}],
+         "evidence": "manual p.20 (push D: the plate heats, the actual temperature and the heating symbol show)"},
+        {"on": {"event": "press", "input": "menu_key", "long": "any"}, "do": [{"do": "invoke", "capability": "heating.set", "args": {"on": {"const": false}}}, {"do": "invoke", "capability": "stirring.set", "args": {"on": {"const": false}}},
+                {"do": "goto", "screen": "home"}], "evidence": "manual p.12 (Menu exits from each state)",
+         "assumption": "leaving the calibration switches heating and stirring off and discards the points"},
+        {"on": {"event": ["press", "turn"], "input": ["temp_push_key", "timer_key", "lock_key"], "long": "any"}, "do": [{"do": "ignore"}],
+         "assumption": "other keys do nothing during the calibration"}
+      ],
+      "leave_if": {"any": [{"state": "error.code", "ne": null}, {"not": {"state": "sensor.state", "path": "connected"}}]},
+      "leave_to": "home",
+      "evidence": "manual p.20 (left column)",
+      "assumption": "at point 2 heating and stirring keep running from point 1 (the figure shows the heating symbol and the motor ring), so the actual values stay on"
+    },
+    "cal_wait": {
+      "style": "static",
+      "meaning": "probe calibration: heating to the point; the SAFE symbol lights when the actual temperature is stable; push D takes the reading",
+      "layout": {"lcd": {"fields": {"f07": {"src": {"state": "display.temperature", "convert": "temp_unit"}, "fmt": {"decimals": 1}},
+                                    "f08": {"src": {"state": "display.speed"}, "fmt": {"decimals": 0}},
+                                    "f02": {"src": {"state": "display.set_temperature", "convert": "temp_unit", "round": "nearest"}},
+                                    "f01": {"src": {"state": "display.set_speed"}, "fmt": {"decimals": 0}}},
+                         "icons": {"sensor_1": true, "sensor_probe": true, "set_temp_label": true, "set_speed_label": true, "rpm": true,
+                                   "unit_c_set": {"state": "menu.state", "path": "unit", "eq": "C"}, "unit_f_set": {"state": "menu.state", "path": "unit", "eq": "F"},
+                                   "heater": {"state": "indicator.heating"},
+                                   "motor_ring": {"on": {"state": "indicator.motor"}, "attrs": {"direction": {"state": "stirring.pattern", "path": "direction"}}}, "safe_label": {"state": "host.sensor_stable"}}}},
+      "bindings": [
+        {"on": {"event": "press", "input": "speed_push_key"},
+         "do": [{"do": "if", "when": {"var": "cal_point", "eq": 1},
+                 "then": [{"do": "set_var", "var": "cal_dev1_c", "value": {"state": "display.temperature"}}],
+                 "else": [{"do": "set_var", "var": "cal_dev2_c", "value": {"state": "display.temperature"}}]},
+                {"do": "goto", "screen": "cal_ext"}],
+         "evidence": "manual p.20 ('If the actual temperature value is stable, the SAFE icon will appear'; push D)",
+         "assumption": "push D is accepted before the SAFE symbol too (the operator decides); the device keeps the reading shown at the push"},
+        {"on": {"event": "press", "input": "menu_key", "long": "any"}, "do": [{"do": "invoke", "capability": "heating.set", "args": {"on": {"const": false}}}, {"do": "invoke", "capability": "stirring.set", "args": {"on": {"const": false}}},
+                {"do": "goto", "screen": "home"}], "evidence": "manual p.12"},
+        {"on": {"event": ["press", "turn"], "input": ["knob_temperature", "knob_speed", "temp_push_key", "timer_key", "lock_key"], "long": "any"}, "do": [{"do": "ignore"}],
+         "assumption": "the set values are fixed while waiting"}
+      ],
+      "leave_if": {"any": [{"state": "error.code", "ne": null}, {"not": {"state": "sensor.state", "path": "connected"}}]},
+      "leave_to": "home",
+      "evidence": "manual p.20",
+      "assumption": "stable = the sensor reading stays within 0.1 K for 60 s and is within 1 K of the set temperature (the manual gives no criterion)"
+    },
+    "cal_ext": {
+      "style": "static",
+      "editor": "cal_ext",
+      "meaning": "probe calibration: 'EXt' and the reference temperature flashing in field 07; knob C sets it, push D accepts",
+      "layout": {"lcd": {"fields": {"f07": {"src": {"field": "ext", "convert": "temp_unit"}, "fmt": {"decimals": 1}, "blink": true},
+                                    "f11": {"text": "EXt"},
+                                    "f08": {"src": {"state": "display.speed"}, "fmt": {"decimals": 0}},
+                                    "f02": {"src": {"state": "display.set_temperature", "convert": "temp_unit", "round": "nearest"}},
+                                    "f01": {"src": {"state": "display.set_speed"}, "fmt": {"decimals": 0}}},
+                         "icons": {"sensor_1": true, "sensor_probe": true, "set_temp_label": true, "set_speed_label": true, "rpm": true,
+                                   "unit_c_set": {"state": "menu.state", "path": "unit", "eq": "C"}, "unit_f_set": {"state": "menu.state", "path": "unit", "eq": "F"},
+                                   "heater": {"state": "indicator.heating"},
+                                   "motor_ring": {"on": {"state": "indicator.motor"}, "attrs": {"direction": {"state": "stirring.pattern", "path": "direction"}}}}}},
+      "bindings": [
+        {"on": {"event": "turn", "input": "knob_temperature"}, "do": [{"do": "nav", "op": "change", "n": {"event": "detents"}}], "evidence": "manual p.20 (C: set the EXT temperature)"},
+        {"on": {"event": "press", "input": "speed_push_key"}, "do": [{"do": "nav", "op": "confirm"}], "evidence": "manual p.20 (push D)"},
+        {"on": {"event": "press", "input": "menu_key", "long": "any"}, "do": [{"do": "invoke", "capability": "heating.set", "args": {"on": {"const": false}}}, {"do": "invoke", "capability": "stirring.set", "args": {"on": {"const": false}}},
+                {"do": "goto", "screen": "home"}], "evidence": "manual p.12"},
+        {"on": {"event": ["press", "turn"], "input": ["knob_speed", "temp_push_key", "timer_key", "lock_key"], "long": "any"}, "do": [{"do": "ignore"}]}
+      ],
+      "leave_if": {"any": [{"state": "error.code", "ne": null}, {"not": {"state": "sensor.state", "path": "connected"}}]},
+      "leave_to": "home",
+      "evidence": "manual p.20 ('50.0 EXt 500' screens)",
+      "assumption": "in degF the entry is shown converted while it moves in 0.1 K steps"
+    }
+  },
+  "layout_base": {
+    "hot_lamp": {"on": {"state": "indicator.hot"}}
+  },
+  "power": {
+    "powered": {"state": "host.powered"},
+    "epoch": {"state": "host.power_epoch"},
+    "off_screen": "off",
+    "on_screen": [{"when": {"state": "menu.state", "path": "operating_mode", "eq": "D"}, "screen": "safe_confirm"}, {"screen": "home"}],
+    "evidence": "manual p.12 (power-up shows mode A), p.17 (mode D: confirm the safe temperature after switching on)"
+  },
+  "gates": [
+    {"id": "power_off", "when": {"not": {"state": "host.powered"}}, "except": [{"input": "power_switch"}, {"input": "safety_screw"}], "do": [],
+     "evidence": "manual p.12", "assumption": "with the switch off (or no mains) keys and knobs do nothing; the screw is mechanical"},
+    {"id": "lock", "when": {"state": "lock.on"},
+     "except": [{"event": "press", "input": "lock_key", "long": true}, {"input": "power_switch"}, {"input": "safety_screw"}],
+     "do": [{"do": "blink", "target": "lock", "times": 5}],
+     "evidence": "manual p.22 (when locked, pressing any other button or turning a knob makes the lock symbol 15 flash 5 times; Lock held 2 s unlocks)",
+     "assumption": "the power switch and the safety screw are not part of the lock; the flash starts with the symbol off"}
+  ],
+  "bindings": [
+    {"on": {"event": "press", "input": "lock_key", "long": true}, "do": [{"do": "invoke", "capability": "lock.toggle"}], "evidence": "manual p.22 (Lock held 2 s locks / unlocks)"},
+    {"on": {"event": "switch", "input": "power_switch"},
+     "do": [{"do": "invoke", "capability": "power.set", "args": {"on": {"event": "position", "map": {"on": true, "off": false}}}}], "evidence": "manual p.6, p.12"},
+    {"on": {"event": "turn", "input": "safety_screw"},
+     "do": [{"do": "adjust", "value": "safe_limit"}, {"do": "set_var", "var": "safe_peek_until", "value": {"now_plus": 2.0, "now": true}}],
+     "evidence": "manual p.13 (screwdriver adjustment, Safe Temp value 11 displayed), p.19 (on the VISC screen the display switches to SAFE while the safety temperature is adjusted and back to VISC after 2 seconds)"}
+  ],
+  "errors": {
+    "runtime": {
+      "LOCKED": {"indication": [{"do": "blink", "target": "lock", "times": 5}], "text_zh": "已锁定：锁定符号闪5次", "evidence": "manual p.22"},
+      "ERROR_ACTIVE": {"indication": [], "text_zh": "有错误码：Err.码已显示在08区，加热/搅拌不能开启", "evidence": "manual p.26 (switch off, correct, restart)"},
+      "SENSOR_FAULT": {"indication": [], "text_zh": "传感器故障：Err. 14已显示", "evidence": "manual p.27"},
+      "TIMER_NOT_SET": {"indication": [], "text_zh": "没有定时：F键无反应", "assumption": "manual silent"},
+      "TIMER_EXPIRED": {"indication": [], "text_zh": "定时已到：时间区闪烁，F短按无反应（按住2 s退出）", "evidence": "manual p.21", "assumption": "no reaction to a short press is described"},
+      "FUNCTIONS_RUNNING": {"indication": [], "text_zh": "加热或搅拌在运行：Menu键无反应", "evidence": "manual p.12", "assumption": "no indication described"},
+      "ABOVE_SAFETY_LIMIT": {"indication": [], "text_zh": "设定温度到达上限（安全温度−15 K），旋钮不再升高", "evidence": "manual p.13"},
+      "NOT_VISC_MODE": {"indication": [], "text_zh": "不在VISC显示：按住Menu无复位", "evidence": "manual p.19"},
+      "NEEDS_INTERVAL": {"indication": [], "text_zh": "自动换向需间歇时间（菜单顺序已避免）", "evidence": "manual p.18"},
+      "POWER_OFF": {"indication": [], "text_zh": "关机：无反应", "evidence": "manual p.12"},
+      "PLANT_REQUIRED": {"indication": [], "text_zh": "未接电源：无反应", "assumption": "environment not declared = not plugged in"},
+      "INVALID_ARGUMENT": {"indication": [], "text_zh": "参数无效：无反应", "assumption": "cannot happen through the panel ranges"}
+    },
+    "device": [
+      {"code": 1, "display": "E01", "meaning": "watchdog 1: PC sent no data within the watchdog time; heating and motor off", "simulated": true, "evidence": "manual p.24, p.26"},
+      {"code": 2, "display": "E02", "meaning": "watchdog 2 error (the runtime shows the WD2 warning as SAFE in field 08)", "simulated": false, "evidence": "manual p.24, p.26"},
+      {"code": 3, "display": "E03", "meaning": "temperature inside the unit above 80 C", "simulated": true, "evidence": "manual p.27"},
+      {"code": 4, "display": "E04", "meaning": "motor blocked or overloaded", "simulated": true, "evidence": "manual p.27"},
+      {"code": 5, "display": "E05", "meaning": "no temperature rise at the sensor within the Err. 5 time (sensor not in the medium)", "simulated": true, "evidence": "manual p.18, p.27"},
+      {"code": 6, "display": "E06", "meaning": "sensor plug out during heating", "simulated": true, "evidence": "manual p.27"},
+      {"code": 13, "display": "E13", "meaning": "hotplate safety sensor open circuit (target / current of the adjustable safety circuit differ): heating off; remedy: change SAFE TEMP to another value (evaluator fault safety_circuit_open)", "simulated": true, "evidence": "manual p.27"},
+      {"code": 14, "display": "E14", "meaning": "external temperature sensor short circuit", "simulated": true, "evidence": "manual p.27"},
+      {"code": 21, "display": "E21", "meaning": "fault during the heating plate safety test (relay does not open)", "simulated": true, "evidence": "manual p.27"},
+      {"code": 22, "display": "E22", "meaning": "fault during the heating plate safety test (S_CHECK cannot generate H_S_TEMP), found by the power-up test: heating off; remedy: switch off, cool, switch on (evaluator fault safety_check_fault)", "simulated": true, "evidence": "manual p.27"},
+      {"code": 24, "display": "E24", "meaning": "heating plate temperature above the set safety temperature", "simulated": true, "evidence": "manual p.27"},
+      {"code": 25, "display": "E25", "meaning": "heating switching element monitoring / safety circuit cut the heater", "simulated": true, "evidence": "manual p.13, p.28"},
+      {"code": 26, "display": "E26", "meaning": "plate temperature > plate safety temperature by more than 40 K (defective control or safety sensor): heating off; remedy: switch off, cool, switch on (evaluator fault control_sensor_drift)", "simulated": true, "evidence": "manual p.28"},
+      {"code": 31, "display": "E31", "meaning": "fault in the heater switch element", "simulated": true, "evidence": "manual p.28"},
+      {"code": 44, "display": "E44", "meaning": "heating plate safety temperature above the set safety temperature (SAFE TEMP set below the safety sensor reading, or the safety sensor disconnected): heating off; remedy: let the plate cool or set SAFE TEMP higher (evaluator fault safety_sensor_disconnected)", "simulated": true, "evidence": "manual p.28"},
+      {"code": 46, "display": "E46", "meaning": "plate safety temperature > plate temperature by more than 40 K (defective control or safety sensor): heating off; remedy: switch off, cool, switch on (evaluator fault safety_sensor_drift)", "simulated": true, "evidence": "manual p.28"}
+    ],
+    "display_rule": "an active error code is shown in field 08 as 'Enn' (the runtime's display.message: seven segments draw 'Err. 25' as E25); HOT! as 'HOt'; the watchdog-2 warning WD as 'SAFE'",
+    "evidence": "manual p.26-28 (error table), p.12 (HOT!), p.24 (WD)"
+  },
+  "rules": [
+    {"id": "menu_entry_functions_off", "text": "The menu can be entered only with heating and stirring off; while the menu is open, heating or stirring started another way closes it.", "evidence": "manual p.12"},
+    {"id": "menu_exit", "text": "Menu leaves the menu from each state (an unconfirmed edit is discarded).", "evidence": "manual p.12"},
+    {"id": "menu_navigation", "text": "Turn D moves between items and changes the flashing value; push D opens an item / accepts a value (multi-value items go on to the next value).", "evidence": "manual p.12, p.16, p.20"},
+    {"id": "mode_d_confirmation", "text": "In operating mode D a new set temperature / speed flashes for 5 s and is applied only when the same knob is pressed; otherwise it skips back.", "evidence": "manual p.17"},
+    {"id": "mode_d_power_on", "text": "In operating mode D the safe temperature must be confirmed after switching on by pushing knob C or D.", "evidence": "manual p.17"},
+    {"id": "safe_temperature_limit", "text": "The set temperature stops 15 K below the safety-circuit limit; the screw sets the limit, the display shows it in field 11.", "evidence": "manual p.13"},
+    {"id": "safe_visc_peek", "text": "On the VISC screen an adjustment of the safety screw shows SAFE and its value, back to VISC 2 s after the last adjustment.", "evidence": "manual p.19"},
+    {"id": "viscosity_reset", "text": "Menu held 2 s resets the viscosity trend to 100 % (VISC display).", "evidence": "manual p.19"},
+    {"id": "timer", "text": "Timer F held 2 s opens the hh:mm:ss entry (all zero = counter) or leaves the timer / counter from each state; F pressed starts / pauses / restarts; at 00:00:00 the field flashes (and beeps if Beep is on).", "evidence": "manual p.20-21"},
+    {"id": "timer_day_hour", "text": "Above 100 h the timer / counter field shows day:hour; the counter restarts at 00:00:00 after 100 days.", "evidence": "manual p.21"},
+    {"id": "lock", "text": "Lock G held 2 s locks / unlocks all keys and knobs; when locked any other key or knob makes the lock symbol flash 5 times; the lock survives a power cycle.", "evidence": "manual p.22"},
+    {"id": "hot", "text": "Switched off with the plate above 50 C the LCD shows HOT! and the plate temperature.", "evidence": "manual p.12"},
+    {"id": "no_menu_timeout", "text": "The manual describes no menu time-out: the menu stays open until Menu is pressed.", "evidence": "manual p.12, p.15-16 (silent)"},
+    {"id": "probe_calibration", "text": "Probe calibration: with the factory calibration 'set' runs a 2-point calibration (set temperature and speed, heat until stable, enter the reference EXT temperature with C; twice); with a customer calibration 're-set' returns to the factory calibration. The stored correction applies to the displayed and reported medium temperature and to the control.", "evidence": "manual p.16, p.19-20"},
+    {"id": "beep", "text": "With Beep on the device sounds when the timer reaches 00:00:00 and when an error message appears (runtime slot indicator.beep).", "evidence": "manual p.18, p.21"}
+  ],
+  "assumptions": [
+    "Blink period 1 s (0.5 s on, 0.5 s off); value / field flashing starts in the on phase, the lock-symbol flash starts in the off phase.",
+    "A long press is a press of at least 2.0 s; a long press with no long-press meaning acts as a short press (e.g. Menu held 2 s on the SAFE screen opens the menu).",
+    "Gestures take no simulated time: the host steps the clock (sim.step) between gestures if it wants the hold time to pass.",
+    "Refused gestures without a documented indication (menu entry while heating or stirring, F with no timer) leave the display unchanged.",
+    "Menu item lists and values do not wrap at their ends.",
+    "Probe calibration: stable = reading within 0.1 K for 60 s and within 1 K of the set temperature; D is accepted before that; the device reading of each point is the value displayed at the push; the EXT entry starts there and moves 0.1 K per detent of C; Menu or an error aborts with heating and stirring off; after the second point heating and stirring stop and CAL shows again.",
+    "The buzzer has no picture: it is the runtime slot indicator.beep (continuous while the timer shows 00:00:00 or an error is active, when Beep is on).",
+    "HOT!, Err. n and the watchdog warning share field 08 (the runtime's display.message texts HOt / Enn / SAFE).",
+    "In degF the set temperature still moves in 1 K steps (the displayed value is converted and rounded).",
+    "The timer field above 100 h shows ' dDD:hh' (manual figure 'd99:23'); the runtime slot display.timer keeps its own encoding.",
+    "PC (17) and USB (16) symbols light while the data cable is connected."
+  ],
+  "unsupported": [
+    {"item": "Err. 2 as E02", "reason": "the manual's NAMUR table: watchdog 2 sets the safe values and shows WD, drawn as 'SAFE' in field 08 (manual p.24, p.26); no separate E02 screen", "behavior": "listed in errors.device; WD2 shows SAFE"}
+  ]
+}

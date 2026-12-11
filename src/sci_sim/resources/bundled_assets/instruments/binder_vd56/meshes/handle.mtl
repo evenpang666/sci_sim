@@ -1,0 +1,6 @@
+# Material colors; no external textures required
+newmtl binder_vd56_graphite
+Kd 0.045 0.055 0.062
+d 1
+Ns 198
+illum 2

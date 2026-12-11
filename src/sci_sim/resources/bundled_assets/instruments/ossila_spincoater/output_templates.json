@@ -1,0 +1,66 @@
+{
+  "library": "assets/reactions/ossila_spincoater_film_library/templates.json",
+  "count": 134,
+  "usable_at_298_15K": 90,
+  "usable_definition": "distinct pure liquids with real density, dynamic viscosity, surface tension, a vapour-pressure fit covering 298.15 K and a normal boiling point",
+  "vapor_pressure_at_298_15K": 119,
+  "evidence": "real_solvent_properties_298.15K_measured_literature_and_derived",
+  "property_sources": {
+    "density_kg_m3: NIST Chemistry WebBook SRD 69 fluid systems": 12,
+    "density_kg_m3: NIST TRC ThermoML Archive": 78,
+    "surface_tension_n_m: Hazardous Substances Data Bank (HSDB)": 9,
+    "surface_tension_n_m: Jasper 1972, J. Phys. Chem. Ref. Data 1, 841": 15,
+    "surface_tension_n_m: NIST Chemistry WebBook SRD 69 fluid systems": 12,
+    "surface_tension_n_m: NIST TRC ThermoML Archive": 54,
+    "vapour pressure: clausius_clapeyron_local": 27,
+    "vapour pressure: nist_antoine": 32,
+    "vapour pressure: nist_srd69_saturation_fit": 12,
+    "vapour pressure: thermoml_vapour_pressure_fit": 19,
+    "viscosity_pa_s: Hazardous Substances Data Bank (HSDB)": 3,
+    "viscosity_pa_s: ILO-WHO International Chemical Safety Cards (ICSCs)": 1,
+    "viscosity_pa_s: NIST Chemistry WebBook SRD 69 fluid systems": 12,
+    "viscosity_pa_s: NIST TRC ThermoML Archive": 74
+  },
+  "licence_flags": {
+    "ICSC_CC_BY_4.0": 1,
+    "Jasper1972_NIST_reprint_values_cited": 35,
+    "NIST_open_license_ThermoML": 113,
+    "upstream_CRC_Handbook_value_via_public_domain_HSDB": 13,
+    "upstream_DIPPR_value_via_HSDB": 1
+  },
+  "runtime_use": [
+    "reference.lookup",
+    "reference.properties",
+    "sample.configure_from_reference"
+  ],
+  "measured_spin_coating_curves": 0,
+  "shared_dataset": "outputs/expansion_batch04/t5_automation/_shared_thin_film_solvents/solvent_properties_298K.json",
+  "film_formation_data_search": [
+    {
+      "source": "arXiv:2107.12156 (polystyrene/toluene spin-coating thickness vs rpm, Table 1)",
+      "outcome": "not_added",
+      "reason": "CC BY-NC-ND 4.0 and a machine-learning paper's small single-lab table with non-monotonic replicates; not a reusable reference"
+    },
+    {
+      "source": "Kayaku SU-8 2000 datasheet (thickness vs spin speed)",
+      "outcome": "not_fetched",
+      "reason": "HTTP 403 bot protection; not bypassed"
+    },
+    {
+      "source": "arXiv:1903.09350 (silicone-oil Landau-Levich dip-coating, Fig. 2)",
+      "outcome": "not_added",
+      "reason": "measured film thickness only in figures; not digitized (would be a digitized-only minority source)"
+    },
+    {
+      "source": "Jang, Kim & Moon, Langmuir 25 (2009) 2629 (inkjet printability vs Z)",
+      "outcome": "not_used",
+      "reason": "paywalled; printability numbers here are derived from real fluid properties instead"
+    }
+  ],
+  "limitations": [
+    "真实纯溶剂298.15K物性只替代宿主假设的液体物性；膜厚仍为synthetic，没有本机实测旋涂膜厚曲线。",
+    "物性只在298.15±0.5K使用；其他温度只用温区内蒸气压，不外推。",
+    "44条记录在298.15K不完整，仅作参考。",
+    "未找到可许可复用的旋涂膜厚-转速表格数据（见film_formation_data_search）。"
+  ]
+}

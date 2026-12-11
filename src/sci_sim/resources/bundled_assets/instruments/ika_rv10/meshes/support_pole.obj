@@ -1,0 +1,948 @@
+# SI m; +Z; local component link coordinates
+mtllib support_pole.mtl
+o support_rod
+v -0.0960000008 0.131999999 0.330000043
+v -0.0960000008 0.131999999 0.600000024
+v -0.0952168405 0.131948665 0.330000043
+v -0.0952168405 0.131948665 0.600000024
+v -0.0944470838 0.131795555 0.330000043
+v -0.0944470838 0.131795555 0.600000024
+v -0.0937039033 0.131543279 0.330000043
+v -0.0937039033 0.131543279 0.600000024
+v -0.0930000022 0.131196156 0.330000043
+v -0.0930000022 0.131196156 0.600000024
+v -0.0923474357 0.130760118 0.330000043
+v -0.0923474357 0.130760118 0.600000024
+v -0.0917573571 0.130242646 0.330000043
+v -0.0917573571 0.130242646 0.600000024
+v -0.0912398845 0.129652575 0.330000043
+v -0.0912398845 0.129652575 0.600000024
+v -0.0908038467 0.129000008 0.330000043
+v -0.0908038467 0.129000008 0.600000024
+v -0.0904567242 0.128296107 0.330000043
+v -0.0904567242 0.128296107 0.600000024
+v -0.0902044475 0.127552912 0.330000043
+v -0.0902044475 0.127552912 0.600000024
+v -0.0900513306 0.126783162 0.330000043
+v -0.0900513306 0.126783162 0.600000024
+v -0.0900000036 0.126000002 0.330000043
+v -0.0900000036 0.126000002 0.600000024
+v -0.0900513306 0.125216842 0.330000043
+v -0.0900513306 0.125216842 0.600000024
+v -0.0902044475 0.124447085 0.330000043
+v -0.0902044475 0.124447085 0.600000024
+v -0.0904567242 0.123703904 0.330000043
+v -0.0904567242 0.123703904 0.600000024
+v -0.0908038467 0.123000003 0.330000043
+v -0.0908038467 0.123000003 0.600000024
+v -0.0912398845 0.122347437 0.330000043
+v -0.0912398845 0.122347437 0.600000024
+v -0.0917573571 0.121757358 0.330000043
+v -0.0917573571 0.121757358 0.600000024
+v -0.0923474357 0.121239886 0.330000043
+v -0.0923474357 0.121239886 0.600000024
+v -0.0930000022 0.120803848 0.330000043
+v -0.0930000022 0.120803848 0.600000024
+v -0.0937039033 0.120456725 0.330000043
+v -0.0937039033 0.120456725 0.600000024
+v -0.0944470838 0.120204449 0.330000043
+v -0.0944470838 0.120204449 0.600000024
+v -0.0952168405 0.120051332 0.330000043
+v -0.0952168405 0.120051332 0.600000024
+v -0.0960000008 0.120000005 0.330000043
+v -0.0960000008 0.120000005 0.600000024
+v -0.0967831612 0.120051332 0.330000043
+v -0.0967831612 0.120051332 0.600000024
+v -0.0975529179 0.120204449 0.330000043
+v -0.0975529179 0.120204449 0.600000024
+v -0.0982960984 0.120456725 0.330000043
+v -0.0982960984 0.120456725 0.600000024
+v -0.0989999995 0.120803848 0.330000043
+v -0.0989999995 0.120803848 0.600000024
+v -0.099652566 0.121239886 0.330000043
+v -0.099652566 0.121239886 0.600000024
+v -0.100242645 0.121757358 0.330000043
+v -0.100242645 0.121757358 0.600000024
+v -0.100760117 0.122347437 0.330000043
+v -0.100760117 0.122347437 0.600000024
+v -0.101196155 0.123000003 0.330000043
+v -0.101196155 0.123000003 0.600000024
+v -0.101543278 0.123703904 0.330000043
+v -0.101543278 0.123703904 0.600000024
+v -0.101795554 0.124447085 0.330000043
+v -0.101795554 0.124447085 0.600000024
+v -0.101948671 0.125216842 0.330000043
+v -0.101948671 0.125216842 0.600000024
+v -0.101999998 0.126000002 0.330000043
+v -0.101999998 0.126000002 0.600000024
+v -0.101948671 0.126783162 0.330000043
+v -0.101948671 0.126783162 0.600000024
+v -0.101795554 0.127552912 0.330000043
+v -0.101795554 0.127552912 0.600000024
+v -0.101543278 0.128296107 0.330000043
+v -0.101543278 0.128296107 0.600000024
+v -0.101196155 0.129000008 0.330000043
+v -0.101196155 0.129000008 0.600000024
+v -0.100760117 0.129652575 0.330000043
+v -0.100760117 0.129652575 0.600000024
+v -0.100242645 0.130242646 0.330000043
+v -0.100242645 0.130242646 0.600000024
+v -0.099652566 0.130760118 0.330000043
+v -0.099652566 0.130760118 0.600000024
+v -0.0989999995 0.131196156 0.330000043
+v -0.0989999995 0.131196156 0.600000024
+v -0.0982960984 0.131543279 0.330000043
+v -0.0982960984 0.131543279 0.600000024
+v -0.0975529179 0.131795555 0.330000043
+v -0.0975529179 0.131795555 0.600000024
+v -0.0967831612 0.131948665 0.330000043
+v -0.0967831612 0.131948665 0.600000024
+usemtl stainless_steel
+f 1 2 4
+usemtl stainless_steel
+f 1 4 3
+usemtl stainless_steel
+f 3 4 6
+usemtl stainless_steel
+f 3 6 5
+usemtl stainless_steel
+f 5 6 8
+usemtl stainless_steel
+f 5 8 7
+usemtl stainless_steel
+f 7 8 10
+usemtl stainless_steel
+f 7 10 9
+usemtl stainless_steel
+f 9 10 12
+usemtl stainless_steel
+f 9 12 11
+usemtl stainless_steel
+f 11 12 14
+usemtl stainless_steel
+f 11 14 13
+usemtl stainless_steel
+f 13 14 16
+usemtl stainless_steel
+f 13 16 15
+usemtl stainless_steel
+f 15 16 18
+usemtl stainless_steel
+f 15 18 17
+usemtl stainless_steel
+f 17 18 20
+usemtl stainless_steel
+f 17 20 19
+usemtl stainless_steel
+f 19 20 22
+usemtl stainless_steel
+f 19 22 21
+usemtl stainless_steel
+f 21 22 24
+usemtl stainless_steel
+f 21 24 23
+usemtl stainless_steel
+f 23 24 26
+usemtl stainless_steel
+f 23 26 25
+usemtl stainless_steel
+f 25 26 28
+usemtl stainless_steel
+f 25 28 27
+usemtl stainless_steel
+f 27 28 30
+usemtl stainless_steel
+f 27 30 29
+usemtl stainless_steel
+f 29 30 32
+usemtl stainless_steel
+f 29 32 31
+usemtl stainless_steel
+f 31 32 34
+usemtl stainless_steel
+f 31 34 33
+usemtl stainless_steel
+f 33 34 36
+usemtl stainless_steel
+f 33 36 35
+usemtl stainless_steel
+f 35 36 38
+usemtl stainless_steel
+f 35 38 37
+usemtl stainless_steel
+f 37 38 40
+usemtl stainless_steel
+f 37 40 39
+usemtl stainless_steel
+f 39 40 42
+usemtl stainless_steel
+f 39 42 41
+usemtl stainless_steel
+f 41 42 44
+usemtl stainless_steel
+f 41 44 43
+usemtl stainless_steel
+f 43 44 46
+usemtl stainless_steel
+f 43 46 45
+usemtl stainless_steel
+f 45 46 48
+usemtl stainless_steel
+f 45 48 47
+usemtl stainless_steel
+f 47 48 50
+usemtl stainless_steel
+f 47 50 49
+usemtl stainless_steel
+f 49 50 52
+usemtl stainless_steel
+f 49 52 51
+usemtl stainless_steel
+f 51 52 54
+usemtl stainless_steel
+f 51 54 53
+usemtl stainless_steel
+f 53 54 56
+usemtl stainless_steel
+f 53 56 55
+usemtl stainless_steel
+f 55 56 58
+usemtl stainless_steel
+f 55 58 57
+usemtl stainless_steel
+f 57 58 60
+usemtl stainless_steel
+f 57 60 59
+usemtl stainless_steel
+f 59 60 62
+usemtl stainless_steel
+f 59 62 61
+usemtl stainless_steel
+f 61 62 64
+usemtl stainless_steel
+f 61 64 63
+usemtl stainless_steel
+f 63 64 66
+usemtl stainless_steel
+f 63 66 65
+usemtl stainless_steel
+f 65 66 68
+usemtl stainless_steel
+f 65 68 67
+usemtl stainless_steel
+f 67 68 70
+usemtl stainless_steel
+f 67 70 69
+usemtl stainless_steel
+f 69 70 72
+usemtl stainless_steel
+f 69 72 71
+usemtl stainless_steel
+f 71 72 74
+usemtl stainless_steel
+f 71 74 73
+usemtl stainless_steel
+f 73 74 76
+usemtl stainless_steel
+f 73 76 75
+usemtl stainless_steel
+f 75 76 78
+usemtl stainless_steel
+f 75 78 77
+usemtl stainless_steel
+f 77 78 80
+usemtl stainless_steel
+f 77 80 79
+usemtl stainless_steel
+f 79 80 82
+usemtl stainless_steel
+f 79 82 81
+usemtl stainless_steel
+f 81 82 84
+usemtl stainless_steel
+f 81 84 83
+usemtl stainless_steel
+f 83 84 86
+usemtl stainless_steel
+f 83 86 85
+usemtl stainless_steel
+f 85 86 88
+usemtl stainless_steel
+f 85 88 87
+usemtl stainless_steel
+f 87 88 90
+usemtl stainless_steel
+f 87 90 89
+usemtl stainless_steel
+f 89 90 92
+usemtl stainless_steel
+f 89 92 91
+usemtl stainless_steel
+f 91 92 94
+usemtl stainless_steel
+f 91 94 93
+usemtl stainless_steel
+f 6 4 2
+usemtl stainless_steel
+f 2 96 94
+usemtl stainless_steel
+f 94 92 90
+usemtl stainless_steel
+f 90 88 86
+usemtl stainless_steel
+f 86 84 82
+usemtl stainless_steel
+f 82 80 78
+usemtl stainless_steel
+f 78 76 74
+usemtl stainless_steel
+f 74 72 70
+usemtl stainless_steel
+f 70 68 66
+usemtl stainless_steel
+f 66 64 62
+usemtl stainless_steel
+f 62 60 58
+usemtl stainless_steel
+f 58 56 54
+usemtl stainless_steel
+f 54 52 50
+usemtl stainless_steel
+f 50 48 46
+usemtl stainless_steel
+f 46 44 42
+usemtl stainless_steel
+f 42 40 38
+usemtl stainless_steel
+f 38 36 34
+usemtl stainless_steel
+f 34 32 30
+usemtl stainless_steel
+f 30 28 26
+usemtl stainless_steel
+f 26 24 22
+usemtl stainless_steel
+f 22 20 18
+usemtl stainless_steel
+f 18 16 14
+usemtl stainless_steel
+f 14 12 10
+usemtl stainless_steel
+f 10 8 6
+usemtl stainless_steel
+f 6 2 94
+usemtl stainless_steel
+f 94 90 86
+usemtl stainless_steel
+f 86 82 78
+usemtl stainless_steel
+f 78 74 70
+usemtl stainless_steel
+f 70 66 62
+usemtl stainless_steel
+f 62 58 54
+usemtl stainless_steel
+f 54 50 46
+usemtl stainless_steel
+f 46 42 38
+usemtl stainless_steel
+f 38 34 30
+usemtl stainless_steel
+f 30 26 22
+usemtl stainless_steel
+f 22 18 14
+usemtl stainless_steel
+f 14 10 6
+usemtl stainless_steel
+f 6 94 86
+usemtl stainless_steel
+f 86 78 70
+usemtl stainless_steel
+f 70 62 54
+usemtl stainless_steel
+f 54 46 38
+usemtl stainless_steel
+f 38 30 22
+usemtl stainless_steel
+f 22 14 6
+usemtl stainless_steel
+f 6 86 70
+usemtl stainless_steel
+f 70 54 38
+usemtl stainless_steel
+f 38 22 6
+usemtl stainless_steel
+f 70 38 6
+usemtl stainless_steel
+f 93 94 96
+usemtl stainless_steel
+f 93 96 95
+usemtl stainless_steel
+f 95 96 2
+usemtl stainless_steel
+f 95 2 1
+usemtl stainless_steel
+f 95 1 3
+usemtl stainless_steel
+f 3 5 7
+usemtl stainless_steel
+f 7 9 11
+usemtl stainless_steel
+f 11 13 15
+usemtl stainless_steel
+f 15 17 19
+usemtl stainless_steel
+f 19 21 23
+usemtl stainless_steel
+f 23 25 27
+usemtl stainless_steel
+f 27 29 31
+usemtl stainless_steel
+f 31 33 35
+usemtl stainless_steel
+f 35 37 39
+usemtl stainless_steel
+f 39 41 43
+usemtl stainless_steel
+f 43 45 47
+usemtl stainless_steel
+f 47 49 51
+usemtl stainless_steel
+f 51 53 55
+usemtl stainless_steel
+f 55 57 59
+usemtl stainless_steel
+f 59 61 63
+usemtl stainless_steel
+f 63 65 67
+usemtl stainless_steel
+f 67 69 71
+usemtl stainless_steel
+f 71 73 75
+usemtl stainless_steel
+f 75 77 79
+usemtl stainless_steel
+f 79 81 83
+usemtl stainless_steel
+f 83 85 87
+usemtl stainless_steel
+f 87 89 91
+usemtl stainless_steel
+f 91 93 95
+usemtl stainless_steel
+f 95 3 7
+usemtl stainless_steel
+f 7 11 15
+usemtl stainless_steel
+f 15 19 23
+usemtl stainless_steel
+f 23 27 31
+usemtl stainless_steel
+f 31 35 39
+usemtl stainless_steel
+f 39 43 47
+usemtl stainless_steel
+f 47 51 55
+usemtl stainless_steel
+f 55 59 63
+usemtl stainless_steel
+f 63 67 71
+usemtl stainless_steel
+f 71 75 79
+usemtl stainless_steel
+f 79 83 87
+usemtl stainless_steel
+f 87 91 95
+usemtl stainless_steel
+f 95 7 15
+usemtl stainless_steel
+f 15 23 31
+usemtl stainless_steel
+f 31 39 47
+usemtl stainless_steel
+f 47 55 63
+usemtl stainless_steel
+f 63 71 79
+usemtl stainless_steel
+f 79 87 95
+usemtl stainless_steel
+f 95 15 31
+usemtl stainless_steel
+f 31 47 63
+usemtl stainless_steel
+f 63 79 95
+usemtl stainless_steel
+f 31 63 95
+o support_clamp
+v -0.105999999 0.118000001 0.411000013
+v -0.105999999 0.115000002 0.414000005
+v -0.108999997 0.118000001 0.414000005
+v -0.105999999 0.116501972 0.411400795
+v -0.107498035 0.118000001 0.411400795
+v -0.107434638 0.116565369 0.411790103
+v -0.107498035 0.115400791 0.414000005
+v -0.105999999 0.115400791 0.412501991
+v -0.107434638 0.115790106 0.41256538
+v -0.108599216 0.118000001 0.412501991
+v -0.108599216 0.116501972 0.414000005
+v -0.108209901 0.116565369 0.41256538
+v -0.105999999 0.115000002 0.436000019
+v -0.105999999 0.118000001 0.43900001
+v -0.108999997 0.118000001 0.436000019
+v -0.105999999 0.115400791 0.437498033
+v -0.107498035 0.115400791 0.436000019
+v -0.107434638 0.115790106 0.437434644
+v -0.107498035 0.118000001 0.438599229
+v -0.105999999 0.116501972 0.438599229
+v -0.107434638 0.116565369 0.438209921
+v -0.108599216 0.116501972 0.436000019
+v -0.108599216 0.118000001 0.437498033
+v -0.108209901 0.116565369 0.437434644
+v -0.105999999 0.134000003 0.411000013
+v -0.108999997 0.134000003 0.414000005
+v -0.105999999 0.136999995 0.414000005
+v -0.107498035 0.134000003 0.411400795
+v -0.106000006 0.135498032 0.411400795
+v -0.107434638 0.135434642 0.411790103
+v -0.108599216 0.135498032 0.414000005
+v -0.108599216 0.134000003 0.412501991
+v -0.108209901 0.135434642 0.41256538
+v -0.106000006 0.136599213 0.412501991
+v -0.107498035 0.136599213 0.414000005
+v -0.107434638 0.136209905 0.41256538
+v -0.105999999 0.134000003 0.43900001
+v -0.105999999 0.136999995 0.436000019
+v -0.108999997 0.134000003 0.436000019
+v -0.105999999 0.135498032 0.438599229
+v -0.107498035 0.134000003 0.438599229
+v -0.107434638 0.135434642 0.438209921
+v -0.107498035 0.136599213 0.436000019
+v -0.105999999 0.136599213 0.437498033
+v -0.107434638 0.136209905 0.437434644
+v -0.108599216 0.134000003 0.437498033
+v -0.108599216 0.135498032 0.436000019
+v -0.108209901 0.135434642 0.437434644
+v -0.0860000029 0.118000001 0.411000013
+v -0.0830000043 0.118000001 0.414000005
+v -0.0860000029 0.115000002 0.414000005
+v -0.0845019668 0.118000001 0.411400795
+v -0.0859999955 0.116501972 0.411400795
+v -0.0845653638 0.116565369 0.411790103
+v -0.0834007859 0.116501972 0.414000005
+v -0.0834007859 0.118000001 0.412501991
+v -0.0837901011 0.116565369 0.41256538
+v -0.0859999955 0.115400791 0.412501991
+v -0.0845019668 0.115400791 0.414000005
+v -0.0845653638 0.115790106 0.41256538
+v -0.0860000029 0.118000001 0.43900001
+v -0.0860000029 0.115000002 0.436000019
+v -0.0830000043 0.118000001 0.436000019
+v -0.0860000029 0.116501972 0.438599229
+v -0.0845019668 0.118000001 0.438599229
+v -0.0845653638 0.116565369 0.438209921
+v -0.0845019668 0.115400791 0.436000019
+v -0.0860000029 0.115400791 0.437498033
+v -0.0845653638 0.115790106 0.437434644
+v -0.0834007859 0.118000001 0.437498033
+v -0.0834007859 0.116501972 0.436000019
+v -0.0837901011 0.116565369 0.437434644
+v -0.0860000029 0.134000003 0.411000013
+v -0.0860000029 0.136999995 0.414000005
+v -0.0830000043 0.134000003 0.414000005
+v -0.0860000029 0.135498032 0.411400795
+v -0.0845019668 0.134000003 0.411400795
+v -0.0845653638 0.135434642 0.411790103
+v -0.0845019668 0.136599213 0.414000005
+v -0.0860000029 0.136599213 0.412501991
+v -0.0845653638 0.136209905 0.41256538
+v -0.0834007859 0.134000003 0.412501991
+v -0.0834007859 0.135498032 0.414000005
+v -0.0837901011 0.135434642 0.41256538
+v -0.0860000029 0.134000003 0.43900001
+v -0.0830000043 0.134000003 0.436000019
+v -0.0860000029 0.136999995 0.436000019
+v -0.0845019668 0.134000003 0.438599229
+v -0.0859999955 0.135498032 0.438599229
+v -0.0845653638 0.135434642 0.438209921
+v -0.0834007859 0.135498032 0.436000019
+v -0.0834007859 0.134000003 0.437498033
+v -0.0837901011 0.135434642 0.437434644
+v -0.0859999955 0.136599213 0.437498033
+v -0.0845019668 0.136599213 0.436000019
+v -0.0845653638 0.136209905 0.437434644
+usemtl graphite
+f 97 100 102
+usemtl graphite
+f 97 102 101
+usemtl graphite
+f 100 104 105
+usemtl graphite
+f 100 105 102
+usemtl graphite
+f 98 103 105
+usemtl graphite
+f 98 105 104
+usemtl graphite
+f 103 107 108
+usemtl graphite
+f 103 108 105
+usemtl graphite
+f 99 106 108
+usemtl graphite
+f 99 108 107
+usemtl graphite
+f 106 101 102
+usemtl graphite
+f 106 102 108
+usemtl graphite
+f 102 105 108
+usemtl graphite
+f 109 112 114
+usemtl graphite
+f 109 114 113
+usemtl graphite
+f 112 116 117
+usemtl graphite
+f 112 117 114
+usemtl graphite
+f 110 115 117
+usemtl graphite
+f 110 117 116
+usemtl graphite
+f 115 119 120
+usemtl graphite
+f 115 120 117
+usemtl graphite
+f 111 118 120
+usemtl graphite
+f 111 120 119
+usemtl graphite
+f 118 113 114
+usemtl graphite
+f 118 114 120
+usemtl graphite
+f 114 117 120
+usemtl graphite
+f 121 124 126
+usemtl graphite
+f 121 126 125
+usemtl graphite
+f 124 128 129
+usemtl graphite
+f 124 129 126
+usemtl graphite
+f 122 127 129
+usemtl graphite
+f 122 129 128
+usemtl graphite
+f 127 131 132
+usemtl graphite
+f 127 132 129
+usemtl graphite
+f 123 130 132
+usemtl graphite
+f 123 132 131
+usemtl graphite
+f 130 125 126
+usemtl graphite
+f 130 126 132
+usemtl graphite
+f 126 129 132
+usemtl graphite
+f 133 136 138
+usemtl graphite
+f 133 138 137
+usemtl graphite
+f 136 140 141
+usemtl graphite
+f 136 141 138
+usemtl graphite
+f 134 139 141
+usemtl graphite
+f 134 141 140
+usemtl graphite
+f 139 143 144
+usemtl graphite
+f 139 144 141
+usemtl graphite
+f 135 142 144
+usemtl graphite
+f 135 144 143
+usemtl graphite
+f 142 137 138
+usemtl graphite
+f 142 138 144
+usemtl graphite
+f 138 141 144
+usemtl graphite
+f 145 148 150
+usemtl graphite
+f 145 150 149
+usemtl graphite
+f 148 152 153
+usemtl graphite
+f 148 153 150
+usemtl graphite
+f 146 151 153
+usemtl graphite
+f 146 153 152
+usemtl graphite
+f 151 155 156
+usemtl graphite
+f 151 156 153
+usemtl graphite
+f 147 154 156
+usemtl graphite
+f 147 156 155
+usemtl graphite
+f 154 149 150
+usemtl graphite
+f 154 150 156
+usemtl graphite
+f 150 153 156
+usemtl graphite
+f 157 160 162
+usemtl graphite
+f 157 162 161
+usemtl graphite
+f 160 164 165
+usemtl graphite
+f 160 165 162
+usemtl graphite
+f 158 163 165
+usemtl graphite
+f 158 165 164
+usemtl graphite
+f 163 167 168
+usemtl graphite
+f 163 168 165
+usemtl graphite
+f 159 166 168
+usemtl graphite
+f 159 168 167
+usemtl graphite
+f 166 161 162
+usemtl graphite
+f 166 162 168
+usemtl graphite
+f 162 165 168
+usemtl graphite
+f 169 172 174
+usemtl graphite
+f 169 174 173
+usemtl graphite
+f 172 176 177
+usemtl graphite
+f 172 177 174
+usemtl graphite
+f 170 175 177
+usemtl graphite
+f 170 177 176
+usemtl graphite
+f 175 179 180
+usemtl graphite
+f 175 180 177
+usemtl graphite
+f 171 178 180
+usemtl graphite
+f 171 180 179
+usemtl graphite
+f 178 173 174
+usemtl graphite
+f 178 174 180
+usemtl graphite
+f 174 177 180
+usemtl graphite
+f 181 184 186
+usemtl graphite
+f 181 186 185
+usemtl graphite
+f 184 188 189
+usemtl graphite
+f 184 189 186
+usemtl graphite
+f 182 187 189
+usemtl graphite
+f 182 189 188
+usemtl graphite
+f 187 191 192
+usemtl graphite
+f 187 192 189
+usemtl graphite
+f 183 190 192
+usemtl graphite
+f 183 192 191
+usemtl graphite
+f 190 185 186
+usemtl graphite
+f 190 186 192
+usemtl graphite
+f 186 189 192
+usemtl graphite
+f 121 97 101
+usemtl graphite
+f 121 101 124
+usemtl graphite
+f 124 101 106
+usemtl graphite
+f 124 106 128
+usemtl graphite
+f 128 106 99
+usemtl graphite
+f 128 99 122
+usemtl graphite
+f 98 109 113
+usemtl graphite
+f 98 113 103
+usemtl graphite
+f 103 113 118
+usemtl graphite
+f 103 118 107
+usemtl graphite
+f 107 118 111
+usemtl graphite
+f 107 111 99
+usemtl graphite
+f 110 133 137
+usemtl graphite
+f 110 137 115
+usemtl graphite
+f 115 137 142
+usemtl graphite
+f 115 142 119
+usemtl graphite
+f 119 142 135
+usemtl graphite
+f 119 135 111
+usemtl graphite
+f 134 123 131
+usemtl graphite
+f 134 131 139
+usemtl graphite
+f 139 131 127
+usemtl graphite
+f 139 127 143
+usemtl graphite
+f 143 127 122
+usemtl graphite
+f 143 122 135
+usemtl graphite
+f 169 121 125
+usemtl graphite
+f 169 125 172
+usemtl graphite
+f 172 125 130
+usemtl graphite
+f 172 130 176
+usemtl graphite
+f 176 130 123
+usemtl graphite
+f 176 123 170
+usemtl graphite
+f 133 181 185
+usemtl graphite
+f 133 185 136
+usemtl graphite
+f 136 185 190
+usemtl graphite
+f 136 190 140
+usemtl graphite
+f 140 190 183
+usemtl graphite
+f 140 183 134
+usemtl graphite
+f 182 171 179
+usemtl graphite
+f 182 179 187
+usemtl graphite
+f 187 179 175
+usemtl graphite
+f 187 175 191
+usemtl graphite
+f 191 175 170
+usemtl graphite
+f 191 170 183
+usemtl graphite
+f 145 169 173
+usemtl graphite
+f 145 173 148
+usemtl graphite
+f 148 173 178
+usemtl graphite
+f 148 178 152
+usemtl graphite
+f 152 178 171
+usemtl graphite
+f 152 171 146
+usemtl graphite
+f 181 157 161
+usemtl graphite
+f 181 161 184
+usemtl graphite
+f 184 161 166
+usemtl graphite
+f 184 166 188
+usemtl graphite
+f 188 166 159
+usemtl graphite
+f 188 159 182
+usemtl graphite
+f 158 147 155
+usemtl graphite
+f 158 155 163
+usemtl graphite
+f 163 155 151
+usemtl graphite
+f 163 151 167
+usemtl graphite
+f 167 151 146
+usemtl graphite
+f 167 146 159
+usemtl graphite
+f 97 145 149
+usemtl graphite
+f 97 149 100
+usemtl graphite
+f 100 149 154
+usemtl graphite
+f 100 154 104
+usemtl graphite
+f 104 154 147
+usemtl graphite
+f 104 147 98
+usemtl graphite
+f 157 110 116
+usemtl graphite
+f 157 116 160
+usemtl graphite
+f 160 116 112
+usemtl graphite
+f 160 112 164
+usemtl graphite
+f 164 112 109
+usemtl graphite
+f 164 109 158
+usemtl graphite
+f 121 169 145
+usemtl graphite
+f 121 145 97
+usemtl graphite
+f 99 111 135
+usemtl graphite
+f 99 135 122
+usemtl graphite
+f 147 158 109
+usemtl graphite
+f 147 109 98
+usemtl graphite
+f 181 133 110
+usemtl graphite
+f 181 110 157
+usemtl graphite
+f 123 134 183
+usemtl graphite
+f 123 183 170
+usemtl graphite
+f 171 182 159
+usemtl graphite
+f 171 159 146

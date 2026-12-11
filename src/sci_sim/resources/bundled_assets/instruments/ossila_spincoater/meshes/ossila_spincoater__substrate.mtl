@@ -1,0 +1,8 @@
+newmtl ossila_spincoater__substrate
+Ka 0 0 0
+Ns 20
+Kd 0.1804 0.1294 0.3020
+Ks 0.165 0.165 0.165
+Pm 0.250
+Pr 0.150
+d 1.000

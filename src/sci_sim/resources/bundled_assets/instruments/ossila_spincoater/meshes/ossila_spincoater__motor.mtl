@@ -1,0 +1,8 @@
+newmtl ossila_spincoater__motor
+Ka 0 0 0
+Ns 20
+Kd 0.5529 0.5686 0.5882
+Ks 0.390 0.390 0.390
+Pm 0.700
+Pr 0.350
+d 1.000

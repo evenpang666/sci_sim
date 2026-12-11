@@ -1,0 +1,3855 @@
+{
+ "spec_version": "0.1",
+ "asset_type_id": "instrument.ossila_spincoater",
+ "ui_class": "parameter_cycle",
+ "title": "Ossila Spin Coater V3 front panel",
+ "sources": {
+  "manual": "references/manuals/ossila_spincoater/operating_manual__ossila_spin_coater.pdf",
+  "manual_text": "references/manuals/ossila_spincoater/operating_manual__ossila_spin_coater.txt",
+  "evidence_note": "'manual p.N' is page N of the PDF (= the N-th form-feed page of the .txt); the screens are pictures on p.18-22"
+ },
+ "timing": {
+  "blink_period_s": 1.0,
+  "assumption": "no blinking element is documented"
+ },
+ "host_values": {
+  "host.powered": "power switch on",
+  "host.power_epoch": "power-ups",
+  "host.lid_open": "lid not closed (warning)",
+  "host.stop_result": "why the motor brakes (cancelled = STOP / lid / power, succeeded = program end)",
+  "host.run_count": "steps of the running program",
+  "host.run_rpm": "speed of the running step",
+  "host.run_time_s": "time of the running step",
+  "host.progress": "elapsed / total program time"
+ },
+ "inputs": {
+  "start": {
+   "kind": "key",
+   "label": "Start",
+   "component_id": "button_start",
+   "evidence": "manual p.17 (Figure 8.2; start initiates the programmed sequence)"
+  },
+  "stop": {
+   "kind": "key",
+   "label": "Stop",
+   "component_id": "button_stop",
+   "evidence": "manual p.17 (stop terminates the running program, resets to the first step)"
+  },
+  "user_left": {
+   "kind": "arrow_key",
+   "label": "User <",
+   "component_id": "key_menu_0",
+   "evidence": "manual p.17 (User buttons: navigate between user profiles)"
+  },
+  "user_right": {
+   "kind": "arrow_key",
+   "label": "User >",
+   "component_id": "key_menu_1",
+   "evidence": "manual p.17 (User buttons)"
+  },
+  "select_up": {
+   "kind": "arrow_key",
+   "label": "Select up",
+   "component_id": "key_menu_2",
+   "evidence": "manual p.17 (Select buttons move the cursor between the parameters)"
+  },
+  "select_down": {
+   "kind": "arrow_key",
+   "label": "Select down",
+   "component_id": "key_menu_3",
+   "evidence": "manual p.17 (Select buttons)"
+  },
+  "power_switch": {
+   "kind": "switch",
+   "label": "power switch 0 / I (rear)",
+   "positions": [
+    "off",
+    "on"
+   ],
+   "component_id": "switch_power",
+   "evidence": "manual p.15 (7: switch to I to turn the unit on)"
+  },
+  "value_large_up": {
+   "kind": "key",
+   "label": "Value large increase",
+   "component_id": "key_menu_4",
+   "evidence": "manual p.17 (Value buttons in three columns: small (by 1 or 10)); manual p.18 (medium (10 or 100), large (100 or 1000))"
+  },
+  "value_medium_up": {
+   "kind": "key",
+   "label": "Value medium increase",
+   "component_id": "key_menu_5",
+   "evidence": "manual p.17 (Value buttons in three columns: small (by 1 or 10)); manual p.18 (medium (10 or 100), large (100 or 1000))"
+  },
+  "value_small_up": {
+   "kind": "key",
+   "label": "Value small increase",
+   "component_id": "key_menu_6",
+   "evidence": "manual p.17 (Value buttons in three columns: small (by 1 or 10)); manual p.18 (medium (10 or 100), large (100 or 1000))"
+  },
+  "value_large_down": {
+   "kind": "key",
+   "label": "Value large decrease",
+   "component_id": "key_menu_7",
+   "evidence": "manual p.17 (Value buttons in three columns: small (by 1 or 10)); manual p.18 (medium (10 or 100), large (100 or 1000))"
+  },
+  "value_medium_down": {
+   "kind": "key",
+   "label": "Value medium decrease",
+   "component_id": "key_menu_8",
+   "evidence": "manual p.17 (Value buttons in three columns: small (by 1 or 10)); manual p.18 (medium (10 or 100), large (100 or 1000))"
+  },
+  "value_small_down": {
+   "kind": "key",
+   "label": "Value small decrease",
+   "component_id": "key_menu_9",
+   "evidence": "manual p.17 (Value buttons in three columns: small (by 1 or 10)); manual p.18 (medium (10 or 100), large (100 or 1000))"
+  }
+ },
+ "displays": {
+  "screen": {
+   "kind": "tft",
+   "size": [
+    320,
+    240
+   ],
+   "text_scale": 2,
+   "component_id": "display_digits",
+   "colors": {
+    "background": [
+     20,
+     20,
+     210
+    ],
+    "text": [
+     255,
+     236,
+     0
+    ],
+    "header": [
+     0,
+     0,
+     150
+    ],
+    "header_text": [
+     255,
+     255,
+     255
+    ],
+    "cursor": [
+     255,
+     255,
+     255
+    ],
+    "ok": [
+     40,
+     190,
+     40
+    ],
+    "error": [
+     220,
+     30,
+     30
+    ],
+    "status_text": [
+     255,
+     236,
+     0
+    ],
+    "panel": [
+     0,
+     0,
+     150
+    ],
+    "muted": [
+     160,
+     160,
+     220
+    ]
+   },
+   "brightness": {
+    "cases": [
+     {
+      "when": {
+       "state": "host.powered"
+      },
+      "const": 100
+     },
+     {
+      "const": 0
+     }
+    ]
+   },
+   "evidence": "manual p.17 (Figure 8.2 screen); manual p.13 (PET display); manual p.18 (screens: blue page, yellow text)",
+   "assumption": "full-colour display of 320 x 240 pixels (size not stated); flat widgets"
+  }
+ },
+ "vars": {
+  "cursor": {
+   "initial": 0,
+   "meaning": "selected line 0-4: Program, Steps, Step, Speed, Time"
+  },
+  "step": {
+   "initial": 1,
+   "meaning": "step being edited (Step nn of nn)"
+  }
+ },
+ "menus": {
+  "main": {
+   "label": "parameter page",
+   "items": [
+    {
+     "id": "user",
+     "label": "User nn (profile 01-10)",
+     "type": "number",
+     "min": 1,
+     "max": 10,
+     "evidence": "manual p.18 (User)",
+     "maps_to": "program.select user",
+     "assumption": "the number of profiles is not given: 10"
+    },
+    {
+     "id": "program",
+     "label": "Program nn (1-10 per user)",
+     "type": "number",
+     "min": 1,
+     "max": 10,
+     "evidence": "manual p.18 ((II) up to 10 programs); manual p.13 (Table 5.1)",
+     "maps_to": "program.select program"
+    },
+    {
+     "id": "steps",
+     "label": "nn Steps (1-50)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "evidence": "manual p.19 (3.); manual p.13 (up to 50 steps)",
+     "maps_to": "program.set_steps_count"
+    },
+    {
+     "id": "step",
+     "label": "Step nn of nn (step being edited)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "evidence": "manual p.19 (4.)",
+     "maps_to": "panel variable step"
+    },
+    {
+     "id": "speed",
+     "label": "Speed nnnn rpm (120-6000)",
+     "type": "number",
+     "min": 120,
+     "max": 6000,
+     "unit": "rpm",
+     "evidence": "manual p.20 (5.); manual p.13 (speed range)",
+     "maps_to": "program.set_step speed_rad_s"
+    },
+    {
+     "id": "time",
+     "label": "Time nnnn s (1-1000)",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "unit": "s",
+     "evidence": "manual p.20 (6.); manual p.13 (spin time)",
+     "maps_to": "program.set_step duration_s"
+    }
+   ]
+  }
+ },
+ "screens": {
+  "off": {
+   "style": "static",
+   "layout": {
+    "screen": {}
+   },
+   "evidence": "manual p.15 (power switch 0)",
+   "assumption": "display dark when switched off"
+  },
+  "edit": {
+   "style": "touch_gui",
+   "nav": {
+    "display": "screen",
+    "start": "edit",
+    "pages": {
+     "edit": {
+      "evidence": "manual p.18 (parameter screens); manual p.19 (screens); manual p.20 (screens)",
+      "widgets": [
+       {
+        "id": "e_user",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "User: "
+          },
+          {
+           "src": {
+            "state": "programs.state",
+            "path": "user"
+           },
+           "fmt": {
+            "pattern": "{:02d}"
+           }
+          }
+         ]
+        },
+        "rect": [
+         0,
+         0,
+         320,
+         26
+        ],
+        "fill": "header",
+        "color": "header_text",
+        "scale": 2,
+        "align": "center",
+        "evidence": "manual p.18 (screens: User: nn title bar)"
+       },
+       {
+        "id": "e_cursor0",
+        "type": "label",
+        "text": ">",
+        "rect": [
+         8,
+         32,
+         14,
+         22
+        ],
+        "visible_if": {
+         "var": "cursor",
+         "eq": 0
+        },
+        "color": "cursor",
+        "scale": 2,
+        "evidence": "manual p.17 (Select keys: the cursor icon shows the selected parameter)"
+       },
+       {
+        "id": "e_cursor1",
+        "type": "label",
+        "text": ">",
+        "rect": [
+         8,
+         60,
+         14,
+         22
+        ],
+        "visible_if": {
+         "var": "cursor",
+         "eq": 1
+        },
+        "color": "cursor",
+        "scale": 2,
+        "evidence": "manual p.17 (Select keys: the cursor icon shows the selected parameter)"
+       },
+       {
+        "id": "e_cursor2",
+        "type": "label",
+        "text": ">",
+        "rect": [
+         8,
+         86,
+         14,
+         22
+        ],
+        "visible_if": {
+         "var": "cursor",
+         "eq": 2
+        },
+        "color": "cursor",
+        "scale": 2,
+        "evidence": "manual p.17 (Select keys: the cursor icon shows the selected parameter)"
+       },
+       {
+        "id": "e_cursor3",
+        "type": "label",
+        "text": ">",
+        "rect": [
+         8,
+         112,
+         14,
+         22
+        ],
+        "visible_if": {
+         "var": "cursor",
+         "eq": 3
+        },
+        "color": "cursor",
+        "scale": 2,
+        "evidence": "manual p.17 (Select keys: the cursor icon shows the selected parameter)"
+       },
+       {
+        "id": "e_cursor4",
+        "type": "label",
+        "text": ">",
+        "rect": [
+         8,
+         138,
+         14,
+         22
+        ],
+        "visible_if": {
+         "var": "cursor",
+         "eq": 4
+        },
+        "color": "cursor",
+        "scale": 2,
+        "evidence": "manual p.17 (Select keys: the cursor icon shows the selected parameter)"
+       },
+       {
+        "id": "e_program",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Program "
+          },
+          {
+           "src": {
+            "state": "programs.state",
+            "path": "program"
+           },
+           "fmt": {
+            "pattern": "{:02d}"
+           }
+          }
+         ]
+        },
+        "rect": [
+         24,
+         32,
+         272,
+         24
+        ],
+        "scale": 2,
+        "align": "center",
+        "evidence": "manual p.18 (Program nn line)"
+       },
+       {
+        "id": "e_steps",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "src": {
+            "state": "programs.state",
+            "path": "count"
+           },
+           "fmt": {
+            "pattern": "{:02d}"
+           }
+          },
+          {
+           "text": " Steps"
+          }
+         ]
+        },
+        "rect": [
+         24,
+         60,
+         272,
+         22
+        ],
+        "scale": 2,
+        "align": "center",
+        "evidence": "manual p.19 (nn Steps line)"
+       },
+       {
+        "id": "e_step",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Step  : "
+          },
+          {
+           "src": {
+            "var": "step"
+           },
+           "fmt": {
+            "pattern": "{:02d}"
+           }
+          },
+          {
+           "text": " of "
+          },
+          {
+           "src": {
+            "state": "programs.state",
+            "path": "count"
+           },
+           "fmt": {
+            "pattern": "{:02d}"
+           }
+          }
+         ]
+        },
+        "rect": [
+         28,
+         86,
+         280,
+         22
+        ],
+        "scale": 2,
+        "evidence": "manual p.19 (Step : nn of nn)"
+       },
+       {
+        "id": "e_speed",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Speed : "
+          },
+          {
+           "src": {
+            "state": "programs.state",
+            "key_path": "steps",
+            "key": {
+             "var": "step"
+            },
+            "key_field": "step",
+            "path": "speed_rad_s",
+            "scale": 9.549296585513721,
+            "round": "nearest"
+           },
+           "fmt": {
+            "pattern": "{:04d}"
+           }
+          },
+          {
+           "text": " rpm"
+          }
+         ]
+        },
+        "rect": [
+         28,
+         112,
+         280,
+         22
+        ],
+        "scale": 2,
+        "evidence": "manual p.20 (Speed : nnnn rpm)"
+       },
+       {
+        "id": "e_time",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Time  : "
+          },
+          {
+           "src": {
+            "state": "programs.state",
+            "key_path": "steps",
+            "key": {
+             "var": "step"
+            },
+            "key_field": "step",
+            "path": "duration_s",
+            "round": "nearest"
+           },
+           "fmt": {
+            "pattern": "{:04d}"
+           }
+          },
+          {
+           "text": " s"
+          }
+         ]
+        },
+        "rect": [
+         28,
+         138,
+         280,
+         22
+        ],
+        "scale": 2,
+        "evidence": "manual p.20 (Time : nnnn s)"
+       },
+       {
+        "id": "e_status",
+        "type": "label",
+        "text": {
+         "cases": [
+          {
+           "when": {
+            "state": "host.lid_open"
+           },
+           "text": "LID OPEN"
+          },
+          {
+           "when": {
+            "state": "cycle.phase",
+            "eq": "stopping"
+           },
+           "text": "STOPPING"
+          },
+          {
+           "text": "READY"
+          }
+         ]
+        },
+        "rect": [
+         92,
+         176,
+         136,
+         28
+        ],
+        "fill": {
+         "cases": [
+          {
+           "when": {
+            "any": [
+             {
+              "state": "host.lid_open"
+             },
+             {
+              "state": "cycle.phase",
+              "eq": "stopping"
+             }
+            ]
+           },
+           "const": "error"
+          },
+          {
+           "const": "ok"
+          }
+         ]
+        },
+        "color": "status_text",
+        "scale": 2,
+        "align": "center",
+        "evidence": "manual p.19 (READY box); manual p.22 (STOPPING box; a warning when the lid is open)",
+        "assumption": "the lid warning text is not given: LID OPEN in the status box"
+       },
+       {
+        "id": "msg",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "src": {
+            "message": true
+           }
+          }
+         ]
+        },
+        "rect": [
+         30,
+         100,
+         260,
+         40
+        ],
+        "fill": "error",
+        "color": "status_text",
+        "scale": 2,
+        "align": "center",
+        "visible_if": {
+         "message": true
+        },
+        "pass_through": true,
+        "assumption": "a refused key (simulation caller rule, 1.2.2) shows Access denied for 2 s in a box over the page; the unit has no caller concept: text assumed"
+       }
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "select_up"
+     },
+     "do": [
+      {
+       "do": "if",
+       "when": {
+        "var": "cursor",
+        "gt": 0
+       },
+       "then": [
+        {
+         "do": "set_var",
+         "var": "cursor",
+         "value": {
+          "var": "cursor",
+          "offset": -1
+         }
+        }
+       ],
+       "else": [
+        {
+         "do": "ignore"
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.17 (Select keys)",
+     "assumption": "the cursor stops at the first line"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "select_down"
+     },
+     "do": [
+      {
+       "do": "if",
+       "when": {
+        "var": "cursor",
+        "lt": 4
+       },
+       "then": [
+        {
+         "do": "set_var",
+         "var": "cursor",
+         "value": {
+          "var": "cursor",
+          "offset": 1
+         }
+        }
+       ],
+       "else": [
+        {
+         "do": "ignore"
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.17 (Select keys)",
+     "assumption": "the cursor stops at the last line"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "user_left"
+     },
+     "do": [
+      {
+       "do": "if",
+       "when": {
+        "state": "programs.state",
+        "path": "user",
+        "gt": 1
+       },
+       "then": [
+        {
+         "do": "invoke",
+         "capability": "program.select",
+         "args": {
+          "user": {
+           "state": "programs.state",
+           "path": "user",
+           "offset": -1
+          },
+          "program": {
+           "state": "programs.state",
+           "path": "program"
+          }
+         }
+        },
+        {
+         "do": "set_var",
+         "var": "step",
+         "value": {
+          "const": 1
+         }
+        }
+       ],
+       "else": [
+        {
+         "do": "ignore"
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.18 ((I) press the left or right User buttons)",
+     "assumption": "10 user profiles 01-10; the program number is kept; no wrap"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "user_right"
+     },
+     "do": [
+      {
+       "do": "if",
+       "when": {
+        "state": "programs.state",
+        "path": "user",
+        "lt": 10
+       },
+       "then": [
+        {
+         "do": "invoke",
+         "capability": "program.select",
+         "args": {
+          "user": {
+           "state": "programs.state",
+           "path": "user",
+           "offset": 1
+          },
+          "program": {
+           "state": "programs.state",
+           "path": "program"
+          }
+         }
+        },
+        {
+         "do": "set_var",
+         "var": "step",
+         "value": {
+          "const": 1
+         }
+        }
+       ],
+       "else": [
+        {
+         "do": "ignore"
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.18 ((I) press the left or right User buttons)",
+     "assumption": "10 user profiles 01-10; the program number is kept; no wrap"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "start"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.select",
+       "args": {
+        "user": {
+         "state": "programs.state",
+         "path": "user"
+        },
+        "program": {
+         "state": "programs.state",
+         "path": "program"
+        }
+       }
+      },
+      {
+       "do": "invoke",
+       "capability": "acquisition.start",
+       "args": {}
+      }
+     ],
+     "evidence": "manual p.17 (start); manual p.21 ((III) press Start); manual p.25 (cycle will not start: no recipe programmed, lid open)",
+     "assumption": "the selected program is loaded as the method, then started; a refusal shows nothing new (no message documented)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "stop"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "acquisition.stop",
+       "args": {}
+      }
+     ],
+     "evidence": "manual p.22 (9. press STOP)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 0
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.select",
+       "args": {
+        "user": {
+         "state": "programs.state",
+         "path": "user"
+        },
+        "program": {
+         "cases": [
+          {
+           "const": 10,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": 100
+             }
+            ],
+            "gt": 10
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": 100
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "program"
+            },
+            {
+             "const": 100
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Program: large step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 1
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_steps_count",
+       "args": {
+        "count": {
+         "cases": [
+          {
+           "const": 50,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": 100
+             }
+            ],
+            "gt": 50
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": 100
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "count"
+            },
+            {
+             "const": 100
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "do": "if",
+       "when": {
+        "var": "step",
+        "gt": {
+         "src": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       },
+       "then": [
+        {
+         "do": "set_var",
+         "var": "step",
+         "value": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Steps: large step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 2
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "step",
+       "value": {
+        "cases": [
+         {
+          "state": "programs.state",
+          "path": "count",
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": 100
+            }
+           ],
+           "gt": {
+            "src": {
+             "state": "programs.state",
+             "path": "count"
+            }
+           }
+          }
+         },
+         {
+          "const": 1,
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": 100
+            }
+           ],
+           "lt": 1
+          }
+         },
+         {
+          "sum": [
+           {
+            "var": "step"
+           },
+           {
+            "const": 100
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Step: large step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 3
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "speed_rad_s": {
+         "cases": [
+          {
+           "const": 6000,
+           "scale": 0.10471975511965977,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": 1000
+             }
+            ],
+            "gt": 6000
+           }
+          },
+          {
+           "const": 12.566370614359172,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": 1000
+             }
+            ],
+            "lt": 120
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "speed_rad_s",
+             "scale": 9.549296585513721,
+             "round": "nearest"
+            },
+            {
+             "const": 1000
+            }
+           ],
+           "scale": 0.10471975511965977
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Speed: large step 1000; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 4
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "duration_s": {
+         "cases": [
+          {
+           "const": 1000,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": 100
+             }
+            ],
+            "gt": 1000
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": 100
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "duration_s",
+             "round": "nearest"
+            },
+            {
+             "const": 100
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Time: large step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 0
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.select",
+       "args": {
+        "user": {
+         "state": "programs.state",
+         "path": "user"
+        },
+        "program": {
+         "cases": [
+          {
+           "const": 10,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": 10
+             }
+            ],
+            "gt": 10
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": 10
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "program"
+            },
+            {
+             "const": 10
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Program: medium step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 1
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_steps_count",
+       "args": {
+        "count": {
+         "cases": [
+          {
+           "const": 50,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": 10
+             }
+            ],
+            "gt": 50
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": 10
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "count"
+            },
+            {
+             "const": 10
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "do": "if",
+       "when": {
+        "var": "step",
+        "gt": {
+         "src": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       },
+       "then": [
+        {
+         "do": "set_var",
+         "var": "step",
+         "value": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Steps: medium step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 2
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "step",
+       "value": {
+        "cases": [
+         {
+          "state": "programs.state",
+          "path": "count",
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": 10
+            }
+           ],
+           "gt": {
+            "src": {
+             "state": "programs.state",
+             "path": "count"
+            }
+           }
+          }
+         },
+         {
+          "const": 1,
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": 10
+            }
+           ],
+           "lt": 1
+          }
+         },
+         {
+          "sum": [
+           {
+            "var": "step"
+           },
+           {
+            "const": 10
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Step: medium step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 3
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "speed_rad_s": {
+         "cases": [
+          {
+           "const": 6000,
+           "scale": 0.10471975511965977,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": 100
+             }
+            ],
+            "gt": 6000
+           }
+          },
+          {
+           "const": 12.566370614359172,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": 100
+             }
+            ],
+            "lt": 120
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "speed_rad_s",
+             "scale": 9.549296585513721,
+             "round": "nearest"
+            },
+            {
+             "const": 100
+            }
+           ],
+           "scale": 0.10471975511965977
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Speed: medium step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 4
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "duration_s": {
+         "cases": [
+          {
+           "const": 1000,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": 10
+             }
+            ],
+            "gt": 1000
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": 10
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "duration_s",
+             "round": "nearest"
+            },
+            {
+             "const": 10
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Time: medium step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 0
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.select",
+       "args": {
+        "user": {
+         "state": "programs.state",
+         "path": "user"
+        },
+        "program": {
+         "cases": [
+          {
+           "const": 10,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": 1
+             }
+            ],
+            "gt": 10
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": 1
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "program"
+            },
+            {
+             "const": 1
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Program: small step 1; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 1
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_steps_count",
+       "args": {
+        "count": {
+         "cases": [
+          {
+           "const": 50,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": 1
+             }
+            ],
+            "gt": 50
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": 1
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "count"
+            },
+            {
+             "const": 1
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "do": "if",
+       "when": {
+        "var": "step",
+        "gt": {
+         "src": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       },
+       "then": [
+        {
+         "do": "set_var",
+         "var": "step",
+         "value": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Steps: small step 1; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 2
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "step",
+       "value": {
+        "cases": [
+         {
+          "state": "programs.state",
+          "path": "count",
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": 1
+            }
+           ],
+           "gt": {
+            "src": {
+             "state": "programs.state",
+             "path": "count"
+            }
+           }
+          }
+         },
+         {
+          "const": 1,
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": 1
+            }
+           ],
+           "lt": 1
+          }
+         },
+         {
+          "sum": [
+           {
+            "var": "step"
+           },
+           {
+            "const": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Step: small step 1; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 3
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "speed_rad_s": {
+         "cases": [
+          {
+           "const": 6000,
+           "scale": 0.10471975511965977,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": 10
+             }
+            ],
+            "gt": 6000
+           }
+          },
+          {
+           "const": 12.566370614359172,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": 10
+             }
+            ],
+            "lt": 120
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "speed_rad_s",
+             "scale": 9.549296585513721,
+             "round": "nearest"
+            },
+            {
+             "const": 10
+            }
+           ],
+           "scale": 0.10471975511965977
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Speed: small step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_up"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 4
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "duration_s": {
+         "cases": [
+          {
+           "const": 1000,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": 1
+             }
+            ],
+            "gt": 1000
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": 1
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "duration_s",
+             "round": "nearest"
+            },
+            {
+             "const": 1
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Time: small step 1; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 0
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.select",
+       "args": {
+        "user": {
+         "state": "programs.state",
+         "path": "user"
+        },
+        "program": {
+         "cases": [
+          {
+           "const": 10,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": -100
+             }
+            ],
+            "gt": 10
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": -100
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "program"
+            },
+            {
+             "const": -100
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Program: large step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 1
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_steps_count",
+       "args": {
+        "count": {
+         "cases": [
+          {
+           "const": 50,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": -100
+             }
+            ],
+            "gt": 50
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": -100
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "count"
+            },
+            {
+             "const": -100
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "do": "if",
+       "when": {
+        "var": "step",
+        "gt": {
+         "src": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       },
+       "then": [
+        {
+         "do": "set_var",
+         "var": "step",
+         "value": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Steps: large step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 2
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "step",
+       "value": {
+        "cases": [
+         {
+          "state": "programs.state",
+          "path": "count",
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": -100
+            }
+           ],
+           "gt": {
+            "src": {
+             "state": "programs.state",
+             "path": "count"
+            }
+           }
+          }
+         },
+         {
+          "const": 1,
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": -100
+            }
+           ],
+           "lt": 1
+          }
+         },
+         {
+          "sum": [
+           {
+            "var": "step"
+           },
+           {
+            "const": -100
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Step: large step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 3
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "speed_rad_s": {
+         "cases": [
+          {
+           "const": 6000,
+           "scale": 0.10471975511965977,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": -1000
+             }
+            ],
+            "gt": 6000
+           }
+          },
+          {
+           "const": 12.566370614359172,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": -1000
+             }
+            ],
+            "lt": 120
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "speed_rad_s",
+             "scale": 9.549296585513721,
+             "round": "nearest"
+            },
+            {
+             "const": -1000
+            }
+           ],
+           "scale": 0.10471975511965977
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Speed: large step 1000; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_large_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 4
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "duration_s": {
+         "cases": [
+          {
+           "const": 1000,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": -100
+             }
+            ],
+            "gt": 1000
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": -100
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "duration_s",
+             "round": "nearest"
+            },
+            {
+             "const": -100
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Time: large step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 0
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.select",
+       "args": {
+        "user": {
+         "state": "programs.state",
+         "path": "user"
+        },
+        "program": {
+         "cases": [
+          {
+           "const": 10,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": -10
+             }
+            ],
+            "gt": 10
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": -10
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "program"
+            },
+            {
+             "const": -10
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Program: medium step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 1
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_steps_count",
+       "args": {
+        "count": {
+         "cases": [
+          {
+           "const": 50,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": -10
+             }
+            ],
+            "gt": 50
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": -10
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "count"
+            },
+            {
+             "const": -10
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "do": "if",
+       "when": {
+        "var": "step",
+        "gt": {
+         "src": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       },
+       "then": [
+        {
+         "do": "set_var",
+         "var": "step",
+         "value": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Steps: medium step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 2
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "step",
+       "value": {
+        "cases": [
+         {
+          "state": "programs.state",
+          "path": "count",
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": -10
+            }
+           ],
+           "gt": {
+            "src": {
+             "state": "programs.state",
+             "path": "count"
+            }
+           }
+          }
+         },
+         {
+          "const": 1,
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": -10
+            }
+           ],
+           "lt": 1
+          }
+         },
+         {
+          "sum": [
+           {
+            "var": "step"
+           },
+           {
+            "const": -10
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Step: medium step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 3
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "speed_rad_s": {
+         "cases": [
+          {
+           "const": 6000,
+           "scale": 0.10471975511965977,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": -100
+             }
+            ],
+            "gt": 6000
+           }
+          },
+          {
+           "const": 12.566370614359172,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": -100
+             }
+            ],
+            "lt": 120
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "speed_rad_s",
+             "scale": 9.549296585513721,
+             "round": "nearest"
+            },
+            {
+             "const": -100
+            }
+           ],
+           "scale": 0.10471975511965977
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Speed: medium step 100; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_medium_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 4
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "duration_s": {
+         "cases": [
+          {
+           "const": 1000,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": -10
+             }
+            ],
+            "gt": 1000
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": -10
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "duration_s",
+             "round": "nearest"
+            },
+            {
+             "const": -10
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Time: medium step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 0
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.select",
+       "args": {
+        "user": {
+         "state": "programs.state",
+         "path": "user"
+        },
+        "program": {
+         "cases": [
+          {
+           "const": 10,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": -1
+             }
+            ],
+            "gt": 10
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "program"
+             },
+             {
+              "const": -1
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "program"
+            },
+            {
+             "const": -1
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Program: small step 1; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 1
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_steps_count",
+       "args": {
+        "count": {
+         "cases": [
+          {
+           "const": 50,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": -1
+             }
+            ],
+            "gt": 50
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "path": "count"
+             },
+             {
+              "const": -1
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "path": "count"
+            },
+            {
+             "const": -1
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "do": "if",
+       "when": {
+        "var": "step",
+        "gt": {
+         "src": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       },
+       "then": [
+        {
+         "do": "set_var",
+         "var": "step",
+         "value": {
+          "state": "programs.state",
+          "path": "count"
+         }
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Steps: small step 1; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 2
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "step",
+       "value": {
+        "cases": [
+         {
+          "state": "programs.state",
+          "path": "count",
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": -1
+            }
+           ],
+           "gt": {
+            "src": {
+             "state": "programs.state",
+             "path": "count"
+            }
+           }
+          }
+         },
+         {
+          "const": 1,
+          "when": {
+           "sum": [
+            {
+             "var": "step"
+            },
+            {
+             "const": -1
+            }
+           ],
+           "lt": 1
+          }
+         },
+         {
+          "sum": [
+           {
+            "var": "step"
+           },
+           {
+            "const": -1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Step: small step 1; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 3
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "speed_rad_s": {
+         "cases": [
+          {
+           "const": 6000,
+           "scale": 0.10471975511965977,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": -10
+             }
+            ],
+            "gt": 6000
+           }
+          },
+          {
+           "const": 12.566370614359172,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "speed_rad_s",
+              "scale": 9.549296585513721,
+              "round": "nearest"
+             },
+             {
+              "const": -10
+             }
+            ],
+            "lt": 120
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "speed_rad_s",
+             "scale": 9.549296585513721,
+             "round": "nearest"
+            },
+            {
+             "const": -10
+            }
+           ],
+           "scale": 0.10471975511965977
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Speed: small step 10; the value stops at its range"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "value_small_down"
+     },
+     "when": {
+      "var": "cursor",
+      "eq": 4
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "program.set_step",
+       "args": {
+        "step": {
+         "var": "step"
+        },
+        "duration_s": {
+         "cases": [
+          {
+           "const": 1000,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": -1
+             }
+            ],
+            "gt": 1000
+           }
+          },
+          {
+           "const": 1,
+           "when": {
+            "sum": [
+             {
+              "state": "programs.state",
+              "key_path": "steps",
+              "key": {
+               "var": "step"
+              },
+              "key_field": "step",
+              "path": "duration_s",
+              "round": "nearest"
+             },
+             {
+              "const": -1
+             }
+            ],
+            "lt": 1
+           }
+          },
+          {
+           "sum": [
+            {
+             "state": "programs.state",
+             "key_path": "steps",
+             "key": {
+              "var": "step"
+             },
+             "key_field": "step",
+             "path": "duration_s",
+             "round": "nearest"
+            },
+            {
+             "const": -1
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.17 (Value buttons change the value where the cursor is); manual p.18 (steps 1/10, 10/100, 100/1000)",
+     "assumption": "Time: small step 1; the value stops at its range"
+    }
+   ],
+   "leave": [
+    {
+     "when": {
+      "any": [
+       {
+        "state": "cycle.phase",
+        "eq": "running"
+       },
+       {
+        "all": [
+         {
+          "state": "cycle.phase",
+          "eq": "stopping"
+         },
+         {
+          "state": "host.stop_result",
+          "eq": "cancelled"
+         }
+        ]
+       }
+      ]
+     },
+     "to": "run"
+    }
+   ],
+   "evidence": "manual p.18 (parameter page)"
+  },
+  "run": {
+   "style": "touch_gui",
+   "nav": {
+    "display": "screen",
+    "start": "run",
+    "pages": {
+     "run": {
+      "evidence": "manual p.21 (running screens); manual p.22 (STOPPING after STOP)",
+      "widgets": [
+       {
+        "id": "r_user",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "User: "
+          },
+          {
+           "src": {
+            "state": "programs.state",
+            "path": "user"
+           },
+           "fmt": {
+            "pattern": "{:02d}"
+           }
+          }
+         ]
+        },
+        "rect": [
+         0,
+         0,
+         320,
+         26
+        ],
+        "fill": "header",
+        "color": "header_text",
+        "scale": 2,
+        "align": "center",
+        "evidence": "manual p.18 (screens: User: nn title bar)"
+       },
+       {
+        "id": "r_title",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Running Prog "
+          },
+          {
+           "src": {
+            "state": "programs.state",
+            "path": "program"
+           },
+           "fmt": {
+            "pattern": "{:02d}"
+           }
+          }
+         ]
+        },
+        "rect": [
+         8,
+         30,
+         304,
+         24
+        ],
+        "scale": 2,
+        "align": "center",
+        "evidence": "manual p.21 (Running Prog nn)"
+       },
+       {
+        "id": "r_step",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Step  : "
+          },
+          {
+           "src": {
+            "state": "cycle.step_index"
+           },
+           "fmt": {
+            "pattern": "{:02d}"
+           }
+          },
+          {
+           "text": " of "
+          },
+          {
+           "src": {
+            "state": "host.run_count"
+           },
+           "fmt": {
+            "pattern": "{:02d}"
+           }
+          }
+         ]
+        },
+        "rect": [
+         28,
+         58,
+         280,
+         20
+        ],
+        "scale": 2,
+        "evidence": "manual p.21 (Step)"
+       },
+       {
+        "id": "r_speed",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Speed : "
+          },
+          {
+           "src": {
+            "state": "host.run_rpm",
+            "round": "nearest"
+           },
+           "fmt": {
+            "pattern": "{:04d}"
+           }
+          },
+          {
+           "text": " rpm"
+          }
+         ]
+        },
+        "rect": [
+         28,
+         80,
+         280,
+         20
+        ],
+        "scale": 2,
+        "evidence": "manual p.21 (Speed of the step)"
+       },
+       {
+        "id": "r_time",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Time  : "
+          },
+          {
+           "src": {
+            "state": "host.run_time_s",
+            "round": "nearest"
+           },
+           "fmt": {
+            "pattern": "{:04d}"
+           }
+          },
+          {
+           "text": " s"
+          }
+         ]
+        },
+        "rect": [
+         28,
+         102,
+         280,
+         20
+        ],
+        "scale": 2,
+        "evidence": "manual p.21 (Time of the step)"
+       },
+       {
+        "id": "r_elapsed",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Elapsed Time  : "
+          },
+          {
+           "src": {
+            "state": "cycle.elapsed_s",
+            "round": "floor"
+           },
+           "fmt": {
+            "pattern": "{:04d}"
+           }
+          },
+          {
+           "text": " s"
+          }
+         ]
+        },
+        "rect": [
+         16,
+         132,
+         296,
+         20
+        ],
+        "scale": 2,
+        "evidence": "manual p.21 (current elapsed time at the bottom)"
+       },
+       {
+        "id": "r_current",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "text": "Current Speed : "
+          },
+          {
+           "src": {
+            "state": "motor.indicated_rad_s",
+            "scale": 9.549296585513721,
+            "round": "nearest"
+           },
+           "fmt": {
+            "pattern": "{:04d}"
+           }
+          },
+          {
+           "text": " rpm"
+          }
+         ]
+        },
+        "rect": [
+         16,
+         154,
+         296,
+         20
+        ],
+        "scale": 2,
+        "evidence": "manual p.21 (current speed at the bottom)"
+       },
+       {
+        "id": "r_progress",
+        "type": "gauge",
+        "rect": [
+         16,
+         182,
+         240,
+         16
+        ],
+        "value": {
+         "state": "host.progress"
+        },
+        "color": "ok",
+        "evidence": "manual p.21 (progress bar with %)",
+        "visible_if": {
+         "state": "cycle.phase",
+         "eq": "running"
+        }
+       },
+       {
+        "id": "r_percent",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "src": {
+            "state": "host.progress",
+            "scale": 100,
+            "round": "floor"
+           }
+          },
+          {
+           "text": " %"
+          }
+         ]
+        },
+        "rect": [
+         258,
+         180,
+         56,
+         20
+        ],
+        "scale": 2,
+        "visible_if": {
+         "state": "cycle.phase",
+         "eq": "running"
+        },
+        "evidence": "manual p.21 (percent)"
+       },
+       {
+        "id": "r_status",
+        "type": "label",
+        "text": "STOPPING",
+        "rect": [
+         92,
+         206,
+         136,
+         28
+        ],
+        "fill": "error",
+        "color": "status_text",
+        "scale": 2,
+        "align": "center",
+        "visible_if": {
+         "state": "cycle.phase",
+         "eq": "stopping"
+        },
+        "evidence": "manual p.22 (abort: STOPPING under the running page)"
+       },
+       {
+        "id": "msg",
+        "type": "label",
+        "text": {
+         "parts": [
+          {
+           "src": {
+            "message": true
+           }
+          }
+         ]
+        },
+        "rect": [
+         30,
+         100,
+         260,
+         40
+        ],
+        "fill": "error",
+        "color": "status_text",
+        "scale": 2,
+        "align": "center",
+        "visible_if": {
+         "message": true
+        },
+        "pass_through": true,
+        "assumption": "a refused key (simulation caller rule, 1.2.2) shows Access denied for 2 s in a box over the page; the unit has no caller concept: text assumed"
+       }
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "stop"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "acquisition.stop",
+       "args": {}
+      }
+     ],
+     "evidence": "manual p.22 (9. STOP)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "start"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "acquisition.start",
+       "args": {}
+      }
+     ],
+     "evidence": "manual p.22 (10. while STOPPING the motor cannot re-run)"
+    },
+    {
+     "on": {
+      "event": "press"
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "assumption": "other keys do nothing while running"
+    }
+   ],
+   "leave": [
+    {
+     "when": {
+      "not": {
+       "any": [
+        {
+         "state": "cycle.phase",
+         "eq": "running"
+        },
+        {
+         "all": [
+          {
+           "state": "cycle.phase",
+           "eq": "stopping"
+          },
+          {
+           "state": "host.stop_result",
+           "eq": "cancelled"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "to": "edit"
+    }
+   ],
+   "evidence": "manual p.21 (running page)"
+  }
+ },
+ "start_screen": "edit",
+ "power": {
+  "powered": {
+   "state": "host.powered"
+  },
+  "epoch": {
+   "state": "host.power_epoch"
+  },
+  "off_screen": "off",
+  "on_screen": [
+   {
+    "when": {
+     "any": [
+      {
+       "state": "cycle.phase",
+       "eq": "running"
+      },
+      {
+       "all": [
+        {
+         "state": "cycle.phase",
+         "eq": "stopping"
+        },
+        {
+         "state": "host.stop_result",
+         "eq": "cancelled"
+        }
+       ]
+      }
+     ]
+    },
+    "screen": "run"
+   },
+   {
+    "screen": "edit"
+   }
+  ],
+  "evidence": "manual p.15 (switch I: unit on)"
+ },
+ "gates": [
+  {
+   "id": "power_off",
+   "when": {
+    "not": {
+     "state": "host.powered"
+    }
+   },
+   "except": [
+    {
+     "input": "power_switch"
+    }
+   ],
+   "do": [],
+   "evidence": "manual p.25 (will not power up with the switch OFF)",
+   "assumption": "keys do nothing while switched off"
+  }
+ ],
+ "bindings": [
+  {
+   "on": {
+    "event": "switch",
+    "input": "power_switch",
+    "position": "on"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "power.set",
+     "args": {
+      "enabled": {
+       "const": true
+      }
+     }
+    }
+   ],
+   "evidence": "manual p.15 (I = on)"
+  },
+  {
+   "on": {
+    "event": "switch",
+    "input": "power_switch",
+    "position": "off"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "power.set",
+     "args": {
+      "enabled": {
+       "const": false
+      }
+     }
+    }
+   ],
+   "evidence": "manual p.15 (0 = off)",
+   "assumption": "switching off while spinning: the motor coasts down (runtime)"
+  }
+ ],
+ "errors": {
+  "runtime": {
+   "PRECONDITION_FAILED": {
+    "indication": [],
+    "note": "cycle will not start (no recipe, lid open, motor not stopped): no message documented"
+   },
+   "BUSY": {
+    "indication": [],
+    "note": "settings cannot change while running"
+   },
+   "INVALID_ARGUMENT": {
+    "indication": [],
+    "note": "not reachable from the keys (values are clamped)"
+   },
+   "ACCESS_DENIED": {
+    "indication": [
+     {
+      "do": "message",
+      "text": "Access denied",
+      "duration_s": 2.0
+     }
+    ],
+    "note": "simulation caller rule (1.2.1): STOP of another agent's running program is refused and nothing changes",
+    "assumption": "message text assumed (sweep 10-19: a refusal is visible on the screen)"
+   }
+  },
+  "device": [
+   {
+    "text": "RUNNING",
+    "meaning": "program running (elapsed time and current speed shown)",
+    "evidence": "manual p.17 (start)"
+   },
+   {
+    "text": "STOPPING",
+    "meaning": "motor braking; cannot re-run until stopped",
+    "evidence": "manual p.22 (10.)"
+   },
+   {
+    "text": "LID OPEN",
+    "meaning": "lid open warning (wording assumed)",
+    "evidence": "manual p.22 (11.)"
+   }
+  ]
+ },
+ "rules": [
+  {
+   "rule": "values change at once with the Value keys (no enter key) and are stored in the selected program",
+   "evidence": "manual p.17 (Value buttons)"
+  },
+  {
+   "rule": "opening the lid while running stops the motor; a run needs the lid closed and a programmed recipe",
+   "evidence": "manual p.22 (11.); manual p.25 (troubleshooting)"
+  },
+  {
+   "rule": "gestures take no simulated time; the host steps the clock",
+   "assumption": "simulation convention"
+  }
+ ],
+ "assumptions": [
+  "320 x 240 pixel colour display; flat widgets in the colours of the manual pictures.",
+  "10 user profiles; changing the profile keeps the program number; profile, program, cursor and value limits do not wrap.",
+  "Value steps: Program / Steps / Step / Time 1, 10, 100 and Speed 10, 100, 1000 rpm (the manual gives \"1 or 10\", \"10 or 100\", \"100 or 1000\").",
+  "An unprogrammed step shows 0000; the first change brings it into 120-6000 rpm / 1-1000 s.",
+  "Start loads the selected program as the method and starts it; a program with an unprogrammed step does not start (no message).",
+  "The running page stays while STOPPING after STOP; after a normal end the parameter page shows STOPPING (manual pictures p.22).",
+  "No time-out, key lock or key sound is documented.",
+  "Keys pressed through an agent session act as that agent: a program started with START belongs to it, and another agent's STOP key does nothing while it runs (simulation caller rule, 1.2.1); from 1.2.2 the refusal shows Access denied for 2 s in a box over the page (the unit has no caller concept: text assumed).  The rear power switch is a hard switch (physical action): never refused, switching it off stops the motor as a power loss (1.2.2)."
+ ],
+ "unsupported": []
+}

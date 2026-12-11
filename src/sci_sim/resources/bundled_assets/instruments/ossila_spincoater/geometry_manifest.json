@@ -1,0 +1,5928 @@
+{
+  "asset_type_id": "instrument.ossila_spincoater",
+  "catalog_id": "CHEM-053",
+  "name_zh": "Ossila Standard旋涂机",
+  "created_at": "2026-10-06T10:46:42Z",
+  "builder": "outputs/expansion_batch04/t5_automation/ossila_spincoater/build_geometry.py",
+  "builder_backend": "trimesh detail_kit: dark navy steel casing (side profiles, sloped front, short front, rim flanges, rear hinge bases, side screws) with printed Ossila lettering and side stripes; adjustable feet; motor and coupling; black polypropylene bowl with the recessed surround, chrome spirit level with vial, lid sensor; white chuck with nested 50 / 25 mm pockets, pocket walls, coated substrate, marker; glass lid with the dispensing hole, black hinge leaves with knuckles and chrome screws, stainless U handle, magnet; sloped membrane panel with display and twelve raised printed keys; rear DC jack, rocker switch, fuse holder; PBR materials and textures in GLB and OBJ/MTL; primitive collisions; Blender pass adds model.blend and previews",
+  "coordinate_system": {
+    "unit": "m",
+    "angle_unit": "rad",
+    "up_axis": "+Z",
+    "back_axis": "+Y",
+    "root_origin_zh": "台面底面中心",
+    "handedness": "right",
+    "glb_coordinate_conversion_zh": "GLB 按本项目 +Z 向上约定导出，无 Y-up 转换；节点层级与 URDF link 一一对应。"
+  },
+  "overall_dimensions_m": [
+    0.17100000381469727,
+    0.2339499999594409,
+    0.13987324098423123
+  ],
+  "total_mass_kg": 2.75,
+  "mass_evidence": "manufacturer_datasheet",
+  "component_mass_evidence": "engineering_split",
+  "sources": [
+    {
+      "source_id": "user_workbook",
+      "type": "publication",
+      "reference": "大学化学仪器资产调研_200种.xlsx",
+      "locator": "仪器总表/参数与来源/设置与输入输出第58行 CHEM-053",
+      "notes_zh": "完整三行保存于source_tables.json"
+    },
+    {
+      "source_id": "manufacturer_primary",
+      "type": "web",
+      "reference": "https://www.ossila.com/products/spin-coater?variant=10683976385",
+      "url": "https://www.ossila.com/products/spin-coater?variant=10683976385",
+      "locator": "Standard V3 / Additional Specifications / Chucks",
+      "notes_zh": "型号、尺寸、质量、控制范围及卡盘设计来源；不将Advanced规格赋予Standard"
+    },
+    {
+      "source_id": "manufacturer_manual",
+      "type": "web",
+      "reference": "https://downloads.ossila.com/manuals/spin-coater.pdf",
+      "url": "https://downloads.ossila.com/manuals/spin-coater.pdf",
+      "locator": "Manual 3.1.B, sections 5–8",
+      "notes_zh": "面板、互锁、程序与停止行为；下载的PDF及旧网页手册质量3kg单独保留"
+    },
+    {
+      "source_id": "manufacturer_chuck",
+      "type": "web",
+      "reference": "https://downloads.ossila.com/resources/ossila-custom-chuck-blank-v2.step",
+      "url": "https://downloads.ossila.com/resources/ossila-custom-chuck-blank-v2.step",
+      "locator": "Blank chuck V2 STEP/STL",
+      "notes_zh": "厂家空白卡盘，不能当作已开槽的标准多尺寸卡盘"
+    },
+    {
+      "source_id": "nist_vapor_pressure",
+      "type": "database",
+      "reference": "https://webbook.nist.gov/chemistry/",
+      "locator": "templates.json 每条原始参考与温区",
+      "notes_zh": "实源Antoine参数；原始页面逐一SHA256核验"
+    },
+    {
+      "source_id": "simulation_assumption",
+      "type": "assumption",
+      "reference": "scripts/asset_runtime/ossila_spincoater.py",
+      "locator": "PLANT, SAMPLE, step, equations",
+      "notes_zh": "均匀Newtonian液膜、常温、密度与黏度、传质系数、电机响应均为显式宿主假设"
+    }
+  ],
+  "components": [
+    {
+      "id": "body",
+      "name_zh": "钢制机身",
+      "function_zh": "深海军蓝喷涂钢制机壳（斜面前部、短竖直前面、上沿、后部铰链座；承载电机、电子与聚丙烯碗）",
+      "physical_meaning_zh": "深蓝钢机壳",
+      "parent": "root",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "170×225×140 mm外廓为厂家数据；机壳侧轮廓、斜面角度与板厚按照片估计。",
+      "objects": [
+        "ossila_spincoater__body"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0010999999999999899,
+            0.221,
+            0.038
+          ],
+          "origin_m": [
+            0.08425,
+            0.0,
+            0.029
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0010999999999999899,
+            0.221,
+            0.038
+          ],
+          "origin_m": [
+            -0.08425,
+            0.0,
+            0.029
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0010999999999999899,
+            0.1525,
+            0.061
+          ],
+          "origin_m": [
+            0.08425,
+            0.03425,
+            0.0785
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0010999999999999899,
+            0.1525,
+            0.061
+          ],
+          "origin_m": [
+            -0.08425,
+            0.03425,
+            0.0785
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.167,
+            0.0010999999999999899,
+            0.1
+          ],
+          "origin_m": [
+            0.0,
+            0.11175,
+            0.059
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.167,
+            0.0010999999999999899,
+            0.038
+          ],
+          "origin_m": [
+            0.0,
+            -0.11175,
+            0.028
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.167,
+            0.222,
+            0.0010999999999999985
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.00875
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.165,
+            0.09539523048874089,
+            0.0011
+          ],
+          "origin_m": [
+            0.0,
+            -0.07589253978081195,
+            0.07858200216304623
+          ],
+          "rpy_rad": [
+            -2.4341033906367335,
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0011,
+            0.0954,
+            0.0471
+          ],
+          "origin_m": [
+            -0.08425,
+            -0.0609,
+            0.0611
+          ],
+          "rpy_rad": [
+            -2.4341,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0011,
+            0.0954,
+            0.0471
+          ],
+          "origin_m": [
+            0.08425,
+            -0.0609,
+            0.0611
+          ],
+          "rpy_rad": [
+            -2.4341,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.021000000000000005,
+            0.007200000000000012,
+            0.0034000000000000002
+          ],
+          "origin_m": [
+            -0.05,
+            0.1071,
+            0.11199999999999999
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.021000000000000005,
+            0.007200000000000012,
+            0.0034000000000000002
+          ],
+          "origin_m": [
+            0.05,
+            0.1071,
+            0.11199999999999999
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.010960094006488246,
+          0.013702083047289686,
+          0.024157632448504756
+        ],
+        "metallic": 0.15,
+        "roughness": 0.55,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 1.5664,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0002500000000000002,
+        0.061
+      ],
+      "simulation_inertia_kg_m2": [
+        0.008104325166666667,
+        0.005283597733333334,
+        0.010454577833333334
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "foot_0",
+      "name_zh": "可调支脚",
+      "function_zh": "机壳下的可调圆脚（调平用）",
+      "physical_meaning_zh": "黑色可调脚",
+      "parent": "body",
+      "origin_m": [
+        -0.067,
+        -0.092,
+        0.004
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "可调脚为厂家资料；外形与位置为工程估计。",
+      "objects": [
+        "ossila_spincoater__foot_0"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.009,
+            0.004999999999999999
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            -0.0015000000000000002
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.010329823029626936,
+          0.010329823029626936,
+          0.010960094006488246
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.012,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        3.469446951953614e-18,
+        0.0,
+        0.00014999999999999996
+      ],
+      "simulation_inertia_kg_m2": [
+        4.298899999999996e-07,
+        4.2988999999999983e-07,
+        7.219999999999995e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "foot_1",
+      "name_zh": "可调支脚",
+      "function_zh": "机壳下的可调圆脚（调平用）",
+      "physical_meaning_zh": "黑色可调脚",
+      "parent": "body",
+      "origin_m": [
+        0.067,
+        -0.092,
+        0.004
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "可调脚为厂家资料；外形与位置为工程估计。",
+      "objects": [
+        "ossila_spincoater__foot_1"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.009,
+            0.004999999999999999
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            -0.0015000000000000002
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.010329823029626936,
+          0.010329823029626936,
+          0.010960094006488246
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.012,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -3.469446951953614e-18,
+        0.0,
+        0.00014999999999999996
+      ],
+      "simulation_inertia_kg_m2": [
+        4.298899999999996e-07,
+        4.2988999999999983e-07,
+        7.219999999999995e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "foot_2",
+      "name_zh": "可调支脚",
+      "function_zh": "机壳下的可调圆脚（调平用）",
+      "physical_meaning_zh": "黑色可调脚",
+      "parent": "body",
+      "origin_m": [
+        -0.067,
+        0.092,
+        0.004
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "可调脚为厂家资料；外形与位置为工程估计。",
+      "objects": [
+        "ossila_spincoater__foot_2"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.009,
+            0.004999999999999999
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            -0.0015000000000000002
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.010329823029626936,
+          0.010329823029626936,
+          0.010960094006488246
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.012,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        3.469446951953614e-18,
+        0.0,
+        0.00014999999999999996
+      ],
+      "simulation_inertia_kg_m2": [
+        4.298899999999996e-07,
+        4.2988999999999983e-07,
+        7.219999999999995e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "foot_3",
+      "name_zh": "可调支脚",
+      "function_zh": "机壳下的可调圆脚（调平用）",
+      "physical_meaning_zh": "黑色可调脚",
+      "parent": "body",
+      "origin_m": [
+        0.067,
+        0.092,
+        0.004
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "可调脚为厂家资料；外形与位置为工程估计。",
+      "objects": [
+        "ossila_spincoater__foot_3"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.009,
+            0.004999999999999999
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            -0.0015000000000000002
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.010329823029626936,
+          0.010329823029626936,
+          0.010960094006488246
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.012,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -3.469446951953614e-18,
+        0.0,
+        0.00014999999999999996
+      ],
+      "simulation_inertia_kg_m2": [
+        4.298899999999996e-07,
+        4.2988999999999983e-07,
+        7.219999999999995e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "front_logo",
+      "name_zh": "前面Ossila字样",
+      "function_zh": "短竖直前面上的白色Ossila字样（印刷，通用字体重绘）",
+      "physical_meaning_zh": "白色字样",
+      "parent": "body",
+      "origin_m": [
+        0.0,
+        -0.1125,
+        0.026000000000000002
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "ossila_spincoater__front_logo"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.006,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003500000000000031,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.15,
+        "roughness": 0.55,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/front_logo.png"
+      },
+      "simulation_mass_kg": 0.001,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        -9.999999999999593e-05,
+        1.734723475976807e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        4.8000833333333356e-08,
+        3.893333333333333e-07,
+        3.413341666666666e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "side_stripes_right",
+      "name_zh": "侧面斜条纹",
+      "function_zh": "机壳侧面下部的蓝/淡紫/白斜条纹（印刷）",
+      "physical_meaning_zh": "侧面条纹",
+      "parent": "body",
+      "origin_m": [
+        0.085,
+        0.0145,
+        0.0395
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "ossila_spincoater__side_stripes_right"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.006,
+            0.001
+          ],
+          "origin_m": [
+            -0.0006499999999999978,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            1.5707963267948966
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.15,
+        "roughness": 0.55,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/side_stripes_right.png"
+      },
+      "simulation_mass_kg": 0.001,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        9.999999999999593e-05,
+        0.0,
+        1.734723475976807e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        2.952083333333333e-06,
+        2.520841666666667e-07,
+        2.7000008333333332e-06
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "side_stripes_left",
+      "name_zh": "侧面斜条纹",
+      "function_zh": "机壳侧面下部的蓝/淡紫/白斜条纹（印刷）",
+      "physical_meaning_zh": "侧面条纹",
+      "parent": "body",
+      "origin_m": [
+        -0.085,
+        0.0145,
+        0.0395
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "ossila_spincoater__side_stripes_left"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.006,
+            0.001
+          ],
+          "origin_m": [
+            0.0006499999999999978,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            -1.5707963267948966
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.15,
+        "roughness": 0.55,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/side_stripes_left.png"
+      },
+      "simulation_mass_kg": 0.001,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -9.999999999999593e-05,
+        0.0,
+        1.734723475976807e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        2.952083333333333e-06,
+        2.520841666666667e-07,
+        2.7000008333333332e-06
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "motor",
+      "name_zh": "电机",
+      "function_zh": "碗下的旋涂电机（内部，非真实电机尺寸）",
+      "physical_meaning_zh": "金属电机",
+      "parent": "body",
+      "origin_m": [
+        0.0,
+        0.023,
+        0.036
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "ossila_spincoater__motor"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0215,
+            0.039
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.26635560480286247,
+          0.2831487404299921,
+          0.3049873140698863
+        ],
+        "metallic": 0.7,
+        "roughness": 0.35,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.35,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        -1.734723475976807e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        0.0001031333333333333,
+        0.0001031333333333333,
+        0.0001129333333333333
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "motor_coupling",
+      "name_zh": "电机快插轴套",
+      "function_zh": "穿过碗底、插入卡盘空心轴套的快插联轴器（卡盘无真空推入连接，两个定位缺口）",
+      "physical_meaning_zh": "白色联轴器",
+      "parent": "body",
+      "origin_m": [
+        0.0,
+        0.023,
+        0.0712
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "联轴器见手册卡盘安装图；尺寸为估计。",
+      "objects": [
+        "ossila_spincoater__motor_coupling"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0075,
+            0.029400000000000003
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.83879901174074,
+          0.8631572134541023,
+          0.8713671191987972
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.02,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.9669333333333344e-06,
+        1.9669333333333344e-06,
+        8.533333333333334e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "bowl",
+      "name_zh": "聚丙烯溅液碗",
+      "function_zh": "耐溶剂黑色聚丙烯碗与围板（围板低于钢制上沿约6 mm；接收旋转甩出的有限废液）",
+      "physical_meaning_zh": "黑色聚丙烯碗",
+      "parent": "body",
+      "origin_m": [
+        0.0,
+        0.023,
+        0.08199999999999999
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "聚丙烯碗与围板为厂家资料；尺寸按照片估计。",
+      "objects": [
+        "ossila_spincoater__bowl"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.165,
+            0.023500000000000007,
+            0.0029
+          ],
+          "origin_m": [
+            0.0,
+            0.07525000000000001,
+            0.020250000000000018
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.019000000000000003,
+            0.1295,
+            0.0029
+          ],
+          "origin_m": [
+            -0.07300000000000001,
+            -0.002250000000000002,
+            0.020250000000000018
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.019000000000000003,
+            0.1295,
+            0.0029
+          ],
+          "origin_m": [
+            0.07300000000000001,
+            -0.002250000000000002,
+            0.020250000000000018
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.064,
+            0.0,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.061819252882500376,
+            0.01656441888656133,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.2617993877991494
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.055425625842204077,
+            0.031999999999999994,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.5235987755982988
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.04525483399593905,
+            0.04525483399593904,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.7853981633974483
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.03200000000000001,
+            0.05542562584220407,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.0471975511965976
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.01656441888656133,
+            0.061819252882500376,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.3089969389957472
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            3.91886975727153e-18,
+            0.064,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.016564418886561322,
+            0.061819252882500376,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.832595714594046
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.03199999999999999,
+            0.05542562584220408,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.0943951023931953
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.04525483399593904,
+            0.04525483399593904,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.356194490192345
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.055425625842204077,
+            0.031999999999999994,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.6179938779914944
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.06181925288250037,
+            0.016564418886561343,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.8797932657906435
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.064,
+            6.938893903907228e-18,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.141592653589793
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.061819252882500376,
+            -0.016564418886561332,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.4033920413889427
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.05542562584220408,
+            -0.03199999999999998,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.665191429188092
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.04525483399593907,
+            -0.04525483399593902,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.926990816987241
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.03200000000000003,
+            -0.055425625842204056,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.1887902047863905
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -0.016564418886561322,
+            -0.061819252882500376,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.4505895925855405
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            -1.1756609271814591e-17,
+            -0.064,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.71238898038469
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.0165644188865613,
+            -0.06181925288250038,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.974188368183839
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.03200000000000001,
+            -0.05542562584220407,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.235987755982989
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.045254833995939034,
+            -0.045254833995939055,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.497787143782138
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.055425625842204056,
+            -0.03200000000000003,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.759586531581287
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0023999999999999994,
+            0.01733916054225038,
+            0.040499999999999994
+          ],
+          "origin_m": [
+            0.061819252882500356,
+            -0.01656441888656138,
+            -0.0017500000000000016
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            6.021385919380436
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            0.036,
+            0.0,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            0.03325966317040632,
+            0.01377660356514323,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.39269908169872414
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            0.02545584412271571,
+            0.02545584412271571,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.7853981633974483
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            0.013776603565143233,
+            0.03325966317040632,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.1780972450961724
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            2.2043642384652355e-18,
+            0.036,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            -0.01377660356514323,
+            0.03325966317040632,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.9634954084936207
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            -0.025455844122715707,
+            0.02545584412271571,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.356194490192345
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            -0.03325966317040632,
+            0.013776603565143236,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.748893571891069
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            -0.036,
+            3.469446951953614e-18,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.141592653589793
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            -0.03325966317040632,
+            -0.013776603565143227,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.5342917352885173
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            -0.025455844122715714,
+            -0.025455844122715707,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.9269908169872414
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            -0.013776603565143252,
+            -0.03325966317040631,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.319689898685965
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            -6.6130927153957065e-18,
+            -0.036,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.71238898038469
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            0.01377660356514324,
+            -0.033259663170406316,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.105088062083414
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            0.025455844122715704,
+            -0.025455844122715714,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.497787143782138
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.053,
+            0.025112686381681824,
+            0.0026
+          ],
+          "origin_m": [
+            0.03325966317040631,
+            -0.013776603565143253,
+            -0.023499999999999993
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.890486225480862
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.006995410187265387,
+          0.007499032043226175,
+          0.008023192985384994
+        ],
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.2,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.010100000000000005,
+        -0.0014999999999999979
+      ],
+      "simulation_inertia_kg_m2": [
+        0.0004382673333333336,
+        0.0004982993333333336,
+        0.0008629333333333338
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "spirit_level",
+      "name_zh": "水平泡",
+      "function_zh": "围板右前角的镀铬水平泡圈（提示机身调平）",
+      "physical_meaning_zh": "镀铬水平泡圈",
+      "parent": "body",
+      "origin_m": [
+        0.068,
+        -0.02,
+        0.104
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "ossila_spincoater__spirit_level"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0016000000000000007,
+            0.007865087122340329,
+            0.0036
+          ],
+          "origin_m": [
+            0.008599999999999997,
+            0.0,
+            -0.0005000000000000004
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0016000000000000007,
+            0.007865087122340329,
+            0.0036
+          ],
+          "origin_m": [
+            0.006081118318204307,
+            0.006081118318204308,
+            -0.0005000000000000004
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.7853981633974483
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0016000000000000007,
+            0.007865087122340329,
+            0.0036
+          ],
+          "origin_m": [
+            0.0,
+            0.0086,
+            -0.0005000000000000004
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0016000000000000007,
+            0.007865087122340329,
+            0.0036
+          ],
+          "origin_m": [
+            -0.006081118318204307,
+            0.00608111831820431,
+            -0.0005000000000000004
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.356194490192345
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0016000000000000007,
+            0.007865087122340329,
+            0.0036
+          ],
+          "origin_m": [
+            -0.008599999999999997,
+            0.0,
+            -0.0005000000000000004
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.141592653589793
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0016000000000000007,
+            0.007865087122340329,
+            0.0036
+          ],
+          "origin_m": [
+            -0.006081118318204307,
+            -0.00608111831820431,
+            -0.0005000000000000004
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.9269908169872414
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0016000000000000007,
+            0.007865087122340329,
+            0.0036
+          ],
+          "origin_m": [
+            0.0,
+            -0.0086,
+            -0.0005000000000000004
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.71238898038469
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0016000000000000007,
+            0.007865087122340329,
+            0.0036
+          ],
+          "origin_m": [
+            0.006081118318204307,
+            -0.00608111831820431,
+            -0.0005000000000000004
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.497787143782138
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.7156935005064807,
+          0.7379104087727308,
+          0.7605245046752924
+        ],
+        "metallic": 1.0,
+        "roughness": 0.12,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.01,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -3.469446951953614e-18,
+        8.673617379884035e-19,
+        -0.0005000000000000004
+      ],
+      "simulation_inertia_kg_m2": [
+        3.466666666666666e-07,
+        3.466666666666666e-07,
+        6.666666666666665e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "spirit_level_vial",
+      "name_zh": "水平泡液管",
+      "function_zh": "水平泡圈内的液管与气泡（示意）",
+      "physical_meaning_zh": "浅绿液管",
+      "parent": "spirit_level",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "ossila_spincoater__spirit_level_vial"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.007,
+            0.0026
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            -0.0007000000000000062
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.7379104087727308,
+          0.8227857543962835,
+          0.6444796819705821
+        ],
+        "metallic": 0.0,
+        "roughness": 0.05,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 0.45,
+        "glass": true,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        3.469446951953614e-18,
+        0.0,
+        -0.0007000000000000062
+      ],
+      "simulation_inertia_kg_m2": [
+        5.85e-08,
+        5.8500000000000054e-08,
+        1.1250000000000005e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "lid_sensor",
+      "name_zh": "盖磁接近开关",
+      "function_zh": "围板右后角铰链旁的盖磁接近开关（开盖抑制旋转命令）",
+      "physical_meaning_zh": "黑色传感器",
+      "parent": "body",
+      "origin_m": [
+        0.072,
+        0.088,
+        0.104
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "开盖互锁为厂家资料；传感器外形与位置为工程估计（放在铰链旁，照片不可见）。",
+      "objects": [
+        "ossila_spincoater__lid_sensor"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0048,
+            0.0024
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            -0.0010000000000000009
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.007499032043226175,
+          0.008023192985384994,
+          0.008568125618069307
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.004,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        -0.0010000000000000009
+      ],
+      "simulation_inertia_kg_m2": [
+        3.558666666666671e-08,
+        3.558666666666671e-08,
+        6.666666666666679e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "chuck",
+      "name_zh": "无真空卡盘",
+      "function_zh": "半透明白色聚丙烯卡盘（外形取自厂家空白卡盘CAD：115 mm带两处平边、喇叭形盘底、空心轴套套在联轴器上；顶面嵌套50/25 mm方形凹槽；随主轴旋转）",
+      "physical_meaning_zh": "白色卡盘",
+      "parent": "body",
+      "origin_m": [
+        0.0,
+        0.023,
+        0.093
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "limits": [
+          -3.141592653589793,
+          3.141592653589793
+        ],
+        "state_id": "chuck.angle_rad",
+        "evidence": "engineering_assumption"
+      },
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "卡盘外形取自厂家空白卡盘CAD（sources/blank_chuck.stl）；标准卡盘的凹槽按照片估计（标准卡盘列出20×15、25×25、50×50、75×25 mm基片）。",
+      "objects": [
+        "ossila_spincoater__chuck"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.046,
+            0.005500000000000005
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0002500000000000002
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.051750000000000004,
+            0.0,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.04998666151045929,
+            0.013393885584055451,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.2617993877991494
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.04481681464584471,
+            0.025875000000000002,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.5235987755982988
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.03659277592640384,
+            0.03659277592640384,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.7853981633974483
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.02587500000000001,
+            0.0448168146458447,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.0471975511965976
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.01339388558405545,
+            0.049986661510459295,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.3089969389957472
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            3.1687735927937767e-18,
+            0.05175000000000001,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.013393885584055444,
+            0.049986661510459295,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.832595714594046
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.025874999999999992,
+            0.044816814645844714,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.0943951023931953
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.03659277592640384,
+            0.03659277592640384,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.356194490192345
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.04481681464584471,
+            0.025875000000000002,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.6179938779914944
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.04998666151045928,
+            0.013393885584055465,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.8797932657906435
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.051750000000000004,
+            6.938893903907228e-18,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.141592653589793
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.04998666151045929,
+            -0.013393885584055453,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.4033920413889427
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.044816814645844714,
+            -0.02587499999999999,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.665191429188092
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.03659277592640386,
+            -0.036592775926403816,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.926990816987241
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.025875000000000026,
+            -0.04481681464584469,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.1887902047863905
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -0.013393885584055444,
+            -0.04998666151045929,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.4505895925855405
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            -9.50632077838133e-18,
+            -0.051750000000000004,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.71238898038469
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.013393885584055427,
+            -0.049986661510459295,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.974188368183839
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.02587500000000001,
+            -0.0448168146458447,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.235987755982989
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.03659277592640383,
+            -0.036592775926403844,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.497787143782138
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.04481681464584469,
+            -0.025875000000000026,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.759586531581287
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0024999999999999953,
+            0.014094716391706598,
+            0.003
+          ],
+          "origin_m": [
+            0.04998666151045928,
+            -0.013393885584055493,
+            0.0013999999999999985
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            6.021385919380436
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0037999999999999996,
+            0.011462946125113033,
+            0.0085
+          ],
+          "origin_m": [
+            0.011800000000000001,
+            0.0,
+            -0.010599999999999998
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0037999999999999996,
+            0.011462946125113033,
+            0.0085
+          ],
+          "origin_m": [
+            0.008343860018001262,
+            0.008343860018001262,
+            -0.010599999999999998
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.7853981633974483
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0037999999999999996,
+            0.011462946125113033,
+            0.0085
+          ],
+          "origin_m": [
+            7.225416114969385e-19,
+            0.011799999999999998,
+            -0.010599999999999998
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0037999999999999996,
+            0.011462946125113033,
+            0.0085
+          ],
+          "origin_m": [
+            -0.008343860018001262,
+            0.008343860018001262,
+            -0.010599999999999998
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            2.356194490192345
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0037999999999999996,
+            0.011462946125113033,
+            0.0085
+          ],
+          "origin_m": [
+            -0.011800000000000001,
+            0.0,
+            -0.010599999999999998
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.141592653589793
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0037999999999999996,
+            0.011462946125113033,
+            0.0085
+          ],
+          "origin_m": [
+            -0.008343860018001263,
+            -0.008343860018001262,
+            -0.010599999999999998
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            3.9269908169872414
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0037999999999999996,
+            0.011462946125113033,
+            0.0085
+          ],
+          "origin_m": [
+            -2.1676248344908153e-18,
+            -0.011800000000000001,
+            -0.010599999999999998
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            4.71238898038469
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.0037999999999999996,
+            0.011462946125113033,
+            0.0085
+          ],
+          "origin_m": [
+            0.00834386001800126,
+            -0.008343860018001263,
+            -0.010599999999999998
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            5.497787143782138
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.007000000000000003,
+            0.066,
+            0.0002999999999999947
+          ],
+          "origin_m": [
+            -0.0295,
+            0.0,
+            0.003850000000000006
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.007000000000000003,
+            0.066,
+            0.0002999999999999947
+          ],
+          "origin_m": [
+            0.0295,
+            0.0,
+            0.003850000000000006
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.052,
+            0.007000000000000003,
+            0.0002999999999999947
+          ],
+          "origin_m": [
+            0.0,
+            -0.0295,
+            0.003850000000000006
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.052,
+            0.006999999999999999,
+            0.0002999999999999947
+          ],
+          "origin_m": [
+            0.0,
+            0.029500000000000005,
+            0.003850000000000006
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.83879901174074,
+          0.8631572134541023,
+          0.8713671191987972
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.05,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -0.0,
+        -0.0,
+        -0.005499999999999998
+      ],
+      "simulation_inertia_kg_m2": [
+        4.893518949281426e-05,
+        5.6640166381061075e-05,
+        0.00010250335587387534
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "chuck_recess_0",
+      "name_zh": "25mm凹槽挡边",
+      "function_zh": "25 mm凹槽的侧壁衬边（限制基片侧向滑移）",
+      "physical_meaning_zh": "白色凹槽衬边",
+      "parent": "chuck",
+      "origin_m": [
+        -0.0134,
+        0.0,
+        0.0032000000000000084
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "ossila_spincoater__chuck_recess_0"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.001,
+            0.027399999999999994,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            9.999999999998899e-05
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.83879901174074,
+          0.8631572134541023,
+          0.8713671191987972
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        -8.673617379884035e-19,
+        9.999999999998899e-05
+      ],
+      "simulation_inertia_kg_m2": [
+        8.766333333333329e-08,
+        1.1666666666667092e-10,
+        8.763066666666663e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "chuck_recess_1",
+      "name_zh": "25mm凹槽挡边",
+      "function_zh": "25 mm凹槽的侧壁衬边（限制基片侧向滑移）",
+      "physical_meaning_zh": "白色凹槽衬边",
+      "parent": "chuck",
+      "origin_m": [
+        0.0134,
+        0.0,
+        0.0032000000000000084
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "ossila_spincoater__chuck_recess_1"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.001,
+            0.027399999999999994,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            9.999999999998899e-05
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.83879901174074,
+          0.8631572134541023,
+          0.8713671191987972
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        -8.673617379884035e-19,
+        9.999999999998899e-05
+      ],
+      "simulation_inertia_kg_m2": [
+        8.766333333333329e-08,
+        1.1666666666667092e-10,
+        8.763066666666663e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "chuck_recess_2",
+      "name_zh": "25mm凹槽挡边",
+      "function_zh": "25 mm凹槽的侧壁衬边（限制基片侧向滑移）",
+      "physical_meaning_zh": "白色凹槽衬边",
+      "parent": "chuck",
+      "origin_m": [
+        0.0,
+        -0.0134,
+        0.0032000000000000084
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "ossila_spincoater__chuck_recess_2"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0262,
+            0.001,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            9.999999999998899e-05
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.83879901174074,
+          0.8631572134541023,
+          0.8713671191987972
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        9.999999999998899e-05
+      ],
+      "simulation_inertia_kg_m2": [
+        1.1666666666667092e-10,
+        8.015933333333334e-08,
+        8.012666666666668e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "chuck_recess_3",
+      "name_zh": "25mm凹槽挡边",
+      "function_zh": "25 mm凹槽的侧壁衬边（限制基片侧向滑移）",
+      "physical_meaning_zh": "白色凹槽衬边",
+      "parent": "chuck",
+      "origin_m": [
+        0.0,
+        0.013400000000000002,
+        0.0032000000000000084
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "ossila_spincoater__chuck_recess_3"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0262,
+            0.001,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            9.999999999998899e-05
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.83879901174074,
+          0.8631572134541023,
+          0.8713671191987972
+        ],
+        "metallic": 0.0,
+        "roughness": 0.32,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        9.999999999998899e-05
+      ],
+      "simulation_inertia_kg_m2": [
+        1.1666666666666944e-10,
+        8.015933333333334e-08,
+        8.012666666666668e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "substrate",
+      "name_zh": "25×25mm基板代理",
+      "function_zh": "25×25×1.1 mm镀膜玻璃基片（承载有限涂布溶液与最终薄膜）",
+      "physical_meaning_zh": "镀膜基片",
+      "parent": "chuck",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.003700000000000009
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "25×25 mm基片为标准卡盘所列规格之一；镀膜外观按照片。",
+      "objects": [
+        "ossila_spincoater__substrate"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.024,
+            0.024000000000000004,
+            0.000899999999999998
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            -4.999999999999449e-05
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.027320891639074894,
+          0.01520851442291271,
+          0.07421356838014963
+        ],
+        "metallic": 0.25,
+        "roughness": 0.15,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.002,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        8.673617379884035e-19,
+        -4.999999999999449e-05
+      ],
+      "simulation_inertia_kg_m2": [
+        1.043683333333334e-07,
+        1.0436833333333334e-07,
+        2.0833333333333344e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "chuck_marker",
+      "name_zh": "卡盘姿态验证点",
+      "function_zh": "卡盘顶面的橙色不对称标记（旋转姿态检验用）",
+      "physical_meaning_zh": "橙色标记",
+      "parent": "chuck",
+      "origin_m": [
+        0.033,
+        0.0,
+        0.004500000000000004
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "ossila_spincoater__chuck_marker"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0034000000000000002,
+            0.0023999999999999994,
+            0.0005999999999999894
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.8713671191987972,
+          0.1946178304415758,
+          0.010329823029626936
+        ],
+        "metallic": 0.0,
+        "roughness": 0.4,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        -0.00010000000000000286
+      ],
+      "simulation_inertia_kg_m2": [
+        1.1666666666666686e-09,
+        1.983333333333337e-09,
+        2.916666666666672e-09
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "lid",
+      "name_zh": "玻璃盖铰链片",
+      "function_zh": "玻璃盖的两片黑色铰链（贴在玻璃上的铰链片与铰链轴；宿主开合0–1.7 rad；磁开关互锁为语义）",
+      "physical_meaning_zh": "黑色铰链片",
+      "parent": "body",
+      "origin_m": [
+        0.0,
+        0.1085,
+        0.118
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          0.0,
+          1.7
+        ],
+        "state_id": "lid.angle_rad",
+        "evidence": "photo_estimate"
+      },
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "铰链位置与样式按厂家照片；轴线位置为估计。",
+      "objects": [
+        "ossila_spincoater__lid"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.019000000000000003,
+            0.016,
+            0.0013999999999999985
+          ],
+          "origin_m": [
+            -0.05,
+            -0.010999999999999996,
+            -0.0020000000000000018
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.019000000000000003,
+            0.016,
+            0.0013999999999999985
+          ],
+          "origin_m": [
+            0.05,
+            -0.010999999999999996,
+            -0.0020000000000000018
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.007499032043226175,
+          0.008023192985384994,
+          0.008568125618069307
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.03,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.2829000000000007e-06,
+        3.607290000000001e-05,
+        3.721000000000001e-05
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "lid_glass",
+      "name_zh": "钢化玻璃盖面",
+      "function_zh": "透明钢化玻璃盖（中心Φ20 mm滴液孔对准卡盘中心）",
+      "physical_meaning_zh": "钢化玻璃",
+      "parent": "lid",
+      "origin_m": [
+        0.0,
+        -0.077,
+        -0.005299999999999999
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "manufacturer_datasheet",
+      "geometry_note_zh": "玻璃盖与中心孔为厂家资料；尺寸按照片估计。",
+      "objects": [
+        "ossila_spincoater__lid_glass"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.161,
+            0.049499999999999995,
+            0.00399999999999999
+          ],
+          "origin_m": [
+            0.0,
+            -0.04375,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.161,
+            0.0665,
+            0.00399999999999999
+          ],
+          "origin_m": [
+            0.0,
+            0.035250000000000004,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.07,
+            0.021000000000000005,
+            0.00399999999999999
+          ],
+          "origin_m": [
+            -0.0455,
+            -0.0085,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.07,
+            0.021000000000000005,
+            0.00399999999999999
+          ],
+          "origin_m": [
+            0.0455,
+            -0.0085,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.002999999999999999,
+            0.002999999999999999,
+            0.00399999999999999
+          ],
+          "origin_m": [
+            -0.009,
+            -0.0175,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.002999999999999999,
+            0.0030000000000000027,
+            0.00399999999999999
+          ],
+          "origin_m": [
+            -0.009,
+            0.0005000000000000004,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.002999999999999999,
+            0.002999999999999999,
+            0.00399999999999999
+          ],
+          "origin_m": [
+            0.009,
+            -0.0175,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "box",
+          "size_m": [
+            0.002999999999999999,
+            0.0030000000000000027,
+            0.00399999999999999
+          ],
+          "origin_m": [
+            0.009,
+            0.0005000000000000004,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.7605245046752924,
+          0.8631572134541023,
+          0.8069522576692516
+        ],
+        "metallic": 0.0,
+        "roughness": 0.03,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 0.18,
+        "glass": true,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.3,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        1.3877787807814457e-17,
+        6.938893903907228e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        0.0004836500000000003,
+        0.0006648500000000001,
+        0.0011472500000000005
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "lid_handle",
+      "name_zh": "盖把手",
+      "function_zh": "玻璃盖前部的不锈钢U形把手（手动提拉开盖）",
+      "physical_meaning_zh": "不锈钢把手",
+      "parent": "lid",
+      "origin_m": [
+        0.0,
+        -0.1305,
+        0.01780000000000001
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "ossila_spincoater__lid_handle"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0036,
+            0.096
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0035,
+            0.0126
+          ],
+          "origin_m": [
+            -0.055,
+            0.0,
+            -0.014300000000000007
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0035,
+            0.0126
+          ],
+          "origin_m": [
+            0.055,
+            0.0,
+            -0.014300000000000007
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.5840784178911641,
+          0.6038273388553378,
+          0.6307571363461468
+        ],
+        "metallic": 0.9,
+        "roughness": 0.22,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.06,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        -0.008573151172114518
+      ],
+      "simulation_inertia_kg_m2": [
+        3.967424710581228e-06,
+        7.810742471058123e-05,
+        7.567759999999999e-05
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "lid_hinge_screws",
+      "name_zh": "铰链螺钉",
+      "function_zh": "铰链片上的四颗镀铬内六角螺钉",
+      "physical_meaning_zh": "镀铬螺钉",
+      "parent": "lid",
+      "origin_m": [
+        0.0,
+        -0.010999999999999996,
+        -0.0005000000000000004
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "ossila_spincoater__lid_hinge_screws"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0024,
+            0.001
+          ],
+          "origin_m": [
+            -0.0545,
+            0.0,
+            -0.00010000000000000286
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0024,
+            0.001
+          ],
+          "origin_m": [
+            -0.045500000000000006,
+            0.0,
+            -0.00010000000000000286
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0024,
+            0.001
+          ],
+          "origin_m": [
+            0.045500000000000006,
+            0.0,
+            -0.00010000000000000286
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0024,
+            0.001
+          ],
+          "origin_m": [
+            0.0545,
+            0.0,
+            -0.00010000000000000286
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.7156935005064807,
+          0.7379104087727308,
+          0.7605245046752924
+        ],
+        "metallic": 1.0,
+        "roughness": 0.12,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.004,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        6.938893903907228e-18
+      ],
+      "simulation_inertia_kg_m2": [
+        1.1306666666666649e-08,
+        4.3785733333333325e-06,
+        4.388173333333332e-06
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "lid_marker",
+      "name_zh": "盖把手验证点",
+      "function_zh": "把手顶上的橙色小标记（开盖姿态子点检验用）",
+      "physical_meaning_zh": "橙色标记",
+      "parent": "lid",
+      "origin_m": [
+        0.033,
+        -0.1305,
+        0.020800000000000013
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "工程近似（厂家未给此部件尺寸）。",
+      "objects": [
+        "ossila_spincoater__lid_marker"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0030000000000000027,
+            0.0030000000000000027,
+            0.0014000000000000123
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.8713671191987972,
+          0.1946178304415758,
+          0.010329823029626936
+        ],
+        "metallic": 0.0,
+        "roughness": 0.4,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        -5.000000000002225e-05
+      ],
+      "simulation_inertia_kg_m2": [
+        1.933166666666671e-09,
+        1.9331666666666777e-09,
+        3.024000000000004e-09
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "lid_magnet",
+      "name_zh": "盖磁体",
+      "function_zh": "玻璃盖下面的小磁体（与围板上的接近开关构成开盖互锁）",
+      "physical_meaning_zh": "黑色磁体",
+      "parent": "lid",
+      "origin_m": [
+        0.072,
+        -0.020500000000000004,
+        -0.010399999999999993
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "engineering_assumption",
+      "geometry_note_zh": "开盖互锁为厂家资料；磁体外形与位置为工程估计。",
+      "objects": [
+        "ossila_spincoater__lid_magnet"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0037,
+            0.004800000000000011
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.00010000000000000286
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.007499032043226175,
+          0.008023192985384994,
+          0.008568125618069307
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.003,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0,
+        0.00010000000000000286
+      ],
+      "simulation_inertia_kg_m2": [
+        2.3290000000000075e-08,
+        2.3290000000000075e-08,
+        3.200000000000006e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "panel",
+      "name_zh": "PET控制面板",
+      "function_zh": "斜面上的白色薄膜操作面板（FEP覆膜；Spin Coater字样、分组框与标签印刷）",
+      "physical_meaning_zh": "白色薄膜面板",
+      "parent": "body",
+      "origin_m": [
+        0.0,
+        -0.0766399566027506,
+        0.0794559976403132
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "布局按手册图8.1/8.2；尺寸为估计。",
+      "objects": [
+        "ossila_spincoater__panel"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.158,
+            0.078,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0005849349041259083,
+            -0.0006839964604698073
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/membrane_panel.png"
+      },
+      "simulation_mass_kg": 0.02,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.00025997106850039753,
+        -0.00030399842687547224
+      ],
+      "simulation_inertia_kg_m2": [
+        1.0878482122286025e-05,
+        4.727832092524932e-05,
+        4.893349453037006e-05
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "display_digits",
+      "name_zh": "彩色显示屏",
+      "function_zh": "面板左部的彩色显示屏（程序、转速、时间；Matterix读数网格替换此区域）",
+      "physical_meaning_zh": "显示屏",
+      "parent": "panel",
+      "origin_m": [
+        -0.03530666666666667,
+        0.0011020816532933686,
+        0.0013372087124249726
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "显示屏位置按手册图8.2；尺寸为估计。",
+      "objects": [
+        "ossila_spincoater__display_digits"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.05730666666666666,
+            0.043333333333333335,
+            0.0006
+          ],
+          "origin_m": [
+            0.0,
+            0.0006499276712510077,
+            -0.0007599960671886702
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.2,
+        "emissive": [
+          0.08,
+          0.08,
+          0.09
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/lcd_screen.png"
+      },
+      "simulation_mass_kg": 0.03,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        3.469446951953614e-18,
+        0.00016248191781274846,
+        -0.00018999901679716408
+      ],
+      "simulation_inertia_kg_m2": [
+        5.2503630719088944e-06,
+        1.1019770967345216e-05,
+        1.1816995660119227e-05
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "button_start",
+      "name_zh": "开始键",
+      "function_zh": "面板开始键（启动程序）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        -0.05162666666666666,
+        -0.02362452142649478,
+        -0.01849250384561811
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__button_start"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.01,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.000422452986313146,
+        -0.0004939974436726328
+      ],
+      "simulation_inertia_kg_m2": [
+        1.8188007797404843e-08,
+        2.2608406870690382e-08,
+        2.4848934260047802e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "button_stop",
+      "name_zh": "停止键",
+      "function_zh": "面板停止键（中止并复位到第一步）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        -0.02165333333333333,
+        -0.02362452142649478,
+        -0.01849250384561811
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__button_stop"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.01,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.000422452986313146,
+        -0.0004939974436726328
+      ],
+      "simulation_inertia_kg_m2": [
+        1.8188007797404843e-08,
+        2.2608406870690382e-08,
+        2.4848934260047802e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_0",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "User ◀键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.04565333333333333,
+        0.015611542202232417,
+        0.01506109539550031
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_0"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.011600000000000001,
+            0.0084,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.00038995660275060323,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.3825887635870808e-08,
+        2.5208618513227674e-08,
+        2.68466024559765e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_1",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "User ▶键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.06069333333333333,
+        0.015611542202232417,
+        0.01506109539550031
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_1"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.011600000000000001,
+            0.0084,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.00038995660275060323,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -3.469446951953614e-18,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.3825887635870808e-08,
+        2.5208618513227654e-08,
+        2.684660245597648e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_2",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "Select ▲键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.017813333333333334,
+        0.001668147689544236,
+        0.0031370890536152607
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_2"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0084,
+            0.010533333333333332,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.9774788591990224e-08,
+        1.9408406805572062e-08,
+        2.187038178641815e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_3",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "Select ▼键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.017813333333333334,
+        -0.009437928172306223,
+        -0.0063605206489327215
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_3"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.0084,
+            0.010533333333333332,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.9774788591990224e-08,
+        1.9408406805572062e-08,
+        2.187038178641815e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_4",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "Value ⇈⇈键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.03765333333333333,
+        0.001424948948043861,
+        0.0029291121988149343
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_4"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.010533333333333332,
+            0.009466666666666667,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.6667597373189797e-08,
+        2.3380738473302025e-08,
+        2.5410118159147024e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_5",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "Value ⇈键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.05365333333333333,
+        0.001424948948043861,
+        0.0029291121988149343
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_5"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.010533333333333332,
+            0.009466666666666667,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.6667597373189797e-08,
+        2.3380738473302025e-08,
+        2.5410118159147024e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_6",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "Value ˄键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.06869333333333333,
+        0.001424948948043861,
+        0.0029291121988149343
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_6"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.010533333333333332,
+            0.009466666666666667,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.6667597373189797e-08,
+        2.338073847330199e-08,
+        2.5410118159146987e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_7",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "Value ⇊⇊键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.03765333333333333,
+        -0.009437928172306223,
+        -0.0063605206489327215
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_7"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.010533333333333332,
+            0.009466666666666667,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.6667597373189797e-08,
+        2.3380738473302025e-08,
+        2.5410118159147024e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_8",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "Value ⇊键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.05365333333333333,
+        -0.009437928172306223,
+        -0.0063605206489327215
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_8"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.010533333333333332,
+            0.009466666666666667,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.6667597373189797e-08,
+        2.3380738473302025e-08,
+        2.5410118159147024e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "key_menu_9",
+      "name_zh": "用户/选择/数值菜单键",
+      "function_zh": "Value ˅键（菜单外观；固件导航与多用户存储未实现）",
+      "physical_meaning_zh": "薄膜按键",
+      "parent": "panel",
+      "origin_m": [
+        0.06869333333333333,
+        -0.009437928172306223,
+        -0.0063605206489327215
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "键位按手册图8.2；凸起高度与尺寸为工程估计（实物为平膜按键）。",
+      "objects": [
+        "ossila_spincoater__key_menu_9"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.010533333333333332,
+            0.009466666666666667,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            0.0003899566027505963,
+            -0.0004559976403132049
+          ],
+          "rpy_rad": [
+            0.7074892629530596,
+            -0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/key_icons.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.0004224529863131529,
+        -0.0004939974436726363
+      ],
+      "simulation_inertia_kg_m2": [
+        1.6667597373189797e-08,
+        2.338073847330199e-08,
+        2.5410118159146987e-08
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "power_inlet",
+      "name_zh": "24V直流输入",
+      "function_zh": "背面DC 24 V电源插孔（外接100–240 V适配器；位置按手册图7.1）",
+      "physical_meaning_zh": "黑色电源插孔",
+      "parent": "body",
+      "origin_m": [
+        -0.029,
+        0.1125,
+        0.04
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "位置按手册图7.1；尺寸为估计。",
+      "objects": [
+        "ossila_spincoater__power_inlet"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0058,
+            0.0036
+          ],
+          "origin_m": [
+            0.0,
+            0.001799999999999996,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            3.141592653589793
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.007499032043226175,
+          0.008023192985384994,
+          0.008568125618069307
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.008,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.001899999999999999,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.1426666666666662e-07,
+        2.0501333333333327e-07,
+        1.1426666666666675e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "switch_power",
+      "name_zh": "后部电源开关",
+      "function_zh": "背面翘板电源开关（0/I；位置按手册图7.1）",
+      "physical_meaning_zh": "黑色翘板开关",
+      "parent": "body",
+      "origin_m": [
+        -0.057,
+        0.1125,
+        0.04
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "位置按手册图7.1；尺寸为估计。",
+      "objects": [
+        "ossila_spincoater__switch_power"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.009999999999999995,
+            0.0021999999999999936,
+            0.009999999999999995
+          ],
+          "origin_m": [
+            0.0,
+            0.005100000000000007,
+            0.0010000000000000009
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.007499032043226175,
+          0.008023192985384994,
+          0.008568125618069307
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.006,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.003499999999999996,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        2.2738000000000012e-07,
+        3.125000000000001e-07,
+        1.3988000000000003e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "fuse_holder",
+      "name_zh": "1A慢断保险座",
+      "function_zh": "背面1 A慢断保险座（旋盖；位置按手册图7.1）",
+      "physical_meaning_zh": "黑色保险座",
+      "parent": "body",
+      "origin_m": [
+        -0.004,
+        0.1125,
+        0.04
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "位置与外径按手册图7.1估计。",
+      "objects": [
+        "ossila_spincoater__fuse_holder"
+      ],
+      "collisions": [
+        {
+          "shape": "cylinder",
+          "size_m": [
+            0.0066,
+            0.008
+          ],
+          "origin_m": [
+            0.0,
+            0.004500000000000004,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            3.141592653589793
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          0.007499032043226175,
+          0.008023192985384994,
+          0.008568125618069307
+        ],
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": null
+      },
+      "simulation_mass_kg": 0.006,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        0.0,
+        0.00435,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        2.201050000000001e-07,
+        3.6100000000000007e-07,
+        2.2010500000000005e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    },
+    {
+      "id": "rating_plate",
+      "name_zh": "背面铭牌",
+      "function_zh": "背面左侧的银色额定铭牌（Ossila Spin Coater、24 V DC 2 A；位置按手册图7.1）",
+      "physical_meaning_zh": "银色铭牌",
+      "parent": "body",
+      "origin_m": [
+        0.049,
+        0.1125,
+        0.045
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": null,
+      "joint": null,
+      "mass_kg": null,
+      "mass_evidence": "unknown",
+      "geometry_evidence": "photo_estimate",
+      "geometry_note_zh": "形状与位置按厂家照片和资料图估计，尺寸在厂家外形之内。",
+      "objects": [
+        "ossila_spincoater__rating_plate"
+      ],
+      "collisions": [
+        {
+          "shape": "box",
+          "size_m": [
+            0.01,
+            0.006,
+            0.001
+          ],
+          "origin_m": [
+            0.0,
+            -0.0003500000000000031,
+            0.0
+          ],
+          "rpy_rad": [
+            1.5707963267948966,
+            -0.0,
+            3.141592653589793
+          ]
+        }
+      ],
+      "material": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "emissive": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 1.0,
+        "glass": false,
+        "texture": "textures/rating_plate.png"
+      },
+      "simulation_mass_kg": 0.0014,
+      "simulation_mass_evidence": "engineering_assumption",
+      "simulation_center_of_mass_m": [
+        -1.734723475976807e-18,
+        9.999999999999593e-05,
+        0.0
+      ],
+      "simulation_inertia_kg_m2": [
+        1.0500116666666667e-07,
+        4.708666666666666e-07,
+        3.6586783333333325e-07
+      ],
+      "simulation_mass_note": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+    }
+  ],
+  "root_object": "ossila_spincoater__root",
+  "joint_definitions": {
+    "chuck": {
+      "type": "revolute",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits_rad": [
+        -3.141592653589793,
+        3.141592653589793
+      ],
+      "accessor": "joint[chuck_joint]",
+      "state_id": "chuck.angle_rad",
+      "range_evidence": "engineering_assumption"
+    },
+    "lid": {
+      "type": "revolute",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "limits_rad": [
+        0.0,
+        1.7
+      ],
+      "accessor": "joint[lid_joint]",
+      "state_id": "lid.angle_rad",
+      "range_evidence": "photo_estimate"
+    }
+  },
+  "artifacts": {
+    "model_glb": "model.glb",
+    "model_urdf": "model.urdf",
+    "meshes_dir": "meshes",
+    "model_blend": "model.blend"
+  },
+  "limitations_zh": [
+    "Ossila Spin Coater产品页：深×宽×高225×170×140 mm、2.75 kg、聚丙烯碗、钢制机壳、钢化玻璃盖、内置水平泡与可调脚、DC 24 V 2 A适配器；手册：俯视图（带中心滴液孔的玻璃盖、钢制机壳、耐溶剂聚丙烯碗与围板、可换卡盘、水平泡、FEP膜覆盖的显示屏与键盘）、键盘布局（Spin Coater字样、显示屏、开始/停止、User左右、Select上下、Value 3×2键）、背面（电源插孔、开关、保险）与卡盘联轴器。",
+    "外观按厂家照片（产品页图片）：深海军蓝喷涂机壳，前部斜面贴白色薄膜面板，下方短竖直前面印白色Ossila字样；两侧下部蓝/淡紫/白斜条纹；黑色聚丙烯围板低于钢制上沿，内为大圆碗；半透明白色卡盘带嵌套方形凹槽与镀膜基片；透明玻璃盖带中心孔、前部不锈钢U形把手、后部两片黑色铰链（镀铬螺钉）；右前角镀铬水平泡圈；两侧小螺钉；低矮圆脚。字样为通用字体重绘，不复制厂家标志。",
+    "工程近似：除170×225×140 mm外廓（140 mm含闭盖时的把手）外的全部尺寸——机壳侧轮廓、斜面角度、面板布局（按手册图8.2比例）、碗、卡盘凹槽、玻璃盖、铰链、条纹与背面部件。保留首版：构件编号、卡盘关节（+Z，−π..π）原点(0, 0.023, 0.093) m、上盖关节（−X，0–1.7 rad；轴移到铰链轴(0, 0.1085, 0.118) m）、面板控件（开始、停止、十个菜单键）与背面部件；Matterix场景检查改为从清单读取关节原点、轴与探测点。",
+    "参考姿态：玻璃盖关闭、卡盘在零位、25×25 mm镀膜基片放在卡盘中心凹槽内；液膜厚度与溶剂状态不在几何内（运行层状态）。",
+    "质量：整机2.75 kg为厂家数据（另一版手册写3 kg，已记录），按构件工程拆分（机壳取余量）；单件质量不是称量值。"
+  ],
+  "visual_mesh_open_components": [],
+  "model_bounds_m": [
+    [
+      -0.08550000190734863,
+      -0.11265000000712462,
+      -1.899898051382909e-10
+    ],
+    [
+      0.08550000190734863,
+      0.12129999995231629,
+      0.13987324079424143
+    ]
+  ],
+  "reference_pose_zh": "参考姿态：玻璃盖关闭、卡盘在零位、25×25 mm镀膜基片放在卡盘中心凹槽内；液膜厚度与溶剂状态不在几何内（运行层状态）。",
+  "textures": {
+    "front_logo": "textures/front_logo.png",
+    "side_stripes_right": "textures/side_stripes_right.png",
+    "side_stripes_left": "textures/side_stripes_left.png",
+    "membrane_panel": "textures/membrane_panel.png",
+    "lcd_screen": "textures/lcd_screen.png",
+    "key_icons": "textures/key_icons.png",
+    "rating_plate": "textures/rating_plate.png"
+  },
+  "geometry_evidence_by_component": {
+    "body": "manufacturer_datasheet",
+    "foot_0": "engineering_assumption",
+    "foot_1": "engineering_assumption",
+    "foot_2": "engineering_assumption",
+    "foot_3": "engineering_assumption",
+    "front_logo": "photo_estimate",
+    "side_stripes_right": "photo_estimate",
+    "side_stripes_left": "photo_estimate",
+    "motor": "engineering_assumption",
+    "motor_coupling": "photo_estimate",
+    "bowl": "manufacturer_datasheet",
+    "spirit_level": "photo_estimate",
+    "spirit_level_vial": "photo_estimate",
+    "lid_sensor": "engineering_assumption",
+    "chuck": "manufacturer_datasheet",
+    "chuck_recess_0": "engineering_assumption",
+    "chuck_recess_1": "engineering_assumption",
+    "chuck_recess_2": "engineering_assumption",
+    "chuck_recess_3": "engineering_assumption",
+    "substrate": "engineering_assumption",
+    "chuck_marker": "engineering_assumption",
+    "lid": "photo_estimate",
+    "lid_glass": "manufacturer_datasheet",
+    "lid_handle": "photo_estimate",
+    "lid_hinge_screws": "photo_estimate",
+    "lid_marker": "engineering_assumption",
+    "lid_magnet": "engineering_assumption",
+    "panel": "photo_estimate",
+    "display_digits": "photo_estimate",
+    "button_start": "photo_estimate",
+    "button_stop": "photo_estimate",
+    "key_menu_0": "photo_estimate",
+    "key_menu_1": "photo_estimate",
+    "key_menu_2": "photo_estimate",
+    "key_menu_3": "photo_estimate",
+    "key_menu_4": "photo_estimate",
+    "key_menu_5": "photo_estimate",
+    "key_menu_6": "photo_estimate",
+    "key_menu_7": "photo_estimate",
+    "key_menu_8": "photo_estimate",
+    "key_menu_9": "photo_estimate",
+    "power_inlet": "photo_estimate",
+    "switch_power": "photo_estimate",
+    "fuse_holder": "photo_estimate",
+    "rating_plate": "photo_estimate"
+  },
+  "role_zh_by_component": {
+    "body": "深海军蓝喷涂钢制机壳（斜面前部、短竖直前面、上沿、后部铰链座；承载电机、电子与聚丙烯碗）",
+    "foot_0": "机壳下的可调圆脚（调平用）",
+    "foot_1": "机壳下的可调圆脚（调平用）",
+    "foot_2": "机壳下的可调圆脚（调平用）",
+    "foot_3": "机壳下的可调圆脚（调平用）",
+    "front_logo": "短竖直前面上的白色Ossila字样（印刷，通用字体重绘）",
+    "side_stripes_right": "机壳侧面下部的蓝/淡紫/白斜条纹（印刷）",
+    "side_stripes_left": "机壳侧面下部的蓝/淡紫/白斜条纹（印刷）",
+    "motor": "碗下的旋涂电机（内部，非真实电机尺寸）",
+    "motor_coupling": "穿过碗底、插入卡盘空心轴套的快插联轴器（卡盘无真空推入连接，两个定位缺口）",
+    "bowl": "耐溶剂黑色聚丙烯碗与围板（围板低于钢制上沿约6 mm；接收旋转甩出的有限废液）",
+    "spirit_level": "围板右前角的镀铬水平泡圈（提示机身调平）",
+    "spirit_level_vial": "水平泡圈内的液管与气泡（示意）",
+    "lid_sensor": "围板右后角铰链旁的盖磁接近开关（开盖抑制旋转命令）",
+    "chuck": "半透明白色聚丙烯卡盘（外形取自厂家空白卡盘CAD：115 mm带两处平边、喇叭形盘底、空心轴套套在联轴器上；顶面嵌套50/25 mm方形凹槽；随主轴旋转）",
+    "chuck_recess_0": "25 mm凹槽的侧壁衬边（限制基片侧向滑移）",
+    "chuck_recess_1": "25 mm凹槽的侧壁衬边（限制基片侧向滑移）",
+    "chuck_recess_2": "25 mm凹槽的侧壁衬边（限制基片侧向滑移）",
+    "chuck_recess_3": "25 mm凹槽的侧壁衬边（限制基片侧向滑移）",
+    "substrate": "25×25×1.1 mm镀膜玻璃基片（承载有限涂布溶液与最终薄膜）",
+    "chuck_marker": "卡盘顶面的橙色不对称标记（旋转姿态检验用）",
+    "lid": "玻璃盖的两片黑色铰链（贴在玻璃上的铰链片与铰链轴；宿主开合0–1.7 rad；磁开关互锁为语义）",
+    "lid_glass": "透明钢化玻璃盖（中心Φ20 mm滴液孔对准卡盘中心）",
+    "lid_handle": "玻璃盖前部的不锈钢U形把手（手动提拉开盖）",
+    "lid_hinge_screws": "铰链片上的四颗镀铬内六角螺钉",
+    "lid_marker": "把手顶上的橙色小标记（开盖姿态子点检验用）",
+    "lid_magnet": "玻璃盖下面的小磁体（与围板上的接近开关构成开盖互锁）",
+    "panel": "斜面上的白色薄膜操作面板（FEP覆膜；Spin Coater字样、分组框与标签印刷）",
+    "display_digits": "面板左部的彩色显示屏（程序、转速、时间；Matterix读数网格替换此区域）",
+    "button_start": "面板开始键（启动程序）",
+    "button_stop": "面板停止键（中止并复位到第一步）",
+    "key_menu_0": "User ◀键（菜单外观；固件导航与多用户存储未实现）",
+    "key_menu_1": "User ▶键（菜单外观；固件导航与多用户存储未实现）",
+    "key_menu_2": "Select ▲键（菜单外观；固件导航与多用户存储未实现）",
+    "key_menu_3": "Select ▼键（菜单外观；固件导航与多用户存储未实现）",
+    "key_menu_4": "Value ⇈⇈键（菜单外观；固件导航与多用户存储未实现）",
+    "key_menu_5": "Value ⇈键（菜单外观；固件导航与多用户存储未实现）",
+    "key_menu_6": "Value ˄键（菜单外观；固件导航与多用户存储未实现）",
+    "key_menu_7": "Value ⇊⇊键（菜单外观；固件导航与多用户存储未实现）",
+    "key_menu_8": "Value ⇊键（菜单外观；固件导航与多用户存储未实现）",
+    "key_menu_9": "Value ˅键（菜单外观；固件导航与多用户存储未实现）",
+    "power_inlet": "背面DC 24 V电源插孔（外接100–240 V适配器；位置按手册图7.1）",
+    "switch_power": "背面翘板电源开关（0/I；位置按手册图7.1）",
+    "fuse_holder": "背面1 A慢断保险座（旋盖；位置按手册图7.1）",
+    "rating_plate": "背面左侧的银色额定铭牌（Ossila Spin Coater、24 V DC 2 A；位置按手册图7.1）"
+  },
+  "world_origins_m": {
+    "body": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_0": [
+      -0.067,
+      -0.092,
+      0.004
+    ],
+    "foot_1": [
+      0.067,
+      -0.092,
+      0.004
+    ],
+    "foot_2": [
+      -0.067,
+      0.092,
+      0.004
+    ],
+    "foot_3": [
+      0.067,
+      0.092,
+      0.004
+    ],
+    "front_logo": [
+      0.0,
+      -0.1125,
+      0.026000000000000002
+    ],
+    "side_stripes_right": [
+      0.085,
+      0.0145,
+      0.0395
+    ],
+    "side_stripes_left": [
+      -0.085,
+      0.0145,
+      0.0395
+    ],
+    "motor": [
+      0.0,
+      0.023,
+      0.036
+    ],
+    "motor_coupling": [
+      0.0,
+      0.023,
+      0.0712
+    ],
+    "bowl": [
+      0.0,
+      0.023,
+      0.08199999999999999
+    ],
+    "spirit_level": [
+      0.068,
+      -0.02,
+      0.104
+    ],
+    "spirit_level_vial": [
+      0.068,
+      -0.02,
+      0.104
+    ],
+    "lid_sensor": [
+      0.072,
+      0.088,
+      0.104
+    ],
+    "chuck": [
+      0.0,
+      0.023,
+      0.093
+    ],
+    "chuck_recess_0": [
+      -0.0134,
+      0.023,
+      0.09620000000000001
+    ],
+    "chuck_recess_1": [
+      0.0134,
+      0.023,
+      0.09620000000000001
+    ],
+    "chuck_recess_2": [
+      0.0,
+      0.0096,
+      0.09620000000000001
+    ],
+    "chuck_recess_3": [
+      0.0,
+      0.0364,
+      0.09620000000000001
+    ],
+    "substrate": [
+      0.0,
+      0.023,
+      0.09670000000000001
+    ],
+    "chuck_marker": [
+      0.033,
+      0.023,
+      0.0975
+    ],
+    "lid": [
+      0.0,
+      0.1085,
+      0.118
+    ],
+    "lid_glass": [
+      0.0,
+      0.0315,
+      0.1127
+    ],
+    "lid_handle": [
+      0.0,
+      -0.022,
+      0.1358
+    ],
+    "lid_hinge_screws": [
+      0.0,
+      0.0975,
+      0.1175
+    ],
+    "lid_marker": [
+      0.033,
+      -0.022,
+      0.1388
+    ],
+    "lid_magnet": [
+      0.072,
+      0.088,
+      0.1076
+    ],
+    "panel": [
+      0.0,
+      -0.0766399566027506,
+      0.0794559976403132
+    ],
+    "display_digits": [
+      -0.03530666666666667,
+      -0.07553787494945723,
+      0.08079320635273818
+    ],
+    "button_start": [
+      -0.05162666666666666,
+      -0.10026447802924537,
+      0.060963493794695095
+    ],
+    "button_stop": [
+      -0.02165333333333333,
+      -0.10026447802924537,
+      0.060963493794695095
+    ],
+    "key_menu_0": [
+      0.04565333333333333,
+      -0.06102841440051818,
+      0.09451709303581352
+    ],
+    "key_menu_1": [
+      0.06069333333333333,
+      -0.06102841440051818,
+      0.09451709303581352
+    ],
+    "key_menu_2": [
+      0.017813333333333334,
+      -0.07497180891320636,
+      0.08259308669392847
+    ],
+    "key_menu_3": [
+      0.017813333333333334,
+      -0.08607788477505682,
+      0.07309547699138048
+    ],
+    "key_menu_4": [
+      0.03765333333333333,
+      -0.07521500765470673,
+      0.08238510983912814
+    ],
+    "key_menu_5": [
+      0.05365333333333333,
+      -0.07521500765470673,
+      0.08238510983912814
+    ],
+    "key_menu_6": [
+      0.06869333333333333,
+      -0.07521500765470673,
+      0.08238510983912814
+    ],
+    "key_menu_7": [
+      0.03765333333333333,
+      -0.08607788477505682,
+      0.07309547699138048
+    ],
+    "key_menu_8": [
+      0.05365333333333333,
+      -0.08607788477505682,
+      0.07309547699138048
+    ],
+    "key_menu_9": [
+      0.06869333333333333,
+      -0.08607788477505682,
+      0.07309547699138048
+    ],
+    "power_inlet": [
+      -0.029,
+      0.1125,
+      0.04
+    ],
+    "switch_power": [
+      -0.057,
+      0.1125,
+      0.04
+    ],
+    "fuse_holder": [
+      -0.004,
+      0.1125,
+      0.04
+    ],
+    "rating_plate": [
+      0.049,
+      0.1125,
+      0.045
+    ]
+  },
+  "manufacturer_dimensions_m": {
+    "D_W_H": [
+      0.225,
+      0.17,
+      0.14
+    ]
+  },
+  "simulation_mass_budget": {
+    "total_mass_kg": 2.75,
+    "note_zh": "整机2.75 kg（厂家数据）按构件工程拆分（机壳含电子，取余量；24 V电源为外置适配器）；单件质量不是称量值"
+  },
+  "documented_body_xyz_m": [
+    0.17,
+    0.225,
+    0.14
+  ],
+  "documented_mass_kg": 2.75,
+  "main_unit_bounds_m": [
+    [
+      -0.085,
+      -0.1125,
+      0.0
+    ],
+    [
+      0.085,
+      0.1125,
+      0.14
+    ]
+  ],
+  "joints_check": {
+    "lid": {
+      "origin": [
+        0.0,
+        0.1085,
+        0.118
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "open": 1.7,
+      "probe_offset": [
+        0.033,
+        -0.1305,
+        0.020800000000000013
+      ]
+    },
+    "chuck": {
+      "origin": [
+        0.0,
+        0.023,
+        0.093
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "open": 1.5707963267948966,
+      "probe_offset": [
+        0.033,
+        0.0,
+        0.004500000000000004
+      ]
+    }
+  }
+}

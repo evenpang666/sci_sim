@@ -14,8 +14,8 @@ TASKS = (
     "mix_transfer",
     "thermal_cycler",
     "centrifuge",
-    "slide_cleaning",
-    "spin_coating",
+    "elmasonic_cleaning",
+    "ossila_coating",
     "fpga_test",
 )
 ROBOTS = ("ur7e", "ur5e", "franka", "xarm6")
@@ -417,7 +417,7 @@ def scisim_commands(task, robot, root, repo_id, episodes, attempts, seed, split,
     if Path(root).exists():
         raise ValueError("Dataset output already exists; choose a fresh directory")
     instruments = (
-        "procedural" if task in ("fpga_test", "slide_cleaning", "spin_coating") else "bundled"
+        "procedural" if task in ("fpga_test", "elmasonic_cleaning", "ossila_coating") else "bundled"
     )
     common = ["--task", task, "--robot", robot, "--instruments", instruments, "--seed", str(seed)]
     return {

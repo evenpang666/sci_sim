@@ -1,0 +1,9 @@
+newmtl esco_efa5uduvw__key_up
+Kd 1.0000 1.0000 1.0000
+Ka 0 0 0
+Ks 0.040 0.040 0.040
+Ns 20
+d 1
+Pm 0.000
+Pr 0.450
+map_Kd ../textures/sxl_key_up.png

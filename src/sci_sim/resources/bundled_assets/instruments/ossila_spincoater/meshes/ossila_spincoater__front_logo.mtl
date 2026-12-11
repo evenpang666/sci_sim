@@ -1,0 +1,9 @@
+newmtl ossila_spincoater__front_logo
+Ka 0 0 0
+Ns 20
+Kd 1.0000 1.0000 1.0000
+map_Kd ../textures/front_logo.png
+Ks 0.115 0.115 0.115
+Pm 0.150
+Pr 0.550
+d 1.000

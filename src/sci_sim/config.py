@@ -8,17 +8,17 @@ TASK_IDS = {
     "mix_transfer": "SciSim-MixTransfer-v0",
     "thermal_cycler": "SciSim-ThermalCycler-v0",
     "centrifuge": "SciSim-Centrifuge-v0",
-    "slide_cleaning": "SciSim-SlideCleaning-v0",
-    "spin_coating": "SciSim-SpinCoating-v0",
+    "elmasonic_cleaning": "SciSim-ElmasonicCleaning-v0",
+    "ossila_coating": "SciSim-OssilaCoating-v0",
     "fpga_test": "SciSim-FPGATest-v0",
 }
 INSTRUCTIONS = {
     "fpga_test": "Seat the FPGA carrier in the test socket, insert the power and JTAG plugs while powered off, switch on, configure the FPGA, run the functional test, then switch off after PASS.",
-    "spin_coating": "Open the spin coater, load a glass slide, aspirate brown solution with the pipette, dispense one drop, return the pipette, close the lid and spin; after stopping, reopen the coater, open the flash evaporator, transfer the slide, close the evaporator and start flash evaporation.",
+    "ossila_coating": "Open the Ossila spin coater, load a square substrate, dispense a sample with the pipette, configure a spin program on the instrument panel, close the lid and start the timed coating demonstration. When it stops, reopen the lid and place the substrate in the output rack.",
     "mix_transfer": "Pick the sample tube, vortex mix it, then place it in the destination rack.",
     "thermal_cycler": "Open the thermal cycler, insert the PCR plate, close the lid, tighten the knob and press start on the screen.",
     "centrifuge": "Open the centrifuge, load sample and balance tubes into opposite slots, close and start.",
-    "slide_cleaning": "Use the right arm to put the slide rack into the water-filled beaker, clean it in the right-side ultrasonic bath, and return it to the right staging area. Use the left arm to open the centered drying cabinet, the right arm to load the cleaned beaker with its rack, and the left arm to close the door.",
+    "elmasonic_cleaning": "Remove and park the Elmasonic cover, load the slide carrier into the basket, lower the basket into the bath, replace the cover, and start the timed cleaning demonstration. After it finishes, remove the cover, return the basket, and place the carrier in the output rack.",
 }
 ROBOTS = ("ur7e", "ur5e", "franka", "xarm6")
 CAMERAS = ("frontcam", "sidecam", "left_wristcam", "right_wristcam")
@@ -148,23 +148,35 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
         "source_rack": (-0.33, -0.14), "target_rack": (0.33, -0.14),
         "instrument": (0.00, -.22 if task == 'centrifuge' else -.18), "beaker": (0.52, 0.24),
     }
+    if task == "centrifuge":
+        nominal.update(
+            source_rack=(-0.50, -0.14),
+            target_rack=(0.55, -0.14),
+            instrument=(0.05, -0.10),
+        )
     sizes = {"source_rack": (0.112, 0.072), "target_rack": (0.112, 0.072),
              "instrument": {"mix_transfer": (0.122, 0.165),
                             "thermal_cycler": (0.26, 0.47),
                             "centrifuge": (0.24, 0.39),
-                            "slide_cleaning": (0.28, 0.28), "spin_coating": (.30, .32),
+                            "elmasonic_cleaning": (0.331, 0.2465), "ossila_coating": (.171, .23395),
                             "fpga_test": (.32, .34)}[task], "beaker": (0.08, 0.08)}
     if task == 'thermal_cycler':
         sizes.update(source_rack=(.16, .10), target_rack=(.16, .10))
-    if task == 'slide_cleaning':
-        # Centered cabinet: left arm owns the door; right arm owns wet handling.
-        nominal = {'source_rack': (.54, -.35), 'target_rack': (.32, -.35),
-                   'beaker': (.10, -.36), 'instrument': (.46, .02), 'dryer': (0., .10)}
-        sizes.update(source_rack=(.09, .09), target_rack=(.15, .10), beaker=(.15, .10), dryer=(.38, .36))
-    if task == 'spin_coating':
-        nominal = {'source_rack': (-.34, -.23), 'target_rack': (-.34, .13),
-                   'beaker': (-.34, -.055), 'instrument': (.08, -.15), 'flash': (.46, -.15)}
-        sizes.update(source_rack=(.10, .07), target_rack=(.09, .12), flash=(.28, .28))
+    if task == 'elmasonic_cleaning':
+        nominal = {'source_rack': (-.37, -.32), 'target_rack': (.37, -.32),
+                   'instrument': (0., -.04), 'cover_rest': (0., .28)}
+        sizes.update(source_rack=(.11, .09), target_rack=(.11, .09))
+        sizes.update(cover_rest=(.33, .19))
+    if task == 'ossila_coating':
+        # Rotate the VD 56 so its front door opens across the bench, not off
+        # the front edge. Its rotated tabletop footprint is 461 x 638 mm.
+        # Keep the spin coater and both racks to the right of the door sweep.
+        nominal = {'source_rack': (.56, .06), 'target_rack': (.56, .32),
+                   'instrument': (.56, -.28), 'drying_oven': (-.36, -.02),
+                   'pipette': (.28, -.38)}
+        sizes.update(source_rack=(.11, .09), target_rack=(.11, .09))
+        sizes.update(instrument=(.171, .234), drying_oven=(.461, .638),
+                     pipette=(.16, .008))
     if task == 'fpga_test':
         nominal = {'source_rack': (-.32, -.18), 'target_rack': (.32, -.18),
                    'instrument': (0., -.16), 'controller': (.32, .16)}
@@ -192,6 +204,22 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
                 if np.all(np.abs(poses[a] - poses[b]) <
                           (np.array(sizes[a]) + sizes[b]) / 2 + 0.012):
                     valid = False
+        if task == 'ossila_coating':
+            # Conservative XY reservation for the opened VD 56 door. The
+            # source door pivot is at local x=+0.286, y=-0.2015 m. After the
+            # +90-degree yaw, reserve its complete 100-degree sweep, including
+            # the door thickness, on the tabletop.
+            sweep_center = poses['drying_oven'] + np.array([.4925, .0455])
+            sweep_size = np.array([.62, .74])
+            if np.any(np.abs(sweep_center) + sweep_size / 2 > limit):
+                valid = False
+            for name in ('source_rack', 'target_rack', 'instrument', 'pipette'):
+                if np.all(np.abs(sweep_center - poses[name]) <
+                          (sweep_size + np.asarray(sizes[name])) / 2 + .012):
+                    valid = False
         if valid:
-            return {k: [float(x), float(y), TABLE_TOP] for k, (x, y) in poses.items()}
+            result = {k: [float(x), float(y), TABLE_TOP] for k, (x, y) in poses.items()}
+            if task == 'ossila_coating':
+                result['drying_oven_yaw'] = float(np.pi / 2)
+            return result
     raise RuntimeError("Could not sample a non-overlapping scene")

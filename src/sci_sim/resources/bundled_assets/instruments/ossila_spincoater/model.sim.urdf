@@ -1,0 +1,1720 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="ossila_spincoater">
+  <link name="base_link" />
+  <link name="body">
+    <inertial>
+      <origin xyz="0 0.00025 0.061" rpy="0 0 0" />
+      <mass value="1.5664" />
+      <inertia ixx="0.00810432516667" ixy="0" ixz="0" iyy="0.00528359773333" iyz="0" izz="0.0104545778333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__body.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.08425 0 0.029" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0011 0.221 0.038" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.08425 0 0.029" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0011 0.221 0.038" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.08425 0.03425 0.0785" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0011 0.1525 0.061" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.08425 0.03425 0.0785" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0011 0.1525 0.061" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.11175 0.059" rpy="0 0 0" />
+      <geometry>
+        <box size="0.167 0.0011 0.1" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.11175 0.028" rpy="0 0 0" />
+      <geometry>
+        <box size="0.167 0.0011 0.038" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.00875" rpy="0 0 0" />
+      <geometry>
+        <box size="0.167 0.222 0.0011" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0758925 0.078582" rpy="-2.4341 -0 0" />
+      <geometry>
+        <box size="0.165 0.0953952 0.0011" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.08425 -0.0609 0.0611" rpy="-2.4341 0 0" />
+      <geometry>
+        <box size="0.0011 0.0954 0.0471" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.08425 -0.0609 0.0611" rpy="-2.4341 0 0" />
+      <geometry>
+        <box size="0.0011 0.0954 0.0471" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.05 0.1071 0.112" rpy="0 0 0" />
+      <geometry>
+        <box size="0.021 0.0072 0.0034" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.05 0.1071 0.112" rpy="0 0 0" />
+      <geometry>
+        <box size="0.021 0.0072 0.0034" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="body_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="body" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="foot_0">
+    <inertial>
+      <origin xyz="3.46944695195e-18 0 0.00015" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="4.2989e-07" ixy="0" ixz="0" iyy="4.2989e-07" iyz="0" izz="7.22e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__foot_0.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0015" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.005" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="foot_0_joint" type="fixed">
+    <parent link="body" />
+    <child link="foot_0" />
+    <origin xyz="-0.067 -0.092 0.004" rpy="0 0 0" />
+  </joint>
+  <link name="foot_1">
+    <inertial>
+      <origin xyz="-3.46944695195e-18 0 0.00015" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="4.2989e-07" ixy="0" ixz="0" iyy="4.2989e-07" iyz="0" izz="7.22e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__foot_1.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0015" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.005" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="foot_1_joint" type="fixed">
+    <parent link="body" />
+    <child link="foot_1" />
+    <origin xyz="0.067 -0.092 0.004" rpy="0 0 0" />
+  </joint>
+  <link name="foot_2">
+    <inertial>
+      <origin xyz="3.46944695195e-18 0 0.00015" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="4.2989e-07" ixy="0" ixz="0" iyy="4.2989e-07" iyz="0" izz="7.22e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__foot_2.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0015" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.005" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="foot_2_joint" type="fixed">
+    <parent link="body" />
+    <child link="foot_2" />
+    <origin xyz="-0.067 0.092 0.004" rpy="0 0 0" />
+  </joint>
+  <link name="foot_3">
+    <inertial>
+      <origin xyz="-3.46944695195e-18 0 0.00015" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="4.2989e-07" ixy="0" ixz="0" iyy="4.2989e-07" iyz="0" izz="7.22e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__foot_3.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0015" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.005" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="foot_3_joint" type="fixed">
+    <parent link="body" />
+    <child link="foot_3" />
+    <origin xyz="0.067 0.092 0.004" rpy="0 0 0" />
+  </joint>
+  <link name="front_logo">
+    <inertial>
+      <origin xyz="0 -0.0001 1.73472347598e-18" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="4.80008333333e-08" ixy="0" ixz="0" iyy="3.89333333333e-07" iyz="0" izz="3.41334166667e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__front_logo.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.00035 0" rpy="1.5708 -0 0" />
+      <geometry>
+        <box size="0.01 0.006 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_logo_joint" type="fixed">
+    <parent link="body" />
+    <child link="front_logo" />
+    <origin xyz="0 -0.1125 0.026" rpy="0 0 0" />
+  </joint>
+  <link name="side_stripes_right">
+    <inertial>
+      <origin xyz="0.0001 0 1.73472347598e-18" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="2.95208333333e-06" ixy="0" ixz="0" iyy="2.52084166667e-07" iyz="0" izz="2.70000083333e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__side_stripes_right.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.00065 0 0" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <box size="0.01 0.006 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="side_stripes_right_joint" type="fixed">
+    <parent link="body" />
+    <child link="side_stripes_right" />
+    <origin xyz="0.085 0.0145 0.0395" rpy="0 0 0" />
+  </joint>
+  <link name="side_stripes_left">
+    <inertial>
+      <origin xyz="-0.0001 0 1.73472347598e-18" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="2.95208333333e-06" ixy="0" ixz="0" iyy="2.52084166667e-07" iyz="0" izz="2.70000083333e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__side_stripes_left.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.00065 0 0" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <box size="0.01 0.006 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="side_stripes_left_joint" type="fixed">
+    <parent link="body" />
+    <child link="side_stripes_left" />
+    <origin xyz="-0.085 0.0145 0.0395" rpy="0 0 0" />
+  </joint>
+  <link name="motor">
+    <inertial>
+      <origin xyz="0 0 -1.73472347598e-18" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.000103133333333" ixy="0" ixz="0" iyy="0.000103133333333" iyz="0" izz="0.000112933333333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__motor.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0215" length="0.039" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="motor_joint" type="fixed">
+    <parent link="body" />
+    <child link="motor" />
+    <origin xyz="0 0.023 0.036" rpy="0 0 0" />
+  </joint>
+  <link name="motor_coupling">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="1.96693333333e-06" ixy="0" ixz="0" iyy="1.96693333333e-06" iyz="0" izz="8.53333333333e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__motor_coupling.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0075" length="0.0294" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="motor_coupling_joint" type="fixed">
+    <parent link="body" />
+    <child link="motor_coupling" />
+    <origin xyz="0 0.023 0.0712" rpy="0 0 0" />
+  </joint>
+  <link name="bowl">
+    <inertial>
+      <origin xyz="0 0.0101 -0.0015" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.000438267333333" ixy="0" ixz="0" iyy="0.000498299333333" iyz="0" izz="0.000862933333333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__bowl.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.07525 0.02025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.165 0.0235 0.0029" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.073 -0.00225 0.02025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.019 0.1295 0.0029" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.073 -0.00225 0.02025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.019 0.1295 0.0029" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.064 0 -0.00175" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0618193 0.0165644 -0.00175" rpy="0 0 0.261799" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0554256 0.032 -0.00175" rpy="0 0 0.523599" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0452548 0.0452548 -0.00175" rpy="0 0 0.785398" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.032 0.0554256 -0.00175" rpy="0 0 1.0472" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0165644 0.0618193 -0.00175" rpy="0 0 1.309" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="3.91887e-18 0.064 -0.00175" rpy="0 0 1.5708" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0165644 0.0618193 -0.00175" rpy="0 0 1.8326" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.032 0.0554256 -0.00175" rpy="0 0 2.0944" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0452548 0.0452548 -0.00175" rpy="0 0 2.35619" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0554256 0.032 -0.00175" rpy="0 0 2.61799" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0618193 0.0165644 -0.00175" rpy="0 0 2.87979" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.064 6.93889e-18 -0.00175" rpy="0 0 3.14159" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0618193 -0.0165644 -0.00175" rpy="0 0 3.40339" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0554256 -0.032 -0.00175" rpy="0 0 3.66519" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0452548 -0.0452548 -0.00175" rpy="0 0 3.92699" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.032 -0.0554256 -0.00175" rpy="0 0 4.18879" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0165644 -0.0618193 -0.00175" rpy="0 0 4.45059" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-1.17566e-17 -0.064 -0.00175" rpy="0 0 4.71239" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0165644 -0.0618193 -0.00175" rpy="0 0 4.97419" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.032 -0.0554256 -0.00175" rpy="0 0 5.23599" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0452548 -0.0452548 -0.00175" rpy="0 0 5.49779" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0554256 -0.032 -0.00175" rpy="0 0 5.75959" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0618193 -0.0165644 -0.00175" rpy="0 0 6.02139" />
+      <geometry>
+        <box size="0.0024 0.0173392 0.0405" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.036 0 -0.0235" rpy="0 0 0" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0332597 0.0137766 -0.0235" rpy="0 0 0.392699" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0254558 0.0254558 -0.0235" rpy="0 0 0.785398" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0137766 0.0332597 -0.0235" rpy="0 0 1.1781" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="2.20436e-18 0.036 -0.0235" rpy="0 0 1.5708" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0137766 0.0332597 -0.0235" rpy="0 0 1.9635" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0254558 0.0254558 -0.0235" rpy="0 0 2.35619" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0332597 0.0137766 -0.0235" rpy="0 0 2.74889" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.036 3.46945e-18 -0.0235" rpy="0 0 3.14159" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0332597 -0.0137766 -0.0235" rpy="0 0 3.53429" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0254558 -0.0254558 -0.0235" rpy="0 0 3.92699" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0137766 -0.0332597 -0.0235" rpy="0 0 4.31969" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-6.61309e-18 -0.036 -0.0235" rpy="0 0 4.71239" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0137766 -0.0332597 -0.0235" rpy="0 0 5.10509" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0254558 -0.0254558 -0.0235" rpy="0 0 5.49779" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0332597 -0.0137766 -0.0235" rpy="0 0 5.89049" />
+      <geometry>
+        <box size="0.053 0.0251127 0.0026" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bowl_joint" type="fixed">
+    <parent link="body" />
+    <child link="bowl" />
+    <origin xyz="0 0.023 0.082" rpy="0 0 0" />
+  </joint>
+  <link name="spirit_level">
+    <inertial>
+      <origin xyz="-3.46944695195e-18 8.67361737988e-19 -0.0005" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="3.46666666667e-07" ixy="0" ixz="0" iyy="3.46666666667e-07" iyz="0" izz="6.66666666667e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__spirit_level.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0086 0 -0.0005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0016 0.00786509 0.0036" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.00608112 0.00608112 -0.0005" rpy="0 0 0.785398" />
+      <geometry>
+        <box size="0.0016 0.00786509 0.0036" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0086 -0.0005" rpy="0 0 1.5708" />
+      <geometry>
+        <box size="0.0016 0.00786509 0.0036" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00608112 0.00608112 -0.0005" rpy="0 0 2.35619" />
+      <geometry>
+        <box size="0.0016 0.00786509 0.0036" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0086 0 -0.0005" rpy="0 0 3.14159" />
+      <geometry>
+        <box size="0.0016 0.00786509 0.0036" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00608112 -0.00608112 -0.0005" rpy="0 0 3.92699" />
+      <geometry>
+        <box size="0.0016 0.00786509 0.0036" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0086 -0.0005" rpy="0 0 4.71239" />
+      <geometry>
+        <box size="0.0016 0.00786509 0.0036" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.00608112 -0.00608112 -0.0005" rpy="0 0 5.49779" />
+      <geometry>
+        <box size="0.0016 0.00786509 0.0036" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="spirit_level_joint" type="fixed">
+    <parent link="body" />
+    <child link="spirit_level" />
+    <origin xyz="0.068 -0.02 0.104" rpy="0 0 0" />
+  </joint>
+  <link name="spirit_level_vial">
+    <inertial>
+      <origin xyz="3.46944695195e-18 0 -0.0007" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="5.85e-08" ixy="0" ixz="0" iyy="5.85e-08" iyz="0" izz="1.125e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__spirit_level_vial.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0007" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.0026" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="spirit_level_vial_joint" type="fixed">
+    <parent link="spirit_level" />
+    <child link="spirit_level_vial" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="lid_sensor">
+    <inertial>
+      <origin xyz="0 0 -0.001" rpy="0 0 0" />
+      <mass value="0.004" />
+      <inertia ixx="3.55866666667e-08" ixy="0" ixz="0" iyy="3.55866666667e-08" iyz="0" izz="6.66666666667e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__lid_sensor.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0048" length="0.0024" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lid_sensor_joint" type="fixed">
+    <parent link="body" />
+    <child link="lid_sensor" />
+    <origin xyz="0.072 0.088 0.104" rpy="0 0 0" />
+  </joint>
+  <link name="chuck">
+    <inertial>
+      <origin xyz="-0 -0 -0.0055" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4.89351894928e-05" ixy="0" ixz="0" iyy="5.66401663811e-05" iyz="0" izz="0.000102503355874" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__chuck.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.00025" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.0055" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.05175 0 0.0014" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0499867 0.0133939 0.0014" rpy="0 0 0.261799" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0448168 0.025875 0.0014" rpy="0 0 0.523599" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0365928 0.0365928 0.0014" rpy="0 0 0.785398" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.025875 0.0448168 0.0014" rpy="0 0 1.0472" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0133939 0.0499867 0.0014" rpy="0 0 1.309" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="3.16877e-18 0.05175 0.0014" rpy="0 0 1.5708" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0133939 0.0499867 0.0014" rpy="0 0 1.8326" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.025875 0.0448168 0.0014" rpy="0 0 2.0944" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0365928 0.0365928 0.0014" rpy="0 0 2.35619" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0448168 0.025875 0.0014" rpy="0 0 2.61799" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0499867 0.0133939 0.0014" rpy="0 0 2.87979" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.05175 6.93889e-18 0.0014" rpy="0 0 3.14159" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0499867 -0.0133939 0.0014" rpy="0 0 3.40339" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0448168 -0.025875 0.0014" rpy="0 0 3.66519" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0365928 -0.0365928 0.0014" rpy="0 0 3.92699" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.025875 -0.0448168 0.0014" rpy="0 0 4.18879" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0133939 -0.0499867 0.0014" rpy="0 0 4.45059" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-9.50632e-18 -0.05175 0.0014" rpy="0 0 4.71239" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0133939 -0.0499867 0.0014" rpy="0 0 4.97419" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.025875 -0.0448168 0.0014" rpy="0 0 5.23599" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0365928 -0.0365928 0.0014" rpy="0 0 5.49779" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0448168 -0.025875 0.0014" rpy="0 0 5.75959" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0499867 -0.0133939 0.0014" rpy="0 0 6.02139" />
+      <geometry>
+        <box size="0.0025 0.0140947 0.003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0118 0 -0.0106" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0038 0.0114629 0.0085" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.00834386 0.00834386 -0.0106" rpy="0 0 0.785398" />
+      <geometry>
+        <box size="0.0038 0.0114629 0.0085" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="7.22542e-19 0.0118 -0.0106" rpy="0 0 1.5708" />
+      <geometry>
+        <box size="0.0038 0.0114629 0.0085" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00834386 0.00834386 -0.0106" rpy="0 0 2.35619" />
+      <geometry>
+        <box size="0.0038 0.0114629 0.0085" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0118 0 -0.0106" rpy="0 0 3.14159" />
+      <geometry>
+        <box size="0.0038 0.0114629 0.0085" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.00834386 -0.00834386 -0.0106" rpy="0 0 3.92699" />
+      <geometry>
+        <box size="0.0038 0.0114629 0.0085" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-2.16762e-18 -0.0118 -0.0106" rpy="0 0 4.71239" />
+      <geometry>
+        <box size="0.0038 0.0114629 0.0085" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.00834386 -0.00834386 -0.0106" rpy="0 0 5.49779" />
+      <geometry>
+        <box size="0.0038 0.0114629 0.0085" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0295 0 0.00385" rpy="0 0 0" />
+      <geometry>
+        <box size="0.007 0.066 0.0003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0295 0 0.00385" rpy="0 0 0" />
+      <geometry>
+        <box size="0.007 0.066 0.0003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0295 0.00385" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.007 0.0003" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0295 0.00385" rpy="0 0 0" />
+      <geometry>
+        <box size="0.052 0.007 0.0003" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="chuck_joint" type="revolute">
+    <parent link="body" />
+    <child link="chuck" />
+    <origin xyz="0 0.023 0.093" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="chuck_recess_0">
+    <inertial>
+      <origin xyz="0 -8.67361737988e-19 0.0001" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="8.76633333333e-08" ixy="0" ixz="0" iyy="1.16666666667e-10" iyz="0" izz="8.76306666667e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__chuck_recess_0.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.0274 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="chuck_recess_0_joint" type="fixed">
+    <parent link="chuck" />
+    <child link="chuck_recess_0" />
+    <origin xyz="-0.0134 0 0.0032" rpy="0 0 0" />
+  </joint>
+  <link name="chuck_recess_1">
+    <inertial>
+      <origin xyz="0 -8.67361737988e-19 0.0001" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="8.76633333333e-08" ixy="0" ixz="0" iyy="1.16666666667e-10" iyz="0" izz="8.76306666667e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__chuck_recess_1.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.0274 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="chuck_recess_1_joint" type="fixed">
+    <parent link="chuck" />
+    <child link="chuck_recess_1" />
+    <origin xyz="0.0134 0 0.0032" rpy="0 0 0" />
+  </joint>
+  <link name="chuck_recess_2">
+    <inertial>
+      <origin xyz="0 0 0.0001" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.16666666667e-10" ixy="0" ixz="0" iyy="8.01593333333e-08" iyz="0" izz="8.01266666667e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__chuck_recess_2.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0262 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="chuck_recess_2_joint" type="fixed">
+    <parent link="chuck" />
+    <child link="chuck_recess_2" />
+    <origin xyz="0 -0.0134 0.0032" rpy="0 0 0" />
+  </joint>
+  <link name="chuck_recess_3">
+    <inertial>
+      <origin xyz="0 0 0.0001" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.16666666667e-10" ixy="0" ixz="0" iyy="8.01593333333e-08" iyz="0" izz="8.01266666667e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__chuck_recess_3.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0262 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="chuck_recess_3_joint" type="fixed">
+    <parent link="chuck" />
+    <child link="chuck_recess_3" />
+    <origin xyz="0 0.0134 0.0032" rpy="0 0 0" />
+  </joint>
+  <link name="chuck_marker">
+    <inertial>
+      <origin xyz="0 0 -0.0001" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.16666666667e-09" ixy="0" ixz="0" iyy="1.98333333333e-09" iyz="0" izz="2.91666666667e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__chuck_marker.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0034 0.0024 0.0006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="chuck_marker_joint" type="fixed">
+    <parent link="chuck" />
+    <child link="chuck_marker" />
+    <origin xyz="0.033 0 0.0045" rpy="0 0 0" />
+  </joint>
+  <link name="lid">
+    <inertial>
+      <origin xyz="-0 0 0" rpy="0 0 0" />
+      <mass value="0.03" />
+      <inertia ixx="1.2829e-06" ixy="0" ixz="0" iyy="3.60729e-05" iyz="0" izz="3.721e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__lid.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.05 -0.011 -0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.019 0.016 0.0014" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.05 -0.011 -0.002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.019 0.016 0.0014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lid_joint" type="revolute">
+    <parent link="body" />
+    <child link="lid" />
+    <origin xyz="0 0.1085 0.118" rpy="0 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.7" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="lid_glass">
+    <inertial>
+      <origin xyz="0 1.38777878078e-17 6.93889390391e-18" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.00048365" ixy="0" ixz="0" iyy="0.00066485" iyz="0" izz="0.00114725" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__lid_glass.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.04375 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.161 0.0495 0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.03525 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.161 0.0665 0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0455 -0.0085 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.021 0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0455 -0.0085 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.021 0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.009 -0.0175 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.003 0.003 0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.009 0.0005 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.003 0.003 0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.009 -0.0175 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.003 0.003 0.004" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.009 0.0005 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.003 0.003 0.004" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lid_glass_joint" type="fixed">
+    <parent link="lid" />
+    <child link="lid_glass" />
+    <origin xyz="0 -0.077 -0.0053" rpy="0 0 0" />
+  </joint>
+  <link name="lid_handle">
+    <inertial>
+      <origin xyz="0 0 -0.00857315117211" rpy="0 0 0" />
+      <mass value="0.06" />
+      <inertia ixx="3.96742471058e-06" ixy="0" ixz="0" iyy="7.81074247106e-05" iyz="0" izz="7.56776e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__lid_handle.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <cylinder radius="0.0036" length="0.096" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.055 0 -0.0143" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0035" length="0.0126" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.055 0 -0.0143" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0035" length="0.0126" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lid_handle_joint" type="fixed">
+    <parent link="lid" />
+    <child link="lid_handle" />
+    <origin xyz="0 -0.1305 0.0178" rpy="0 0 0" />
+  </joint>
+  <link name="lid_hinge_screws">
+    <inertial>
+      <origin xyz="0 0 6.93889390391e-18" rpy="0 0 0" />
+      <mass value="0.004" />
+      <inertia ixx="1.13066666667e-08" ixy="0" ixz="0" iyy="4.37857333333e-06" iyz="0" izz="4.38817333333e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__lid_hinge_screws.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.0545 0 -0.0001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0024" length="0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0455 0 -0.0001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0024" length="0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0455 0 -0.0001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0024" length="0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0545 0 -0.0001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0024" length="0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lid_hinge_screws_joint" type="fixed">
+    <parent link="lid" />
+    <child link="lid_hinge_screws" />
+    <origin xyz="0 -0.011 -0.0005" rpy="0 0 0" />
+  </joint>
+  <link name="lid_marker">
+    <inertial>
+      <origin xyz="0 0 -5e-05" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.93316666667e-09" ixy="0" ixz="0" iyy="1.93316666667e-09" iyz="0" izz="3.024e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__lid_marker.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.003 0.003 0.0014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lid_marker_joint" type="fixed">
+    <parent link="lid" />
+    <child link="lid_marker" />
+    <origin xyz="0.033 -0.1305 0.0208" rpy="0 0 0" />
+  </joint>
+  <link name="lid_magnet">
+    <inertial>
+      <origin xyz="0 0 0.0001" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="2.329e-08" ixy="0" ixz="0" iyy="2.329e-08" iyz="0" izz="3.2e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__lid_magnet.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0037" length="0.0048" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lid_magnet_joint" type="fixed">
+    <parent link="lid" />
+    <child link="lid_magnet" />
+    <origin xyz="0.072 -0.0205 -0.0104" rpy="0 0 0" />
+  </joint>
+  <link name="panel">
+    <inertial>
+      <origin xyz="0 0.0002599710685 -0.000303998426875" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="1.08784821223e-05" ixy="0" ixz="0" iyy="4.72783209252e-05" iyz="0" izz="4.89334945304e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__panel.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000584935 -0.000683996" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.158 0.078 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panel_joint" type="fixed">
+    <parent link="body" />
+    <child link="panel" />
+    <origin xyz="0 -0.07664 0.079456" rpy="0 0 0" />
+  </joint>
+  <link name="display_digits">
+    <inertial>
+      <origin xyz="3.46944695195e-18 0.000162481917813 -0.000189999016797" rpy="0 0 0" />
+      <mass value="0.03" />
+      <inertia ixx="5.25036307191e-06" ixy="0" ixz="0" iyy="1.10197709673e-05" iyz="0" izz="1.18169956601e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__display_digits.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000649928 -0.000759996" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0573067 0.0433333 0.0006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="display_digits_joint" type="fixed">
+    <parent link="panel" />
+    <child link="display_digits" />
+    <origin xyz="-0.0353067 0.00110208 0.00133721" rpy="0 0 0" />
+  </joint>
+  <link name="button_start">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.81880077974e-08" ixy="0" ixz="0" iyy="2.26084068707e-08" iyz="0" izz="2.484893426e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__button_start.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.01 0.01 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="button_start_joint" type="fixed">
+    <parent link="panel" />
+    <child link="button_start" />
+    <origin xyz="-0.0516267 -0.0236245 -0.0184925" rpy="0 0 0" />
+  </joint>
+  <link name="button_stop">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.81880077974e-08" ixy="0" ixz="0" iyy="2.26084068707e-08" iyz="0" izz="2.484893426e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__button_stop.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.01 0.01 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="button_stop_joint" type="fixed">
+    <parent link="panel" />
+    <child link="button_stop" />
+    <origin xyz="-0.0216533 -0.0236245 -0.0184925" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_0">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.38258876359e-08" ixy="0" ixz="0" iyy="2.52086185132e-08" iyz="0" izz="2.6846602456e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_0.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0116 0.0084 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_0_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_0" />
+    <origin xyz="0.0456533 0.0156115 0.0150611" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_1">
+    <inertial>
+      <origin xyz="-3.46944695195e-18 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.38258876359e-08" ixy="0" ixz="0" iyy="2.52086185132e-08" iyz="0" izz="2.6846602456e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_1.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0116 0.0084 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_1_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_1" />
+    <origin xyz="0.0606933 0.0156115 0.0150611" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_2">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.9774788592e-08" ixy="0" ixz="0" iyy="1.94084068056e-08" iyz="0" izz="2.18703817864e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_2.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0084 0.0105333 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_2_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_2" />
+    <origin xyz="0.0178133 0.00166815 0.00313709" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_3">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.9774788592e-08" ixy="0" ixz="0" iyy="1.94084068056e-08" iyz="0" izz="2.18703817864e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_3.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0084 0.0105333 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_3_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_3" />
+    <origin xyz="0.0178133 -0.00943793 -0.00636052" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_4">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.66675973732e-08" ixy="0" ixz="0" iyy="2.33807384733e-08" iyz="0" izz="2.54101181591e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_4.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0105333 0.00946667 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_4_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_4" />
+    <origin xyz="0.0376533 0.00142495 0.00292911" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_5">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.66675973732e-08" ixy="0" ixz="0" iyy="2.33807384733e-08" iyz="0" izz="2.54101181591e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_5.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0105333 0.00946667 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_5_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_5" />
+    <origin xyz="0.0536533 0.00142495 0.00292911" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_6">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.66675973732e-08" ixy="0" ixz="0" iyy="2.33807384733e-08" iyz="0" izz="2.54101181591e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_6.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0105333 0.00946667 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_6_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_6" />
+    <origin xyz="0.0686933 0.00142495 0.00292911" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_7">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.66675973732e-08" ixy="0" ixz="0" iyy="2.33807384733e-08" iyz="0" izz="2.54101181591e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_7.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0105333 0.00946667 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_7_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_7" />
+    <origin xyz="0.0376533 -0.00943793 -0.00636052" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_8">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.66675973732e-08" ixy="0" ixz="0" iyy="2.33807384733e-08" iyz="0" izz="2.54101181591e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_8.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0105333 0.00946667 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_8_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_8" />
+    <origin xyz="0.0536533 -0.00943793 -0.00636052" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu_9">
+    <inertial>
+      <origin xyz="0 0.000422452986313 -0.000493997443673" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.66675973732e-08" ixy="0" ixz="0" iyy="2.33807384733e-08" iyz="0" izz="2.54101181591e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__key_menu_9.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.000389957 -0.000455998" rpy="0.707489 -0 0" />
+      <geometry>
+        <box size="0.0105333 0.00946667 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_9_joint" type="fixed">
+    <parent link="panel" />
+    <child link="key_menu_9" />
+    <origin xyz="0.0686933 -0.00943793 -0.00636052" rpy="0 0 0" />
+  </joint>
+  <link name="power_inlet">
+    <inertial>
+      <origin xyz="0 0.0019 0" rpy="0 0 0" />
+      <mass value="0.008" />
+      <inertia ixx="1.14266666667e-07" ixy="0" ixz="0" iyy="2.05013333333e-07" iyz="0" izz="1.14266666667e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__power_inlet.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0018 0" rpy="1.5708 -0 3.14159" />
+      <geometry>
+        <cylinder radius="0.0058" length="0.0036" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="power_inlet_joint" type="fixed">
+    <parent link="body" />
+    <child link="power_inlet" />
+    <origin xyz="-0.029 0.1125 0.04" rpy="0 0 0" />
+  </joint>
+  <link name="switch_power">
+    <inertial>
+      <origin xyz="0 0.0035 0" rpy="0 0 0" />
+      <mass value="0.006" />
+      <inertia ixx="2.2738e-07" ixy="0" ixz="0" iyy="3.125e-07" iyz="0" izz="1.3988e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__switch_power.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0051 0.001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.0022 0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="switch_power_joint" type="fixed">
+    <parent link="body" />
+    <child link="switch_power" />
+    <origin xyz="-0.057 0.1125 0.04" rpy="0 0 0" />
+  </joint>
+  <link name="fuse_holder">
+    <inertial>
+      <origin xyz="0 0.00435 0" rpy="0 0 0" />
+      <mass value="0.006" />
+      <inertia ixx="2.20105e-07" ixy="0" ixz="0" iyy="3.61e-07" iyz="0" izz="2.20105e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__fuse_holder.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0045 0" rpy="1.5708 -0 3.14159" />
+      <geometry>
+        <cylinder radius="0.0066" length="0.008" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fuse_holder_joint" type="fixed">
+    <parent link="body" />
+    <child link="fuse_holder" />
+    <origin xyz="-0.004 0.1125 0.04" rpy="0 0 0" />
+  </joint>
+  <link name="rating_plate">
+    <inertial>
+      <origin xyz="-1.73472347598e-18 0.0001 0" rpy="0 0 0" />
+      <mass value="0.0014" />
+      <inertia ixx="1.05001166667e-07" ixy="0" ixz="0" iyy="4.70866666667e-07" iyz="0" izz="3.65867833333e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/ossila_spincoater__rating_plate.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00035 0" rpy="1.5708 -0 3.14159" />
+      <geometry>
+        <box size="0.01 0.006 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rating_plate_joint" type="fixed">
+    <parent link="body" />
+    <child link="rating_plate" />
+    <origin xyz="0.049 0.1125 0.045" rpy="0 0 0" />
+  </joint>
+</robot>

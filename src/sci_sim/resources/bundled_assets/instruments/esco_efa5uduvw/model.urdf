@@ -1,0 +1,1033 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="esco_efa5uduvw">
+  <link name="base_link" />
+  <link name="body">
+    <inertial>
+      <origin xyz="0 0 0.703" rpy="0 0 0" />
+      <mass value="127.751" />
+      <inertia ixx="29.6684238197" ixy="0" ixz="0" iyy="45.8036412676" iyz="0" izz="33.3816024479" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__body.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.7525 0.03 0.703" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.84 1.406" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.7525 0.03 0.703" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.84 1.406" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.7065 -0.35 0.703" rpy="0 0 0" />
+      <geometry>
+        <box size="0.112 0.2 1.406" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.7065 -0.35 0.703" rpy="0 0 0" />
+      <geometry>
+        <box size="0.112 0.2 1.406" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0615045 1.396" rpy="0 0 0" />
+      <geometry>
+        <box size="1.525 0.776991 0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.44 0.703" rpy="0 0 0" />
+      <geometry>
+        <box size="1.525 0.02 1.406" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.0075" rpy="0 0 0" />
+      <geometry>
+        <box size="1.301 0.9 0.015" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="body_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="body" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="liner">
+    <inertial>
+      <origin xyz="0 0.034249775 0.659" rpy="0 0 0" />
+      <mass value="35" />
+      <inertia ixx="6.29742447352" ixy="0" ixz="0" iyy="9.52913791667" iyz="0" izz="6.88613905685" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__liner.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.6545 0.05 0.655" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.8 1.23" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.6545 0.05 0.655" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.8 1.23" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.1 1.274" rpy="0 0 0" />
+      <geometry>
+        <box size="1.301 0.7 0.008" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="liner_joint" type="fixed">
+    <parent link="body" />
+    <child link="liner" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="worktop">
+    <inertial>
+      <origin xyz="0 -0.035750225 0.0275" rpy="0 0 0" />
+      <mass value="40" />
+      <inertia ixx="1.50512618117" ixy="0" ixz="0" iyy="5.64408666667" iyz="0" izz="7.14504618117" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__worktop.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0357502 0.0275" rpy="0 0 0" />
+      <geometry>
+        <box size="1.301 0.6715 0.025" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="worktop_joint" type="fixed">
+    <parent link="body" />
+    <child link="worktop" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="worktop_rim">
+    <inertial>
+      <origin xyz="0 -0.035750225 0.0425" rpy="0 0 0" />
+      <mass value="1" />
+      <inertia ixx="0.0373566543792" ixy="0" ixz="0" iyy="0.140620833333" iyz="0" izz="0.177969321046" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__worktop_rim.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0357502 0.0425" rpy="0 0 0" />
+      <geometry>
+        <box size="1.299 0.6695 0.007" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="worktop_rim_joint" type="fixed">
+    <parent link="worktop" />
+    <child link="worktop_rim" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="airfoil">
+    <inertial>
+      <origin xyz="0 -0.44650045 0.044" rpy="0 0 0" />
+      <mass value="3" />
+      <inertia ixx="0.000288" ixy="0" ixz="0" iyy="0.41038425" iyz="0" izz="0.41038425" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__airfoil.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.4465 0.044" rpy="0 1.5708 0" />
+      <geometry>
+        <cylinder radius="0.012" length="1.281" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="airfoil_joint" type="fixed">
+    <parent link="body" />
+    <child link="airfoil" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="baffle">
+    <inertial>
+      <origin xyz="0 0.28225 0.625" rpy="0 0 0" />
+      <mass value="8" />
+      <inertia ixx="0.821420166667" ixy="0" ixz="0" iyy="1.94287266667" iyz="0" izz="1.12149283333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__baffle.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.283 0.625" rpy="0 0 0" />
+      <geometry>
+        <box size="1.301 0.006 1.11" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="baffle_joint" type="fixed">
+    <parent link="liner" />
+    <child link="baffle" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="side_vanes">
+    <inertial>
+      <origin xyz="0 -0.32452994 0.595" rpy="0 0 0" />
+      <mass value="2" />
+      <inertia ixx="0.170360778031" ixy="0" ixz="0" iyy="0.449726940349" iyz="0" izz="0.280054385047" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__side_vanes.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.6255 -0.285 0.595" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.07 1.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.6255 -0.285 0.595" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.07 1.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="side_vanes_joint" type="fixed">
+    <parent link="liner" />
+    <child link="side_vanes" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="led_lamp">
+    <inertial>
+      <origin xyz="0 -0.1388894 1.2675" rpy="0 0 0" />
+      <mass value="3" />
+      <inertia ixx="0.01000225" ixy="0" ixz="0" iyy="0.3030525" iyz="0" izz="0.31305025" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__led_lamp.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.138889 1.2675" rpy="0 0 0" />
+      <geometry>
+        <box size="1.101 0.2 0.003" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_lamp_joint" type="fixed">
+    <parent link="liner" />
+    <child link="led_lamp" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="side_access">
+    <inertial>
+      <origin xyz="0 0.05 0.36" rpy="0 0 0" />
+      <mass value="1" />
+      <inertia ixx="0.0189666666667" ixy="0" ixz="0" iyy="0.154166666667" iyz="0" izz="0.146466666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__side_access.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.6485 0.05 0.36" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.26 0.4" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.6485 0.05 0.36" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.26 0.4" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="side_access_joint" type="fixed">
+    <parent link="liner" />
+    <child link="side_access" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="front_panel">
+    <inertial>
+      <origin xyz="0 -0.338264025 1.1624109" rpy="0 0 0" />
+      <mass value="6" />
+      <inertia ixx="0.119669792872" ixy="0" ixz="0" iyy="0.964081762896" iyz="0" izz="0.848189029976" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__front_panel.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.33807 1.16463" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="1.301 0.481 0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_panel_joint" type="fixed">
+    <parent link="body" />
+    <child link="front_panel" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="sash_stopper">
+    <inertial>
+      <origin xyz="0 -0.394174145 0.54630275" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="6.83350957547e-06" ixy="0" ixz="0" iyy="0.0141101977422" iyz="0" izz="0.014106652434" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__sash_stopper.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.394174 0.546303" rpy="0 0 0" />
+      <geometry>
+        <box size="1.301 0.0140461 0.0249545" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="sash_stopper_joint" type="fixed">
+    <parent link="body" />
+    <child link="sash_stopper" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="exhaust_collar">
+    <inertial>
+      <origin xyz="0.0005 0.2255 1.4635" rpy="0 0 0" />
+      <mass value="4" />
+      <inertia ixx="0.0396166666667" ixy="0" ixz="0" iyy="0.0396166666667" iyz="0" izz="0.0704166666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__exhaust_collar.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0005 0.2255 1.4635" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1625" length="0.115" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="exhaust_collar_joint" type="fixed">
+    <parent link="body" />
+    <child link="exhaust_collar" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="enclosure">
+    <inertial>
+      <origin xyz="0.3 0.25 1.4365" rpy="0 0 0" />
+      <mass value="2" />
+      <inertia ixx="0.00890833333333" ixy="0" ixz="0" iyy="0.0112883333333" iyz="0" izz="0.0189563333333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__enclosure.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.3 0.25 1.4365" rpy="0 0 0" />
+      <geometry>
+        <box size="0.253 0.223 0.061" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="enclosure_joint" type="fixed">
+    <parent link="body" />
+    <child link="enclosure" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="airflow_sensor">
+    <inertial>
+      <origin xyz="0.802 -0.25 1.05" rpy="0 0 0" />
+      <mass value="0.5" />
+      <inertia ixx="0.000888166666667" ixy="0" ixz="0" iyy="0.000618375" iyz="0" izz="0.000738541666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__airflow_sensor.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.802 -0.25 1.05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.075 0.11 0.096" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="airflow_sensor_joint" type="fixed">
+    <parent link="body" />
+    <child link="airflow_sensor" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="sash">
+    <inertial>
+      <origin xyz="0 0.02369818 0.44932569" rpy="0 0 0" />
+      <mass value="16" />
+      <inertia ixx="1.10733558762" ixy="0" ixz="0" iyy="3.51706096352" iyz="0" izz="2.45747729077" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__sash.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0393262 0.4495" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="1.351 0.902434 0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="sash_joint" type="prismatic">
+    <parent link="body" />
+    <child link="sash" />
+    <origin xyz="0 -0.4165 0.04" rpy="0 0 0" />
+    <axis xyz="0 0.0871557 0.996195" />
+    <limit lower="0" upper="0.672559" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="sash_glass">
+    <inertial>
+      <origin xyz="0 -0.376215585 0.500458145" rpy="0 0 0" />
+      <mass value="17.8" />
+      <inertia ixx="1.01081070251" ixy="0" ixz="0" iyy="3.48941217388" iyz="0" izz="2.4965726953" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__sash_glass.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.377174 0.4895" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="1.295 0.822434 0.006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="sash_glass_joint" type="fixed">
+    <parent link="sash" />
+    <child link="sash_glass" />
+    <origin xyz="0 0.4165 -0.04" rpy="0 0 0" />
+  </joint>
+  <link name="keylock">
+    <inertial>
+      <origin xyz="-0.7065 -0.37873211 0.86026147" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="1.00130066598e-05" ixy="0" ixz="0" iyy="1.64586432368e-05" iyz="0" izz="9.68769675633e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__keylock.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.7065 -0.378732 0.860261" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.00986215 0.0224392" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="keylock_joint" type="fixed">
+    <parent link="body" />
+    <child link="keylock" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="knob_water">
+    <inertial>
+      <origin xyz="0 -0.0140349358152 0.00122789777714" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="8.14651579806e-05" ixy="0" ixz="0" iyy="0.00013326425959" iyz="0" izz="8.05008983906e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__knob_water.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0149429 0.00130734" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.06 0.06 0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knob_water_joint" type="revolute">
+    <parent link="body" />
+    <child link="knob_water" />
+    <origin xyz="-0.7065 -0.415005 0.4" rpy="0 0 0" />
+    <axis xyz="0 -0.996195 0.0871557" />
+    <limit lower="0" upper="1.5708" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="water_color_tag">
+    <inertial>
+      <origin xyz="0 -0.02664821 0.002331415" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="2.70782914338e-08" ixy="0" ixz="0" iyy="5.15998367671e-08" iyz="0" izz="2.67317880001e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__water_color_tag.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0266482 0.00233142" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0124 0.00257502 0.0124835" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="water_color_tag_joint" type="fixed">
+    <parent link="knob_water" />
+    <child link="water_color_tag" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="knob_gas">
+    <inertial>
+      <origin xyz="0 -0.0140349358152 0.00122789777714" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="8.14651579806e-05" ixy="0" ixz="0" iyy="0.00013326425959" iyz="0" izz="8.05008983906e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__knob_gas.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0149429 0.00130734" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.06 0.06 0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knob_gas_joint" type="revolute">
+    <parent link="body" />
+    <child link="knob_gas" />
+    <origin xyz="-0.7065 -0.424628 0.29" rpy="0 0 0" />
+    <axis xyz="0 -0.996195 0.0871557" />
+    <limit lower="0" upper="1.5708" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="gas_color_tag">
+    <inertial>
+      <origin xyz="0 -0.02664821 0.002331415" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="2.70782914338e-08" ixy="0" ixz="0" iyy="5.15998367671e-08" iyz="0" izz="2.67317880001e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__gas_color_tag.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.0266482 0.00233142" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0124 0.00257502 0.0124835" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="gas_color_tag_joint" type="fixed">
+    <parent link="knob_gas" />
+    <child link="gas_color_tag" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="gooseneck">
+    <inertial>
+      <origin xyz="-0.56332553 -0.2506301 0.407543595" rpy="0 0 0" />
+      <mass value="1" />
+      <inertia ixx="0.00517300662184" ixy="0" ixz="0" iyy="0.00787418356998" iyz="0" izz="0.00287184361481" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__gooseneck.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.5605 -0.25063 0.41" rpy="0 0 0" />
+      <geometry>
+        <box size="0.18 0.03 0.24" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="gooseneck_joint" type="fixed">
+    <parent link="liner" />
+    <child link="gooseneck" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="gas_turret">
+    <inertial>
+      <origin xyz="-0.6155 -0.22812783 0.25" rpy="0 0 0" />
+      <mass value="0.5" />
+      <inertia ixx="0.000108" ixy="0" ixz="0" iyy="0.000258166666667" iyz="0" izz="0.000258166666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__gas_turret.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.6135 -0.228128 0.25" rpy="0 0 0" />
+      <geometry>
+        <box size="0.075 0.04 0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="gas_turret_joint" type="fixed">
+    <parent link="liner" />
+    <child link="gas_turret" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="outlet_left">
+    <inertial>
+      <origin xyz="-0.7065 -0.439743975 0.14017431" rpy="0 0 0" />
+      <mass value="0.15" />
+      <inertia ixx="0.000167509473707" ixy="0" ixz="0" iyy="0.000226306781468" iyz="0" izz="6.37026922392e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__outlet_left.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.7065 -0.439744 0.140174" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.07 0.115 0.004" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="outlet_left_joint" type="fixed">
+    <parent link="body" />
+    <child link="outlet_left" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="outlet_right">
+    <inertial>
+      <origin xyz="0.7065 -0.439743975 0.14017431" rpy="0 0 0" />
+      <mass value="0.15" />
+      <inertia ixx="0.000167509473707" ixy="0" ixz="0" iyy="0.000226306781468" iyz="0" izz="6.37026922392e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__outlet_right.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.7065 -0.439744 0.140174" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.07 0.115 0.004" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="outlet_right_joint" type="fixed">
+    <parent link="body" />
+    <child link="outlet_right" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="control_plate">
+    <inertial>
+      <origin xyz="0.7065 -0.391127115 0.690130735" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="4.15160954381e-05" ixy="0" ixz="0" iyy="0.000108327605201" iyz="0" izz="6.81884902372e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__control_plate.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.7065 -0.391127 0.690131" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.09 0.07 0.003" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="control_plate_joint" type="fixed">
+    <parent link="body" />
+    <child link="control_plate" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="light_switch">
+    <inertial>
+      <origin xyz="0 -0.004314985 0.000261465" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1.09776682575e-06" ixy="0" ixz="0" iyy="1.38909690134e-06" iyz="0" izz="5.15336591077e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__light_switch.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00448288 0.000392201" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.022 0.034 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="light_switch_joint" type="prismatic">
+    <parent link="control_plate" />
+    <child link="light_switch" />
+    <origin xyz="0.6805 -0.393146 0.684261" rpy="0 0 0" />
+    <axis xyz="-0 0.996195 -0.0871557" />
+    <limit lower="0" upper="0.0015" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="fan_switch">
+    <inertial>
+      <origin xyz="0 -0.004314985 0.000261465" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1.09776682575e-06" ixy="0" ixz="0" iyy="1.38909690134e-06" iyz="0" izz="5.15336591077e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__fan_switch.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00448288 0.000392201" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.022 0.034 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fan_switch_joint" type="prismatic">
+    <parent link="control_plate" />
+    <child link="fan_switch" />
+    <origin xyz="0.7325 -0.393146 0.684261" rpy="0 0 0" />
+    <axis xyz="-0 0.996195 -0.0871557" />
+    <limit lower="0" upper="0.0015" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="monitor_panel">
+    <inertial>
+      <origin xyz="0.7065 -0.38073692 0.860522935" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.000171935137659" ixy="0" ixz="0" iyy="0.000476579543703" iyz="0" izz="0.000322555593956" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__monitor_panel.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.7065 -0.380737 0.860523" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.112 0.08 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="monitor_panel_joint" type="fixed">
+    <parent link="body" />
+    <child link="monitor_panel" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="monitor_lcd">
+    <inertial>
+      <origin xyz="0.7065 -0.38565687 0.876572015" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="3.67500075405e-07" ixy="0" ixz="0" iyy="6.81804180467e-06" iyz="0" izz="6.4561249374e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__monitor_lcd.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.7065 -0.385657 0.876572" rpy="0 0 0" />
+      <geometry>
+        <box size="0.088 0.00183027 0.0209201" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="monitor_lcd_joint" type="fixed">
+    <parent link="monitor_panel" />
+    <child link="monitor_lcd" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="led_safe">
+    <inertial>
+      <origin xyz="0 -0.00083744 2.6145e-05" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="2.48239104404e-09" ixy="0" ixz="0" iyy="4.19448390774e-09" iyz="0" izz="2.45457380297e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__led_safe.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00083744 2.61467e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.00211066 0.00503327" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_safe_joint" type="fixed">
+    <parent link="monitor_panel" />
+    <child link="led_safe" />
+    <origin xyz="0.6705 -0.384002 0.892046" rpy="0 0 0" />
+  </joint>
+  <link name="led_unsafe">
+    <inertial>
+      <origin xyz="0 -0.00083744 2.6145e-05" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="2.48239104404e-09" ixy="0" ixz="0" iyy="4.19448390774e-09" iyz="0" izz="2.45457380297e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__led_unsafe.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00083744 2.61467e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.00211066 0.00503327" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_unsafe_joint" type="fixed">
+    <parent link="monitor_panel" />
+    <child link="led_unsafe" />
+    <origin xyz="0.7065 -0.384002 0.892046" rpy="0 0 0" />
+  </joint>
+  <link name="led_mute">
+    <inertial>
+      <origin xyz="0 -0.00083744 2.6145e-05" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="2.48239104404e-09" ixy="0" ixz="0" iyy="4.19448390774e-09" iyz="0" izz="2.45457380297e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__led_mute.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00083744 2.61467e-05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.00211066 0.00503327" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="led_mute_joint" type="fixed">
+    <parent link="monitor_panel" />
+    <child link="led_mute" />
+    <origin xyz="0.7425 -0.384002 0.892046" rpy="0 0 0" />
+  </joint>
+  <link name="key_menu">
+    <inertial>
+      <origin xyz="0 -0.000896575 7.844e-05" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="2.18527430162e-08" ixy="0" ixz="0" iyy="1.01257278267e-07" iyz="0" izz="8.19287980828e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__key_menu.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.000896575 7.84402e-05" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.022 0.011 0.0018" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_menu_joint" type="prismatic">
+    <parent link="monitor_panel" />
+    <child link="key_menu" />
+    <origin xyz="0.6725 -0.387414 0.853046" rpy="0 0 0" />
+    <axis xyz="-0 0.996195 -0.0871557" />
+    <limit lower="0" upper="0.001" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="key_up">
+    <inertial>
+      <origin xyz="0 -0.000896575 7.844e-05" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="2.18527430162e-08" ixy="0" ixz="0" iyy="1.01257278267e-07" iyz="0" izz="8.19287980828e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__key_up.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.000896575 7.84402e-05" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.022 0.011 0.0018" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_up_joint" type="prismatic">
+    <parent link="monitor_panel" />
+    <child link="key_up" />
+    <origin xyz="0.7065 -0.387414 0.853046" rpy="0 0 0" />
+    <axis xyz="-0 0.996195 -0.0871557" />
+    <limit lower="0" upper="0.001" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="key_test">
+    <inertial>
+      <origin xyz="0 -0.000896575 7.844e-05" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="2.18527430162e-08" ixy="0" ixz="0" iyy="1.01257278267e-07" iyz="0" izz="8.19287980828e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__key_test.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.000896575 7.84402e-05" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.022 0.011 0.0018" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_test_joint" type="prismatic">
+    <parent link="monitor_panel" />
+    <child link="key_test" />
+    <origin xyz="0.7405 -0.387414 0.853046" rpy="0 0 0" />
+    <axis xyz="-0 0.996195 -0.0871557" />
+    <limit lower="0" upper="0.001" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="key_set">
+    <inertial>
+      <origin xyz="0 -0.000896575 7.844e-05" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="2.18527430162e-08" ixy="0" ixz="0" iyy="1.01257278267e-07" iyz="0" izz="8.19287980828e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__key_set.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.000896575 7.84402e-05" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.022 0.011 0.0018" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_set_joint" type="prismatic">
+    <parent link="monitor_panel" />
+    <child link="key_set" />
+    <origin xyz="0.6725 -0.388989 0.835046" rpy="0 0 0" />
+    <axis xyz="-0 0.996195 -0.0871557" />
+    <limit lower="0" upper="0.001" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="key_down">
+    <inertial>
+      <origin xyz="0 -0.000896575 7.844e-05" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="2.18527430162e-08" ixy="0" ixz="0" iyy="1.01257278267e-07" iyz="0" izz="8.19287980828e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__key_down.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.000896575 7.84402e-05" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.022 0.011 0.0018" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_down_joint" type="prismatic">
+    <parent link="monitor_panel" />
+    <child link="key_down" />
+    <origin xyz="0.7065 -0.388989 0.835046" rpy="0 0 0" />
+    <axis xyz="-0 0.996195 -0.0871557" />
+    <limit lower="0" upper="0.001" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="key_mute">
+    <inertial>
+      <origin xyz="0 -0.000896575 7.844e-05" rpy="0 0 0" />
+      <mass value="0.002" />
+      <inertia ixx="2.18527430162e-08" ixy="0" ixz="0" iyy="1.01257278267e-07" iyz="0" izz="8.19287980828e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esco_efa5uduvw__key_mute.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.000896575 7.84402e-05" rpy="1.48353 -0 0" />
+      <geometry>
+        <box size="0.022 0.011 0.0018" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="key_mute_joint" type="prismatic">
+    <parent link="monitor_panel" />
+    <child link="key_mute" />
+    <origin xyz="0.7405 -0.388989 0.835046" rpy="0 0 0" />
+    <axis xyz="-0 0.996195 -0.0871557" />
+    <limit lower="0" upper="0.001" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+</robot>

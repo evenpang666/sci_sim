@@ -1,0 +1,2367 @@
+# SI m; +Z; local component link coordinates
+mtllib lift_column.mtl
+o column
+v -0.105000004 0.0694999993 0.0339999944
+v -0.105000004 0.057500001 0.0459999889
+v -0.116999999 0.0694999993 0.0459999889
+v -0.104999997 0.0635078847 0.0356031656
+v -0.110992126 0.0695000067 0.0356031656
+v -0.110738538 0.0637614727 0.0371604115
+v -0.110992126 0.0591031611 0.0460000038
+v -0.104999997 0.0591031611 0.0400078744
+v -0.110738531 0.0606604181 0.0402614623
+v -0.115396842 0.0695000067 0.0400078744
+v -0.115396842 0.0635078847 0.0460000038
+v -0.113839589 0.0637614727 0.0402614623
+v -0.105000004 0.057500001 0.417999983
+v -0.105000004 0.0694999993 0.430000007
+v -0.116999999 0.0694999993 0.417999983
+v -0.104999997 0.0591031611 0.423992097
+v -0.110992126 0.0591031611 0.417999983
+v -0.110738538 0.0606604181 0.423738539
+v -0.110992126 0.0695000067 0.428396821
+v -0.104999997 0.0635078847 0.428396821
+v -0.110738531 0.0637614727 0.42683959
+v -0.115396842 0.0635078847 0.417999983
+v -0.115396842 0.0695000067 0.423992097
+v -0.113839589 0.0637614727 0.423738539
+v -0.105000004 0.146500006 0.0339999944
+v -0.116999999 0.146500006 0.0459999889
+v -0.105000004 0.158500001 0.0459999889
+v -0.110992126 0.146500006 0.0356031656
+v -0.104999997 0.152492136 0.0356031656
+v -0.110738531 0.152238548 0.0371604115
+v -0.115396842 0.152492136 0.0460000038
+v -0.115396842 0.146500006 0.0400078744
+v -0.113839589 0.152238548 0.0402614623
+v -0.104999997 0.156896859 0.0400078744
+v -0.110992126 0.156896859 0.0460000038
+v -0.110738538 0.155339599 0.0402614623
+v -0.105000004 0.146500006 0.430000007
+v -0.105000004 0.158500001 0.417999983
+v -0.116999999 0.146500006 0.417999983
+v -0.104999997 0.152492121 0.428396821
+v -0.110992126 0.146499991 0.428396821
+v -0.110738538 0.152238533 0.42683959
+v -0.110992126 0.156896845 0.417999983
+v -0.104999997 0.156896845 0.423992097
+v -0.110738531 0.155339584 0.423738539
+v -0.115396842 0.146499991 0.423992097
+v -0.115396842 0.152492121 0.417999983
+v -0.113839589 0.152238533 0.423738539
+v -0.00300000235 0.0694999993 0.0339999944
+v 0.00899999961 0.0694999993 0.0459999889
+v -0.00300000235 0.057500001 0.0459999889
+v 0.00299212337 0.0694999993 0.0356031656
+v -0.00300000608 0.0635078698 0.0356031656
+v 0.00273853168 0.0637614578 0.0371604115
+v 0.00739684328 0.0635078698 0.0460000038
+v 0.00739684328 0.0694999993 0.0400078744
+v 0.00583958626 0.0637614578 0.0402614623
+v -0.00300000608 0.0591031536 0.0400078744
+v 0.00299212337 0.0591031536 0.0460000038
+v 0.0027385354 0.0606604107 0.0402614623
+v -0.00300000235 0.0694999993 0.430000007
+v -0.00300000235 0.057500001 0.417999983
+v 0.00899999961 0.0694999993 0.417999983
+v -0.00300000608 0.0635078847 0.428396821
+v 0.00299212337 0.0695000067 0.428396821
+v 0.0027385354 0.0637614727 0.42683959
+v 0.00299212337 0.0591031611 0.417999983
+v -0.00300000608 0.0591031611 0.423992097
+v 0.00273853168 0.0606604181 0.423738539
+v 0.00739684328 0.0695000067 0.423992097
+v 0.00739684328 0.0635078847 0.417999983
+v 0.00583958626 0.0637614727 0.423738539
+v -0.00300000235 0.146500006 0.0339999944
+v -0.00300000235 0.158500001 0.0459999889
+v 0.00899999961 0.146500006 0.0459999889
+v -0.00300000608 0.152492121 0.0356031656
+v 0.00299212337 0.146499991 0.0356031656
+v 0.0027385354 0.152238533 0.0371604115
+v 0.00299212337 0.156896845 0.0460000038
+v -0.00300000608 0.156896845 0.0400078744
+v 0.00273853168 0.155339584 0.0402614623
+v 0.00739684328 0.146499991 0.0400078744
+v 0.00739684328 0.152492121 0.0460000038
+v 0.00583958626 0.152238533 0.0402614623
+v -0.00300000235 0.146500006 0.430000007
+v 0.00899999961 0.146500006 0.417999983
+v -0.00300000235 0.158500001 0.417999983
+v 0.00299212337 0.146500006 0.428396821
+v -0.00300000608 0.152492136 0.428396821
+v 0.00273853168 0.152238548 0.42683959
+v 0.00739684328 0.152492136 0.417999983
+v 0.00739684328 0.146500006 0.423992097
+v 0.00583958626 0.152238548 0.423738539
+v -0.00300000608 0.156896859 0.423992097
+v 0.00299212337 0.156896859 0.417999983
+v 0.0027385354 0.155339599 0.423738539
+usemtl IKA_cool_white
+f 1 4 6
+usemtl IKA_cool_white
+f 1 6 5
+usemtl IKA_cool_white
+f 4 8 9
+usemtl IKA_cool_white
+f 4 9 6
+usemtl IKA_cool_white
+f 2 7 9
+usemtl IKA_cool_white
+f 2 9 8
+usemtl IKA_cool_white
+f 7 11 12
+usemtl IKA_cool_white
+f 7 12 9
+usemtl IKA_cool_white
+f 3 10 12
+usemtl IKA_cool_white
+f 3 12 11
+usemtl IKA_cool_white
+f 10 5 6
+usemtl IKA_cool_white
+f 10 6 12
+usemtl IKA_cool_white
+f 6 9 12
+usemtl IKA_cool_white
+f 13 16 18
+usemtl IKA_cool_white
+f 13 18 17
+usemtl IKA_cool_white
+f 16 20 21
+usemtl IKA_cool_white
+f 16 21 18
+usemtl IKA_cool_white
+f 14 19 21
+usemtl IKA_cool_white
+f 14 21 20
+usemtl IKA_cool_white
+f 19 23 24
+usemtl IKA_cool_white
+f 19 24 21
+usemtl IKA_cool_white
+f 15 22 24
+usemtl IKA_cool_white
+f 15 24 23
+usemtl IKA_cool_white
+f 22 17 18
+usemtl IKA_cool_white
+f 22 18 24
+usemtl IKA_cool_white
+f 18 21 24
+usemtl IKA_cool_white
+f 25 28 30
+usemtl IKA_cool_white
+f 25 30 29
+usemtl IKA_cool_white
+f 28 32 33
+usemtl IKA_cool_white
+f 28 33 30
+usemtl IKA_cool_white
+f 26 31 33
+usemtl IKA_cool_white
+f 26 33 32
+usemtl IKA_cool_white
+f 31 35 36
+usemtl IKA_cool_white
+f 31 36 33
+usemtl IKA_cool_white
+f 27 34 36
+usemtl IKA_cool_white
+f 27 36 35
+usemtl IKA_cool_white
+f 34 29 30
+usemtl IKA_cool_white
+f 34 30 36
+usemtl IKA_cool_white
+f 30 33 36
+usemtl IKA_cool_white
+f 37 40 42
+usemtl IKA_cool_white
+f 37 42 41
+usemtl IKA_cool_white
+f 40 44 45
+usemtl IKA_cool_white
+f 40 45 42
+usemtl IKA_cool_white
+f 38 43 45
+usemtl IKA_cool_white
+f 38 45 44
+usemtl IKA_cool_white
+f 43 47 48
+usemtl IKA_cool_white
+f 43 48 45
+usemtl IKA_cool_white
+f 39 46 48
+usemtl IKA_cool_white
+f 39 48 47
+usemtl IKA_cool_white
+f 46 41 42
+usemtl IKA_cool_white
+f 46 42 48
+usemtl IKA_cool_white
+f 42 45 48
+usemtl IKA_cool_white
+f 49 52 54
+usemtl IKA_cool_white
+f 49 54 53
+usemtl IKA_cool_white
+f 52 56 57
+usemtl IKA_cool_white
+f 52 57 54
+usemtl IKA_cool_white
+f 50 55 57
+usemtl IKA_cool_white
+f 50 57 56
+usemtl IKA_cool_white
+f 55 59 60
+usemtl IKA_cool_white
+f 55 60 57
+usemtl IKA_cool_white
+f 51 58 60
+usemtl IKA_cool_white
+f 51 60 59
+usemtl IKA_cool_white
+f 58 53 54
+usemtl IKA_cool_white
+f 58 54 60
+usemtl IKA_cool_white
+f 54 57 60
+usemtl IKA_cool_white
+f 61 64 66
+usemtl IKA_cool_white
+f 61 66 65
+usemtl IKA_cool_white
+f 64 68 69
+usemtl IKA_cool_white
+f 64 69 66
+usemtl IKA_cool_white
+f 62 67 69
+usemtl IKA_cool_white
+f 62 69 68
+usemtl IKA_cool_white
+f 67 71 72
+usemtl IKA_cool_white
+f 67 72 69
+usemtl IKA_cool_white
+f 63 70 72
+usemtl IKA_cool_white
+f 63 72 71
+usemtl IKA_cool_white
+f 70 65 66
+usemtl IKA_cool_white
+f 70 66 72
+usemtl IKA_cool_white
+f 66 69 72
+usemtl IKA_cool_white
+f 73 76 78
+usemtl IKA_cool_white
+f 73 78 77
+usemtl IKA_cool_white
+f 76 80 81
+usemtl IKA_cool_white
+f 76 81 78
+usemtl IKA_cool_white
+f 74 79 81
+usemtl IKA_cool_white
+f 74 81 80
+usemtl IKA_cool_white
+f 79 83 84
+usemtl IKA_cool_white
+f 79 84 81
+usemtl IKA_cool_white
+f 75 82 84
+usemtl IKA_cool_white
+f 75 84 83
+usemtl IKA_cool_white
+f 82 77 78
+usemtl IKA_cool_white
+f 82 78 84
+usemtl IKA_cool_white
+f 78 81 84
+usemtl IKA_cool_white
+f 85 88 90
+usemtl IKA_cool_white
+f 85 90 89
+usemtl IKA_cool_white
+f 88 92 93
+usemtl IKA_cool_white
+f 88 93 90
+usemtl IKA_cool_white
+f 86 91 93
+usemtl IKA_cool_white
+f 86 93 92
+usemtl IKA_cool_white
+f 91 95 96
+usemtl IKA_cool_white
+f 91 96 93
+usemtl IKA_cool_white
+f 87 94 96
+usemtl IKA_cool_white
+f 87 96 95
+usemtl IKA_cool_white
+f 94 89 90
+usemtl IKA_cool_white
+f 94 90 96
+usemtl IKA_cool_white
+f 90 93 96
+usemtl IKA_cool_white
+f 25 1 5
+usemtl IKA_cool_white
+f 25 5 28
+usemtl IKA_cool_white
+f 28 5 10
+usemtl IKA_cool_white
+f 28 10 32
+usemtl IKA_cool_white
+f 32 10 3
+usemtl IKA_cool_white
+f 32 3 26
+usemtl IKA_cool_white
+f 2 13 17
+usemtl IKA_cool_white
+f 2 17 7
+usemtl IKA_cool_white
+f 7 17 22
+usemtl IKA_cool_white
+f 7 22 11
+usemtl IKA_cool_white
+f 11 22 15
+usemtl IKA_cool_white
+f 11 15 3
+usemtl IKA_cool_white
+f 14 37 41
+usemtl IKA_cool_white
+f 14 41 19
+usemtl IKA_cool_white
+f 19 41 46
+usemtl IKA_cool_white
+f 19 46 23
+usemtl IKA_cool_white
+f 23 46 39
+usemtl IKA_cool_white
+f 23 39 15
+usemtl IKA_cool_white
+f 38 27 35
+usemtl IKA_cool_white
+f 38 35 43
+usemtl IKA_cool_white
+f 43 35 31
+usemtl IKA_cool_white
+f 43 31 47
+usemtl IKA_cool_white
+f 47 31 26
+usemtl IKA_cool_white
+f 47 26 39
+usemtl IKA_cool_white
+f 73 25 29
+usemtl IKA_cool_white
+f 73 29 76
+usemtl IKA_cool_white
+f 76 29 34
+usemtl IKA_cool_white
+f 76 34 80
+usemtl IKA_cool_white
+f 80 34 27
+usemtl IKA_cool_white
+f 80 27 74
+usemtl IKA_cool_white
+f 37 85 89
+usemtl IKA_cool_white
+f 37 89 40
+usemtl IKA_cool_white
+f 40 89 94
+usemtl IKA_cool_white
+f 40 94 44
+usemtl IKA_cool_white
+f 44 94 87
+usemtl IKA_cool_white
+f 44 87 38
+usemtl IKA_cool_white
+f 86 75 83
+usemtl IKA_cool_white
+f 86 83 91
+usemtl IKA_cool_white
+f 91 83 79
+usemtl IKA_cool_white
+f 91 79 95
+usemtl IKA_cool_white
+f 95 79 74
+usemtl IKA_cool_white
+f 95 74 87
+usemtl IKA_cool_white
+f 49 73 77
+usemtl IKA_cool_white
+f 49 77 52
+usemtl IKA_cool_white
+f 52 77 82
+usemtl IKA_cool_white
+f 52 82 56
+usemtl IKA_cool_white
+f 56 82 75
+usemtl IKA_cool_white
+f 56 75 50
+usemtl IKA_cool_white
+f 85 61 65
+usemtl IKA_cool_white
+f 85 65 88
+usemtl IKA_cool_white
+f 88 65 70
+usemtl IKA_cool_white
+f 88 70 92
+usemtl IKA_cool_white
+f 92 70 63
+usemtl IKA_cool_white
+f 92 63 86
+usemtl IKA_cool_white
+f 62 51 59
+usemtl IKA_cool_white
+f 62 59 67
+usemtl IKA_cool_white
+f 67 59 55
+usemtl IKA_cool_white
+f 67 55 71
+usemtl IKA_cool_white
+f 71 55 50
+usemtl IKA_cool_white
+f 71 50 63
+usemtl IKA_cool_white
+f 1 49 53
+usemtl IKA_cool_white
+f 1 53 4
+usemtl IKA_cool_white
+f 4 53 58
+usemtl IKA_cool_white
+f 4 58 8
+usemtl IKA_cool_white
+f 8 58 51
+usemtl IKA_cool_white
+f 8 51 2
+usemtl IKA_cool_white
+f 61 14 20
+usemtl IKA_cool_white
+f 61 20 64
+usemtl IKA_cool_white
+f 64 20 16
+usemtl IKA_cool_white
+f 64 16 68
+usemtl IKA_cool_white
+f 68 16 13
+usemtl IKA_cool_white
+f 68 13 62
+usemtl IKA_cool_white
+f 25 73 49
+usemtl IKA_cool_white
+f 25 49 1
+usemtl IKA_cool_white
+f 3 15 39
+usemtl IKA_cool_white
+f 3 39 26
+usemtl IKA_cool_white
+f 51 62 13
+usemtl IKA_cool_white
+f 51 13 2
+usemtl IKA_cool_white
+f 85 37 14
+usemtl IKA_cool_white
+f 85 14 61
+usemtl IKA_cool_white
+f 27 38 87
+usemtl IKA_cool_white
+f 27 87 74
+usemtl IKA_cool_white
+f 75 86 63
+usemtl IKA_cool_white
+f 75 63 50
+o column_blue_strip
+v -0.0984999985 0.0525000021 0.0654999912
+v -0.0984999985 0.0495000035 0.0684999973
+v -0.101500005 0.0525000021 0.0684999973
+v -0.0985000059 0.0510019697 0.0659007877
+v -0.099998042 0.0525000021 0.0659007877
+v -0.0999346375 0.0510653667 0.0662900954
+v -0.099998042 0.0499007925 0.0684999973
+v -0.0985000059 0.0499007925 0.0670019686
+v -0.0999346375 0.050290104 0.0670653582
+v -0.101099215 0.0525000021 0.0670019686
+v -0.101099215 0.0510019697 0.0684999973
+v -0.1007099 0.0510653667 0.0670653582
+v -0.0984999985 0.0495000035 0.413500011
+v -0.0984999985 0.0525000021 0.416500002
+v -0.101500005 0.0525000021 0.413500011
+v -0.0985000059 0.0499007888 0.414998025
+v -0.099998042 0.0499007888 0.413500011
+v -0.0999346375 0.050290104 0.414934635
+v -0.099998042 0.0525000021 0.416099191
+v -0.0985000059 0.0510019697 0.416099191
+v -0.0999346375 0.0510653667 0.415709913
+v -0.101099215 0.0510019697 0.413500011
+v -0.101099215 0.0525000021 0.414998025
+v -0.1007099 0.0510653667 0.414934635
+v -0.0984999985 0.0555000007 0.0654999912
+v -0.101500005 0.0555000007 0.0684999973
+v -0.0984999985 0.0584999993 0.0684999973
+v -0.099998042 0.0555000007 0.0659007877
+v -0.0985000059 0.0569980331 0.0659007877
+v -0.0999346375 0.0569346361 0.0662900954
+v -0.101099215 0.0569980331 0.0684999973
+v -0.101099215 0.0555000007 0.0670019686
+v -0.1007099 0.0569346361 0.0670653582
+v -0.0985000059 0.058099214 0.0670019686
+v -0.099998042 0.058099214 0.0684999973
+v -0.0999346375 0.0577098988 0.0670653582
+v -0.0984999985 0.0555000007 0.416500002
+v -0.0984999985 0.0584999993 0.413500011
+v -0.101500005 0.0555000007 0.413500011
+v -0.0985000059 0.0569980331 0.416099191
+v -0.099998042 0.0555000007 0.416099191
+v -0.0999346375 0.0569346361 0.415709913
+v -0.099998042 0.0580992103 0.413500011
+v -0.0985000059 0.0580992103 0.414998025
+v -0.0999346375 0.0577098988 0.414934635
+v -0.101099215 0.0555000007 0.414998025
+v -0.101099215 0.0569980331 0.413500011
+v -0.1007099 0.0569346361 0.414934635
+v -0.0114999972 0.0525000021 0.0654999912
+v -0.0084999986 0.0525000021 0.0684999973
+v -0.0114999972 0.0495000035 0.0684999973
+v -0.0100019611 0.0525000021 0.0659007877
+v -0.0114999935 0.0510019697 0.0659007877
+v -0.0100653581 0.0510653667 0.0662900954
+v -0.00890078396 0.0510019697 0.0684999973
+v -0.00890078396 0.0525000021 0.0670019686
+v -0.00929009542 0.0510653667 0.0670653582
+v -0.0114999935 0.0499007888 0.0670019686
+v -0.0100019611 0.0499007888 0.0684999973
+v -0.0100653581 0.050290104 0.0670653582
+v -0.0114999972 0.0525000021 0.416500002
+v -0.0114999972 0.0495000035 0.413500011
+v -0.0084999986 0.0525000021 0.413500011
+v -0.0114999935 0.0510019697 0.416099191
+v -0.0100019611 0.0525000021 0.416099191
+v -0.0100653581 0.0510653667 0.415709913
+v -0.0100019611 0.0499007925 0.413500011
+v -0.0114999935 0.0499007925 0.414998025
+v -0.0100653581 0.050290104 0.414934635
+v -0.00890078396 0.0525000021 0.414998025
+v -0.00890078396 0.0510019697 0.413500011
+v -0.00929009542 0.0510653667 0.414934635
+v -0.0114999972 0.0555000007 0.0654999912
+v -0.0114999972 0.0584999993 0.0684999973
+v -0.0084999986 0.0555000007 0.0684999973
+v -0.0114999935 0.0569980331 0.0659007877
+v -0.0100019611 0.0555000007 0.0659007877
+v -0.0100653581 0.0569346361 0.0662900954
+v -0.0100019611 0.0580992103 0.0684999973
+v -0.0114999935 0.0580992103 0.0670019686
+v -0.0100653581 0.0577098988 0.0670653582
+v -0.00890078396 0.0555000007 0.0670019686
+v -0.00890078396 0.0569980331 0.0684999973
+v -0.00929009542 0.0569346361 0.0670653582
+v -0.0114999972 0.0555000007 0.416500002
+v -0.0084999986 0.0555000007 0.413500011
+v -0.0114999972 0.0584999993 0.413500011
+v -0.0100019611 0.0555000007 0.416099191
+v -0.0114999935 0.0569980331 0.416099191
+v -0.0100653581 0.0569346361 0.415709913
+v -0.00890078396 0.0569980331 0.413500011
+v -0.00890078396 0.0555000007 0.414998025
+v -0.00929009542 0.0569346361 0.414934635
+v -0.0114999935 0.058099214 0.414998025
+v -0.0100019611 0.058099214 0.413500011
+v -0.0100653581 0.0577098988 0.414934635
+usemtl IKA_blue
+f 97 100 102
+usemtl IKA_blue
+f 97 102 101
+usemtl IKA_blue
+f 100 104 105
+usemtl IKA_blue
+f 100 105 102
+usemtl IKA_blue
+f 98 103 105
+usemtl IKA_blue
+f 98 105 104
+usemtl IKA_blue
+f 103 107 108
+usemtl IKA_blue
+f 103 108 105
+usemtl IKA_blue
+f 99 106 108
+usemtl IKA_blue
+f 99 108 107
+usemtl IKA_blue
+f 106 101 102
+usemtl IKA_blue
+f 106 102 108
+usemtl IKA_blue
+f 102 105 108
+usemtl IKA_blue
+f 109 112 114
+usemtl IKA_blue
+f 109 114 113
+usemtl IKA_blue
+f 112 116 117
+usemtl IKA_blue
+f 112 117 114
+usemtl IKA_blue
+f 110 115 117
+usemtl IKA_blue
+f 110 117 116
+usemtl IKA_blue
+f 115 119 120
+usemtl IKA_blue
+f 115 120 117
+usemtl IKA_blue
+f 111 118 120
+usemtl IKA_blue
+f 111 120 119
+usemtl IKA_blue
+f 118 113 114
+usemtl IKA_blue
+f 118 114 120
+usemtl IKA_blue
+f 114 117 120
+usemtl IKA_blue
+f 121 124 126
+usemtl IKA_blue
+f 121 126 125
+usemtl IKA_blue
+f 124 128 129
+usemtl IKA_blue
+f 124 129 126
+usemtl IKA_blue
+f 122 127 129
+usemtl IKA_blue
+f 122 129 128
+usemtl IKA_blue
+f 127 131 132
+usemtl IKA_blue
+f 127 132 129
+usemtl IKA_blue
+f 123 130 132
+usemtl IKA_blue
+f 123 132 131
+usemtl IKA_blue
+f 130 125 126
+usemtl IKA_blue
+f 130 126 132
+usemtl IKA_blue
+f 126 129 132
+usemtl IKA_blue
+f 133 136 138
+usemtl IKA_blue
+f 133 138 137
+usemtl IKA_blue
+f 136 140 141
+usemtl IKA_blue
+f 136 141 138
+usemtl IKA_blue
+f 134 139 141
+usemtl IKA_blue
+f 134 141 140
+usemtl IKA_blue
+f 139 143 144
+usemtl IKA_blue
+f 139 144 141
+usemtl IKA_blue
+f 135 142 144
+usemtl IKA_blue
+f 135 144 143
+usemtl IKA_blue
+f 142 137 138
+usemtl IKA_blue
+f 142 138 144
+usemtl IKA_blue
+f 138 141 144
+usemtl IKA_blue
+f 145 148 150
+usemtl IKA_blue
+f 145 150 149
+usemtl IKA_blue
+f 148 152 153
+usemtl IKA_blue
+f 148 153 150
+usemtl IKA_blue
+f 146 151 153
+usemtl IKA_blue
+f 146 153 152
+usemtl IKA_blue
+f 151 155 156
+usemtl IKA_blue
+f 151 156 153
+usemtl IKA_blue
+f 147 154 156
+usemtl IKA_blue
+f 147 156 155
+usemtl IKA_blue
+f 154 149 150
+usemtl IKA_blue
+f 154 150 156
+usemtl IKA_blue
+f 150 153 156
+usemtl IKA_blue
+f 157 160 162
+usemtl IKA_blue
+f 157 162 161
+usemtl IKA_blue
+f 160 164 165
+usemtl IKA_blue
+f 160 165 162
+usemtl IKA_blue
+f 158 163 165
+usemtl IKA_blue
+f 158 165 164
+usemtl IKA_blue
+f 163 167 168
+usemtl IKA_blue
+f 163 168 165
+usemtl IKA_blue
+f 159 166 168
+usemtl IKA_blue
+f 159 168 167
+usemtl IKA_blue
+f 166 161 162
+usemtl IKA_blue
+f 166 162 168
+usemtl IKA_blue
+f 162 165 168
+usemtl IKA_blue
+f 169 172 174
+usemtl IKA_blue
+f 169 174 173
+usemtl IKA_blue
+f 172 176 177
+usemtl IKA_blue
+f 172 177 174
+usemtl IKA_blue
+f 170 175 177
+usemtl IKA_blue
+f 170 177 176
+usemtl IKA_blue
+f 175 179 180
+usemtl IKA_blue
+f 175 180 177
+usemtl IKA_blue
+f 171 178 180
+usemtl IKA_blue
+f 171 180 179
+usemtl IKA_blue
+f 178 173 174
+usemtl IKA_blue
+f 178 174 180
+usemtl IKA_blue
+f 174 177 180
+usemtl IKA_blue
+f 181 184 186
+usemtl IKA_blue
+f 181 186 185
+usemtl IKA_blue
+f 184 188 189
+usemtl IKA_blue
+f 184 189 186
+usemtl IKA_blue
+f 182 187 189
+usemtl IKA_blue
+f 182 189 188
+usemtl IKA_blue
+f 187 191 192
+usemtl IKA_blue
+f 187 192 189
+usemtl IKA_blue
+f 183 190 192
+usemtl IKA_blue
+f 183 192 191
+usemtl IKA_blue
+f 190 185 186
+usemtl IKA_blue
+f 190 186 192
+usemtl IKA_blue
+f 186 189 192
+usemtl IKA_blue
+f 121 97 101
+usemtl IKA_blue
+f 121 101 124
+usemtl IKA_blue
+f 124 101 106
+usemtl IKA_blue
+f 124 106 128
+usemtl IKA_blue
+f 128 106 99
+usemtl IKA_blue
+f 128 99 122
+usemtl IKA_blue
+f 98 109 113
+usemtl IKA_blue
+f 98 113 103
+usemtl IKA_blue
+f 103 113 118
+usemtl IKA_blue
+f 103 118 107
+usemtl IKA_blue
+f 107 118 111
+usemtl IKA_blue
+f 107 111 99
+usemtl IKA_blue
+f 110 133 137
+usemtl IKA_blue
+f 110 137 115
+usemtl IKA_blue
+f 115 137 142
+usemtl IKA_blue
+f 115 142 119
+usemtl IKA_blue
+f 119 142 135
+usemtl IKA_blue
+f 119 135 111
+usemtl IKA_blue
+f 134 123 131
+usemtl IKA_blue
+f 134 131 139
+usemtl IKA_blue
+f 139 131 127
+usemtl IKA_blue
+f 139 127 143
+usemtl IKA_blue
+f 143 127 122
+usemtl IKA_blue
+f 143 122 135
+usemtl IKA_blue
+f 169 121 125
+usemtl IKA_blue
+f 169 125 172
+usemtl IKA_blue
+f 172 125 130
+usemtl IKA_blue
+f 172 130 176
+usemtl IKA_blue
+f 176 130 123
+usemtl IKA_blue
+f 176 123 170
+usemtl IKA_blue
+f 133 181 185
+usemtl IKA_blue
+f 133 185 136
+usemtl IKA_blue
+f 136 185 190
+usemtl IKA_blue
+f 136 190 140
+usemtl IKA_blue
+f 140 190 183
+usemtl IKA_blue
+f 140 183 134
+usemtl IKA_blue
+f 182 171 179
+usemtl IKA_blue
+f 182 179 187
+usemtl IKA_blue
+f 187 179 175
+usemtl IKA_blue
+f 187 175 191
+usemtl IKA_blue
+f 191 175 170
+usemtl IKA_blue
+f 191 170 183
+usemtl IKA_blue
+f 145 169 173
+usemtl IKA_blue
+f 145 173 148
+usemtl IKA_blue
+f 148 173 178
+usemtl IKA_blue
+f 148 178 152
+usemtl IKA_blue
+f 152 178 171
+usemtl IKA_blue
+f 152 171 146
+usemtl IKA_blue
+f 181 157 161
+usemtl IKA_blue
+f 181 161 184
+usemtl IKA_blue
+f 184 161 166
+usemtl IKA_blue
+f 184 166 188
+usemtl IKA_blue
+f 188 166 159
+usemtl IKA_blue
+f 188 159 182
+usemtl IKA_blue
+f 158 147 155
+usemtl IKA_blue
+f 158 155 163
+usemtl IKA_blue
+f 163 155 151
+usemtl IKA_blue
+f 163 151 167
+usemtl IKA_blue
+f 167 151 146
+usemtl IKA_blue
+f 167 146 159
+usemtl IKA_blue
+f 97 145 149
+usemtl IKA_blue
+f 97 149 100
+usemtl IKA_blue
+f 100 149 154
+usemtl IKA_blue
+f 100 154 104
+usemtl IKA_blue
+f 104 154 147
+usemtl IKA_blue
+f 104 147 98
+usemtl IKA_blue
+f 157 110 116
+usemtl IKA_blue
+f 157 116 160
+usemtl IKA_blue
+f 160 116 112
+usemtl IKA_blue
+f 160 112 164
+usemtl IKA_blue
+f 164 112 109
+usemtl IKA_blue
+f 164 109 158
+usemtl IKA_blue
+f 121 169 145
+usemtl IKA_blue
+f 121 145 97
+usemtl IKA_blue
+f 99 111 135
+usemtl IKA_blue
+f 99 135 122
+usemtl IKA_blue
+f 147 158 109
+usemtl IKA_blue
+f 147 109 98
+usemtl IKA_blue
+f 181 133 110
+usemtl IKA_blue
+f 181 110 157
+usemtl IKA_blue
+f 123 134 183
+usemtl IKA_blue
+f 123 183 170
+usemtl IKA_blue
+f 171 182 159
+usemtl IKA_blue
+f 171 159 146
+o guide_rail
+v -0.0820000023 0.0520000011 0.0920000076
+v -0.0820000023 0.0520000011 0.407999992
+v -0.0810863152 0.051940117 0.0920000076
+v -0.0810863152 0.051940117 0.407999992
+v -0.0801882669 0.0517614819 0.0920000076
+v -0.0801882669 0.0517614819 0.407999992
+v -0.0793212205 0.0514671579 0.0920000076
+v -0.0793212205 0.0514671579 0.407999992
+v -0.0785000026 0.0510621816 0.0920000076
+v -0.0785000026 0.0510621816 0.407999992
+v -0.0777386725 0.0505534746 0.0920000076
+v -0.0777386725 0.0505534746 0.407999992
+v -0.0770502537 0.0499497503 0.0920000076
+v -0.0770502537 0.0499497503 0.407999992
+v -0.0764465258 0.0492613316 0.0920000076
+v -0.0764465258 0.0492613316 0.407999992
+v -0.0759378225 0.0485000014 0.0920000076
+v -0.0759378225 0.0485000014 0.407999992
+v -0.0755328462 0.0476787873 0.0920000076
+v -0.0755328462 0.0476787873 0.407999992
+v -0.0752385184 0.0468117334 0.0920000076
+v -0.0752385184 0.0468117334 0.407999992
+v -0.0750598907 0.0459136851 0.0920000076
+v -0.0750598907 0.0459136851 0.407999992
+v -0.075000003 0.0450000018 0.0920000076
+v -0.075000003 0.0450000018 0.407999992
+v -0.0750598907 0.0440863185 0.0920000076
+v -0.0750598907 0.0440863185 0.407999992
+v -0.0752385184 0.0431882702 0.0920000076
+v -0.0752385184 0.0431882702 0.407999992
+v -0.0755328462 0.0423212163 0.0920000076
+v -0.0755328462 0.0423212163 0.407999992
+v -0.0759378225 0.0415000021 0.0920000076
+v -0.0759378225 0.0415000021 0.407999992
+v -0.0764465258 0.040738672 0.0920000076
+v -0.0764465258 0.040738672 0.407999992
+v -0.0770502537 0.0400502533 0.0920000076
+v -0.0770502537 0.0400502533 0.407999992
+v -0.0777386725 0.039446529 0.0920000076
+v -0.0777386725 0.039446529 0.407999992
+v -0.0785000026 0.038937822 0.0920000076
+v -0.0785000026 0.038937822 0.407999992
+v -0.0793212205 0.0385328457 0.0920000076
+v -0.0793212205 0.0385328457 0.407999992
+v -0.0801882669 0.0382385217 0.0920000076
+v -0.0801882669 0.0382385217 0.407999992
+v -0.0810863152 0.0380598865 0.0920000076
+v -0.0810863152 0.0380598865 0.407999992
+v -0.0820000023 0.0380000025 0.0920000076
+v -0.0820000023 0.0380000025 0.407999992
+v -0.0829136893 0.0380598865 0.0920000076
+v -0.0829136893 0.0380598865 0.407999992
+v -0.0838117376 0.0382385217 0.0920000076
+v -0.0838117376 0.0382385217 0.407999992
+v -0.084678784 0.0385328457 0.0920000076
+v -0.084678784 0.0385328457 0.407999992
+v -0.0855000019 0.038937822 0.0920000076
+v -0.0855000019 0.038937822 0.407999992
+v -0.086261332 0.039446529 0.0920000076
+v -0.086261332 0.039446529 0.407999992
+v -0.0869497508 0.0400502533 0.0920000076
+v -0.0869497508 0.0400502533 0.407999992
+v -0.0875534788 0.040738672 0.0920000076
+v -0.0875534788 0.040738672 0.407999992
+v -0.0880621821 0.0415000021 0.0920000076
+v -0.0880621821 0.0415000021 0.407999992
+v -0.0884671584 0.0423212163 0.0920000076
+v -0.0884671584 0.0423212163 0.407999992
+v -0.0887614861 0.0431882702 0.0920000076
+v -0.0887614861 0.0431882702 0.407999992
+v -0.0889401138 0.0440863185 0.0920000076
+v -0.0889401138 0.0440863185 0.407999992
+v -0.0890000015 0.0450000018 0.0920000076
+v -0.0890000015 0.0450000018 0.407999992
+v -0.0889401138 0.0459136851 0.0920000076
+v -0.0889401138 0.0459136851 0.407999992
+v -0.0887614861 0.0468117334 0.0920000076
+v -0.0887614861 0.0468117334 0.407999992
+v -0.0884671584 0.0476787873 0.0920000076
+v -0.0884671584 0.0476787873 0.407999992
+v -0.0880621821 0.0485000014 0.0920000076
+v -0.0880621821 0.0485000014 0.407999992
+v -0.0875534788 0.0492613316 0.0920000076
+v -0.0875534788 0.0492613316 0.407999992
+v -0.0869497508 0.0499497503 0.0920000076
+v -0.0869497508 0.0499497503 0.407999992
+v -0.086261332 0.0505534746 0.0920000076
+v -0.086261332 0.0505534746 0.407999992
+v -0.0855000019 0.0510621816 0.0920000076
+v -0.0855000019 0.0510621816 0.407999992
+v -0.084678784 0.0514671579 0.0920000076
+v -0.084678784 0.0514671579 0.407999992
+v -0.0838117376 0.0517614819 0.0920000076
+v -0.0838117376 0.0517614819 0.407999992
+v -0.0829136893 0.051940117 0.0920000076
+v -0.0829136893 0.051940117 0.407999992
+usemtl stainless_steel
+f 193 194 196
+usemtl stainless_steel
+f 193 196 195
+usemtl stainless_steel
+f 195 196 198
+usemtl stainless_steel
+f 195 198 197
+usemtl stainless_steel
+f 197 198 200
+usemtl stainless_steel
+f 197 200 199
+usemtl stainless_steel
+f 199 200 202
+usemtl stainless_steel
+f 199 202 201
+usemtl stainless_steel
+f 201 202 204
+usemtl stainless_steel
+f 201 204 203
+usemtl stainless_steel
+f 203 204 206
+usemtl stainless_steel
+f 203 206 205
+usemtl stainless_steel
+f 205 206 208
+usemtl stainless_steel
+f 205 208 207
+usemtl stainless_steel
+f 207 208 210
+usemtl stainless_steel
+f 207 210 209
+usemtl stainless_steel
+f 209 210 212
+usemtl stainless_steel
+f 209 212 211
+usemtl stainless_steel
+f 211 212 214
+usemtl stainless_steel
+f 211 214 213
+usemtl stainless_steel
+f 213 214 216
+usemtl stainless_steel
+f 213 216 215
+usemtl stainless_steel
+f 215 216 218
+usemtl stainless_steel
+f 215 218 217
+usemtl stainless_steel
+f 217 218 220
+usemtl stainless_steel
+f 217 220 219
+usemtl stainless_steel
+f 219 220 222
+usemtl stainless_steel
+f 219 222 221
+usemtl stainless_steel
+f 221 222 224
+usemtl stainless_steel
+f 221 224 223
+usemtl stainless_steel
+f 223 224 226
+usemtl stainless_steel
+f 223 226 225
+usemtl stainless_steel
+f 225 226 228
+usemtl stainless_steel
+f 225 228 227
+usemtl stainless_steel
+f 227 228 230
+usemtl stainless_steel
+f 227 230 229
+usemtl stainless_steel
+f 229 230 232
+usemtl stainless_steel
+f 229 232 231
+usemtl stainless_steel
+f 231 232 234
+usemtl stainless_steel
+f 231 234 233
+usemtl stainless_steel
+f 233 234 236
+usemtl stainless_steel
+f 233 236 235
+usemtl stainless_steel
+f 235 236 238
+usemtl stainless_steel
+f 235 238 237
+usemtl stainless_steel
+f 237 238 240
+usemtl stainless_steel
+f 237 240 239
+usemtl stainless_steel
+f 239 240 242
+usemtl stainless_steel
+f 239 242 241
+usemtl stainless_steel
+f 241 242 244
+usemtl stainless_steel
+f 241 244 243
+usemtl stainless_steel
+f 243 244 246
+usemtl stainless_steel
+f 243 246 245
+usemtl stainless_steel
+f 245 246 248
+usemtl stainless_steel
+f 245 248 247
+usemtl stainless_steel
+f 247 248 250
+usemtl stainless_steel
+f 247 250 249
+usemtl stainless_steel
+f 249 250 252
+usemtl stainless_steel
+f 249 252 251
+usemtl stainless_steel
+f 251 252 254
+usemtl stainless_steel
+f 251 254 253
+usemtl stainless_steel
+f 253 254 256
+usemtl stainless_steel
+f 253 256 255
+usemtl stainless_steel
+f 255 256 258
+usemtl stainless_steel
+f 255 258 257
+usemtl stainless_steel
+f 257 258 260
+usemtl stainless_steel
+f 257 260 259
+usemtl stainless_steel
+f 259 260 262
+usemtl stainless_steel
+f 259 262 261
+usemtl stainless_steel
+f 261 262 264
+usemtl stainless_steel
+f 261 264 263
+usemtl stainless_steel
+f 263 264 266
+usemtl stainless_steel
+f 263 266 265
+usemtl stainless_steel
+f 265 266 268
+usemtl stainless_steel
+f 265 268 267
+usemtl stainless_steel
+f 267 268 270
+usemtl stainless_steel
+f 267 270 269
+usemtl stainless_steel
+f 269 270 272
+usemtl stainless_steel
+f 269 272 271
+usemtl stainless_steel
+f 271 272 274
+usemtl stainless_steel
+f 271 274 273
+usemtl stainless_steel
+f 273 274 276
+usemtl stainless_steel
+f 273 276 275
+usemtl stainless_steel
+f 275 276 278
+usemtl stainless_steel
+f 275 278 277
+usemtl stainless_steel
+f 277 278 280
+usemtl stainless_steel
+f 277 280 279
+usemtl stainless_steel
+f 279 280 282
+usemtl stainless_steel
+f 279 282 281
+usemtl stainless_steel
+f 281 282 284
+usemtl stainless_steel
+f 281 284 283
+usemtl stainless_steel
+f 283 284 286
+usemtl stainless_steel
+f 283 286 285
+usemtl stainless_steel
+f 198 196 194
+usemtl stainless_steel
+f 194 288 286
+usemtl stainless_steel
+f 286 284 282
+usemtl stainless_steel
+f 282 280 278
+usemtl stainless_steel
+f 278 276 274
+usemtl stainless_steel
+f 274 272 270
+usemtl stainless_steel
+f 270 268 266
+usemtl stainless_steel
+f 266 264 262
+usemtl stainless_steel
+f 262 260 258
+usemtl stainless_steel
+f 258 256 254
+usemtl stainless_steel
+f 254 252 250
+usemtl stainless_steel
+f 250 248 246
+usemtl stainless_steel
+f 246 244 242
+usemtl stainless_steel
+f 242 240 238
+usemtl stainless_steel
+f 238 236 234
+usemtl stainless_steel
+f 234 232 230
+usemtl stainless_steel
+f 230 228 226
+usemtl stainless_steel
+f 226 224 222
+usemtl stainless_steel
+f 222 220 218
+usemtl stainless_steel
+f 218 216 214
+usemtl stainless_steel
+f 214 212 210
+usemtl stainless_steel
+f 210 208 206
+usemtl stainless_steel
+f 206 204 202
+usemtl stainless_steel
+f 202 200 198
+usemtl stainless_steel
+f 198 194 286
+usemtl stainless_steel
+f 286 282 278
+usemtl stainless_steel
+f 278 274 270
+usemtl stainless_steel
+f 270 266 262
+usemtl stainless_steel
+f 262 258 254
+usemtl stainless_steel
+f 254 250 246
+usemtl stainless_steel
+f 246 242 238
+usemtl stainless_steel
+f 238 234 230
+usemtl stainless_steel
+f 230 226 222
+usemtl stainless_steel
+f 222 218 214
+usemtl stainless_steel
+f 214 210 206
+usemtl stainless_steel
+f 206 202 198
+usemtl stainless_steel
+f 198 286 278
+usemtl stainless_steel
+f 278 270 262
+usemtl stainless_steel
+f 262 254 246
+usemtl stainless_steel
+f 246 238 230
+usemtl stainless_steel
+f 230 222 214
+usemtl stainless_steel
+f 214 206 198
+usemtl stainless_steel
+f 198 278 262
+usemtl stainless_steel
+f 262 246 230
+usemtl stainless_steel
+f 230 214 198
+usemtl stainless_steel
+f 262 230 198
+usemtl stainless_steel
+f 285 286 288
+usemtl stainless_steel
+f 285 288 287
+usemtl stainless_steel
+f 287 288 194
+usemtl stainless_steel
+f 287 194 193
+usemtl stainless_steel
+f 287 193 195
+usemtl stainless_steel
+f 195 197 199
+usemtl stainless_steel
+f 199 201 203
+usemtl stainless_steel
+f 203 205 207
+usemtl stainless_steel
+f 207 209 211
+usemtl stainless_steel
+f 211 213 215
+usemtl stainless_steel
+f 215 217 219
+usemtl stainless_steel
+f 219 221 223
+usemtl stainless_steel
+f 223 225 227
+usemtl stainless_steel
+f 227 229 231
+usemtl stainless_steel
+f 231 233 235
+usemtl stainless_steel
+f 235 237 239
+usemtl stainless_steel
+f 239 241 243
+usemtl stainless_steel
+f 243 245 247
+usemtl stainless_steel
+f 247 249 251
+usemtl stainless_steel
+f 251 253 255
+usemtl stainless_steel
+f 255 257 259
+usemtl stainless_steel
+f 259 261 263
+usemtl stainless_steel
+f 263 265 267
+usemtl stainless_steel
+f 267 269 271
+usemtl stainless_steel
+f 271 273 275
+usemtl stainless_steel
+f 275 277 279
+usemtl stainless_steel
+f 279 281 283
+usemtl stainless_steel
+f 283 285 287
+usemtl stainless_steel
+f 287 195 199
+usemtl stainless_steel
+f 199 203 207
+usemtl stainless_steel
+f 207 211 215
+usemtl stainless_steel
+f 215 219 223
+usemtl stainless_steel
+f 223 227 231
+usemtl stainless_steel
+f 231 235 239
+usemtl stainless_steel
+f 239 243 247
+usemtl stainless_steel
+f 247 251 255
+usemtl stainless_steel
+f 255 259 263
+usemtl stainless_steel
+f 263 267 271
+usemtl stainless_steel
+f 271 275 279
+usemtl stainless_steel
+f 279 283 287
+usemtl stainless_steel
+f 287 199 207
+usemtl stainless_steel
+f 207 215 223
+usemtl stainless_steel
+f 223 231 239
+usemtl stainless_steel
+f 239 247 255
+usemtl stainless_steel
+f 255 263 271
+usemtl stainless_steel
+f 271 279 287
+usemtl stainless_steel
+f 287 207 223
+usemtl stainless_steel
+f 223 239 255
+usemtl stainless_steel
+f 255 271 287
+usemtl stainless_steel
+f 223 255 287
+o guide_rail.001
+v -0.0260000005 0.0520000011 0.0920000076
+v -0.0260000005 0.0520000011 0.407999992
+v -0.0250863172 0.051940117 0.0920000076
+v -0.0250863172 0.051940117 0.407999992
+v -0.0241882671 0.0517614819 0.0920000076
+v -0.0241882671 0.0517614819 0.407999992
+v -0.0233212169 0.0514671579 0.0920000076
+v -0.0233212169 0.0514671579 0.407999992
+v -0.0225000009 0.0510621816 0.0920000076
+v -0.0225000009 0.0510621816 0.407999992
+v -0.0217386708 0.0505534746 0.0920000076
+v -0.0217386708 0.0505534746 0.407999992
+v -0.021050252 0.0499497503 0.0920000076
+v -0.021050252 0.0499497503 0.407999992
+v -0.0204465277 0.0492613316 0.0920000076
+v -0.0204465277 0.0492613316 0.407999992
+v -0.0199378226 0.0485000014 0.0920000076
+v -0.0199378226 0.0485000014 0.407999992
+v -0.0195328444 0.0476787873 0.0920000076
+v -0.0195328444 0.0476787873 0.407999992
+v -0.0192385204 0.0468117334 0.0920000076
+v -0.0192385204 0.0468117334 0.407999992
+v -0.0190598853 0.0459136851 0.0920000076
+v -0.0190598853 0.0459136851 0.407999992
+v -0.0190000013 0.0450000018 0.0920000076
+v -0.0190000013 0.0450000018 0.407999992
+v -0.0190598853 0.0440863185 0.0920000076
+v -0.0190598853 0.0440863185 0.407999992
+v -0.0192385204 0.0431882702 0.0920000076
+v -0.0192385204 0.0431882702 0.407999992
+v -0.0195328444 0.0423212163 0.0920000076
+v -0.0195328444 0.0423212163 0.407999992
+v -0.0199378226 0.0415000021 0.0920000076
+v -0.0199378226 0.0415000021 0.407999992
+v -0.0204465277 0.040738672 0.0920000076
+v -0.0204465277 0.040738672 0.407999992
+v -0.021050252 0.0400502533 0.0920000076
+v -0.021050252 0.0400502533 0.407999992
+v -0.0217386708 0.039446529 0.0920000076
+v -0.0217386708 0.039446529 0.407999992
+v -0.0225000009 0.038937822 0.0920000076
+v -0.0225000009 0.038937822 0.407999992
+v -0.0233212169 0.0385328457 0.0920000076
+v -0.0233212169 0.0385328457 0.407999992
+v -0.0241882671 0.0382385217 0.0920000076
+v -0.0241882671 0.0382385217 0.407999992
+v -0.0250863172 0.0380598865 0.0920000076
+v -0.0250863172 0.0380598865 0.407999992
+v -0.0260000005 0.0380000025 0.0920000076
+v -0.0260000005 0.0380000025 0.407999992
+v -0.0269136839 0.0380598865 0.0920000076
+v -0.0269136839 0.0380598865 0.407999992
+v -0.027811734 0.0382385217 0.0920000076
+v -0.027811734 0.0382385217 0.407999992
+v -0.0286787841 0.0385328457 0.0920000076
+v -0.0286787841 0.0385328457 0.407999992
+v -0.0295000002 0.038937822 0.0920000076
+v -0.0295000002 0.038937822 0.407999992
+v -0.0302613303 0.039446529 0.0920000076
+v -0.0302613303 0.039446529 0.407999992
+v -0.0309497491 0.0400502533 0.0920000076
+v -0.0309497491 0.0400502533 0.407999992
+v -0.0315534733 0.040738672 0.0920000076
+v -0.0315534733 0.040738672 0.407999992
+v -0.0320621803 0.0415000021 0.0920000076
+v -0.0320621803 0.0415000021 0.407999992
+v -0.0324671566 0.0423212163 0.0920000076
+v -0.0324671566 0.0423212163 0.407999992
+v -0.0327614807 0.0431882702 0.0920000076
+v -0.0327614807 0.0431882702 0.407999992
+v -0.0329401158 0.0440863185 0.0920000076
+v -0.0329401158 0.0440863185 0.407999992
+v -0.0329999998 0.0450000018 0.0920000076
+v -0.0329999998 0.0450000018 0.407999992
+v -0.0329401158 0.0459136851 0.0920000076
+v -0.0329401158 0.0459136851 0.407999992
+v -0.0327614807 0.0468117334 0.0920000076
+v -0.0327614807 0.0468117334 0.407999992
+v -0.0324671566 0.0476787873 0.0920000076
+v -0.0324671566 0.0476787873 0.407999992
+v -0.0320621803 0.0485000014 0.0920000076
+v -0.0320621803 0.0485000014 0.407999992
+v -0.0315534733 0.0492613316 0.0920000076
+v -0.0315534733 0.0492613316 0.407999992
+v -0.0309497491 0.0499497503 0.0920000076
+v -0.0309497491 0.0499497503 0.407999992
+v -0.0302613303 0.0505534746 0.0920000076
+v -0.0302613303 0.0505534746 0.407999992
+v -0.0295000002 0.0510621816 0.0920000076
+v -0.0295000002 0.0510621816 0.407999992
+v -0.0286787841 0.0514671579 0.0920000076
+v -0.0286787841 0.0514671579 0.407999992
+v -0.027811734 0.0517614819 0.0920000076
+v -0.027811734 0.0517614819 0.407999992
+v -0.0269136839 0.051940117 0.0920000076
+v -0.0269136839 0.051940117 0.407999992
+usemtl stainless_steel
+f 289 290 292
+usemtl stainless_steel
+f 289 292 291
+usemtl stainless_steel
+f 291 292 294
+usemtl stainless_steel
+f 291 294 293
+usemtl stainless_steel
+f 293 294 296
+usemtl stainless_steel
+f 293 296 295
+usemtl stainless_steel
+f 295 296 298
+usemtl stainless_steel
+f 295 298 297
+usemtl stainless_steel
+f 297 298 300
+usemtl stainless_steel
+f 297 300 299
+usemtl stainless_steel
+f 299 300 302
+usemtl stainless_steel
+f 299 302 301
+usemtl stainless_steel
+f 301 302 304
+usemtl stainless_steel
+f 301 304 303
+usemtl stainless_steel
+f 303 304 306
+usemtl stainless_steel
+f 303 306 305
+usemtl stainless_steel
+f 305 306 308
+usemtl stainless_steel
+f 305 308 307
+usemtl stainless_steel
+f 307 308 310
+usemtl stainless_steel
+f 307 310 309
+usemtl stainless_steel
+f 309 310 312
+usemtl stainless_steel
+f 309 312 311
+usemtl stainless_steel
+f 311 312 314
+usemtl stainless_steel
+f 311 314 313
+usemtl stainless_steel
+f 313 314 316
+usemtl stainless_steel
+f 313 316 315
+usemtl stainless_steel
+f 315 316 318
+usemtl stainless_steel
+f 315 318 317
+usemtl stainless_steel
+f 317 318 320
+usemtl stainless_steel
+f 317 320 319
+usemtl stainless_steel
+f 319 320 322
+usemtl stainless_steel
+f 319 322 321
+usemtl stainless_steel
+f 321 322 324
+usemtl stainless_steel
+f 321 324 323
+usemtl stainless_steel
+f 323 324 326
+usemtl stainless_steel
+f 323 326 325
+usemtl stainless_steel
+f 325 326 328
+usemtl stainless_steel
+f 325 328 327
+usemtl stainless_steel
+f 327 328 330
+usemtl stainless_steel
+f 327 330 329
+usemtl stainless_steel
+f 329 330 332
+usemtl stainless_steel
+f 329 332 331
+usemtl stainless_steel
+f 331 332 334
+usemtl stainless_steel
+f 331 334 333
+usemtl stainless_steel
+f 333 334 336
+usemtl stainless_steel
+f 333 336 335
+usemtl stainless_steel
+f 335 336 338
+usemtl stainless_steel
+f 335 338 337
+usemtl stainless_steel
+f 337 338 340
+usemtl stainless_steel
+f 337 340 339
+usemtl stainless_steel
+f 339 340 342
+usemtl stainless_steel
+f 339 342 341
+usemtl stainless_steel
+f 341 342 344
+usemtl stainless_steel
+f 341 344 343
+usemtl stainless_steel
+f 343 344 346
+usemtl stainless_steel
+f 343 346 345
+usemtl stainless_steel
+f 345 346 348
+usemtl stainless_steel
+f 345 348 347
+usemtl stainless_steel
+f 347 348 350
+usemtl stainless_steel
+f 347 350 349
+usemtl stainless_steel
+f 349 350 352
+usemtl stainless_steel
+f 349 352 351
+usemtl stainless_steel
+f 351 352 354
+usemtl stainless_steel
+f 351 354 353
+usemtl stainless_steel
+f 353 354 356
+usemtl stainless_steel
+f 353 356 355
+usemtl stainless_steel
+f 355 356 358
+usemtl stainless_steel
+f 355 358 357
+usemtl stainless_steel
+f 357 358 360
+usemtl stainless_steel
+f 357 360 359
+usemtl stainless_steel
+f 359 360 362
+usemtl stainless_steel
+f 359 362 361
+usemtl stainless_steel
+f 361 362 364
+usemtl stainless_steel
+f 361 364 363
+usemtl stainless_steel
+f 363 364 366
+usemtl stainless_steel
+f 363 366 365
+usemtl stainless_steel
+f 365 366 368
+usemtl stainless_steel
+f 365 368 367
+usemtl stainless_steel
+f 367 368 370
+usemtl stainless_steel
+f 367 370 369
+usemtl stainless_steel
+f 369 370 372
+usemtl stainless_steel
+f 369 372 371
+usemtl stainless_steel
+f 371 372 374
+usemtl stainless_steel
+f 371 374 373
+usemtl stainless_steel
+f 373 374 376
+usemtl stainless_steel
+f 373 376 375
+usemtl stainless_steel
+f 375 376 378
+usemtl stainless_steel
+f 375 378 377
+usemtl stainless_steel
+f 377 378 380
+usemtl stainless_steel
+f 377 380 379
+usemtl stainless_steel
+f 379 380 382
+usemtl stainless_steel
+f 379 382 381
+usemtl stainless_steel
+f 294 292 290
+usemtl stainless_steel
+f 290 384 382
+usemtl stainless_steel
+f 382 380 378
+usemtl stainless_steel
+f 378 376 374
+usemtl stainless_steel
+f 374 372 370
+usemtl stainless_steel
+f 370 368 366
+usemtl stainless_steel
+f 366 364 362
+usemtl stainless_steel
+f 362 360 358
+usemtl stainless_steel
+f 358 356 354
+usemtl stainless_steel
+f 354 352 350
+usemtl stainless_steel
+f 350 348 346
+usemtl stainless_steel
+f 346 344 342
+usemtl stainless_steel
+f 342 340 338
+usemtl stainless_steel
+f 338 336 334
+usemtl stainless_steel
+f 334 332 330
+usemtl stainless_steel
+f 330 328 326
+usemtl stainless_steel
+f 326 324 322
+usemtl stainless_steel
+f 322 320 318
+usemtl stainless_steel
+f 318 316 314
+usemtl stainless_steel
+f 314 312 310
+usemtl stainless_steel
+f 310 308 306
+usemtl stainless_steel
+f 306 304 302
+usemtl stainless_steel
+f 302 300 298
+usemtl stainless_steel
+f 298 296 294
+usemtl stainless_steel
+f 294 290 382
+usemtl stainless_steel
+f 382 378 374
+usemtl stainless_steel
+f 374 370 366
+usemtl stainless_steel
+f 366 362 358
+usemtl stainless_steel
+f 358 354 350
+usemtl stainless_steel
+f 350 346 342
+usemtl stainless_steel
+f 342 338 334
+usemtl stainless_steel
+f 334 330 326
+usemtl stainless_steel
+f 326 322 318
+usemtl stainless_steel
+f 318 314 310
+usemtl stainless_steel
+f 310 306 302
+usemtl stainless_steel
+f 302 298 294
+usemtl stainless_steel
+f 294 382 374
+usemtl stainless_steel
+f 374 366 358
+usemtl stainless_steel
+f 358 350 342
+usemtl stainless_steel
+f 342 334 326
+usemtl stainless_steel
+f 326 318 310
+usemtl stainless_steel
+f 310 302 294
+usemtl stainless_steel
+f 294 374 358
+usemtl stainless_steel
+f 358 342 326
+usemtl stainless_steel
+f 326 310 294
+usemtl stainless_steel
+f 358 326 294
+usemtl stainless_steel
+f 381 382 384
+usemtl stainless_steel
+f 381 384 383
+usemtl stainless_steel
+f 383 384 290
+usemtl stainless_steel
+f 383 290 289
+usemtl stainless_steel
+f 383 289 291
+usemtl stainless_steel
+f 291 293 295
+usemtl stainless_steel
+f 295 297 299
+usemtl stainless_steel
+f 299 301 303
+usemtl stainless_steel
+f 303 305 307
+usemtl stainless_steel
+f 307 309 311
+usemtl stainless_steel
+f 311 313 315
+usemtl stainless_steel
+f 315 317 319
+usemtl stainless_steel
+f 319 321 323
+usemtl stainless_steel
+f 323 325 327
+usemtl stainless_steel
+f 327 329 331
+usemtl stainless_steel
+f 331 333 335
+usemtl stainless_steel
+f 335 337 339
+usemtl stainless_steel
+f 339 341 343
+usemtl stainless_steel
+f 343 345 347
+usemtl stainless_steel
+f 347 349 351
+usemtl stainless_steel
+f 351 353 355
+usemtl stainless_steel
+f 355 357 359
+usemtl stainless_steel
+f 359 361 363
+usemtl stainless_steel
+f 363 365 367
+usemtl stainless_steel
+f 367 369 371
+usemtl stainless_steel
+f 371 373 375
+usemtl stainless_steel
+f 375 377 379
+usemtl stainless_steel
+f 379 381 383
+usemtl stainless_steel
+f 383 291 295
+usemtl stainless_steel
+f 295 299 303
+usemtl stainless_steel
+f 303 307 311
+usemtl stainless_steel
+f 311 315 319
+usemtl stainless_steel
+f 319 323 327
+usemtl stainless_steel
+f 327 331 335
+usemtl stainless_steel
+f 335 339 343
+usemtl stainless_steel
+f 343 347 351
+usemtl stainless_steel
+f 351 355 359
+usemtl stainless_steel
+f 359 363 367
+usemtl stainless_steel
+f 367 371 375
+usemtl stainless_steel
+f 375 379 383
+usemtl stainless_steel
+f 383 295 303
+usemtl stainless_steel
+f 303 311 319
+usemtl stainless_steel
+f 319 327 335
+usemtl stainless_steel
+f 335 343 351
+usemtl stainless_steel
+f 351 359 367
+usemtl stainless_steel
+f 367 375 383
+usemtl stainless_steel
+f 383 303 319
+usemtl stainless_steel
+f 319 335 351
+usemtl stainless_steel
+f 351 367 383
+usemtl stainless_steel
+f 319 351 383
+o top_lid
+v -0.107000001 0.0665000007 0.414000005
+v -0.107000001 0.0595000014 0.421000004
+v -0.114 0.0665000007 0.421000004
+v -0.106999993 0.063004598 0.414935172
+v -0.110495403 0.0665000007 0.414935172
+v -0.11034748 0.0631525218 0.415843576
+v -0.110495403 0.0604351759 0.421000004
+v -0.106999993 0.0604351759 0.417504579
+v -0.11034748 0.061343573 0.417652518
+v -0.113064826 0.0665000007 0.417504579
+v -0.113064826 0.063004598 0.421000004
+v -0.112156421 0.0631525218 0.417652518
+v -0.107000001 0.0595000014 0.422999978
+v -0.107000001 0.0665000007 0.429999977
+v -0.114 0.0665000007 0.422999978
+v -0.106999993 0.0604351759 0.426495403
+v -0.110495403 0.0604351759 0.422999978
+v -0.11034748 0.061343573 0.426347464
+v -0.110495403 0.0665000007 0.42906481
+v -0.106999993 0.063004598 0.42906481
+v -0.11034748 0.0631525218 0.428156406
+v -0.113064826 0.063004598 0.422999978
+v -0.113064826 0.0665000007 0.426495403
+v -0.112156421 0.0631525218 0.426347464
+v -0.107000001 0.149500012 0.414000005
+v -0.114 0.149500012 0.421000004
+v -0.107000001 0.156500012 0.421000004
+v -0.110495403 0.149500012 0.414935172
+v -0.106999993 0.152995408 0.414935172
+v -0.11034748 0.152847484 0.415843576
+v -0.113064826 0.152995408 0.421000004
+v -0.113064826 0.149500012 0.417504579
+v -0.112156421 0.152847484 0.417652518
+v -0.106999993 0.15556483 0.417504579
+v -0.110495403 0.15556483 0.421000004
+v -0.11034748 0.15465644 0.417652518
+v -0.107000001 0.149500012 0.429999977
+v -0.107000001 0.156500012 0.422999978
+v -0.114 0.149500012 0.422999978
+v -0.106999993 0.152995408 0.42906481
+v -0.110495403 0.149500012 0.42906481
+v -0.11034748 0.152847484 0.428156406
+v -0.110495403 0.15556483 0.422999978
+v -0.106999993 0.15556483 0.426495403
+v -0.11034748 0.15465644 0.426347464
+v -0.113064826 0.149500012 0.426495403
+v -0.113064826 0.152995408 0.422999978
+v -0.112156421 0.152847484 0.426347464
+v -0.00100000203 0.0665000007 0.414000005
+v 0.00599999726 0.0665000007 0.421000004
+v -0.00100000203 0.0595000014 0.421000004
+v 0.00249540061 0.0665000007 0.414935172
+v -0.00100000575 0.063004598 0.414935172
+v 0.00234747306 0.0631525218 0.415843576
+v 0.00506481901 0.063004598 0.421000004
+v 0.00506481901 0.0665000007 0.417504579
+v 0.00415642187 0.0631525218 0.417652518
+v -0.00100000575 0.0604351759 0.417504579
+v 0.00249540061 0.0604351759 0.421000004
+v 0.00234747306 0.061343573 0.417652518
+v -0.00100000203 0.0665000007 0.429999977
+v -0.00100000203 0.0595000014 0.422999978
+v 0.00599999726 0.0665000007 0.422999978
+v -0.00100000575 0.063004598 0.42906481
+v 0.00249540061 0.0665000007 0.42906481
+v 0.00234747306 0.0631525218 0.428156406
+v 0.00249540061 0.0604351759 0.422999978
+v -0.00100000575 0.0604351759 0.426495403
+v 0.00234747306 0.061343573 0.426347464
+v 0.00506481901 0.0665000007 0.426495403
+v 0.00506481901 0.063004598 0.422999978
+v 0.00415642187 0.0631525218 0.426347464
+v -0.00100000203 0.149500012 0.414000005
+v -0.00100000203 0.156500012 0.421000004
+v 0.00599999726 0.149500012 0.421000004
+v -0.00100000575 0.152995408 0.414935172
+v 0.00249540061 0.149500012 0.414935172
+v 0.00234747306 0.152847484 0.415843576
+v 0.00249540061 0.15556483 0.421000004
+v -0.00100000575 0.15556483 0.417504579
+v 0.00234747306 0.15465644 0.417652518
+v 0.00506481901 0.149500012 0.417504579
+v 0.00506481901 0.152995408 0.421000004
+v 0.00415642187 0.152847484 0.417652518
+v -0.00100000203 0.149500012 0.429999977
+v 0.00599999726 0.149500012 0.422999978
+v -0.00100000203 0.156500012 0.422999978
+v 0.00249540061 0.149500012 0.42906481
+v -0.00100000575 0.152995408 0.42906481
+v 0.00234747306 0.152847484 0.428156406
+v 0.00506481901 0.152995408 0.422999978
+v 0.00506481901 0.149500012 0.426495403
+v 0.00415642187 0.152847484 0.426347464
+v -0.00100000575 0.15556483 0.426495403
+v 0.00249540061 0.15556483 0.422999978
+v 0.00234747306 0.15465644 0.426347464
+usemtl IKA_cool_white
+f 385 388 390
+usemtl IKA_cool_white
+f 385 390 389
+usemtl IKA_cool_white
+f 388 392 393
+usemtl IKA_cool_white
+f 388 393 390
+usemtl IKA_cool_white
+f 386 391 393
+usemtl IKA_cool_white
+f 386 393 392
+usemtl IKA_cool_white
+f 391 395 396
+usemtl IKA_cool_white
+f 391 396 393
+usemtl IKA_cool_white
+f 387 394 396
+usemtl IKA_cool_white
+f 387 396 395
+usemtl IKA_cool_white
+f 394 389 390
+usemtl IKA_cool_white
+f 394 390 396
+usemtl IKA_cool_white
+f 390 393 396
+usemtl IKA_cool_white
+f 397 400 402
+usemtl IKA_cool_white
+f 397 402 401
+usemtl IKA_cool_white
+f 400 404 405
+usemtl IKA_cool_white
+f 400 405 402
+usemtl IKA_cool_white
+f 398 403 405
+usemtl IKA_cool_white
+f 398 405 404
+usemtl IKA_cool_white
+f 403 407 408
+usemtl IKA_cool_white
+f 403 408 405
+usemtl IKA_cool_white
+f 399 406 408
+usemtl IKA_cool_white
+f 399 408 407
+usemtl IKA_cool_white
+f 406 401 402
+usemtl IKA_cool_white
+f 406 402 408
+usemtl IKA_cool_white
+f 402 405 408
+usemtl IKA_cool_white
+f 409 412 414
+usemtl IKA_cool_white
+f 409 414 413
+usemtl IKA_cool_white
+f 412 416 417
+usemtl IKA_cool_white
+f 412 417 414
+usemtl IKA_cool_white
+f 410 415 417
+usemtl IKA_cool_white
+f 410 417 416
+usemtl IKA_cool_white
+f 415 419 420
+usemtl IKA_cool_white
+f 415 420 417
+usemtl IKA_cool_white
+f 411 418 420
+usemtl IKA_cool_white
+f 411 420 419
+usemtl IKA_cool_white
+f 418 413 414
+usemtl IKA_cool_white
+f 418 414 420
+usemtl IKA_cool_white
+f 414 417 420
+usemtl IKA_cool_white
+f 421 424 426
+usemtl IKA_cool_white
+f 421 426 425
+usemtl IKA_cool_white
+f 424 428 429
+usemtl IKA_cool_white
+f 424 429 426
+usemtl IKA_cool_white
+f 422 427 429
+usemtl IKA_cool_white
+f 422 429 428
+usemtl IKA_cool_white
+f 427 431 432
+usemtl IKA_cool_white
+f 427 432 429
+usemtl IKA_cool_white
+f 423 430 432
+usemtl IKA_cool_white
+f 423 432 431
+usemtl IKA_cool_white
+f 430 425 426
+usemtl IKA_cool_white
+f 430 426 432
+usemtl IKA_cool_white
+f 426 429 432
+usemtl IKA_cool_white
+f 433 436 438
+usemtl IKA_cool_white
+f 433 438 437
+usemtl IKA_cool_white
+f 436 440 441
+usemtl IKA_cool_white
+f 436 441 438
+usemtl IKA_cool_white
+f 434 439 441
+usemtl IKA_cool_white
+f 434 441 440
+usemtl IKA_cool_white
+f 439 443 444
+usemtl IKA_cool_white
+f 439 444 441
+usemtl IKA_cool_white
+f 435 442 444
+usemtl IKA_cool_white
+f 435 444 443
+usemtl IKA_cool_white
+f 442 437 438
+usemtl IKA_cool_white
+f 442 438 444
+usemtl IKA_cool_white
+f 438 441 444
+usemtl IKA_cool_white
+f 445 448 450
+usemtl IKA_cool_white
+f 445 450 449
+usemtl IKA_cool_white
+f 448 452 453
+usemtl IKA_cool_white
+f 448 453 450
+usemtl IKA_cool_white
+f 446 451 453
+usemtl IKA_cool_white
+f 446 453 452
+usemtl IKA_cool_white
+f 451 455 456
+usemtl IKA_cool_white
+f 451 456 453
+usemtl IKA_cool_white
+f 447 454 456
+usemtl IKA_cool_white
+f 447 456 455
+usemtl IKA_cool_white
+f 454 449 450
+usemtl IKA_cool_white
+f 454 450 456
+usemtl IKA_cool_white
+f 450 453 456
+usemtl IKA_cool_white
+f 457 460 462
+usemtl IKA_cool_white
+f 457 462 461
+usemtl IKA_cool_white
+f 460 464 465
+usemtl IKA_cool_white
+f 460 465 462
+usemtl IKA_cool_white
+f 458 463 465
+usemtl IKA_cool_white
+f 458 465 464
+usemtl IKA_cool_white
+f 463 467 468
+usemtl IKA_cool_white
+f 463 468 465
+usemtl IKA_cool_white
+f 459 466 468
+usemtl IKA_cool_white
+f 459 468 467
+usemtl IKA_cool_white
+f 466 461 462
+usemtl IKA_cool_white
+f 466 462 468
+usemtl IKA_cool_white
+f 462 465 468
+usemtl IKA_cool_white
+f 469 472 474
+usemtl IKA_cool_white
+f 469 474 473
+usemtl IKA_cool_white
+f 472 476 477
+usemtl IKA_cool_white
+f 472 477 474
+usemtl IKA_cool_white
+f 470 475 477
+usemtl IKA_cool_white
+f 470 477 476
+usemtl IKA_cool_white
+f 475 479 480
+usemtl IKA_cool_white
+f 475 480 477
+usemtl IKA_cool_white
+f 471 478 480
+usemtl IKA_cool_white
+f 471 480 479
+usemtl IKA_cool_white
+f 478 473 474
+usemtl IKA_cool_white
+f 478 474 480
+usemtl IKA_cool_white
+f 474 477 480
+usemtl IKA_cool_white
+f 409 385 389
+usemtl IKA_cool_white
+f 409 389 412
+usemtl IKA_cool_white
+f 412 389 394
+usemtl IKA_cool_white
+f 412 394 416
+usemtl IKA_cool_white
+f 416 394 387
+usemtl IKA_cool_white
+f 416 387 410
+usemtl IKA_cool_white
+f 386 397 401
+usemtl IKA_cool_white
+f 386 401 391
+usemtl IKA_cool_white
+f 391 401 406
+usemtl IKA_cool_white
+f 391 406 395
+usemtl IKA_cool_white
+f 395 406 399
+usemtl IKA_cool_white
+f 395 399 387
+usemtl IKA_cool_white
+f 398 421 425
+usemtl IKA_cool_white
+f 398 425 403
+usemtl IKA_cool_white
+f 403 425 430
+usemtl IKA_cool_white
+f 403 430 407
+usemtl IKA_cool_white
+f 407 430 423
+usemtl IKA_cool_white
+f 407 423 399
+usemtl IKA_cool_white
+f 422 411 419
+usemtl IKA_cool_white
+f 422 419 427
+usemtl IKA_cool_white
+f 427 419 415
+usemtl IKA_cool_white
+f 427 415 431
+usemtl IKA_cool_white
+f 431 415 410
+usemtl IKA_cool_white
+f 431 410 423
+usemtl IKA_cool_white
+f 457 409 413
+usemtl IKA_cool_white
+f 457 413 460
+usemtl IKA_cool_white
+f 460 413 418
+usemtl IKA_cool_white
+f 460 418 464
+usemtl IKA_cool_white
+f 464 418 411
+usemtl IKA_cool_white
+f 464 411 458
+usemtl IKA_cool_white
+f 421 469 473
+usemtl IKA_cool_white
+f 421 473 424
+usemtl IKA_cool_white
+f 424 473 478
+usemtl IKA_cool_white
+f 424 478 428
+usemtl IKA_cool_white
+f 428 478 471
+usemtl IKA_cool_white
+f 428 471 422
+usemtl IKA_cool_white
+f 470 459 467
+usemtl IKA_cool_white
+f 470 467 475
+usemtl IKA_cool_white
+f 475 467 463
+usemtl IKA_cool_white
+f 475 463 479
+usemtl IKA_cool_white
+f 479 463 458
+usemtl IKA_cool_white
+f 479 458 471
+usemtl IKA_cool_white
+f 433 457 461
+usemtl IKA_cool_white
+f 433 461 436
+usemtl IKA_cool_white
+f 436 461 466
+usemtl IKA_cool_white
+f 436 466 440
+usemtl IKA_cool_white
+f 440 466 459
+usemtl IKA_cool_white
+f 440 459 434
+usemtl IKA_cool_white
+f 469 445 449
+usemtl IKA_cool_white
+f 469 449 472
+usemtl IKA_cool_white
+f 472 449 454
+usemtl IKA_cool_white
+f 472 454 476
+usemtl IKA_cool_white
+f 476 454 447
+usemtl IKA_cool_white
+f 476 447 470
+usemtl IKA_cool_white
+f 446 435 443
+usemtl IKA_cool_white
+f 446 443 451
+usemtl IKA_cool_white
+f 451 443 439
+usemtl IKA_cool_white
+f 451 439 455
+usemtl IKA_cool_white
+f 455 439 434
+usemtl IKA_cool_white
+f 455 434 447
+usemtl IKA_cool_white
+f 385 433 437
+usemtl IKA_cool_white
+f 385 437 388
+usemtl IKA_cool_white
+f 388 437 442
+usemtl IKA_cool_white
+f 388 442 392
+usemtl IKA_cool_white
+f 392 442 435
+usemtl IKA_cool_white
+f 392 435 386
+usemtl IKA_cool_white
+f 445 398 404
+usemtl IKA_cool_white
+f 445 404 448
+usemtl IKA_cool_white
+f 448 404 400
+usemtl IKA_cool_white
+f 448 400 452
+usemtl IKA_cool_white
+f 452 400 397
+usemtl IKA_cool_white
+f 452 397 446
+usemtl IKA_cool_white
+f 409 457 433
+usemtl IKA_cool_white
+f 409 433 385
+usemtl IKA_cool_white
+f 387 399 423
+usemtl IKA_cool_white
+f 387 423 410
+usemtl IKA_cool_white
+f 435 446 397
+usemtl IKA_cool_white
+f 435 397 386
+usemtl IKA_cool_white
+f 469 421 398
+usemtl IKA_cool_white
+f 469 398 445
+usemtl IKA_cool_white
+f 411 422 471
+usemtl IKA_cool_white
+f 411 471 458
+usemtl IKA_cool_white
+f 459 470 447
+usemtl IKA_cool_white
+f 459 447 434

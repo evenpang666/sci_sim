@@ -1,0 +1,6 @@
+# Material colors; no external textures required
+newmtl binder_vd56_aluminum
+Kd 0.66 0.7 0.72
+d 1
+Ns 210
+illum 2

@@ -9,9 +9,13 @@ class Facts:
     placed: bool = False
     lid_open: bool = False
     lid_closed: bool = False
+    lid_locked: bool = False
+    lid_unlocked: bool = False
+    lid_contact: bool = False
     loaded: bool = False
     balanced: bool = False
     button_contact: bool = False
+    open_button_contact: bool = False
     dropped: bool = False
     robot_collision: bool = False
     released: bool = False
@@ -39,6 +43,19 @@ class Facts:
     jtag_connected: bool = False
     power_button_contact: bool = False
     program_button_contact: bool = False
+    rack_in_basket: bool = False
+    basket_in_bath: bool = False
+    basket_on_table: bool = False
+    cover_open: bool = False
+    cover_closed: bool = False
+    cleaned: bool = False
+    substrate_on_chuck: bool = False
+    tip_over_sample: bool = False
+    menu_contact: bool = False
+    stop_contact: bool = False
+    substrate_target: bool = False
+    carrier_target: bool = False
+    pipette_at_source: bool = False
 
 
 @dataclass
@@ -49,6 +66,7 @@ class TaskState:
     mix_dwell: float = 0
     has_mixed: bool = False
     has_opened: bool = False
+    has_unlocked: bool = False
     has_loaded: bool = False
     running: bool = False
     run_dwell: float = 0
@@ -86,6 +104,14 @@ class TaskState:
     previous_power_contact: bool = False
     previous_program_contact: bool = False
     previous_test_contact: bool = False
+    has_basket_loaded: bool = False
+    has_basket_returned: bool = False
+    has_substrate_loaded: bool = False
+    has_configured: bool = False
+    has_configured: bool = False
+    config_taps: int = 0
+    previous_menu_contact: bool = False
+    has_spun: bool = False
 
     def update(self, facts: Facts, dt: float):
         self._advance(facts, dt)
@@ -109,105 +135,76 @@ class TaskState:
             self.has_mixed |= self.mix_dwell >= self.mix_required
             self.phase = "place" if self.has_mixed else "mix" if facts.grasped else "grasp"
             complete = self.has_mixed and facts.placed and facts.released and facts.stable
-        elif self.task == 'slide_cleaning':
-            self.has_rack_loaded |= (facts.rack_in_beaker and facts.beaker_on_table
-                                     and facts.released and facts.stable)
-            ready = (self.has_rack_loaded and facts.rack_in_beaker
-                     and facts.beaker_in_cleaner and facts.released and facts.water_ready)
-            self.has_beaker_loaded |= ready and facts.stable
+        elif self.task == "elmasonic_cleaning":
+            # For Elmasonic, open means the detached cover is parked; closed means it is seated.
+            self.has_rack_loaded |= facts.rack_in_basket and facts.released and facts.stable
+            ready = self.has_rack_loaded and facts.rack_in_basket and facts.basket_in_bath
+            self.has_basket_loaded |= ready and facts.cover_open and facts.released and facts.stable
             if self.running and not self.has_cleaned:
-                if not ready:
-                    self.failed, self.failure_reason = True, 'cleaning_load_removed_during_run'
+                if not ready or not facts.cover_closed:
+                    self.failed, self.failure_reason = True, "cleaning_load_or_cover_changed_during_run"
                     return
                 self.run_dwell += dt
                 if self.run_dwell >= self.run_required:
                     self.has_cleaned = True
                     self.running = False
-            elif not self.has_cleaned and self.has_beaker_loaded and ready and facts.button_contact:
+            elif self.has_basket_loaded and ready and facts.cover_closed and facts.button_contact:
                 self.running = True
-            self.has_beaker_returned |= (self.has_cleaned and facts.beaker_on_table
-                                         and facts.rack_in_beaker and facts.released and facts.stable)
-            self.has_dryer_opened |= self.has_beaker_returned and facts.dryer_open
-            self.has_dryer_loaded |= (self.has_dryer_opened and facts.dryer_open
-                                      and facts.beaker_in_dryer and facts.rack_in_beaker
-                                      and facts.released and facts.stable)
-            self.phase = ('close_dryer' if self.has_dryer_loaded else
-                          'load_dryer' if self.has_dryer_opened else
-                          'open_dryer' if self.has_beaker_returned else
-                          'return_beaker' if self.has_cleaned else
-                          'clean' if self.running else
-                          'start' if self.has_beaker_loaded and ready else
-                          'load_cleaner' if self.has_rack_loaded else 'load_beaker')
-            complete = (self.has_dryer_loaded and facts.beaker_in_dryer
-                        and facts.rack_in_beaker and facts.dryer_closed
-                        and facts.released and facts.stable)
-        elif self.task == 'spin_coating':
+            self.has_basket_returned |= self.has_cleaned and facts.basket_on_table and facts.released and facts.stable
+            self.phase = (
+                "retrieve_carrier" if self.has_basket_returned else
+                "remove_cover" if self.has_cleaned and not facts.cover_open and not facts.basket_on_table else
+                "return_basket" if self.has_cleaned else
+                "clean" if self.running else
+                "start_cleaning" if self.has_basket_loaded and facts.cover_closed else
+                "replace_cover" if self.has_basket_loaded else
+                "load_bath" if self.has_rack_loaded else
+                "load_carrier" if facts.cover_open else "remove_cover"
+            )
+            complete = self.has_cleaned and self.has_basket_returned and facts.carrier_target and facts.released and facts.stable
+        elif self.task == "ossila_coating":
             self.has_opened |= facts.lid_open
-            self.has_loaded |= self.has_opened and facts.lid_open and facts.loaded and facts.released
-            if not self.has_aspirated:
-                eligible = self.has_loaded and facts.loaded and facts.lid_open and facts.tip_immersed
-                self.aspirate_dwell = self.aspirate_dwell + dt if eligible else 0
-                self.has_aspirated = self.aspirate_dwell >= .5
-            if self.has_aspirated and not self.has_dispensed:
-                self.dispense_dwell = self.dispense_dwell + dt if facts.tip_over_slide else 0
-                if self.dispense_dwell >= .4:
-                    self.has_dispensed = True
-                    self.dose_count = 1
-            if self.has_dispensed:
-                self.drop_age += dt
-            self.has_pipette_returned |= (self.has_dispensed and facts.lid_open
-                                         and facts.pipette_returned and facts.stable)
-            ready = (self.has_loaded and self.has_dispensed and self.has_pipette_returned
-                     and facts.loaded and facts.pipette_returned and facts.released and facts.lid_closed)
-            if self.running and not ready:
-                self.failed, self.failure_reason = True, 'spin_interlock_opened_during_run'
-                return
-            if not self.has_spun and ready and facts.button_contact:
-                self.running = True
-            if self.running and facts.spinning:
+            self.has_substrate_loaded |= self.has_opened and facts.lid_open and facts.substrate_on_chuck and facts.released
+            self.has_loaded = self.has_substrate_loaded
+            self.has_aspirated |= facts.pipette_at_source
+            self.has_dispensed |= self.has_aspirated and facts.tip_over_sample
+            if facts.menu_contact and not self.previous_menu_contact:
+                self.config_taps += 1
+            self.previous_menu_contact = facts.menu_contact
+            self.has_configured |= self.config_taps >= 2
+            if self.running:
                 self.run_dwell += dt
-            self.phase = ('run' if self.running else 'start' if ready else
-                          'close' if self.has_pipette_returned else
-                          'return_pipette' if self.has_dispensed else
-                          'dispense' if self.has_aspirated else
-                          'aspirate' if self.has_loaded else
-                          'load' if self.has_opened else 'open')
-            if self.running and self.run_dwell >= self.run_required and facts.stable:
-                self.has_spun, self.running = True, False
-            complete = False
-            if self.has_spun:
-                if not facts.rotor_stopped and facts.lid_open:
-                    self.failed, self.failure_reason = True, 'spin_opened_before_rotor_stopped'
-                    return
-                self.has_spin_reopened |= (facts.rotor_stopped and facts.lid_open
-                                           and facts.loaded and facts.released and facts.stable)
-                self.has_flash_opened |= (self.has_spin_reopened and facts.lid_open
-                                          and facts.rotor_stopped and facts.flash_lid_open)
-                self.has_flash_loaded |= (self.has_flash_opened and facts.flash_lid_open
-                                          and facts.flash_loaded and facts.released and facts.stable)
-                flash_ready = (self.has_flash_loaded and facts.flash_loaded
-                               and facts.flash_lid_closed and facts.released
-                               and facts.pipette_returned and facts.rotor_stopped)
-                if self.flash_running and not flash_ready:
-                    self.failed, self.failure_reason = True, 'flash_interlock_opened_during_run'
-                    return
-                if flash_ready and facts.flash_button_contact:
-                    self.flash_running = True
-                if self.flash_running:
-                    self.flash_dwell += dt
-                self.phase = ('flash_run' if self.flash_running else
-                              'flash_start' if flash_ready else
-                              'close_flash' if self.has_flash_loaded else
-                              'transfer_flash' if self.has_flash_opened else
-                              'open_flash' if self.has_spin_reopened else
-                              'reopen_spin' if facts.rotor_stopped else 'stop_spin')
-                complete = (self.flash_running and self.flash_dwell >= self.flash_required
-                            and facts.stable)
+                if self.run_dwell >= self.run_required:
+                    self.has_spun = True
+                    self.running = False
+            elif (self.has_dispensed and self.has_configured and facts.lid_closed
+                  and facts.button_contact and not self.has_spun):
+                self.running = True
+                self.run_dwell = 0
+            self.has_spin_reopened |= self.has_spun and facts.lid_open
+            self.phase = (
+                "retrieve_substrate" if self.has_spin_reopened else
+                "reopen_lid" if self.has_spun else
+                "spin" if self.running else
+                "start_spin" if self.has_configured and facts.lid_closed else
+                "close_lid" if self.has_dispensed else
+                "configure_program" if self.has_dispensed else
+                "dispense_sample" if self.has_aspirated else
+                "aspirate_sample" if self.has_substrate_loaded else
+                "load_substrate" if facts.lid_open else "open_lid"
+            )
+            complete = self.has_spin_reopened and facts.substrate_target and facts.released and facts.stable
         else:
-            self.has_opened |= facts.lid_open
+            if self.task == "centrifuge":
+                self.has_unlocked |= facts.open_button_contact and facts.lid_unlocked
+                self.has_opened |= self.has_unlocked and facts.lid_open
+            else:
+                self.has_opened |= facts.lid_open
             self.has_loaded |= self.has_opened and facts.loaded and facts.released
             valid_load = facts.loaded and (self.task != "centrifuge" or facts.balanced)
-            closed_loaded = self.has_loaded and valid_load and facts.released and facts.lid_closed
+            closed_loaded = (self.has_loaded and valid_load and facts.released
+                             and facts.lid_closed
+                             and (self.task != "centrifuge" or facts.lid_locked))
             ready = closed_loaded and (self.task != 'thermal_cycler' or facts.knob_tightened)
             if self.running and not ready:
                 self.failed, self.failure_reason = True, "interlock_opened_during_run"
@@ -219,7 +216,8 @@ class TaskState:
             self.phase = ("run" if self.running else "start" if ready else
                           "tighten" if closed_loaded else
                           "close" if self.has_loaded and valid_load else
-                          "load" if self.has_opened else "open")
+                          "load" if self.has_opened else
+                          "open" if self.task != "centrifuge" or self.has_unlocked else "unlock")
             complete = self.running and self.run_dwell >= self.run_required and facts.stable
         self.settle_dwell = self.settle_dwell + dt if complete else 0
         self.success = self.settle_dwell >= .3
@@ -227,7 +225,12 @@ class TaskState:
             self.phase = "complete"
 
     def to_dict(self):
-        return asdict(self)
+        # Facts can contain NumPy scalar booleans from vectorized contact tests.
+        # Normalize them so CLI/validation JSON remains portable.
+        return {
+            key: value.item() if hasattr(value, "item") else value
+            for key, value in asdict(self).items()
+        }
 
     def _update_fpga(self, facts, dt):
         """Contact edges drive the fixture's latched power/configure/test controls.

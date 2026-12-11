@@ -1,0 +1,8 @@
+{
+  "catalog_id": "CHEM-013",
+  "status": "not_applicable",
+  "n_substances": 0,
+  "n_runtime_eligible": 0,
+  "reason_zh": "仅浴温与操作状态，未声称物质分析或清洗效率模板",
+  "dynamics_evidence": "engineering_assumption"
+}
