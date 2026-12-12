@@ -1,8 +1,8 @@
 """SAPIEN adapters for the ChemLab ultrasonic bath and spin coater."""
 from __future__ import annotations
 
-import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -11,11 +11,312 @@ import sapien
 from ....asset_runtime.primitives import BLUE, WHITE, actor, box
 from ....resources.bundled_assets.labware.model import draw_rack
 
-
 INSTRUMENTS = {
     "elmasonic_cleaning": ("elmasonic_s60h", "Elma Elmasonic S60H"),
     "ossila_coating": ("ossila_spincoater", "Ossila Spin Coater Standard V3"),
 }
+
+SPIN_SPEED_RAD_S = 24.0
+SPIN_MIN_SPEED_RAD_S = 2.0
+SPIN_SUBSTRATE_ERROR_M = 0.004
+PIPETTE_TIP_LOCAL = np.array([0.0, 0.0, 0.163])
+
+# The VD 56 is represented by a task-level process proxy.  These values are
+# deliberately explicit assumptions rather than claims about calibrated oven
+# dynamics or the real controller.
+OVEN_AMBIENT_C = 25.0
+OVEN_AMBIENT_PRESSURE_KPA = 101.3
+OVEN_DEFAULT_SETPOINT_C = 80.0
+OVEN_DEFAULT_REQUIRED_S = 5.0
+OVEN_DEFAULT_TARGET_PRESSURE_KPA = 5.0
+OVEN_TEMP_TAU_S = 2.0
+OVEN_PRESSURE_TAU_S = 1.5
+OVEN_TEMP_TOLERANCE_C = 1.0
+OVEN_PRESSURE_TOLERANCE_KPA = 0.75
+OVEN_DOOR_OPEN_RAD = 0.90
+OVEN_DOOR_CLOSED_RAD = 0.05
+OVEN_SAMPLE_XY_TOL_M = 0.035
+OVEN_SAMPLE_Z_TOL_M = 0.012
+# The source asset exposes four aggregate control-button collision regions.
+# The outer regions are used as a task adapter for Stop and Start; the full
+# five-key RD4 protocol remains outside this task-level integration.
+OVEN_STOP_BUTTON_X_MAX = -0.022
+OVEN_START_BUTTON_X_MIN = 0.026
+
+
+@dataclass
+class DryingOvenState:
+    """Minimal process state for the auxiliary VD 56 task adapter.
+
+    The source asset supplies geometry and articulated door/valves.  This
+    state object supplies the missing task semantics without pretending to be
+    a CFD, heater, vacuum-pump, or calibrated controller simulation.
+    """
+
+    powered: bool = True
+    pump_connected: bool = False
+    configured: bool = False
+    running: bool = False
+    complete: bool = False
+    failed: bool = False
+    failure_reason: str = ""
+    setpoint_c: float = OVEN_DEFAULT_SETPOINT_C
+    target_pressure_kpa: float = OVEN_AMBIENT_PRESSURE_KPA
+    required_s: float = OVEN_DEFAULT_REQUIRED_S
+    vacuum_required: bool = False
+    temperature_c: float = OVEN_AMBIENT_C
+    pressure_kpa: float = OVEN_AMBIENT_PRESSURE_KPA
+    process_dwell: float = 0.0
+
+
+def _oven_fail(state, reason):
+    state.failed = True
+    state.running = False
+    state.failure_reason = reason
+
+
+def configure_drying_oven(
+    station,
+    *,
+    setpoint_c=OVEN_DEFAULT_SETPOINT_C,
+    duration_s=OVEN_DEFAULT_REQUIRED_S,
+    vacuum_required=False,
+    target_pressure_kpa=OVEN_DEFAULT_TARGET_PRESSURE_KPA,
+):
+    """Configure the task-level thermal/vacuum process proxy."""
+    state = station.drying_oven_state
+    if state.running:
+        raise RuntimeError("drying_oven_running")
+    if not 0.0 < float(duration_s):
+        raise ValueError("drying_oven_duration_must_be_positive")
+    if not 0.0 <= float(setpoint_c) <= 240.0:
+        raise ValueError("drying_oven_setpoint_out_of_range")
+    if vacuum_required and not state.pump_connected:
+        raise RuntimeError("drying_oven_vacuum_pump_missing")
+    state.configured = True
+    state.complete = False
+    state.failed = False
+    state.failure_reason = ""
+    state.setpoint_c = float(setpoint_c)
+    state.required_s = float(duration_s)
+    state.vacuum_required = bool(vacuum_required)
+    state.target_pressure_kpa = (
+        float(target_pressure_kpa) if vacuum_required else OVEN_AMBIENT_PRESSURE_KPA
+    )
+    state.process_dwell = 0.0
+
+
+def start_drying_oven(station, *, door_closed, sample_loaded):
+    """Request a run after checking the physical task preconditions."""
+    state = station.drying_oven_state
+    if not state.powered:
+        state.failure_reason = "drying_oven_power_off"
+        return False
+    if state.failed:
+        state.failure_reason = "drying_oven_fault_latched"
+        return False
+    if not state.configured:
+        state.failure_reason = "drying_oven_not_configured"
+        return False
+    if not door_closed:
+        state.failure_reason = "drying_oven_door_open"
+        return False
+    if not sample_loaded:
+        state.failure_reason = "drying_oven_sample_missing"
+        return False
+    state.running = True
+    state.complete = False
+    state.process_dwell = 0.0
+    state.failure_reason = ""
+    return True
+
+
+def stop_drying_oven(station, reason="drying_oven_stopped"):
+    """Stop a run and optionally latch a task-visible failure."""
+    state = station.drying_oven_state
+    was_running = state.running
+    state.running = False
+    if reason and was_running:
+        _oven_fail(state, reason)
+    elif not state.failed:
+        state.failure_reason = "drying_oven_stop_idle"
+
+
+def set_drying_oven_power(station, enabled):
+    """Set mains state; removing power aborts a running process."""
+    state = station.drying_oven_state
+    state.powered = bool(enabled)
+    if not state.powered and state.running:
+        _oven_fail(state, "drying_oven_power_lost_during_run")
+
+
+def set_drying_oven_pump(station, connected):
+    """Attach/detach the external pump represented by the host boundary."""
+    state = station.drying_oven_state
+    state.pump_connected = bool(connected)
+    if state.running and state.vacuum_required and not state.pump_connected:
+        _oven_fail(state, "drying_oven_vacuum_pump_lost")
+
+
+def advance_drying_oven(state, dt, *, door_closed, sample_loaded):
+    """Advance the deterministic process proxy and enforce run interlocks."""
+    if not state.running:
+        return
+    if not state.powered:
+        _oven_fail(state, "drying_oven_power_lost_during_run")
+        return
+    if not door_closed:
+        _oven_fail(state, "drying_oven_door_open_during_run")
+        return
+    if not sample_loaded:
+        _oven_fail(state, "drying_oven_sample_removed_during_run")
+        return
+    if state.vacuum_required and not state.pump_connected:
+        _oven_fail(state, "drying_oven_vacuum_pump_lost")
+        return
+
+    dt = max(0.0, float(dt))
+    temp_alpha = 1.0 - math.exp(-dt / OVEN_TEMP_TAU_S)
+    state.temperature_c += (state.setpoint_c - state.temperature_c) * temp_alpha
+    if state.vacuum_required:
+        pressure_alpha = 1.0 - math.exp(-dt / OVEN_PRESSURE_TAU_S)
+        state.pressure_kpa += (state.target_pressure_kpa - state.pressure_kpa) * pressure_alpha
+    else:
+        state.pressure_kpa = OVEN_AMBIENT_PRESSURE_KPA
+
+    temperature_ready = abs(state.temperature_c - state.setpoint_c) <= OVEN_TEMP_TOLERANCE_C
+    pressure_ready = (
+        not state.vacuum_required
+        or abs(state.pressure_kpa - state.target_pressure_kpa) <= OVEN_PRESSURE_TOLERANCE_KPA
+    )
+    if temperature_ready and pressure_ready:
+        state.process_dwell += dt
+    else:
+        state.process_dwell = 0.0
+    if state.process_dwell >= state.required_s:
+        state.running = False
+        state.complete = True
+
+
+def _oven_door_angle(station):
+    qpos = np.asarray(station.drying_oven.get_qpos()).reshape(-1)
+    return float(qpos[station.chem["drying_oven"]["door_index"]])
+
+
+def _oven_sample_pose(station):
+    shelf = station.chem["drying_oven"]["links"]["shelf_lower"]
+    # The sample rests slightly above the shelf collision surface.
+    return shelf.pose.sp * sapien.Pose([0, 0, 0.006])
+
+
+def _oven_sample_loaded(env, station):
+    sample = station.objects.get("substrate")
+    if sample is None or env.is_held(sample):
+        return False
+    target = _oven_sample_pose(station)
+    sample_position = np.asarray(sample.pose.p)[0]
+    target_position = np.asarray(target.p)
+    if np.linalg.norm(sample_position[:2] - target_position[:2]) >= OVEN_SAMPLE_XY_TOL_M:
+        return False
+    if abs(float(sample_position[2] - target_position[2])) >= OVEN_SAMPLE_Z_TOL_M:
+        return False
+    rotation = np.asarray(sample.pose.to_transformation_matrix())[0, :3, :3]
+    return bool(rotation[2, 2] > 0.96 and np.linalg.norm(np.asarray(sample.linear_velocity)[0]) < .05)
+
+
+def _oven_control_contact(env, link, x_predicate):
+    """Return whether a robot finger touches a local x-region of a link."""
+    if link is None:
+        return False
+    finger_entities = {
+        agent.finger1_link._bodies[0].entity
+        for agent in env.active_agents
+    }
+    finger_entities.update(
+        agent.finger2_link._bodies[0].entity
+        for agent in env.active_agents
+    )
+    link_entity = link._bodies[0].entity
+    inverse = np.linalg.inv(np.asarray(link.pose.to_transformation_matrix())[0])
+    for contact in env.scene.get_contacts():
+        entities = {body.entity for body in contact.bodies}
+        if link_entity not in entities or not entities.intersection(finger_entities):
+            continue
+        for point in contact.points:
+            position = getattr(point, "position", None)
+            if position is None:
+                continue
+            local = inverse @ np.r_[np.asarray(position).reshape(-1)[:3], 1.0]
+            if x_predicate(float(local[0])):
+                return True
+    return False
+
+
+def _oven_panel_edges(env, station):
+    controls = station.chem["drying_oven"]["links"].get("control_buttons")
+    start_contact = _oven_control_contact(
+        env, controls, lambda x: x >= OVEN_START_BUTTON_X_MIN
+    )
+    stop_contact = _oven_control_contact(
+        env, controls, lambda x: x <= OVEN_STOP_BUTTON_X_MAX
+    )
+    previous = station.chem["drying_oven"].setdefault(
+        "previous_panel_contacts", {"start": False, "stop": False}
+    )
+    start_edge = start_contact and not previous["start"]
+    stop_edge = stop_contact and not previous["stop"]
+    previous.update(start=start_contact, stop=stop_contact)
+    return start_contact, stop_contact, start_edge, stop_edge
+
+
+def measure_drying_oven_facts(env, facts):
+    """Expose physical door/sample state and process state to Facts."""
+    station = env.station
+    state = station.drying_oven_state
+    door_angle = _oven_door_angle(station)
+    start_contact, stop_contact, start_edge, stop_edge = _oven_panel_edges(env, station)
+    facts.oven_door_open = door_angle >= OVEN_DOOR_OPEN_RAD
+    facts.oven_door_closed = door_angle <= OVEN_DOOR_CLOSED_RAD
+    facts.oven_sample_loaded = _oven_sample_loaded(env, station)
+    facts.oven_power_on = bool(state.powered)
+    facts.oven_pump_connected = bool(state.pump_connected)
+    facts.oven_start_contact = start_contact
+    facts.oven_stop_contact = stop_contact
+    facts.oven_start_edge = start_edge
+    facts.oven_stop_edge = stop_edge
+    if start_edge:
+        start_drying_oven(
+            station,
+            door_closed=facts.oven_door_closed,
+            sample_loaded=facts.oven_sample_loaded,
+        )
+    if stop_edge and state.running:
+        # A valid Stop press is a fault during a run; an idle Stop edge is
+        # observable but does not poison the next configured run.
+        _oven_fail(state, "drying_oven_stop_pressed_during_run")
+    facts.oven_ready = bool(
+        state.powered and state.configured and facts.oven_door_closed
+        and facts.oven_sample_loaded and not state.failed
+    )
+    facts.oven_running = bool(state.running)
+    facts.oven_process_complete = bool(state.complete)
+    facts.oven_temperature_c = float(state.temperature_c)
+    facts.oven_pressure_kpa = float(state.pressure_kpa)
+    facts.oven_failure_reason = state.failure_reason
+
+
+def update_drying_oven(env, station, dt):
+    """Advance the auxiliary VD 56 process without coupling it to spin success."""
+    if station.task != "ossila_coating" or station.drying_oven_state is None:
+        return
+    door_closed = _oven_door_angle(station) <= OVEN_DOOR_CLOSED_RAD
+    sample_loaded = _oven_sample_loaded(env, station)
+    advance_drying_oven(
+        station.drying_oven_state,
+        dt,
+        door_closed=door_closed,
+        sample_loaded=sample_loaded,
+    )
 
 
 def asset_folder(task: str) -> Path:
@@ -64,6 +365,7 @@ def articulation(scene, station, task, initial):
         station.lid_joint = joints["lid_joint"]
         station.lid_closed_angle = 0.0
         station.spin_joint = joints["chuck_joint"]
+        station.spin_joint_index = list(joints).index("chuck_joint")
         station.chuck = links["chuck"]
         station.button = links["button_start"]
         station.button_names = tuple(f"key_menu_{i}" for i in range(10)) + ("button_start", "button_stop")
@@ -73,6 +375,9 @@ def articulation(scene, station, task, initial):
             key = f"key_menu_{i}"
             station.button_frames[key] = local_link_pose(station, key)
             station.button_specifications[key] = {"size_m": [0.0105, 0.0095, 0.001]}
+        station.spin_joint.set_drive_properties(
+            stiffness=0, damping=0.05, force_limit=30
+        )
     else:
         station.button = links["button_start"]
         station.button_names = ("button_power", "button_sweep", "button_degas", "button_start")
@@ -108,13 +413,23 @@ def build_vd56(scene, station, initial):
         # The source URDF declares 1 N·m effort for each movable joint.
         # Gains below only stabilize the closed/reset pose; they are not a
         # calibrated model of the real door or valve mechanics.
-        joint.set_drive_properties(stiffness=20, damping=2, force_limit=1)
+        if joint.name == "door_joint":
+            # The door must remain manually operable by the robot.  Reset
+            # places it at zero; a strong closed-pose servo would fight a
+            # grasp/push action and make the articulated asset decorative.
+            joint.set_drive_properties(stiffness=0, damping=0.15, force_limit=30)
+        else:
+            joint.set_drive_properties(stiffness=20, damping=2, force_limit=1)
         joint.set_drive_target(0)
     station.drying_oven = oven
+    station.drying_oven_state = DryingOvenState()
     station.chem["drying_oven"] = {
         "folder": folder,
         "links": links,
         "joints": joints,
+        "door_index": list(oven.get_active_joints()).index(joints["door_joint"]),
+        "vacuum_valve_index": list(oven.get_active_joints()).index(joints["vacuum_valve_joint"]),
+        "vent_valve_index": list(oven.get_active_joints()).index(joints["vent_valve_joint"]),
     }
     station.drying_oven_metadata = {
         "model": "binder_vd56",
@@ -126,7 +441,7 @@ def build_vd56(scene, station, initial):
         "door_sweep_xy_m": [0.62, 0.74],
         "physics": "Source URDF links and collision proxies; fixed-base kinematics, uncalibrated articulated mass distribution",
         "joint_drive": "Closed-pose stability gains are an uncalibrated scene assumption; force limit follows source URDF effort=1 N m",
-        "process": "Not connected to a vacuum pump or drying controller",
+        "process": "Task-level thermal/pressure proxy with explicit door, sample, power, and external-pump interlocks; no CFD or calibrated controller",
     }
 
 
@@ -258,11 +573,14 @@ def reset_station(station, layout):
         station.drying_oven.set_qvel(oven_qpos)
         for joint in oven_joints.values():
             joint.set_drive_target(0)
+        station.drying_oven_state = DryingOvenState()
+        station.chem["drying_oven"].pop("previous_panel_contacts", None)
     qpos = np.zeros(len(station.machine.get_active_joints()), dtype=np.float32)
     for name, fixture in station.fixtures.items():
         fixture.set_pose(sapien.Pose(station.world(layout[name])))
     if station.task == "ossila_coating":
         qpos[list(station.chem["joints"]).index("lid_joint")] = 0
+        qpos[station.spin_joint_index] = 0
     station.machine.set_qpos(qpos)
     if station.task == "ossila_coating":
         root_pose = station.machine.get_links()[0].pose.sp
@@ -276,6 +594,18 @@ def reset_station(station, layout):
     station.machine.set_qvel(np.zeros_like(qpos))
     for joint in station.machine.get_active_joints():
         joint.set_drive_target(0)
+    if station.task == "ossila_coating":
+        station.spin_joint.set_drive_properties(
+            stiffness=0, damping=0.05, force_limit=30
+        )
+        station.power_on = True
+        station.spin_angle = 0.0
+        station.substrate_follow_relative = None
+        station.substrate_follow_error = 0.0
+        station.substrate_following = False
+        station.chem["previous_menu_contacts"] = {
+            f"key_menu_{i}": False for i in range(10)
+        }
     for obj in station.objects.values():
         obj.set_linear_velocity(np.zeros((1, 3)))
         obj.set_angular_velocity(np.zeros((1, 3)))
@@ -338,37 +668,118 @@ def cleaning_facts(env, facts):
 
 
 def spin_facts(env, facts):
-    s, state = env.station, env.task_state
+    s = env.station
     plate = s.objects["substrate"]
-    lid_angle = float(np.asarray(s.machine.get_qpos()).reshape(-1)[list(s.chem["joints"]).index("lid_joint")])
+    qpos = np.asarray(s.machine.get_qpos()).reshape(-1)
+    qvel = np.asarray(s.machine.get_qvel()).reshape(-1)
+    lid_angle = float(qpos[list(s.chem["joints"]).index("lid_joint")])
     facts.lid_open = lid_angle > 1.20
     facts.lid_closed = lid_angle < .08
     chuck = s.chem["links"]["chuck"]
     target = chuck.pose.sp * sapien.Pose([0, 0, .004])
-    facts.substrate_on_chuck = np.linalg.norm(np.asarray(plate.pose.p)[0] - target.p) < .012 and env.contact(plate, chuck)
+    position_error = float(np.linalg.norm(np.asarray(plate.pose.p)[0] - target.p))
+    facts.substrate_on_chuck = position_error < .012 and (
+        s.substrate_follow_relative is not None or env.contact(plate, chuck)
+    )
     facts.loaded = facts.substrate_on_chuck
     facts.released = not env.is_held(plate)
     facts.stable = np.linalg.norm(np.asarray(plate.linear_velocity)[0]) < .05
-    facts.button_contact = _touch_link(env, s.chem["links"]["button_start"])
+    facts.power_on = bool(s.power_on)
+    facts.start_contact = _touch_link(env, s.chem["links"]["button_start"])
+    facts.button_contact = facts.start_contact
     facts.stop_contact = _touch_link(env, s.chem["links"]["button_stop"])
-    facts.menu_contact = any(_touch_link(env, s.chem["links"][f"key_menu_{i}"]) for i in range(10))
+    menu_contacts = {
+        f"key_menu_{i}": _touch_link(env, s.chem["links"][f"key_menu_{i}"])
+        for i in range(10)
+    }
+    previous = s.chem.setdefault(
+        "previous_menu_contacts", {key: False for key in menu_contacts}
+    )
+    facts.menu_key_edges = tuple(
+        key for key, contact in menu_contacts.items()
+        if contact and not previous.get(key, False)
+    )
+    previous.update(menu_contacts)
+    facts.menu_contact = any(menu_contacts.values())
+
+    if facts.substrate_on_chuck and facts.released and s.substrate_follow_relative is None:
+        s.substrate_follow_relative = chuck.pose.sp.inv() * plate.pose.sp
+    if s.substrate_follow_relative is not None and not env.is_held(plate):
+        expected = chuck.pose.sp * s.substrate_follow_relative
+        s.substrate_follow_error = float(
+            np.linalg.norm(np.asarray(plate.pose.p)[0] - expected.p)
+        )
+        facts.substrate_follow_error = s.substrate_follow_error
+        facts.substrate_following = s.substrate_follow_error < SPIN_SUBSTRATE_ERROR_M
+    else:
+        s.substrate_follow_error = float("inf")
+        facts.substrate_follow_error = s.substrate_follow_error
+        facts.substrate_following = False
+
+    chuck_speed = abs(float(qvel[s.spin_joint_index]))
+    s.spin_angle = float(qpos[s.spin_joint_index])
+    facts.chuck_angle = s.spin_angle
+    facts.chuck_speed = chuck_speed
+    facts.chuck_motion_valid = chuck_speed >= SPIN_MIN_SPEED_RAD_S
+    facts.rotor_stopped = chuck_speed < 0.05
+
     pipette = s.objects["pipette"]
+    tip = pipette.pose.sp * sapien.Pose(PIPETTE_TIP_LOCAL)
+    tip_point = np.asarray(tip.p)
     facts.pipette_at_source = (
-        np.linalg.norm(np.asarray(pipette.pose.p)[0] - s.world(s.layout["pipette"])) < .035
+        np.linalg.norm(tip_point - s.world(s.layout["pipette"])) < .05
         and env.is_held(pipette)
     )
-    facts.tip_over_sample = (np.linalg.norm(np.asarray(pipette.pose.p)[0, :2] - np.asarray(plate.pose.p)[0, :2]) < .045
-                             and np.asarray(pipette.pose.p)[0, 2] > np.asarray(plate.pose.p)[0, 2] + .04
+    facts.tip_over_sample = (np.linalg.norm(tip_point[:2] - np.asarray(plate.pose.p)[0, :2]) < .045
+                             and tip_point[2] > np.asarray(plate.pose.p)[0, 2] + .04
+                             and tip_point[2] < np.asarray(plate.pose.p)[0, 2] + .20
                              and env.is_held(pipette))
     facts.substrate_target = np.linalg.norm(np.asarray(plate.pose.p)[0] - s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .014])) < .09
     facts.dropped = min(float(plate.pose.p[0, 2].item()), float(pipette.pose.p[0, 2].item())) < .68
 
 
 def update_mechanism(station, state):
-    if station.task != "ossila_coating":
+    if station.task == "ossila_coating":
+        joint = station.spin_joint
+        joint.set_drive_velocity_target(
+            SPIN_SPEED_RAD_S if state.running and station.power_on else 0.0
+        )
+
+
+def sync_substrate_follow(env, station, state):
+    """Apply the task-level rigid substrate/chuck relation before physics."""
+    if station.task != "ossila_coating" or not state.running:
         return
-    joint = station.spin_joint
-    joint.set_drive_velocity_target(24.0 if state.running else 0.0)
+    relative = station.substrate_follow_relative
+    substrate = station.objects["substrate"]
+    if relative is None or env.is_held(substrate):
+        return
+    expected = station.chuck.pose.sp * relative
+    substrate.set_pose(expected)
+    substrate.set_linear_velocity(np.zeros((1, 3)))
+    substrate.set_angular_velocity(np.zeros((1, 3)))
+    station.substrate_following = True
+
+
+def validate_ossila_layout(station):
+    """Validate the table-level clearances before robot planning starts."""
+    required = {"source_rack", "target_rack", "instrument", "drying_oven", "pipette"}
+    missing = required.difference(station.layout)
+    if missing:
+        raise ValueError(f"ossila_layout_missing_{sorted(missing)}")
+    oven = np.asarray(station.layout["drying_oven"], dtype=float)[:2]
+    sweep_center = oven + np.array([.4925, .0455])
+    sweep_size = np.array([.62, .74])
+    sizes = {
+        "source_rack": np.array([.11, .09]),
+        "target_rack": np.array([.11, .09]),
+        "instrument": np.array([.171, .234]),
+        "pipette": np.array([.16, .008]),
+    }
+    for name, size in sizes.items():
+        point = np.asarray(station.layout[name], dtype=float)[:2]
+        if np.all(np.abs(sweep_center - point) < (sweep_size + size) / 2 + .012):
+            raise ValueError(f"ossila_layout_door_sweep_overlap_{name}")
 
 
 def tap_ossila_key(expert, name, arm=1):
@@ -420,29 +831,34 @@ def run_elmasonic_cleaning(expert):
 
 def run_ossila_coating(expert):
     station = expert.base.station
-    expert.operate_lid(True, arm=0)
-    expert.pick("substrate", arm=0)
+    validate_ossila_layout(station)
+    # The right arm is closest to the Ossila station in the sampled layout;
+    # keep its lid/substrate path separate from the left-arm liquid and panel
+    # operations.
+    ossila_arm, service_arm = 1, 0
+    expert.operate_lid(True, arm=ossila_arm)
+    expert.pick("substrate", arm=ossila_arm)
     chuck_target = station.chem["links"]["chuck"].pose.sp * sapien.Pose([0, 0, .004])
-    expert.place("substrate", chuck_target, arm=0)
-    expert.pick("pipette", arm=1)
+    expert.place("substrate", chuck_target, arm=ossila_arm)
+    expert.pick("pipette", arm=service_arm)
     substrate = station.objects["substrate"]
     held = station.objects["pipette"]
-    relative = held.pose.sp.inv() * expert.agents[1].tcp.pose.sp
+    relative = held.pose.sp.inv() * expert.agents[service_arm].tcp.pose.sp
     sample_target = sapien.Pose(np.asarray(substrate.pose.p)[0] + [0, 0, .13], [1, 0, 0, 0])
     pipette_goal = sample_target * relative
-    expert.move(1, sapien.Pose(pipette_goal.p + [0, 0, .06], pipette_goal.q))
-    expert.move(1, pipette_goal, linear=True, touch=[substrate])
+    expert.move(service_arm, sapien.Pose(pipette_goal.p + [0, 0, .06], pipette_goal.q))
+    expert.move(service_arm, pipette_goal, linear=True, touch=[substrate])
     expert.hold(.55)
     output_point = station.world(np.asarray(station.layout["target_rack"]) + [0, 0, .08])
-    expert.place("pipette", output_point, arm=1)
-    tap_ossila_key(expert, "key_menu_0", arm=1)
-    tap_ossila_key(expert, "key_menu_1", arm=1)
-    expert.operate_lid(False, arm=1)
-    expert.press_start(arm=1)
-    expert.operate_lid(True, arm=1)
-    expert.pick("substrate", arm=0)
+    expert.place("pipette", output_point, arm=service_arm)
+    tap_ossila_key(expert, "key_menu_0", arm=service_arm)
+    tap_ossila_key(expert, "key_menu_1", arm=service_arm)
+    expert.operate_lid(False, arm=ossila_arm)
+    expert.press_start(arm=service_arm)
+    expert.operate_lid(True, arm=ossila_arm)
+    expert.pick("substrate", arm=ossila_arm)
     output = sapien.Pose(station.world(np.asarray(station.layout["target_rack"]) + [0, 0, .008]))
-    expert.place("substrate", output, arm=0)
+    expert.place("substrate", output, arm=ossila_arm)
 
 
 def _touch_link(env, link):

@@ -18,7 +18,7 @@
 | 混匀并转移离心管 | `SciSim-MixTransfer-v0` | Vortex-Genie 2；夹持试管接触混匀头 2 秒，再放入目标架并释放 |
 | 操作热循环仪 | `SciSim-ThermalCycler-v0` | Bio-Rad C1000；开盖、放 PCR 板、关盖、旋紧旋钮、接触屏幕启动按钮、完成抽象计时 |
 | 操作离心机 | `SciSim-Centrifuge-v0` | Eppendorf 5430；开盖、放样品管和配平管到对置孔位、关盖、启动 |
-| Ossila 旋涂演示 | `SciSim-OssilaCoating-v0` | 场景含 Ossila 旋涂仪与 BINDER VD 56 真空干燥箱；本任务仍只执行旋涂并取回基片，未模拟抽真空、加热或干燥过程 |
+| Ossila 旋涂演示 | `SciSim-OssilaCoating-v0` | 场景含 Ossila 旋涂仪与 BINDER VD 56 真空干燥箱；旋涂流程仍不自动转入干燥箱，但 VD 56 已有独立的门、样品、电源、外接泵和温度/压力过程代理 |
 | Elmasonic S60H 清洗演示 | `SciSim-ElmasonicCleaning-v0` | 拿下并停放可拆盖，装载载架和独立篮筐，放回盖子后启动定时清洗代理；结束后取回载架，不包含干燥箱步骤 |
 
 默认 **UR7e + Robotiq 2F-85**，可切换 `ur5e`、`franka`（Panda）、`xarm6`；四种机械臂均装配同一 2F-85。UR7e 使用 Universal Robots 官方 `config/ur7e`，官方该配置复用 UR5e 外观网格，不是把 UR5e 类改名。
@@ -107,6 +107,19 @@ sci-sim collect --task thermal_cycler --robot ur7e \
 sci-sim collect --task centrifuge --robot ur7e \
   --episodes 10 --root datasets/centrifuge_ur7e_train
 ```
+
+### Xbox EEF 遥操作与资产诊断
+
+安装可选的 SDL/pygame 输入依赖后，可以在现有任务场景中用 Xbox 手柄控制一只活动机械臂的 EEF，检查资产碰撞、抓取点和操作路径：
+
+```bash
+uv pip install --python .venv/bin/python -e '.[sim,planning,teleop]'
+sci-sim xbox --probe
+sci-sim xbox --task thermal_cycler --robot ur7e --arm left \
+  --collision-policy report --record outputs/teleop/thermal_42
+```
+
+默认从暂停开始，A 键循环切换暂停、普通控制和 0.1 倍速度的精细控制。完整按键、死区、碰撞记录和已知限制见 [Xbox 遥操作说明](docs/XBOX_TELEOP.md)。
 
 每次尝试按种子重新采样器械、试管架和烧杯的 XY 位置（±18 mm），耗材随其支架放置，拒绝重叠和越界布局。v0 不随机化姿态、仪器类型、材料或物体质量。训练/验证/测试使用不同种子区间；不同数据集仍需自行避免重复使用同一 split 和种子序列。
 

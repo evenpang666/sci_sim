@@ -1,12 +1,32 @@
 {
   "schema_version": "1.0.0",
   "asset_type_id": "instrument.ossila_spincoater",
-  "asset_version": "1.2.3",
+  "asset_version": "1.2.4",
   "name_zh": "Ossila Spin Coater Standard V3 L2001A3旋涂机",
   "category": "薄膜与功能材料制备",
   "asset_kind": "instrument",
   "coverage": "subset",
-  "description_zh": "标准无真空旋涂配置，25×25mm基片外观，程序速度/时间与有限溶剂/非挥发溶质过程；膜厚为评价器教学真值，非仪器测量。前面板层：彩色屏与12个键按手册（panel_ui.json）以panel.*手势驱动运行层；用户档案×程序存储。",
+  "description_zh": "标准无真空旋涂配置，25×25mm基片外观，程序速度/时间与有限溶剂/非挥发溶质过程；膜厚为评价器教学真值，非仪器测量。任务运行使用model.sim.urdf：卡盘连续旋转，基片由宿主作为独立actor显式刚性随动；源model.urdf保持资产原始结构。前面板层：彩色屏与12个键按手册（panel_ui.json）以panel.*手势驱动运行层。场景辅助设备包含BINDER VD 56，其门、样品搁板、电源、外接真空泵、温度/压力代理和过程互锁由任务运行时单独维护。",
+  "auxiliary_runtime": {
+    "asset_type_id": "instrument.binder_vd56",
+    "model_path": "src/sci_sim/resources/bundled_assets/instruments/binder_vd56/model.urdf",
+    "role": "planning_obstacle_and_task_adapter",
+    "semantics": [
+      "door_joint is manually operable and has open/closed facts",
+      "substrate actor may be detected on the lower shelf",
+      "power and external pump are explicit runtime states",
+      "start requires configured process, closed door, powered unit, and loaded sample",
+      "outer VD 56 control-button contact regions provide rising-edge Start/Stop task events",
+      "door, sample, power, and pump changes abort a running process",
+      "temperature and pressure are deterministic task proxies, not calibrated CFD"
+    ],
+    "unsupported": [
+      "real heater dynamics",
+      "external pump hardware",
+      "fluid/evaporation model",
+      "full RD4 panel gesture adapter"
+    ]
+  },
   "coordinate_system": {
     "status": "defined",
     "length_unit": "m",
@@ -27,6 +47,13 @@
       "format": "urdf",
       "status": "available",
       "sha256": "1032a8f4714b5a008d6521b74e43ac381fde5157e5e7a9a9887c3d7eb3b51eaf"
+    },
+    "model_sim_urdf": {
+      "path": "src/sci_sim/resources/bundled_assets/instruments/ossila_spincoater/model.sim.urdf",
+      "format": "urdf",
+      "status": "task_adapter",
+      "sha256": null,
+      "note_zh": "任务专用适配模型；chuck_joint为continuous，substrate从URDF拆为运行时独立actor。"
     },
     "model_blend": {
       "path": "assets/expansion_batch04/t5_automation/ossila_spincoater/model.blend",
@@ -2783,7 +2810,7 @@
     "chuck": {
       "name_zh": "无真空卡盘",
       "function_zh": "半透明白色聚丙烯卡盘（外形取自厂家空白卡盘CAD：115 mm带两处平边、喇叭形盘底、空心轴套套在联轴器上；顶面嵌套50/25 mm方形凹槽；随主轴旋转）",
-      "physical_meaning_zh": "可动件：运动学教学自由度，不解驱动动力学；可动件：绕 +Z 转动 -180°–180°，状态 chuck.angle_rad，行程为教学假设；装配原点 (0, 0.023, 0.093) m 相对 body，碰撞代理为半径 0.046 m、高 0.0055 m 圆柱 等 37 个基元；尺寸有厂家依据，质量/惯量/摩擦未知，URDF 数值占位。",
+      "physical_meaning_zh": "可动件：任务运行时绕 +Z 连续旋转，速度由宿主驱动，状态包含累计角度和实际角速度；源模型的±180°教学限制只保留在model.urdf，model.sim.urdf不设角度边界。装配原点 (0, 0.023, 0.093) m 相对 body，碰撞代理为半径 0.046 m、高 0.0055 m 圆柱等37个基元；质量/惯量/摩擦未知，URDF数值占位。",
       "parent": "body",
       "geometry_status": "bound",
       "geometry": [
@@ -2793,7 +2820,7 @@
           "role": "visual"
         },
         {
-          "artifact_id": "model_urdf",
+          "artifact_id": "model_sim_urdf",
           "selector": "link:chuck",
           "role": "collision"
         }
@@ -3307,8 +3334,8 @@
     "substrate": {
       "name_zh": "25×25mm基板代理",
       "function_zh": "25×25×1.1 mm镀膜玻璃基片（承载有限涂布溶液与最终薄膜）",
-      "physical_meaning_zh": "功能几何分件：作用见 function_zh，几何不参与过程求解；装配原点 (0, 0, 0.0037) m 相对 chuck，碰撞代理为0.024×0.024×0.0009 m 长方体；局部尺寸为工程估计，质量/惯量/摩擦未知，URDF 数值占位。",
-      "parent": "chuck",
+      "physical_meaning_zh": "任务运行时的独立动态actor：作用见 function_zh，不再绑定已从model.sim.urdf拆除的substrate link；通过记录相对chuck的初始位姿进行显式刚性随动，基片与卡盘接触不是旋转来源。装配原点 (0, 0, 0.0037) m 相对 chuck，碰撞代理为0.024×0.024×0.0009 m 长方体；质量/惯量/摩擦未知，运行时质量为工程估计。",
+      "parent": "runtime_actor:chuck",
       "geometry_status": "bound",
       "geometry": [
         {
@@ -3317,8 +3344,8 @@
           "role": "visual"
         },
         {
-          "artifact_id": "model_urdf",
-          "selector": "link:substrate",
+          "artifact_id": "model_sim_urdf",
+          "selector": "runtime_actor:substrate",
           "role": "collision"
         }
       ],
@@ -6199,7 +6226,7 @@
       ]
     },
     "chuck.angle_rad": {
-      "meaning_zh": "无真空卡盘（chuck）相位主值映射卡盘关节，范围 -3.14159–3.14159 rad；场景机械状态，关节坐标 0 为闭合/初始位，行程为教学假设而非厂家实测；同步权威与方向见 model_bindings。",
+      "meaning_zh": "无真空卡盘（chuck）累计旋转角映射任务专用连续关节；无有限角度边界，关节坐标0为闭合/初始位，实际角速度另由运行时事实chuck_speed提供；同步权威与方向见model_bindings。",
       "component_ids": [
         "chuck"
       ],
@@ -12258,6 +12285,23 @@
         "simulation_assumption"
       ]
     },
+    "task_sim_chuck": {
+      "component_id": "chuck",
+      "artifact_id": "model_sim_urdf",
+      "target": "chuck_joint",
+      "channel": "joint",
+      "attribute": "position",
+      "unit": "rad",
+      "limits": null,
+      "state_id": "chuck.angle_rad",
+      "mapping_zh": "任务专用model.sim.urdf的连续卡盘关节；运行时以实际角速度驱动并允许累计角度超过2pi。",
+      "authority": "runtime",
+      "direction": "process_to_scene",
+      "sync_status": "task_adapter",
+      "source_ids": [
+        "simulation_assumption"
+      ]
+    },
     "lcd_speed": {
       "component_id": "display_digits",
       "artifact_id": "matterix_snapshot",
@@ -12566,7 +12610,7 @@
     "面板假设（手册未写）：用户档案数10；换档案保留程序号；光标、档案、程序号与数值到端点不循环；Value三列步长Program/Steps/Step/Time为1、10、100，Speed为10、100、1000 rpm；未编程步第一次改值即进入有效范围；开盖警告文字LID OPEN为假设；无超时、键锁与按键音；手势不推进仿真时钟。",
     "面板不含3D联动：屏幕纹理（render()）与键关节触发手势属于后续Matterix步骤；本版本只在过程层验证（panel_ui_validation）。",
     "拒绝可见（1.2.2）：调用者规则拒绝的键在屏幕页面上显示Access denied方框2 s（文字为假设：真机没有调用者概念）。",
-    "调用者规则（1.2.2）：经会话的面板手势以该会话调用者身份执行；START启动的程序归调用者（可poll/cancel）；agent不能停止另一agent正在运行的程序（STOP键、acquisition.stop，直接或面板，ACCESS_DENIED，状态不变）；无属主的运行与评测者不受限；开盖强制停转属于物理操作，不受此限。后部电源开关（及模拟它的power.set/power.toggle）是硬开关（物理操作），从不被拒，关断按断电处理（负责人10-19澄清）。"
+    "调用者规则（1.2.2）：经会话的面板手势以该会话调用者身份执行；START启动的程序归调用者（可poll/cancel）；agent不能停止另一agent正在运行的程序（STOP键、acquisition.stop，直接或面板，ACCESS_DENIED，状态不变）；无属主的运行与评测者不受限；开盖强制停转属于物理操作，不受此限。后部电源开关（及模拟它的power.set/power.toggle）是硬开关（物理操作），从不被拒，关断按断电处理（负责人10-19澄清）。任务适配器reset默认上电；本任务只实现panel_ui中声明的最小有序按键协议，不实现完整面板编辑器、CFD或膜厚求解器。"
   ],
   "extensions": {
     "chemistry_lab.catalog_selection": {

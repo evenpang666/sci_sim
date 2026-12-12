@@ -106,6 +106,14 @@ class LabConfig:
     run_seconds: float = 2.0
     flash_seconds: float = 2.0
     instruments: str = 'bundled'
+    # ``coarse`` preserves the original whole-plate placement predicate.
+    # ``per_well`` enables the 96-socket precision contact model.
+    plate_alignment_mode: str = 'per_well'
+    plate_well_tolerance_m: float = 0.0005
+    # Interactive teleoperation keeps task facts live for diagnostics but
+    # masks benchmark terminal signals so a user can inspect a failed contact
+    # without having to reset the entire scene.
+    interactive: bool = False
 
     def __post_init__(self):
         if self.robot not in ROBOTS:
@@ -116,6 +124,10 @@ class LabConfig:
             object.__setattr__(self, 'instruments', 'bundled')
         if self.instruments not in ('bundled', 'procedural'):
             raise ValueError('instruments must be bundled or procedural')
+        if self.plate_alignment_mode not in ('coarse', 'per_well'):
+            raise ValueError("plate_alignment_mode must be coarse or per_well")
+        if self.plate_well_tolerance_m <= 0:
+            raise ValueError("plate_well_tolerance_m must be positive")
         if min(self.width, self.height, self.fps, self.sim_freq, self.max_steps) <= 0:
             raise ValueError("image sizes, frequencies and horizon must be positive")
         if self.sim_freq % self.fps:
@@ -173,7 +185,7 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
         # Keep the spin coater and both racks to the right of the door sweep.
         nominal = {'source_rack': (.56, .06), 'target_rack': (.56, .32),
                    'instrument': (.56, -.28), 'drying_oven': (-.36, -.02),
-                   'pipette': (.28, -.38)}
+                   'pipette': (.16, -.38)}
         sizes.update(source_rack=(.11, .09), target_rack=(.11, .09))
         sizes.update(instrument=(.171, .234), drying_oven=(.461, .638),
                      pipette=(.16, .008))

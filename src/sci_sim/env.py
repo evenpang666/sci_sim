@@ -1,20 +1,28 @@
 """ManiSkill environments: independent tasks, optionally in a shared multi-table lab."""
 import math
 import platform
+
 import numpy as np
 import sapien
 import torch
-
 from mani_skill.envs.sapien_env import BaseEnv
 from mani_skill.sensors.camera import CameraConfig
 from mani_skill.utils import sapien_utils
-from mani_skill.utils.registration import register_env
 from mani_skill.utils.building.ground import build_ground
+from mani_skill.utils.registration import register_env
 from mani_skill.utils.structs.types import SimConfig
 
 from . import robots as _robots  # noqa: F401 - registration
-from .config import (STATION_SPACING, TABLE_TOP, TASK_IDS, arm_mount_quaternion, arm_mount_position,
-                     LabConfig, asset_root, sample_layout)
+from .config import (
+    STATION_SPACING,
+    TABLE_TOP,
+    TASK_IDS,
+    LabConfig,
+    arm_mount_position,
+    arm_mount_quaternion,
+    asset_root,
+    sample_layout,
+)
 from .scene import CENTRIFUGE_OPEN_ANGLE, RACK_SLOTS, build_station
 from .task_state import Facts, TaskState
 
@@ -86,7 +94,10 @@ class LabEnv(BaseEnv):
         floor_center = (lab_span / 2, 0) if self.lab_config.layout == 'lab' else (2, 0)
         build_ground(self.scene, floor_width=12, floor_length=floor_length, xy_origin=floor_center,
                      texture_square_len=1)
-        self.stations = [build_station(self.scene, task, origin, f"station{i}_", self.lab_config.instruments)
+        self.stations = [build_station(
+            self.scene, task, origin, f"station{i}_", self.lab_config.instruments,
+            self.lab_config.plate_alignment_mode,
+        )
                          for i, (task, origin) in enumerate(zip(self.station_tasks, self.origins))]
         self.station = self.stations[self.active_index]
         from .instrument_feedback import build_feedback
@@ -223,6 +234,96 @@ class LabEnv(BaseEnv):
         angle_error = math.acos(cosine)
         return position_error < position_tolerance and angle_error < angle_tolerance
 
+    def _measure_plate_alignment(self, station, plate):
+        """Measure the 96-well plate against individually named socket actors.
+
+        The rigid plate remains one dynamic object.  We therefore combine its
+        measured pose against the registered 96-grid with actual PhysX contact
+        against each socket actor.  This keeps the physics stable while making
+        every socket independently observable and reportable.
+        """
+        from .resources.bundled_assets.labware.geometry import pcr_well_centers
+
+        if station.plate_alignment_mode != "per_well" or not station.socket_actors:
+            loaded = self.close_to(plate, self.target_position("plate"), xy=.009)
+            return {
+                "plate_aligned": bool(loaded),
+                "matched_well_count": 96 if loaded else 0,
+                "unmatched_well_count": 0 if loaded else 96,
+                "wrong_socket_contact_count": 0,
+                "socket_contact_count": 0,
+                "bottom_contact_count": 0,
+                "max_well_xy_error_m": 0.0,
+                "plate_seat_depth_m": 0.0,
+            }
+
+        plate_matrix = array(plate.pose.to_transformation_matrix())[0]
+        rotation = plate_matrix[:3, :3]
+        translation = plate_matrix[:3, 3]
+        plate_centers = np.asarray([
+            translation + rotation @ np.array([x, y, 0.0])
+            for x, y in pcr_well_centers()
+        ])
+        socket_centers = np.asarray([
+            station.instrument_point([xy[0], xy[1], 0.0])
+            for xy in station.socket_centers_local
+        ])
+        distances = np.linalg.norm(
+            plate_centers[:, None, :2] - socket_centers[None, :, :2], axis=2
+        )
+        nearest = distances.argmin(axis=1)
+        nearest_error = distances[np.arange(96), nearest]
+        matched = (nearest == np.arange(96)) & (
+            nearest_error <= self.lab_config.plate_well_tolerance_m
+        )
+        # A resting kinematic socket can have a valid PhysX contact manifold
+        # with zero accumulated impulse.  Force-thresholding would therefore
+        # report only the subset of wells carrying measurable load.  Use the
+        # contact manifold itself for occupancy/contact coverage, while the
+        # matched XY error remains the precision criterion.
+        plate_entity = plate._bodies[0].entity
+        socket_entities = {
+            socket._bodies[0].entity: index
+            for index, socket in enumerate(station.socket_actors)
+        }
+        contact_indices = set()
+        for contact in self.scene.get_contacts():
+            bodies = {body.entity for body in contact.bodies}
+            if plate_entity not in bodies:
+                continue
+            contact_indices.update(
+                index for entity, index in socket_entities.items() if entity in bodies
+            )
+        contact_indices = sorted(contact_indices)
+        if station.plate_seated:
+            contact_count = station.plate_seated_contact_count
+            cached_wrong_contacts = station.plate_seated_wrong_contact_count
+        else:
+            contact_count = len(contact_indices)
+            cached_wrong_contacts = None
+        wrong_contacts = (
+            cached_wrong_contacts
+            if cached_wrong_contacts is not None
+            else sum(not matched[index] for index in contact_indices)
+        )
+        target = self.target_position("plate")
+        seat_depth = float(target[2] - translation[2])
+        matched_count = int(matched.sum())
+        return {
+            "plate_aligned": bool(
+                matched_count == 96 and contact_count == 96 and wrong_contacts == 0
+            ),
+            "matched_well_count": matched_count,
+            "unmatched_well_count": 96 - matched_count,
+            "wrong_socket_contact_count": int(wrong_contacts),
+            "socket_contact_count": contact_count,
+            # Socket actors currently expose one aggregate contact state. Keep
+            # this separate from matched count so diagnostics remain honest.
+            "bottom_contact_count": contact_count,
+            "max_well_xy_error_m": float(nearest_error.max()),
+            "plate_seat_depth_m": seat_depth,
+        }
+
     def measure_facts(self):
         s = self.station
         objs = list(s.objects.values())
@@ -256,8 +357,12 @@ class LabEnv(BaseEnv):
             from .fpga_test import measure_fpga_facts
             measure_fpga_facts(self, facts)
         elif self.task_name == "ossila_coating":
-            from .resources.bundled_assets.instruments.chemlab_runtime import spin_facts
+            from .resources.bundled_assets.instruments.chemlab_runtime import (
+                measure_drying_oven_facts,
+                spin_facts,
+            )
             spin_facts(self, facts)
+            measure_drying_oven_facts(self, facts)
         elif self.task_name == "elmasonic_cleaning":
             from .resources.bundled_assets.instruments.chemlab_runtime import cleaning_facts
             cleaning_facts(self, facts)
@@ -285,6 +390,11 @@ class LabEnv(BaseEnv):
                 # Plate yaw must align with the bed, not simply have an upright normal.
                 matrix = array(objs[0].pose.to_transformation_matrix())[0]
                 facts.loaded = bool(facts.loaded and matrix[0, 0] > .98)
+                alignment = self._measure_plate_alignment(s, s.objects["plate"])
+                for key, value in alignment.items():
+                    setattr(facts, key, value)
+                if s.plate_alignment_mode == "per_well":
+                    facts.loaded = facts.plate_aligned
             facts.balanced = facts.loaded and self.task_name == "centrifuge"
             if self.task_name == "thermal_cycler":
                 active_joints = s.machine.get_active_joints()
@@ -335,14 +445,24 @@ class LabEnv(BaseEnv):
         return facts
 
     def _before_simulation_step(self):
-        from .resources.bundled_assets.instruments.vortex_mixer_genie_2.runtime import update_mechanism
+        from .resources.bundled_assets.instruments.vortex_mixer_genie_2.runtime import (
+            update_mechanism,
+        )
 
         for station in self.stations:
             if station.mixer is not None:
                 update_mechanism(self.scene, station)
             if station.task == "ossila_coating":
-                from .resources.bundled_assets.instruments.chemlab_runtime import update_mechanism as update_chem_mechanism
+                from .resources.bundled_assets.instruments.chemlab_runtime import (
+                    sync_substrate_follow,
+                    update_drying_oven,
+                )
+                from .resources.bundled_assets.instruments.chemlab_runtime import (
+                    update_mechanism as update_chem_mechanism,
+                )
+                sync_substrate_follow(self, station, self.task_state if station is self.station else TaskState(station.task))
                 update_chem_mechanism(station, self.task_state if station is self.station else TaskState(station.task))
+                update_drying_oven(env=self, station=station, dt=self.control_timestep)
 
     def _after_control_step(self):
         for station in self.stations:
@@ -407,8 +527,21 @@ class LabEnv(BaseEnv):
 
     def evaluate(self):
         state = self.task_state
-        return {"success": torch.tensor([state.success], device=self.device),
-                "fail": torch.tensor([state.failed], device=self.device),
+        success = torch.tensor([state.success], device=self.device)
+        failed = torch.tensor([state.failed], device=self.device)
+        if self.lab_config.interactive:
+            # Keep the raw task facts observable while preventing ManiSkill's
+            # BaseEnv.step() from terminating the interactive session. The
+            # normal benchmark path remains unchanged when interactive=False.
+            return {
+                "success": torch.zeros_like(success),
+                "fail": torch.zeros_like(failed),
+                "task_success": success,
+                "task_failed": failed,
+                "phase": state.phase,
+                "failure_reason": state.failure_reason,
+            }
+        return {"success": success, "fail": failed,
                 "phase": state.phase, "failure_reason": state.failure_reason}
 
     def compute_dense_reward(self, obs, action, info):

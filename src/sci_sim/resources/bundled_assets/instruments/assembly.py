@@ -7,6 +7,14 @@ import numpy as np
 import sapien
 
 from ....config import instrument_asset_root
+from ..labware.geometry import (
+    PCR_SOCKET_BOTTOM_HALF,
+    PCR_SOCKET_HEIGHT,
+    PCR_SOCKET_TOP_HALF,
+    PCR_SOCKET_WALL,
+    pcr_well_centers,
+    square_socket_wall_proxy,
+)
 from .animation import MODELS, split_moving_visual
 
 
@@ -436,12 +444,63 @@ def build_instrument(scene, station, initial):
         center = (low + high) / 2
         # The PCR plate and the reconstructed reaction-block wells have
         # different pitches, so nesting them makes the block intersect the
-        # plate. Seat the plate on the block's top surface instead.
+        # plate. In coarse mode, seat the plate on the block's top surface.
+        # Precision mode replaces the broad support with 96 independent hollow
+        # square sockets, leaving the negative space needed for insertion.
         bed_top = float(high[2])
-        root.add_box_collision(
-            half_size=[0.076, 0.050, 0.004],
-            pose=sapien.Pose([center[0], center[1], bed_top - 0.004]),
-        )
+        if s.plate_alignment_mode == "coarse":
+            root.add_box_collision(
+                half_size=[0.076, 0.050, 0.004],
+                pose=sapien.Pose([center[0], center[1], bed_top - 0.004]),
+            )
+        else:
+            wall_files = {
+                side: square_socket_wall_proxy(
+                    side,
+                    PCR_SOCKET_TOP_HALF,
+                    PCR_SOCKET_BOTTOM_HALF,
+                    PCR_SOCKET_WALL,
+                    PCR_SOCKET_HEIGHT,
+                )
+                for side in ("north", "south", "east", "west")
+            }
+            # Place the square floor 0.2 mm above the nominal proxy bottom.
+            # This tiny deterministic overlap avoids zero-force contacts at
+            # exact coplanarity in PhysX while remaining far below the
+            # millimetre-scale well clearance assumption.
+            floor_z = bed_top - 0.0053
+            socket_centers = tuple(
+                np.array([center[0] + x, center[1] + y], dtype=float)
+                for x, y in pcr_well_centers()
+            )
+            s.socket_centers_local = socket_centers
+            s.socket_floor_z = floor_z
+            for index, (socket_x, socket_y) in enumerate(socket_centers):
+                socket_builder = scene.create_actor_builder()
+                for side, filename in wall_files.items():
+                    socket_builder.add_convex_collision_from_file(
+                        filename,
+                        pose=sapien.Pose([socket_x, socket_y, floor_z]),
+                        density=0,
+                    )
+                socket_builder.add_box_collision(
+                    pose=sapien.Pose([socket_x, socket_y, floor_z]),
+                    half_size=[PCR_SOCKET_BOTTOM_HALF, PCR_SOCKET_BOTTOM_HALF, 0.0005],
+                    density=0,
+                )
+                socket_builder.initial_pose = initial
+                socket = socket_builder.build_kinematic(
+                    name=f"{s.prefix}plate_socket_{index:02d}"
+                )
+                # Keep the intentional plate/socket contact active, while
+                # filtering socket walls against the two robot grippers.  The
+                # latter would otherwise make the final release collide even
+                # though the fingers are outside the plate footprint.
+                for shape in socket._bodies[0].collision_shapes:
+                    groups = shape.get_collision_groups()
+                    groups[2] |= (1 << 20) | (1 << 21)
+                    shape.set_collision_groups(groups)
+                s.socket_actors.append(socket)
         s.target_local["plate"] = np.array([center[0], center[1], bed_top + 0.005])
         for y in (-0.041, 0.041):
             box(root, (0.061, 0.0015, 0.005), center + [0, y, bed_top - center[2] + 0.004], DARK)
