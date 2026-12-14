@@ -40,5 +40,22 @@
       0,
       0.001
     ]
+  },
+  "digital_micropipette": {
+    "source": "Mint digital micropipette CC0 model",
+    "source_page": "https://mint.gg/free-3d-models/digital-micropipette",
+    "sha256": "6d30b8c21969cb9126b6c9fb35caa2aaa508a69ab2f1709420f13678f1433549",
+    "fitted_size_m": [
+      0.0670368,
+      0.2382456,
+      0.0453528
+    ],
+    "simulation_scale": 0.125,
+    "collision_proxy": {
+      "path": "digital_micropipette/collision_body.obj",
+      "sha256": "f1f8910b38877115267f43d09e48bce9555cbfd4c06d1007825d0dcea7c6f276",
+      "parts": ["octagonal_body", "slender_needle_box"]
+    },
+    "license": "CC0 1.0 (source page declaration)"
   }
 }

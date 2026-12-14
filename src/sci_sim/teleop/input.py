@@ -38,6 +38,7 @@ class RawInput:
     buttons: frozenset[str] = field(default_factory=frozenset)
     hat: tuple[int, int] = (0, 0)
     escape: bool = False
+    collision_view_toggle: bool = False
     quit_requested: bool = False
     connected: bool = True
 
@@ -131,19 +132,29 @@ class XboxInput:
         if self._closed:
             return RawInput(connected=False)
         escape = False
+        collision_view_toggle = False
         quit_requested = False
         removed = False
         for event in self.pygame.event.get():
             event_type = getattr(event, "type", None)
             if event_type == self.pygame.KEYDOWN and getattr(event, "key", None) == self.pygame.K_ESCAPE:
                 escape = True
+            elif event_type == self.pygame.KEYDOWN and getattr(event, "key", None) == getattr(
+                self.pygame, "K_c", object()
+            ):
+                collision_view_toggle = True
             elif event_type == self.pygame.QUIT:
                 quit_requested = True
             elif event_type == getattr(self.pygame, "JOYDEVICEREMOVED", object()):
                 instance = getattr(event, "instance_id", None)
                 removed |= instance is None or instance == self.instance_id
         if removed:
-            return RawInput(escape=escape, quit_requested=quit_requested, connected=False)
+            return RawInput(
+                escape=escape,
+                collision_view_toggle=collision_view_toggle,
+                quit_requested=quit_requested,
+                connected=False,
+            )
 
         hats = self.joystick.get_numhats()
         hat = tuple(int(x) for x in self.joystick.get_hat(0)) if hats else (0, 0)
@@ -164,7 +175,9 @@ class XboxInput:
             buttons=self._buttons(),
             hat=hat,
             escape=escape,
+            collision_view_toggle=collision_view_toggle,
             quit_requested=quit_requested,
+            connected=True,
         )
 
     def close(self) -> None:

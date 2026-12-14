@@ -101,6 +101,11 @@ class Station:
     substrate_follow_error: float = 0.0
     substrate_following: bool = False
     drying_oven_state: object = None
+    drying_oven: object = None
+    drying_oven_metadata: dict | None = None
+    hotplate: object = None
+    hotplate_state: object = None
+    hotplate_metadata: dict | None = None
     drop_visual: object = None
     coating_visual: object = None
     dose_visual: object = None
@@ -145,7 +150,7 @@ class Station:
         return np.array([0, 0, 1]) if self.button_rotation is None else self.button_rotation[:, 2]
 
     def handle_pose(self, angle):
-        if self.task == "ossila_coating":
+        if self.task == "spin_coating":
             root_pose = self.machine.get_links()[0].pose.sp
             hinge = self.chem["lid_hinge_root"]
             rotation = sapien.Pose(q=[math.cos(angle / 2), -math.sin(angle / 2), 0, 0])
@@ -288,7 +293,7 @@ def build_station(scene, task, origin, prefix, instruments="bundled",
 
         s._layout_reset = reset_station
         return build_fpga_test(scene, s, initial)
-    if task in ("elmasonic_cleaning", "ossila_coating"):
+    if task in ("slide_cleaning", "spin_coating"):
         from .resources.bundled_assets.instruments.chemlab_runtime import build_task_station
 
         return build_task_station(scene, s, task, initial)

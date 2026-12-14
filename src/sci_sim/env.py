@@ -184,14 +184,17 @@ class LabEnv(BaseEnv):
 
     def target_position(self, name):
         s = self.station
-        if self.task_name == "ossila_coating":
+        if self.task_name == "spin_coating":
             if name == "pipette":
                 return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .08])
             if name == "substrate":
-                return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .008])
+                from .resources.bundled_assets.labware.geometry import SUBSTRATE_RACK_SUBSTRATE_Z
+                return s.world(
+                    np.asarray(s.layout["target_rack"]) + [0, 0, SUBSTRATE_RACK_SUBSTRATE_Z]
+                )
             if name == "substrate_chuck":
                 return s.chem["links"]["chuck"].pose.sp * sapien.Pose([0, 0, .004])
-        if self.task_name == "elmasonic_cleaning":
+        if self.task_name == "slide_cleaning":
             if name == "cover_rest":
                 from .resources.bundled_assets.instruments.chemlab_runtime import cover_rest_pose
                 return cover_rest_pose(s).p
@@ -356,16 +359,20 @@ class LabEnv(BaseEnv):
         if self.task_name == 'fpga_test':
             from .fpga_test import measure_fpga_facts
             measure_fpga_facts(self, facts)
-        elif self.task_name == "ossila_coating":
+        elif self.task_name == "spin_coating":
             from .resources.bundled_assets.instruments.chemlab_runtime import (
                 measure_drying_oven_facts,
                 spin_facts,
             )
             spin_facts(self, facts)
             measure_drying_oven_facts(self, facts)
-        elif self.task_name == "elmasonic_cleaning":
-            from .resources.bundled_assets.instruments.chemlab_runtime import cleaning_facts
+        elif self.task_name == "slide_cleaning":
+            from .resources.bundled_assets.instruments.chemlab_runtime import (
+                cleaning_facts,
+                measure_drying_oven_facts,
+            )
             cleaning_facts(self, facts)
+            measure_drying_oven_facts(self, facts)
         elif self.task_name == "mix_transfer":
             sample = s.objects["sample"]
             mix_point = s.mixer_local if s.mixer_local is not None else [0, 0, .189]
@@ -452,7 +459,7 @@ class LabEnv(BaseEnv):
         for station in self.stations:
             if station.mixer is not None:
                 update_mechanism(self.scene, station)
-            if station.task == "ossila_coating":
+            if station.task in ("slide_cleaning", "spin_coating"):
                 from .resources.bundled_assets.instruments.chemlab_runtime import (
                     sync_substrate_follow,
                     update_drying_oven,
@@ -460,8 +467,15 @@ class LabEnv(BaseEnv):
                 from .resources.bundled_assets.instruments.chemlab_runtime import (
                     update_mechanism as update_chem_mechanism,
                 )
-                sync_substrate_follow(self, station, self.task_state if station is self.station else TaskState(station.task))
-                update_chem_mechanism(station, self.task_state if station is self.station else TaskState(station.task))
+                if station.task == "spin_coating":
+                    sync_substrate_follow(
+                        self, station,
+                        self.task_state if station is self.station else TaskState(station.task),
+                    )
+                    update_chem_mechanism(
+                        station,
+                        self.task_state if station is self.station else TaskState(station.task),
+                    )
                 update_drying_oven(env=self, station=station, dt=self.control_timestep)
 
     def _after_control_step(self):
@@ -563,14 +577,14 @@ class CentrifugeEnv(LabEnv):
     task_name = "centrifuge"
 
 
-@register_env(TASK_IDS["elmasonic_cleaning"], max_episode_steps=8000)
+@register_env(TASK_IDS["slide_cleaning"], max_episode_steps=8000)
 class ElmasonicS60HCleaningEnv(LabEnv):
-    task_name = "elmasonic_cleaning"
+    task_name = "slide_cleaning"
 
 
-@register_env(TASK_IDS["ossila_coating"], max_episode_steps=8000)
+@register_env(TASK_IDS["spin_coating"], max_episode_steps=8000)
 class OssilaSpinCoatingEnv(LabEnv):
-    task_name = "ossila_coating"
+    task_name = "spin_coating"
 
 
 @register_env(TASK_IDS["fpga_test"], max_episode_steps=8000)

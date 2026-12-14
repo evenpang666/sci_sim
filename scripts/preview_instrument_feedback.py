@@ -52,8 +52,8 @@ def main():
             delta = [0.35, -0.56, 0.32]
             if task == "mix_transfer":
                 delta = [0.19, -0.32, 0.18]
-            elif task in ("elmasonic_cleaning", "ossila_coating"):
-                center += [0.10, 0, 0.08 if task == "elmasonic_cleaning" else 0]
+            elif task in ("slide_cleaning", "spin_coating"):
+                center += [0.10, 0, 0.08 if task == "slide_cleaning" else 0]
                 delta = [0.42, -0.72, 0.48]
             elif task == "fpga_test":
                 center += [0.10, 0.06, -0.02]

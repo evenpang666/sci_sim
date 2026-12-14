@@ -31,6 +31,7 @@ class MappedInput:
     mark: bool = False
     rewind: bool = False
     rebase: bool = False
+    collision_view_toggle: bool = False
     emergency: bool = False
     escape: bool = False
     quit_requested: bool = False
@@ -177,6 +178,9 @@ class InputMapper:
             mark=self._edge("BACK", current, previous) and not emergency,
             rewind=self._edge("B", current, previous) and not emergency,
             rebase=self._edge("START", current, previous) and not emergency,
+            collision_view_toggle=(
+                self._edge("RS", current, previous) or raw.collision_view_toggle
+            ),
             emergency=emergency,
             escape=raw.escape,
             quit_requested=raw.quit_requested,

@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import sapien
 
+from .collision_view import CollisionVolumeView
 from .diagnostics import CollisionTracker, compact_status
 from .eef_controller import EEFController
 from .input import XboxInput
@@ -40,6 +41,7 @@ def run_xbox(
     controller = EEFController(env, frame=frame, active_arm=arm)
     collisions = CollisionTracker()
     recorder = TeleopRecorder(record)
+    collision_view = CollisionVolumeView(base.scene)
     markers: list[sapien.Pose] = []
     started = time.monotonic()
     last_tick = started
@@ -51,7 +53,8 @@ def run_xbox(
         viewer = base.render_human()
         print(
             "Xbox teleop ready: A=paused/normal/precision, "
-            "X/Y=select arm, Esc or Back+Start=pause. Close the viewer to exit.",
+            "X/Y=select arm, RS or C=cycle views, "
+            "Esc or Back+Start=pause. Close the viewer to exit.",
             flush=True,
         )
         while viewer is None or not viewer.closed:
@@ -63,6 +66,14 @@ def run_xbox(
             if command.quit_requested:
                 stop_reason = "window_closed"
                 break
+
+            if command.collision_view_toggle:
+                mode = collision_view.toggle()
+                print(
+                    f"\ncollision volume view: {mode.value} "
+                    f"({collision_view.shape_count} shapes)",
+                    flush=True,
+                )
 
             if command.mark:
                 marker = controller.target_frame_pose()
@@ -78,6 +89,7 @@ def run_xbox(
             steps += 1
 
             events = collisions.update(base)
+            collision_view.update()
             if collision_policy != "ignore":
                 for event in events:
                     recorder.add_collision(event, controller, base)
@@ -92,7 +104,7 @@ def run_xbox(
             now = time.monotonic()
             if now - last_status >= 0.25:
                 status = compact_status(controller, events, base)
-                print(f"\r{status}   ", end="", flush=True)
+                print(f"\r{status} {collision_view.status()}   ", end="", flush=True)
                 last_status = now
             base.render_human()
             sleep_for = 1.0 / max(1, base.lab_config.fps) - (time.monotonic() - tick_start)
@@ -101,6 +113,7 @@ def run_xbox(
     except KeyboardInterrupt:
         stop_reason = "keyboard_interrupt"
     finally:
+        collision_view.close()
         source.close()
         recorder.close({
             "task": task,

@@ -52,6 +52,9 @@ class ControllerStatus:
 class EEFController:
     """Maintain a filtered EEF target and emit the existing joint action shape."""
 
+    GRIPPER_MIN = 0.0
+    GRIPPER_MAX = 0.80
+
     def __init__(
         self,
         env,
@@ -59,6 +62,7 @@ class EEFController:
         active_arm: int = 0,
         normal_translation_speed: float = 0.05,
         normal_rotation_speed: float = 0.5,
+        normal_gripper_speed: float = 0.8,
         precision_scale: float = 0.1,
     ):
         if frame not in ("station", "world", "base"):
@@ -70,6 +74,7 @@ class EEFController:
         self.active_arm = active_arm
         self.normal_translation_speed = float(normal_translation_speed)
         self.normal_rotation_speed = float(normal_rotation_speed)
+        self.normal_gripper_speed = float(normal_gripper_speed)
         self.precision_scale = float(precision_scale)
         self.state = ControlState.PAUSED
         self.gripper_values = [0.0, 0.0]
@@ -81,6 +86,24 @@ class EEFController:
         self.last_ik_status = "paused"
         self.last_input_time = 0.0
         self._initialize_arm_targets()
+
+    def _update_gripper(self, command: MappedInput, dt: float) -> None:
+        """Move the active gripper while a shoulder button is held.
+
+        The action uses the existing normalized target convention: zero is
+        open and ``GRIPPER_MAX`` is the configured closed target.  Releasing
+        both buttons holds the current value, so the amount of opening is
+        controlled by how long LB/RB is held rather than by a binary jump.
+        """
+        direction = int(command.close_gripper) - int(command.open_gripper)
+        if direction == 0:
+            return
+        scale = self.precision_scale if command.state == ControlState.PRECISION else 1.0
+        delta = direction * self.normal_gripper_speed * scale * max(float(dt), 0.0)
+        current = self.gripper_values[self.active_arm]
+        self.gripper_values[self.active_arm] = float(np.clip(
+            current + delta, self.GRIPPER_MIN, self.GRIPPER_MAX
+        ))
 
     @property
     def global_arm_index(self) -> int:
@@ -235,10 +258,7 @@ class EEFController:
         self.set_active_arm(command.active_arm)
         if command.rebase:
             self.rebase()
-        if command.close_gripper and not command.open_gripper:
-            self.gripper_values[self.active_arm] = 0.80
-        elif command.open_gripper and not command.close_gripper:
-            self.gripper_values[self.active_arm] = 0.0
+        self._update_gripper(command, dt)
         self._apply_pose_delta(command, dt)
         if command.state != ControlState.PAUSED:
             self._solve_ik()

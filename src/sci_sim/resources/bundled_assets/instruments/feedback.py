@@ -29,8 +29,8 @@ REFERENCES = {
         "Eppendorf 5430",
         "https://www.eppendorf.com/es-en/Products/Centrifugation/Microcentrifuges/Centrifuge-5430-5430R-p-PF-241000",
     ),
-    "elmasonic_cleaning": ("Elma Elmasonic S60H", "ChemLab-Assets instrument asset"),
-    "ossila_coating": ("Ossila Spin Coater Standard V3", "ChemLab-Assets instrument asset"),
+    "slide_cleaning": ("Elma Elmasonic S60H", "ChemLab-Assets instrument asset"),
+    "spin_coating": ("Ossila Spin Coater Standard V3", "ChemLab-Assets instrument asset"),
     "slide_drying": (
         "BINDER ED 56",
         "https://www.binder-world.com/int-en/products/drying-ovens/product/ed-56",
@@ -190,7 +190,7 @@ class Appearance:
 def build_feedback(scene, s, kind=None):
     kind = kind or s.task
     title, source = REFERENCES[kind]
-    if kind in ("elmasonic_cleaning", "ossila_coating"):
+    if kind in ("slide_cleaning", "spin_coating"):
         s.asset_metadata = s.asset_metadata or {}
         s.asset_metadata["appearance"] = {
             "reference_model": title,

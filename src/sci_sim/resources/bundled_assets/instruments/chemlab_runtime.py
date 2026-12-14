@@ -1,4 +1,4 @@
-"""SAPIEN adapters for the ChemLab ultrasonic bath and spin coater."""
+"""SAPIEN adapters for the ChemLab ultrasonic bath, drying oven and spin coater."""
 from __future__ import annotations
 
 import math
@@ -9,21 +9,34 @@ import numpy as np
 import sapien
 
 from ....asset_runtime.primitives import BLUE, WHITE, actor, box
-from ....resources.bundled_assets.labware.model import draw_rack
+from ....resources.bundled_assets.labware.geometry import SUBSTRATE_RACK_SUBSTRATE_Z
+from ....resources.bundled_assets.labware.model import (
+    draw_pipette_stand,
+    draw_rack,
+    draw_substrate_rack,
+)
 
 INSTRUMENTS = {
-    "elmasonic_cleaning": ("elmasonic_s60h", "Elma Elmasonic S60H"),
-    "ossila_coating": ("ossila_spincoater", "Ossila Spin Coater Standard V3"),
+    "slide_cleaning": ("elmasonic_s60h", "Elma Elmasonic S60H"),
+    "spin_coating": ("ossila_spincoater", "Ossila Spin Coater Standard V3"),
 }
 
 SPIN_SPEED_RAD_S = 24.0
 SPIN_MIN_SPEED_RAD_S = 2.0
 SPIN_SUBSTRATE_ERROR_M = 0.004
-PIPETTE_TIP_LOCAL = np.array([0.0, 0.0, 0.163])
+PIPETTE_MODEL_SCALE = 0.125
+PIPETTE_REST_HEIGHT = 0.069
+PIPETTE_REST_QUATERNION = [math.sqrt(0.5), 0, 0, math.sqrt(0.5)]
+# The downloaded model's long axis is local Y; its disposable tip is toward
+# local -Y.  The actor pose rotates that axis onto world X while resting on
+# the two-saddle stand.
+PIPETTE_TIP_LOCAL = np.array([0.0, -0.135, 0.0])
 
-# The VD 56 is represented by a task-level process proxy.  These values are
-# deliberately explicit assumptions rather than claims about calibrated oven
-# dynamics or the real controller.
+# The cleaning/drying/coating workflow uses one shared drying-oven asset in
+# both task scenes.  These values are deliberately explicit task-level
+# assumptions rather than claims about calibrated heat transfer or drying
+# kinetics.  80 °C is a conservative water-rinse drying default; callers
+# should replace it when the cleaning liquid and substrate tolerance are known.
 OVEN_AMBIENT_C = 25.0
 OVEN_AMBIENT_PRESSURE_KPA = 101.3
 OVEN_DEFAULT_SETPOINT_C = 80.0
@@ -46,12 +59,7 @@ OVEN_START_BUTTON_X_MIN = 0.026
 
 @dataclass
 class DryingOvenState:
-    """Minimal process state for the auxiliary VD 56 task adapter.
-
-    The source asset supplies geometry and articulated door/valves.  This
-    state object supplies the missing task semantics without pretending to be
-    a CFD, heater, vacuum-pump, or calibrated controller simulation.
-    """
+    """Minimal process state for the shared forced-convection oven adapter."""
 
     powered: bool = True
     pump_connected: bool = False
@@ -67,6 +75,10 @@ class DryingOvenState:
     temperature_c: float = OVEN_AMBIENT_C
     pressure_kpa: float = OVEN_AMBIENT_PRESSURE_KPA
     process_dwell: float = 0.0
+
+
+# Compatibility for callers that imported the provisional hotplate adapter.
+HotplateState = DryingOvenState
 
 
 def _oven_fail(state, reason):
@@ -199,14 +211,23 @@ def advance_drying_oven(state, dt, *, door_closed, sample_loaded):
 
 
 def _oven_door_angle(station):
+    joints = station.chem.get("drying_oven", {}).get("joints", {})
+    door = joints.get("door_joint")
+    if door is None:
+        return 0.0
+    names = [joint.name for joint in station.drying_oven.get_active_joints()]
     qpos = np.asarray(station.drying_oven.get_qpos()).reshape(-1)
-    return float(qpos[station.chem["drying_oven"]["door_index"]])
+    return abs(float(qpos[names.index(door.name)]))
 
 
 def _oven_sample_pose(station):
-    shelf = station.chem["drying_oven"]["links"]["shelf_lower"]
-    # The sample rests slightly above the shelf collision surface.
-    return shelf.pose.sp * sapien.Pose([0, 0, 0.006])
+    rack = station.chem["drying_oven"]["links"].get("rack_1")
+    if rack is None:
+        root = station.drying_oven.get_links()[0].pose.sp
+        return root * sapien.Pose([0.0, -0.05, 0.196])
+    # The substrate is placed on the lower rack.  This is an interaction
+    # point, not a claim that every load must use this exact rack.
+    return rack.pose.sp * sapien.Pose([0.0, 0.0, 0.007])
 
 
 def _oven_sample_loaded(env, station):
@@ -253,13 +274,12 @@ def _oven_control_contact(env, link, x_predicate):
 
 
 def _oven_panel_edges(env, station):
-    controls = station.chem["drying_oven"]["links"].get("control_buttons")
-    start_contact = _oven_control_contact(
-        env, controls, lambda x: x >= OVEN_START_BUTTON_X_MIN
-    )
-    stop_contact = _oven_control_contact(
-        env, controls, lambda x: x <= OVEN_STOP_BUTTON_X_MAX
-    )
+    links = station.chem["drying_oven"]["links"]
+    # The real FD 56 uses the R4 controller rather than separate Start/Stop
+    # keys.  These two contacts are task-level adapter hooks only; the full
+    # controller protocol remains outside the current expert trajectory.
+    start_contact = _touch_link(env, links.get("btn_ok"))
+    stop_contact = _touch_link(env, links.get("btn_back"))
     previous = station.chem["drying_oven"].setdefault(
         "previous_panel_contacts", {"start": False, "stop": False}
     )
@@ -270,7 +290,7 @@ def _oven_panel_edges(env, station):
 
 
 def measure_drying_oven_facts(env, facts):
-    """Expose physical door/sample state and process state to Facts."""
+    """Expose shared drying-oven facts for either workflow stage."""
     station = env.station
     state = station.drying_oven_state
     door_angle = _oven_door_angle(station)
@@ -304,10 +324,28 @@ def measure_drying_oven_facts(env, facts):
     facts.oven_pressure_kpa = float(state.pressure_kpa)
     facts.oven_failure_reason = state.failure_reason
 
+    # Keep old field names populated for external callers that have not yet
+    # migrated from the provisional hotplate adapter.
+    for name, value in {
+        "hotplate_sample_loaded": facts.oven_sample_loaded,
+        "hotplate_power_on": facts.oven_power_on,
+        "hotplate_start_contact": facts.oven_start_contact,
+        "hotplate_start_edge": facts.oven_start_edge,
+        "hotplate_stop_contact": facts.oven_stop_contact,
+        "hotplate_stop_edge": facts.oven_stop_edge,
+        "hotplate_ready": facts.oven_ready,
+        "hotplate_running": facts.oven_running,
+        "hotplate_process_complete": facts.oven_process_complete,
+        "hotplate_temperature_c": facts.oven_temperature_c,
+        "hotplate_setpoint_c": float(state.setpoint_c),
+        "hotplate_failure_reason": facts.oven_failure_reason,
+    }.items():
+        setattr(facts, name, value)
+
 
 def update_drying_oven(env, station, dt):
-    """Advance the auxiliary VD 56 process without coupling it to spin success."""
-    if station.task != "ossila_coating" or station.drying_oven_state is None:
+    """Advance the shared oven proxy without coupling it to task success."""
+    if station.drying_oven_state is None:
         return
     door_closed = _oven_door_angle(station) <= OVEN_DOOR_CLOSED_RAD
     sample_loaded = _oven_sample_loaded(env, station)
@@ -345,18 +383,18 @@ def articulation(scene, station, task, initial):
         "license": "CC BY-NC 4.0",
         "physics": "URDF geometry and collision proxies; process outcome is a timed task-state proxy",
     }
-    if task == "elmasonic_cleaning":
+    if task == "slide_cleaning":
         station.asset_metadata["manipulable_parts"] = {
             "cover": {"visual": "model.glb:elma_elmasonics60h__cover + cover_handle",
                       "simulation_mass_kg": 0.45, "mass_status": "engineering estimate"},
             "basket": {"visual": "model.glb:elma_elmasonics60h__basket",
                        "simulation_mass_kg": 0.35, "mass_status": "engineering estimate"},
         }
-    station.instrument_size = ((0.331, 0.2465, 0.25) if task == "elmasonic_cleaning"
+    station.instrument_size = ((0.331, 0.2465, 0.25) if task == "slide_cleaning"
                                else (0.171, 0.23395, 0.139873))
     for joint in joints.values():
         joint.set_drive_properties(stiffness=0, damping=0.15, force_limit=30)
-    if task == "ossila_coating":
+    if task == "spin_coating":
         root_pose = station.machine.get_links()[0].pose.sp
         body = links["body"]
         station.chem["lid_hinge_root"] = root_pose.inv() * body.pose.sp * joints["lid_joint"].get_pose_in_parent().sp
@@ -389,60 +427,62 @@ def articulation(scene, station, task, initial):
     return station
 
 
-def build_vd56(scene, station, initial):
-    """Load the source BINDER URDF as a fixed-base auxiliary instrument."""
+def build_drying_oven(scene, station, initial):
+    """Load the shared BINDER FD 56 forced-convection drying oven."""
     from ....config import bundled_asset_root
 
-    folder = bundled_asset_root() / "instruments" / "binder_vd56"
+    folder = bundled_asset_root() / "instruments" / "binder_fd056"
     loader = scene.create_urdf_loader()
-    loader.name = station.prefix + "binder_vd56"
+    loader.name = station.prefix + "binder_fd056"
     loader.fix_root_link = True
     loader.disable_self_collisions = True
     loader.set_material(0.75, 0.55, 0)
     builder = loader.parse(str(folder / "model.urdf"))["articulation_builders"][0]
-    # The source door swings outward toward -Y. A quarter turn keeps its
-    # complete sweep on the tabletop and points the chamber opening into the
-    # open gap between the oven and the spin coater.
-    builder.initial_pose = initial * sapien.Pose(
-        q=[math.sqrt(0.5), 0, 0, math.sqrt(0.5)]
-    )
+    builder.initial_pose = initial
     oven = builder.build(fix_root_link=True)
     links = {link.name: link for link in oven.get_links()}
     joints = {joint.name: joint for joint in oven.get_active_joints()}
     for joint in joints.values():
-        # The source URDF declares 1 N·m effort for each movable joint.
-        # Gains below only stabilize the closed/reset pose; they are not a
-        # calibrated model of the real door or valve mechanics.
-        if joint.name == "door_joint":
-            # The door must remain manually operable by the robot.  Reset
-            # places it at zero; a strong closed-pose servo would fight a
-            # grasp/push action and make the articulated asset decorative.
-            joint.set_drive_properties(stiffness=0, damping=0.15, force_limit=30)
-        else:
-            joint.set_drive_properties(stiffness=20, damping=2, force_limit=1)
+        # Keep the door and controller keys at their reset pose until a
+        # dedicated oven expert trajectory is enabled.  The state adapter
+        # still exposes the door and panel contacts for that future pass.
+        joint.set_drive_properties(stiffness=20, damping=2, force_limit=5)
         joint.set_drive_target(0)
     station.drying_oven = oven
+    station.hotplate = oven  # compatibility alias for the provisional adapter
     station.drying_oven_state = DryingOvenState()
-    station.chem["drying_oven"] = {
+    station.hotplate_state = station.drying_oven_state
+    oven_info = {
         "folder": folder,
         "links": links,
         "joints": joints,
-        "door_index": list(oven.get_active_joints()).index(joints["door_joint"]),
-        "vacuum_valve_index": list(oven.get_active_joints()).index(joints["vacuum_valve_joint"]),
-        "vent_valve_index": list(oven.get_active_joints()).index(joints["vent_valve_joint"]),
     }
+    station.chem["drying_oven"] = oven_info
+    station.chem["hotplate"] = oven_info  # compatibility metadata alias
     station.drying_oven_metadata = {
-        "model": "binder_vd56",
-        "display_name": "BINDER VD 56 vacuum drying chamber",
+        "model": "binder_fd056",
+        "display_name": "BINDER FD 56 forced-convection drying oven",
         "source": "MBZUAI ChemLab-Assets, revision 3b67020dcccb22e60be3235f32b39d03da5959ab",
         "license": "CC BY-NC 4.0",
-        "size_xyz_m": [0.638, 0.461, 0.815],
-        "layout_yaw_rad": math.pi / 2,
-        "door_sweep_xy_m": [0.62, 0.74],
-        "physics": "Source URDF links and collision proxies; fixed-base kinematics, uncalibrated articulated mass distribution",
-        "joint_drive": "Closed-pose stability gains are an uncalibrated scene assumption; force limit follows source URDF effort=1 N m",
-        "process": "Task-level thermal/pressure proxy with explicit door, sample, power, and external-pump interlocks; no CFD or calibrated controller",
+        "size_xyz_m": [0.560324, 0.565404, 0.625602],
+        "layout_yaw_rad": 0.0,
+        "rack": "rack_1 lower rack, interaction point only",
+        "physics": "Source URDF links and collision proxies; fixed-base kinematics, approximate mass distribution",
+        "joint_drive": "Door/controller joints reset-stabilized; dedicated expert door/panel trajectory not yet validated",
+        "process": "Task-level forced-convection thermal dwell proxy; no CFD, humidity, evaporation or film-thickness model",
     }
+    station.hotplate_metadata = station.drying_oven_metadata
+
+
+def build_hotplate(scene, station, initial):
+    """Compatibility entry point; the physical asset is now the FD 56 oven."""
+    return build_drying_oven(scene, station, initial)
+
+
+def draw_square_substrate(builder):
+    """25 mm square substrate shared by Elmasonic and Ossila scenes."""
+    box(builder, (.0125, .0125, .001), (0, 0, .001),
+        (0.45, 0.62, 0.74, 1), density=2200)
 
 
 def draw_cleaning_carrier(builder):
@@ -465,18 +505,71 @@ def _basket(scene, station, folder, initial):
     mesh = folder / "task_parts/basket.glb"
 
     def draw(builder):
+        # The ChemLab GLB is the single source of truth for the visible basket.
+        # Do not use box() here: box() deliberately creates both a collision
+        # shape and a visible procedural mesh, which used to overlay the
+        # perforated ChemLab basket with a second white/blue basket.
         builder.add_visual_from_file(str(mesh))
-        # Open collision cage from the dataset geometry; the fingertip rail is a
-        # task adapter added for repeatable robotic handling.
-        box(builder, (.145, .055, .003), (0, 0, .002), WHITE, density=350)
-        for x in (-.148, .148):
-            box(builder, (.003, .058, .040), (x, 0, .043), WHITE, density=350)
-        for y in (-.058, .058):
-            box(builder, (.145, .003, .040), (0, y, .043), WHITE, density=350)
-        box(builder, (.075, .008, .006), (0, -.071, .090), BLUE, density=350)
-        box(builder, (.075, .008, .006), (0, -.071, .103), BLUE, density=350)
-        for x in (-.068, .068):
-            box(builder, (.007, .008, .012), (x, -.071, .097), BLUE, density=350)
+        # The OBJ behind the GLB is intentionally authored as 15 disconnected
+        # box-like pieces.  Recreate those pieces one-for-one instead of using
+        # the older seven-box URDF approximation: the top lips and the three
+        # stepped pieces on each side handle are real parts of the ChemLab
+        # basket, and are important when the dynamic basket meets the bath rim.
+        # These are collision-only; the GLB remains the only visible basket.
+        builder.add_box_collision(
+            pose=sapien.Pose([0, 0, -0.0006]),
+            half_size=(.129, .059, .0006),
+            density=350,
+        )
+        for y in (-.059, .059):
+            builder.add_box_collision(
+                pose=sapien.Pose([0, y, .038]),
+                half_size=(.129, .0006, .038),
+                density=350,
+            )
+        for x in (-.129, .129):
+            builder.add_box_collision(
+                pose=sapien.Pose([x, 0, .038]),
+                half_size=(.0006, .059, .038),
+                density=350,
+            )
+
+        # Four raised rim segments.  They are slightly wider than the walls in
+        # the source mesh, so keeping them separate preserves the visible
+        # folded edge without making the whole basket an oversized box.
+        for y in (-.0605, .0605):
+            builder.add_box_collision(
+                pose=sapien.Pose([0, y, .076]),
+                half_size=(.132, .002, .0015),
+                density=350,
+            )
+        for x in (-.1305, .1305):
+            builder.add_box_collision(
+                pose=sapien.Pose([x, 0, .076]),
+                half_size=(.002, .062, .0015),
+                density=350,
+            )
+
+        # Each side handle is three separate source-mesh sections: the short
+        # horizontal root, the narrow upright, and the small outer cap.  Keep
+        # the collision pieces aligned to their individual bounds rather than
+        # replacing them with one large lug.
+        for sign in (-1, 1):
+            builder.add_box_collision(
+                pose=sapien.Pose([sign * .1394, 0, .07525]),
+                half_size=(.0084, .006, .00075),
+                density=350,
+            )
+            builder.add_box_collision(
+                pose=sapien.Pose([sign * .14855, 0, .0797]),
+                half_size=(.00075, .006, .0052),
+                density=350,
+            )
+            builder.add_box_collision(
+                pose=sapien.Pose([sign * .1513, 0, .0845]),
+                half_size=(.0035, .006, .0004),
+                density=350,
+            )
         # Source URDF values are engineering estimates, not measured dynamics.
         builder.set_mass_and_inertia(
             .35, sapien.Pose([0, 0, .04185]),
@@ -496,8 +589,26 @@ def _cover(scene, station, folder, initial):
         builder.add_visual_from_file(
             str(handle_mesh), pose=sapien.Pose([0, 0, .0175])
         )
+        # The source URDF contains a thin outer cover plate plus a thicker
+        # inner collision volume.  The latter starts too low for a free dynamic
+        # actor: at cover_home_pose() it penetrates the fixed rim by several
+        # millimetres and the solver ejects the cover on the first step.  Keep
+        # the visual at the ChemLab frame and use the thin source-like plate
+        # as the seated support proxy instead.
         builder.add_box_collision(
-            pose=sapien.Pose([0, 0, .008]), half_size=(.1515, .087, .0035), density=900
+            pose=sapien.Pose([0, 0, .0121]),
+            half_size=(.1515, .087, .0006),
+            density=900,
+        )
+        # Retain the source inner body proxy for robust grasp contact, but
+        # lift it above its original joint-frame location.  The original
+        # z=.008 proxy is correct for a constrained URDF cover and penetrates
+        # the rim when the cover is a free actor; z=.0141 leaves a small
+        # settling clearance while preserving the cover's graspable body.
+        builder.add_box_collision(
+            pose=sapien.Pose([0, 0, .0141]),
+            half_size=(.144, .0695, .0035),
+            density=900,
         )
         builder.add_box_collision(
             pose=sapien.Pose([0, 0, .0177]), half_size=(.04, .01, .005), density=350
@@ -527,30 +638,78 @@ def build_task_station(scene, station, task, initial):
     station.task = task
     station._layout_reset = reset_station
     articulation(scene, station, task, initial)
-    if task == "ossila_coating":
-        build_vd56(scene, station, initial)
-        station.asset_metadata["auxiliary_instrument"] = station.drying_oven_metadata
-    station.fixtures["source_rack"] = actor(scene, station.prefix + "source_rack", draw_rack, initial)
-    station.fixtures["target_rack"] = actor(scene, station.prefix + "target_rack", draw_rack, initial)
-    if task == "elmasonic_cleaning":
-        station.objects["slide_rack"] = actor(
-            scene, station.prefix + "slide_rack", draw_cleaning_carrier, initial, dynamic=True
+    # The same dryer is deliberately instantiated in both workflow stages.
+    build_drying_oven(scene, station, initial)
+    station.asset_metadata["auxiliary_instrument"] = station.drying_oven_metadata
+    rack_draw = draw_substrate_rack if task == "spin_coating" else draw_rack
+    station.fixtures["source_rack"] = actor(scene, station.prefix + "source_rack", rack_draw, initial)
+    station.fixtures["target_rack"] = actor(scene, station.prefix + "target_rack", rack_draw, initial)
+    if task == "slide_cleaning":
+        # The old five-long-slide carrier could not be transferred into the
+        # square Ossila chuck.  Keep the legacy key as an alias, but make the
+        # manipulated object the shared 25 mm square substrate.
+        station.objects["substrate"] = actor(
+            scene, station.prefix + "substrate", draw_square_substrate, initial, dynamic=True
         )
+        station.objects["slide_rack"] = station.objects["substrate"]
         station.objects["basket"] = station.basket
         station.objects["cover"] = station.cover
     else:
-        folder = asset_folder(task)
-        substrate_mesh = folder / "meshes/ossila_spincoater__substrate.obj"
-        def draw_substrate(builder):
-            builder.add_visual_from_file(str(substrate_mesh))
-            box(builder, (.0115, .0115, .001), (0, 0, 0), (0.45, 0.62, 0.74, 1), density=2200)
         station.objects["substrate"] = actor(
-            scene, station.prefix + "substrate", draw_substrate, initial, dynamic=True
+            scene, station.prefix + "substrate", draw_square_substrate, initial, dynamic=True
         )
+
         def draw_pipette(builder):
-            box(builder, (.008, .008, .045), (0, 0, .045), WHITE, density=450)
-            box(builder, (.003, .003, .018), (0, 0, .105), BLUE, density=450)
-            box(builder, (.002, .002, .020), (0, 0, .143), WHITE, density=450)
+            from ....config import labware_asset_root
+
+            pipette_root = labware_asset_root() / "digital_micropipette"
+            mesh = pipette_root / "model.glb"
+            if mesh.is_file():
+                builder.add_visual_from_file(
+                    str(mesh), scale=[PIPETTE_MODEL_SCALE] * 3
+                )
+            else:
+                # Keep a visible fallback for installations with a prepared
+                # local asset root that predates this bundled model.
+                box(builder, (.018, .018, .065), (0, 0, 0), WHITE, density=450)
+                box(builder, (.012, .012, .012), (0, 0, .075), BLUE, density=450)
+
+            # The visual is detailed, but the dynamic actor uses two simple
+            # convex proxies: an octagonal barrel and a separate slender
+            # tip.  The source model's long axis is local +Y and its
+            # disposable tip points toward local -Y.
+            body_proxy = pipette_root / "collision_body.obj"
+            if body_proxy.is_file():
+                builder.add_convex_collision_from_file(
+                    str(body_proxy), density=450
+                )
+            else:
+                # Preserve a usable fallback for older prepared asset roots.
+                builder.add_cylinder_collision(
+                    pose=sapien.Pose(
+                        [0, 0.0125, 0],
+                        [math.sqrt(0.5), 0, 0, math.sqrt(0.5)],
+                    ),
+                    radius=0.021,
+                    half_length=0.0575,
+                    density=450,
+                )
+
+            # Needle: from the barrel shoulder toward the visual tip.  A box
+            # is intentional here; it is stable for the parallel fingers and
+            # does not introduce a thin, rolling cylinder into the contact.
+            builder.add_box_collision(
+                pose=sapien.Pose([0, -0.090, 0]),
+                half_size=[0.0055, 0.045, 0.0055],
+                density=180,
+            )
+
+        station.fixtures["pipette_stand"] = actor(
+            scene,
+            station.prefix + "pipette_stand",
+            draw_pipette_stand,
+            initial,
+        )
         station.objects["pipette"] = actor(
             scene, station.prefix + "pipette", draw_pipette, initial, dynamic=True
         )
@@ -560,29 +719,25 @@ def build_task_station(scene, station, task, initial):
 def reset_station(station, layout):
     station.layout = layout
     station.machine.set_root_pose(sapien.Pose(station.world(layout["instrument"])))
-    if station.task == "ossila_coating":
-        yaw = float(layout.get("drying_oven_yaw", math.pi / 2))
-        oven_pose = sapien.Pose(
-            station.world(layout["drying_oven"]),
-            [math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)],
-        )
-        station.drying_oven.set_root_pose(oven_pose)
-        oven_joints = station.chem["drying_oven"]["joints"]
-        oven_qpos = np.zeros(len(station.drying_oven.get_active_joints()), dtype=np.float32)
-        station.drying_oven.set_qpos(oven_qpos)
-        station.drying_oven.set_qvel(oven_qpos)
-        for joint in oven_joints.values():
-            joint.set_drive_target(0)
-        station.drying_oven_state = DryingOvenState()
-        station.chem["drying_oven"].pop("previous_panel_contacts", None)
+    drying_oven_xy = layout.get("drying_oven", layout.get("hotplate"))
+    station.drying_oven.set_root_pose(sapien.Pose(station.world(drying_oven_xy)))
+    oven_joints = station.chem["drying_oven"]["joints"]
+    oven_qpos = np.zeros(len(station.drying_oven.get_active_joints()), dtype=np.float32)
+    station.drying_oven.set_qpos(oven_qpos)
+    station.drying_oven.set_qvel(oven_qpos)
+    for joint in oven_joints.values():
+        joint.set_drive_target(0)
+    station.drying_oven_state = DryingOvenState()
+    station.hotplate_state = station.drying_oven_state
+    station.chem["drying_oven"].pop("previous_panel_contacts", None)
     qpos = np.zeros(len(station.machine.get_active_joints()), dtype=np.float32)
     for name, fixture in station.fixtures.items():
         fixture.set_pose(sapien.Pose(station.world(layout[name])))
-    if station.task == "ossila_coating":
+    if station.task == "spin_coating":
         qpos[list(station.chem["joints"]).index("lid_joint")] = 0
         qpos[station.spin_joint_index] = 0
     station.machine.set_qpos(qpos)
-    if station.task == "ossila_coating":
+    if station.task == "spin_coating":
         root_pose = station.machine.get_links()[0].pose.sp
         station.chem["lid_hinge_root"] = (
             root_pose.inv() * station.chem["links"]["body"].pose.sp
@@ -594,7 +749,7 @@ def reset_station(station, layout):
     station.machine.set_qvel(np.zeros_like(qpos))
     for joint in station.machine.get_active_joints():
         joint.set_drive_target(0)
-    if station.task == "ossila_coating":
+    if station.task == "spin_coating":
         station.spin_joint.set_drive_properties(
             stiffness=0, damping=0.05, force_limit=30
         )
@@ -606,14 +761,25 @@ def reset_station(station, layout):
         station.chem["previous_menu_contacts"] = {
             f"key_menu_{i}": False for i in range(10)
         }
+    seen_objects = set()
     for obj in station.objects.values():
+        if id(obj) in seen_objects:
+            continue
+        seen_objects.add(id(obj))
         obj.set_linear_velocity(np.zeros((1, 3)))
         obj.set_angular_velocity(np.zeros((1, 3)))
-    for i, obj in enumerate(station.objects.values()):
-        obj.set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]) + [0, i*.05, .012])))
-    if station.task == "elmasonic_cleaning":
-        station.objects["slide_rack"].set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]))))
-        station.basket.set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]) + [0, .22, 0])))
+    if station.task == "slide_cleaning":
+        station.objects["substrate"].set_pose(sapien.Pose(
+            station.world(np.asarray(layout["source_rack"]) + [0, 0, SUBSTRATE_RACK_SUBSTRATE_Z])
+        ))
+        # Park the empty basket in the left-arm front workcell.  The old
+        # source-rack +0.66 m rear parking point was outside the arm envelope;
+        # this offset leaves a small gap from the source rack and the bath
+        # while keeping the real side handle reachable.
+        basket_home = np.asarray(layout["source_rack"]) + [0.22, -0.01, 0]
+        station.basket.set_pose(sapien.Pose(
+            station.world(basket_home)
+        ))
         station.basket.set_linear_velocity(np.zeros((1, 3)))
         station.basket.set_angular_velocity(np.zeros((1, 3)))
         station.cover.set_pose(cover_home_pose(station))
@@ -621,13 +787,15 @@ def reset_station(station, layout):
         station.cover.set_angular_velocity(np.zeros((1, 3)))
     else:
         substrate = station.objects["substrate"]
-        substrate.set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]) + [0, 0, .008])))
+        substrate.set_pose(sapien.Pose(
+            station.world(np.asarray(layout["source_rack"]) + [0, 0, SUBSTRATE_RACK_SUBSTRATE_Z])
+        ))
         pipette = station.objects["pipette"]
-        # Use the sampled tabletop location; the layout keeps it clear of the
-        # instrument and the VD 56 door sweep.
+        pipette_pose = np.asarray(layout["pipette"], dtype=float).copy()
+        pipette_pose[2] += PIPETTE_REST_HEIGHT
         pipette.set_pose(sapien.Pose(
-            station.world(layout["pipette"]),
-            [math.sqrt(.5), 0, math.sqrt(.5), 0],
+            station.world(pipette_pose),
+            PIPETTE_REST_QUATERNION,
         ))
     station.lid_locked = False
     station._cleaning_loaded = station._spin_config_taps = 0
@@ -661,8 +829,9 @@ def cleaning_facts(env, facts):
     ) < .025
     facts.dropped = min(float(obj.pose.p[0, 2].item()) for obj in (rack, basket, cover)) < .68
     facts.cleaned = state.has_cleaned
-    facts.carrier_target = np.linalg.norm(np.asarray(rack.pose.p)[0] - s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])) < .10
-    facts.substrate_target = np.linalg.norm(np.asarray(rack.pose.p)[0] - s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])) < .10
+    target = s.world(np.asarray(s.layout["target_rack"]) + [0, 0, SUBSTRATE_RACK_SUBSTRATE_Z])
+    facts.carrier_target = np.linalg.norm(np.asarray(rack.pose.p)[0] - target) < .10
+    facts.substrate_target = facts.carrier_target
     if state.running and facts.basket_in_bath and facts.rack_in_basket:
         facts.cleaned = state.run_dwell >= state.run_required
 
@@ -739,7 +908,7 @@ def spin_facts(env, facts):
 
 
 def update_mechanism(station, state):
-    if station.task == "ossila_coating":
+    if station.task == "spin_coating":
         joint = station.spin_joint
         joint.set_drive_velocity_target(
             SPIN_SPEED_RAD_S if state.running and station.power_on else 0.0
@@ -748,7 +917,7 @@ def update_mechanism(station, state):
 
 def sync_substrate_follow(env, station, state):
     """Apply the task-level rigid substrate/chuck relation before physics."""
-    if station.task != "ossila_coating" or not state.running:
+    if station.task != "spin_coating" or not state.running:
         return
     relative = station.substrate_follow_relative
     substrate = station.objects["substrate"]
@@ -767,19 +936,23 @@ def validate_ossila_layout(station):
     missing = required.difference(station.layout)
     if missing:
         raise ValueError(f"ossila_layout_missing_{sorted(missing)}")
-    oven = np.asarray(station.layout["drying_oven"], dtype=float)[:2]
-    sweep_center = oven + np.array([.4925, .0455])
-    sweep_size = np.array([.62, .74])
     sizes = {
         "source_rack": np.array([.11, .09]),
         "target_rack": np.array([.11, .09]),
         "instrument": np.array([.171, .234]),
-        "pipette": np.array([.16, .008]),
+        "drying_oven": np.array([.560324, .565404]),
+        # This entry represents the pipette cradle footprint.  The pipette
+        # itself is much thinner and rests above the cradle.
+        "pipette": np.array([.17, .09]),
     }
-    for name, size in sizes.items():
+    names = tuple(sizes)
+    for index, name in enumerate(names):
         point = np.asarray(station.layout[name], dtype=float)[:2]
-        if np.all(np.abs(sweep_center - point) < (sweep_size + size) / 2 + .012):
-            raise ValueError(f"ossila_layout_door_sweep_overlap_{name}")
+        for other in names[index + 1:]:
+            other_point = np.asarray(station.layout[other], dtype=float)[:2]
+            if np.all(np.abs(point - other_point) <
+                      (sizes[name] + sizes[other]) / 2 + .012):
+                raise ValueError(f"ossila_layout_footprint_overlap_{name}_{other}")
 
 
 def tap_ossila_key(expert, name, arm=1):
@@ -806,36 +979,48 @@ def tap_ossila_key(expert, name, arm=1):
     expert.hold(.18)
 
 
-def run_elmasonic_cleaning(expert):
+def run_slide_cleaning(expert):
     station = expert.base.station
     expert.pick("cover", arm=0)
     expert.place("cover", cover_rest_pose(station), arm=0, support=station.furniture[0])
     expert.pick("slide_rack", arm=1)
     carrier_target = station.basket.pose.sp * sapien.Pose([0, 0, .030])
     expert.place("slide_rack", carrier_target, arm=1)
-    expert.pick("basket", arm=1)
+    # The basket is parked in the left-arm workcell.  Arm 1 loads the carrier
+    # first, then arm 0 takes the basket by its left-side ChemLab handle.
+    expert.pick("basket", arm=0)
     bath_target = station.chem["links"]["tank"].pose.sp * sapien.Pose([0, 0, .1765])
-    expert.place("basket", bath_target, arm=1, support=station.chem["links"]["tank"])
+    expert.place("basket", bath_target, arm=0, support=station.chem["links"]["tank"])
     expert.pick("cover", arm=0)
     expert.place("cover", cover_home_pose(station), arm=0, support=station.chem["links"]["rim"])
     expert.press_start(arm=0)
     expert.pick("cover", arm=0)
     expert.place("cover", cover_rest_pose(station), arm=0, support=station.furniture[0])
-    expert.pick("basket", arm=1)
+    expert.pick("basket", arm=0)
     table_target = sapien.Pose(station.world(np.asarray(station.layout["target_rack"])))
-    expert.place("basket", table_target, arm=1, support=station.furniture[0])
+    expert.place("basket", table_target, arm=0, support=station.furniture[0])
     expert.pick("slide_rack", arm=1)
-    output = sapien.Pose(station.world(np.asarray(station.layout["target_rack"]) + [0, 0, .01]))
+    output = sapien.Pose(station.world(
+        np.asarray(station.layout["target_rack"]) + [0, 0, SUBSTRATE_RACK_SUBSTRATE_Z]
+    ))
     expert.place("slide_rack", output, arm=1)
 
 
-def run_ossila_coating(expert):
+def run_spin_coating(expert):
     station = expert.base.station
     validate_ossila_layout(station)
-    # The right arm is closest to the Ossila station in the sampled layout;
-    # keep its lid/substrate path separate from the left-arm liquid and panel
-    # operations.
-    ossila_arm, service_arm = 1, 0
+    # Use the arm on the same side as the coater for the lid, substrate and
+    # chuck operations.  The workcell was moved from the right side toward
+    # the table centre, so a fixed right-arm assignment would make that arm
+    # cross the rear robot stand before reaching the lid handle.  Select the
+    # service arm independently from the pipette cradle side below.
+    instrument_x = float(np.asarray(station.layout["instrument"])[0])
+    pipette_x = float(np.asarray(station.layout["pipette"])[0])
+    ossila_arm = int(instrument_x >= 0.0)
+    # The pipette can be parked on either side of the coater.  Use the arm
+    # nearest its actual cradle; after the substrate is placed the coater arm
+    # is free and can also service a left-side cradle.
+    service_arm = int(pipette_x >= 0.0)
     expert.operate_lid(True, arm=ossila_arm)
     expert.pick("substrate", arm=ossila_arm)
     chuck_target = station.chem["links"]["chuck"].pose.sp * sapien.Pose([0, 0, .004])
@@ -849,15 +1034,23 @@ def run_ossila_coating(expert):
     expert.move(service_arm, sapien.Pose(pipette_goal.p + [0, 0, .06], pipette_goal.q))
     expert.move(service_arm, pipette_goal, linear=True, touch=[substrate])
     expert.hold(.55)
-    output_point = station.world(np.asarray(station.layout["target_rack"]) + [0, 0, .08])
-    expert.place("pipette", output_point, arm=service_arm)
+    pipette_rest = np.asarray(station.layout["pipette"], dtype=float).copy()
+    pipette_rest[2] += PIPETTE_REST_HEIGHT
+    expert.place(
+        "pipette",
+        sapien.Pose(station.world(pipette_rest), PIPETTE_REST_QUATERNION),
+        arm=service_arm,
+        support=station.fixtures["pipette_stand"],
+    )
     tap_ossila_key(expert, "key_menu_0", arm=service_arm)
     tap_ossila_key(expert, "key_menu_1", arm=service_arm)
     expert.operate_lid(False, arm=ossila_arm)
     expert.press_start(arm=service_arm)
     expert.operate_lid(True, arm=ossila_arm)
     expert.pick("substrate", arm=ossila_arm)
-    output = sapien.Pose(station.world(np.asarray(station.layout["target_rack"]) + [0, 0, .008]))
+    output = sapien.Pose(station.world(
+        np.asarray(station.layout["target_rack"]) + [0, 0, SUBSTRATE_RACK_SUBSTRATE_Z]
+    ))
     expert.place("substrate", output, arm=ossila_arm)
 
 

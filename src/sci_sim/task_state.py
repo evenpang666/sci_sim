@@ -87,6 +87,18 @@ class Facts:
     oven_temperature_c: float = 25.0
     oven_pressure_kpa: float = 101.3
     oven_failure_reason: str = ""
+    hotplate_sample_loaded: bool = False
+    hotplate_power_on: bool = False
+    hotplate_start_contact: bool = False
+    hotplate_stop_contact: bool = False
+    hotplate_start_edge: bool = False
+    hotplate_stop_edge: bool = False
+    hotplate_ready: bool = False
+    hotplate_running: bool = False
+    hotplate_process_complete: bool = False
+    hotplate_temperature_c: float = 25.0
+    hotplate_setpoint_c: float = 80.0
+    hotplate_failure_reason: str = ""
 
 
 @dataclass
@@ -148,7 +160,7 @@ class TaskState:
     def __post_init__(self):
         # The task decision is that reset represents an already powered unit;
         # the hard rear switch is still exposed through Facts.power_on.
-        if self.task == "ossila_coating":
+        if self.task == "spin_coating":
             self.powered = True
 
     def update(self, facts: Facts, dt: float):
@@ -173,7 +185,7 @@ class TaskState:
             self.has_mixed |= self.mix_dwell >= self.mix_required
             self.phase = "place" if self.has_mixed else "mix" if facts.grasped else "grasp"
             complete = self.has_mixed and facts.placed and facts.released and facts.stable
-        elif self.task == "elmasonic_cleaning":
+        elif self.task == "slide_cleaning":
             # For Elmasonic, open means the detached cover is parked; closed means it is seated.
             self.has_rack_loaded |= facts.rack_in_basket and facts.released and facts.stable
             ready = self.has_rack_loaded and facts.rack_in_basket and facts.basket_in_bath
@@ -200,7 +212,7 @@ class TaskState:
                 "load_carrier" if facts.cover_open else "remove_cover"
             )
             complete = self.has_cleaned and self.has_basket_returned and facts.carrier_target and facts.released and facts.stable
-        elif self.task == "ossila_coating":
+        elif self.task == "spin_coating":
             self.has_opened |= facts.lid_open
             self.has_substrate_loaded |= self.has_opened and facts.lid_open and facts.substrate_on_chuck and facts.released
             self.has_loaded = self.has_substrate_loaded

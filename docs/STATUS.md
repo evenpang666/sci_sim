@@ -166,7 +166,7 @@ python scripts/validate_expert.py --task mix_transfer --output outputs/validatio
 ## ChemLab 清洗与旋涂任务（2026-12-10）
 
 - 增加 Elmasonic S60H 与 Ossila Spin Coater ChemLab 资产，固定数据集 revision `3b67020dcccb22e60be3235f32b39d03da5959ab`，并保留 CC BY-NC 4.0 来源说明。`model.sim.urdf` 将需抓取部件分离，源 URDF 保持原样。
-- 新入口为 `elmasonic_cleaning` 与 `ossila_coating`；清洗和旋涂周期均为定时状态代理，不表示已验证清洗效果或成膜曲线。
+- 新入口为 `slide_cleaning` 与 `spin_coating`；清洗和旋涂周期均为定时状态代理，不表示已验证清洗效果或成膜曲线。
 - UR7e、seed 42、single layout 下两个任务各完成 100 步 reset/静态保持；清洗载架漂移 5.94 mm、篮筐 1.00 mm；旋涂基片 1.00 mm、移液器 4.00 mm。资产目录校验通过。
 - UR7e seed 42 专家流程尚未端到端通过：Elmasonic 在首次盖子动作的规划阶段失败；Ossila 盖子接近路径报告近似 RRT 结果/碰撞。没有放宽碰撞约束或成功条件，当前不宣称任务演示可用。四种机器人全量 reset、视觉检查与专家演示仍需完成。
 - Ossila 场景新增 BINDER VD 56 源 URDF/碰撞几何，旋转 90° 以把门扇扫掠留在台面内，并将旋涂仪、载架和移液器布局纳入占地/边界检查。100 个随机布局样本通过；UR7e seed 42/43 各完成 100 步静置检查，基片漂移 1 mm、移液器漂移 8 mm，未触发掉落。尚未验证渲染、门扇实际扫掠接触或专家规划；VD 56 未接入机器人操作流程，外接真空源、温控与干燥过程均未模拟。
@@ -195,3 +195,10 @@ python scripts/validate_expert.py --task mix_transfer --output outputs/validatio
 - 场景将盖和篮筐作为动态独立物体创建，保留简化碰撞代理与把手抓取区域；二者质量/惯量沿用资产中的工程估计值，不代表实测物理参数。
 - 专家流程改为移除并停放盖子、装载篮筐、放回盖子后启动；清洗结束后再次移除盖子，再取出篮筐和载架。任务布局为盖子停放区预留空间，状态判定改为检测盖子是否停放/放回。
 - 本次实现尚未运行仿真或端到端专家回归。此前记录的首次盖子规划失败属于旧滑动盖实现；新实现的抓取、放置、接触与规划结果待验证。
+
+## 2026-12-13 Ossila 替换为 ChemLab 热板
+
+- 确认仓库已有完整的 `ika_plate_rctdigital` 热板资产：源 `model.urdf`、`model.glb`、碰撞代理、资产契约和操作面板描述均在 `src/sci_sim/resources/bundled_assets/instruments/ika_plate_rctdigital/`。
+- Ossila 场景已用 IKA Plate RCT digital 替换 BINDER VD 56；热板位于后左侧，前排保持 `source rack → Ossila → target rack`，布局不再为真空箱门扫掠预留空间。BINDER 资产文件本身未删除，仍可供其他场景复用。
+- 热板使用任务级温度/等待代理，默认设定温度 `120 °C`；旧 `drying_oven_*` 字段保留兼容别名，尚未调专家流程、Xbox 热板按键交互和真实热传递/溶剂挥发模型。
+- 已通过编译、Ruff、资产布局校验、Ossila/UR7e/seed 42 静置 100 步和渲染检查；seed 42 基片漂移约 `4.2e-8 m`。专家流程仍不作为本阶段验收条件。

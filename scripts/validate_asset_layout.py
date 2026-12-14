@@ -41,7 +41,7 @@ def main():
     assert fpga_test.build_fpga_test.__module__.endswith("fixtures.fpga_test")
     assert slide_drying.build_dryer.__module__.endswith("labware.slide_drying")
     from sci_sim.resources.bundled_assets.instruments.chemlab_runtime import INSTRUMENTS
-    assert set(INSTRUMENTS) == {"elmasonic_cleaning", "ossila_coating"}
+    assert set(INSTRUMENTS) == {"slide_cleaning", "spin_coating"}
     assert hasattr(Station, "set_layout")
     assert packaged_instruments.__file__
 

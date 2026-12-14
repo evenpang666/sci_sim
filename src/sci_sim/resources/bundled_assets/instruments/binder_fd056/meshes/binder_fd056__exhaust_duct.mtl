@@ -1,0 +1,8 @@
+newmtl binder_fd056__exhaust_duct
+Kd 0.8095 0.8153 0.8210
+Ka 0 0 0
+Ks 0.465 0.465 0.465
+Ns 20
+d 1
+Pm 0.850
+Pr 0.320

@@ -448,6 +448,7 @@ def build_instrument(scene, station, initial):
         # Precision mode replaces the broad support with 96 independent hollow
         # square sockets, leaving the negative space needed for insertion.
         bed_top = float(high[2])
+        plate_target_z = bed_top + 0.005
         if s.plate_alignment_mode == "coarse":
             root.add_box_collision(
                 half_size=[0.076, 0.050, 0.004],
@@ -464,11 +465,11 @@ def build_instrument(scene, station, initial):
                 )
                 for side in ("north", "south", "east", "west")
             }
-            # Place the square floor 0.2 mm above the nominal proxy bottom.
-            # This tiny deterministic overlap avoids zero-force contacts at
-            # exact coplanarity in PhysX while remaining far below the
-            # millimetre-scale well clearance assumption.
+            # The socket floor is the common datum for the visual well bottom
+            # and the plate-side frustum bottom.  The plate target is therefore
+            # lowered from the old broad-bed datum by roughly 5.3 mm.
             floor_z = bed_top - 0.0053
+            plate_target_z = floor_z + 0.005
             socket_centers = tuple(
                 np.array([center[0] + x, center[1] + y], dtype=float)
                 for x, y in pcr_well_centers()
@@ -501,7 +502,7 @@ def build_instrument(scene, station, initial):
                     groups[2] |= (1 << 20) | (1 << 21)
                     shape.set_collision_groups(groups)
                 s.socket_actors.append(socket)
-        s.target_local["plate"] = np.array([center[0], center[1], bed_top + 0.005])
+        s.target_local["plate"] = np.array([center[0], center[1], plate_target_z])
         for y in (-0.041, 0.041):
             box(root, (0.061, 0.0015, 0.005), center + [0, y, bed_top - center[2] + 0.004], DARK)
         for x in (-0.060, 0.060):

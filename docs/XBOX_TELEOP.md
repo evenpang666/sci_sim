@@ -34,6 +34,10 @@ uv pip install --python .venv/bin/python -e '.[sim,planning,teleop]'
 
 精细控制的平移和旋转速度为普通控制的 0.1 倍。启动阶段会校准摇杆中心，默认进入死区为 0.05、退出死区为 0.04，可覆盖约 0.02 的静止漂移。
 
+夹爪不是二值跳变：LB 按住时持续向闭合方向运动，RB 按住时持续向张开方向运动，
+松开后保持当前开合位置；同时按下 LB 和 RB 时保持不动。普通模式下完整行程约需
+1 秒，精细模式下夹爪速度降为普通模式的 0.1 倍。
+
 ## 按键
 
 | 控件 | 功能 |
@@ -43,14 +47,24 @@ uv pip install --python .venv/bin/python -e '.[sim,planning,teleop]'
 | Right Stick X/Y | Yaw / Pitch |
 | D-pad Left / Right | Roll |
 | X / Y | 选择左臂 / 右臂 |
-| LB / RB | 当前夹爪闭合 / 打开 |
+| LB / RB | 按住后让当前夹爪逐步闭合 / 张开，松开后保持当前位置 |
 | A | 暂停、普通、精细状态循环 |
 | B | 回到上一个标记点 |
 | Back | 保存标记点 |
 | Start | 将目标重新对齐到当前实际 EEF |
+| Right Stick Click（RS）或键盘 C | 循环切换视图 |
 | Esc 或 Back+Start | 紧急暂停 |
 
-Guide 键不使用。关闭 SAPIEN viewer 或按 Ctrl-C 结束会话。
+RS 或 C 按键按以下顺序循环：
+
+```text
+贴图 → 碰撞体积 → 贴图+碰撞体积 → 贴图
+```
+
+碰撞层显示当前 SAPIEN/PhysX 实际加载的碰撞形状；机器人碰撞体使用半透明蓝色，
+场景资产使用半透明橙色，运动中的 link 会跟随真实物理姿态更新。该切换不改变物理
+碰撞、任务状态或 EEF 控制目标。Guide 键不使用。关闭 SAPIEN viewer 或按 Ctrl-C
+结束会话。
 
 ## 记录和碰撞策略
 

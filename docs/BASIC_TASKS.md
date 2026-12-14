@@ -7,8 +7,8 @@ source scripts/activate_wsl.sh  # 本机 WSL；其他 Linux 激活其仿真 venv
 sci-sim demo --task mix_transfer --seed 42
 sci-sim demo --task thermal_cycler --seed 42
 sci-sim demo --task centrifuge --seed 42
-sci-sim demo --task elmasonic_cleaning --seed 42
-sci-sim demo --task ossila_coating --seed 42
+sci-sim demo --task slide_cleaning --seed 42
+sci-sim demo --task spin_coating --seed 42
 ```
 
 `--render` 打开实时窗口，`--seed` 改变布局和规划随机种子。默认使用四路 RGB-D；WSL 软件渲染较慢，无图像的物理/规划验证可用下方验证脚本。

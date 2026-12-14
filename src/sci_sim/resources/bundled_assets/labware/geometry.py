@@ -22,6 +22,15 @@ RACK_SIZE = (0.112, 0.072, 0.028)
 RACK_SLOTS = [(x, y, 0.030) for y in (-0.018, 0.018) for x in (-0.036, 0, 0.036)]
 SLIDE_CENTERS = (-0.020, -0.010, 0, 0.010, 0.020)
 
+# Ossila's 25 mm square substrate is not a tube.  This is a compact, shallow
+# cassette with three horizontal pockets and open front access.  The geometry
+# is a task-scale PTFE/PP holder approximation, not a claim about a supplied
+# Ossila accessory.  The actor remains a separate substrate so a robot can
+# remove one piece at a time.
+SUBSTRATE_RACK_SIZE = (0.100, 0.066, 0.014)
+SUBSTRATE_RACK_SLOTS = [(-0.029, 0.0, 0.007), (0.0, 0.0, 0.007), (0.029, 0.0, 0.007)]
+SUBSTRATE_RACK_SUBSTRATE_Z = 0.007
+
 # Standard 96-well plate layout. These are engineering proxies for the
 # precision-contact task; the source visual mesh remains the appearance source.
 PCR_ROWS = 8
@@ -33,8 +42,15 @@ PCR_SOCKET_TOP_HALF = 0.0040
 PCR_SOCKET_BOTTOM_HALF = 0.00325
 PCR_SOCKET_WALL = 0.0006
 PCR_PLATE_PROXY_HEIGHT = 0.006
-PCR_PLATE_PROXY_TOP_HALF = 0.00355
-PCR_PLATE_PROXY_BOTTOM_HALF = 0.00300
+# Keep the plate-side proxy inside the socket at both ends.  The slightly
+# smaller section and stronger taper leave roughly 0.45--0.60 mm per-side
+# clearance against the socket's 3.25--4.00 mm half-widths.
+PCR_PLATE_PROXY_TOP_HALF = 0.00340
+PCR_PLATE_PROXY_BOTTOM_HALF = 0.00280
+# ``plate.obj`` reaches z=-5 mm at the bottom of its visible wells.  The
+# collision frustum starts at that same local height so the visual and physics
+# bottoms share a datum instead of the proxy hanging 5 mm below the mesh.
+PCR_PLATE_PROXY_Z = -0.005
 
 
 def pcr_well_centers():

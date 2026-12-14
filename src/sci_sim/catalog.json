@@ -54,7 +54,21 @@
     "source": "MBZUAI ChemLab-Assets, asset CHEM-012",
     "license": "CC BY-NC 4.0",
     "representation": "Source URDF visual and collision geometry with door and two valve joints; fixed-base kinematics; no vacuum pump or drying process model",
-    "selection": "Auxiliary equipment in ossila_coating scene"
+    "selection": "Auxiliary equipment in spin_coating scene"
+  },
+  "binder_fd056": {
+    "manufacturer": "BINDER",
+    "model": "FD 56 forced-convection drying oven",
+    "size_xyz_m": [
+      0.560324,
+      0.565404,
+      0.625602
+    ],
+    "dimension_basis": "ChemLab-Assets geometry manifest, source revision 3b67020dcccb22e60be3235f32b39d03da5959ab",
+    "source": "MBZUAI ChemLab-Assets, asset CHEM-011",
+    "license": "CC BY-NC 4.0",
+    "representation": "Source URDF visual and collision geometry with hinged door, R4 controller and two racks; fixed-base kinematics; task-level thermal dwell proxy",
+    "selection": "Shared drying asset in slide_cleaning and spin_coating stages"
   },
   "ur7e": {
     "manufacturer": "Universal Robots",
@@ -180,7 +194,7 @@
     "model": "Elmasonic S60H",
     "size_xyz_m": [0.331, 0.2465, 0.25],
     "source": "ChemLab-Assets@3b67020dcccb22e60be3235f32b39d03da5959ab/assets/expansion_batch03/t4_measure/elma_elmasonics60h",
-    "selection": "elmasonic_cleaning task",
+    "selection": "slide_cleaning task",
     "representation": "Source URDF/GLB with collision proxies; separable task basket and slide carrier adapter",
     "process_model": "Timed cleaning demonstration proxy; no acoustic field, cavitation, fluid or cleaning-efficiency solver",
     "license": "CC BY-NC 4.0"
@@ -191,7 +205,7 @@
     "size_xyz_m": [0.171, 0.23395, 0.139873],
     "size_basis": "Bundled model bounding box; manufacturer main-unit dimensions (W×D×H: 0.170×0.225×0.140 m) are recorded in geometry_manifest.json",
     "source": "ChemLab-Assets@3b67020dcccb22e60be3235f32b39d03da5959ab/assets/expansion_batch04/t5_automation/ossila_spincoater",
-    "selection": "ossila_coating task",
+    "selection": "spin_coating task",
     "representation": "Source URDF/GLB with contact-operated panel, hinged lid and driven chuck; separate substrate adapter",
     "process_model": "Timed spin demonstration proxy; no measured film thickness or validated coating recipe",
     "license": "CC BY-NC 4.0"
