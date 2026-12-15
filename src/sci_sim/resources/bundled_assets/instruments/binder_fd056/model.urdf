@@ -1,0 +1,913 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="binder_fd056">
+  <link name="base_link" />
+  <link name="housing">
+    <inertial>
+      <origin xyz="0 0.0315 0.322" rpy="0 0 0" />
+      <mass value="18.5093133" />
+      <inertia ixx="0.943981148071" ixy="0" ixz="0" iyy="1.03898945324" iyz="0" izz="0.872411803311" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__housing.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.24 0.0315 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08 0.502 0.6" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.24 0.0315 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08 0.502 0.6" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0315 0.062" rpy="0 0 0" />
+      <geometry>
+        <box size="0.4 0.502 0.08" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0315 0.582" rpy="0 0 0" />
+      <geometry>
+        <box size="0.4 0.502 0.08" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.204 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.4 0.157 0.44" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="housing_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="housing" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="liner">
+    <inertial>
+      <origin xyz="0 -0.0466 0.322" rpy="0 0 0" />
+      <mass value="6" />
+      <inertia ixx="0.15682202" ixy="0" ixz="0" iyy="0.177641" iyz="0" izz="0.13998202" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__liner.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.19965 -0.0466 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0017 0.3452 0.441" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.19965 -0.0466 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0017 0.3452 0.441" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0466 0.10235" rpy="0 0 0" />
+      <geometry>
+        <box size="0.401 0.3452 0.0017" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0466 0.54165" rpy="0 0 0" />
+      <geometry>
+        <box size="0.401 0.3452 0.0017" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.12515 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.401 0.0017 0.441" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="liner_joint" type="fixed">
+    <parent link="housing" />
+    <child link="liner" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="side_ducts">
+    <inertial>
+      <origin xyz="0 -0.037 0.322" rpy="0 0 0" />
+      <mass value="0.9" />
+      <inertia ixx="0.018091875" ixy="0" ixz="0" iyy="0.023808768" iyz="0" izz="0.017900643" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__side_ducts.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.199 -0.047 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.002 0.305 0.4" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.199 -0.047 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.002 0.305 0.4" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="side_ducts_joint" type="fixed">
+    <parent link="liner" />
+    <child link="side_ducts" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="rack_ladders">
+    <inertial>
+      <origin xyz="0 -0.052 0.322" rpy="0 0 0" />
+      <mass value="0.6" />
+      <inertia ixx="0.01105645" ixy="0" ixz="0" iyy="0.015124288" iyz="0" izz="0.011740738" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__rack_ladders.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.052 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.3976 0.277 0.38" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rack_ladders_joint" type="fixed">
+    <parent link="liner" />
+    <child link="rack_ladders" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="rack_1">
+    <inertial>
+      <origin xyz="0 -0.05 0.190360845" rpy="0 0 0" />
+      <mass value="1.2" />
+      <inertia ixx="0.0102469250524" ixy="0" ixz="0" iyy="0.0154518250524" iyz="0" izz="0.0256849" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__rack_1.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.05 0.1905" rpy="0 0 0" />
+      <geometry>
+        <box size="0.388 0.315 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rack_1_joint" type="fixed">
+    <parent link="rack_ladders" />
+    <child link="rack_1" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="rack_3">
+    <inertial>
+      <origin xyz="0 -0.05 0.366360845" rpy="0 0 0" />
+      <mass value="1.2" />
+      <inertia ixx="0.0102469250524" ixy="0" ixz="0" iyy="0.0154518250524" iyz="0" izz="0.0256849" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__rack_3.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.05 0.3665" rpy="0 0 0" />
+      <geometry>
+        <box size="0.388 0.315 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rack_3_joint" type="fixed">
+    <parent link="rack_ladders" />
+    <child link="rack_3" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fan_cover">
+    <inertial>
+      <origin xyz="0 0.1233 0.342" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.00128916666667" ixy="0" ixz="0" iyy="0.0025725" iyz="0" izz="0.00128916666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__fan_cover.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.1203 0.342" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.105" length="0.016" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fan_cover_joint" type="fixed">
+    <parent link="liner" />
+    <child link="fan_cover" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fan_wheel">
+    <inertial>
+      <origin xyz="0 0.1343 0.342" rpy="0 0 0" />
+      <mass value="0.25" />
+      <inertia ixx="0.000752166666667" ixy="0" ixz="0" iyy="0.00150416666667" iyz="0" izz="0.000752166666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__fan_wheel.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.1343 0.342" rpy="0 0 0" />
+      <geometry>
+        <box size="0.19 0.002 0.19" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fan_wheel_joint" type="fixed">
+    <parent link="fan_cover" />
+    <child link="fan_wheel" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="temp_sensor">
+    <inertial>
+      <origin xyz="0.1475 0.0999 0.502" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="4.02906666667e-06" ixy="0" ixz="0" iyy="7.95e-07" iyz="0" izz="4.70406666667e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__temp_sensor.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.1475 0.0999 0.502" rpy="0 0 0" />
+      <geometry>
+        <box size="0.021 0.0488 0.006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="temp_sensor_joint" type="fixed">
+    <parent link="liner" />
+    <child link="temp_sensor" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="exhaust_duct">
+    <inertial>
+      <origin xyz="0 0.2425 0.6215" rpy="0 0 0" />
+      <mass value="0.08" />
+      <inertia ixx="1.83533333333e-05" ixy="0" ixz="0" iyy="1.83533333333e-05" iyz="0" izz="3.60533333333e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__exhaust_duct.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.2425 0.6215" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.007" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="exhaust_duct_joint" type="fixed">
+    <parent link="housing" />
+    <child link="exhaust_duct" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="flap_housing">
+    <inertial>
+      <origin xyz="0 0.2875 0.502" rpy="0 0 0" />
+      <mass value="0.25" />
+      <inertia ixx="0.000110083333333" ixy="0" ixz="0" iyy="0.000216" iyz="0" izz="0.000110083333333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__flap_housing.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.2875 0.502" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.036" length="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="flap_housing_joint" type="fixed">
+    <parent link="housing" />
+    <child link="flap_housing" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="flap_actuator">
+    <inertial>
+      <origin xyz="0 0.00025 0" rpy="0 0 0" />
+      <mass value="0.04" />
+      <inertia ixx="1.20675e-05" ixy="0" ixz="0" iyy="2.4e-05" iyz="0" izz="1.20675e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__flap_actuator.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.03" length="0.004" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="flap_actuator_joint" type="revolute">
+    <parent link="flap_housing" />
+    <child link="flap_actuator" />
+    <origin xyz="0 0.2945 0.502" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.0472" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="rear_panel">
+    <inertial>
+      <origin xyz="0 0.2829 0.322" rpy="0 0 0" />
+      <mass value="0.4" />
+      <inertia ixx="0.0116033336667" ixy="0" ixz="0" iyy="0.0216866666667" iyz="0" izz="0.0100833336667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__rear_panel.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.235 0.2925 0.075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06 0.02 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_panel_joint" type="fixed">
+    <parent link="housing" />
+    <child link="rear_panel" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="power_inlet">
+    <inertial>
+      <origin xyz="0.235 0.293 0.075" rpy="0 0 0" />
+      <mass value="0.12" />
+      <inertia ixx="4.041e-05" ixy="0" ixz="0" iyy="7.2e-05" iyz="0" izz="4.041e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__power_inlet.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.235 0.293 0.075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06 0.021 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="power_inlet_joint" type="fixed">
+    <parent link="rear_panel" />
+    <child link="power_inlet" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="feet">
+    <inertial>
+      <origin xyz="0 -0.023 0.011" rpy="0 0 0" />
+      <mass value="0.24" />
+      <inertia ixx="0.00279226" ixy="0" ixz="0" iyy="0.00573418" iyz="0" izz="0.00850708" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__feet.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.2475 -0.1895 0.011" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.022" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.2475 -0.1895 0.011" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.022" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.175 0.1435 0.011" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.022" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.175 0.1435 0.011" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.022" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="feet_joint" type="fixed">
+    <parent link="housing" />
+    <child link="feet" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="hinges">
+    <inertial>
+      <origin xyz="0.28 -0.2275 0.3225" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.00806192916667" ixy="0" ixz="0" iyy="0.00804092916667" iyz="0" izz="2.47333333333e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__hinges.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.28 -0.2275 0.3225" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.028 0.525" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="hinges_joint" type="fixed">
+    <parent link="housing" />
+    <child link="hinges" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="door">
+    <inertial>
+      <origin xyz="-0.28 -0.033 0.323" rpy="0 0 0" />
+      <mass value="7.5" />
+      <inertia ixx="0.2227725" ixy="0" ixz="0" iyy="0.415125" iyz="0" izz="0.1968525" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__door.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.28 -0.033 0.323" rpy="0 0 0" />
+      <geometry>
+        <box size="0.56 0.06 0.594" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="door_joint" type="revolute">
+    <parent link="housing" />
+    <child link="door" />
+    <origin xyz="0.28 -0.2195 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="1.80642" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="door_print">
+    <inertial>
+      <origin xyz="0 -0.2829 0.323" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="2.88120008333e-05" ixy="0" ixz="0" iyy="5.4204e-05" iyz="0" izz="2.53920008333e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__door_print.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.2829 0.323" rpy="0 0 0" />
+      <geometry>
+        <box size="0.552 0.001 0.588" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="door_print_joint" type="fixed">
+    <parent link="door" />
+    <child link="door_print" />
+    <origin xyz="-0.28 0.2195 0" rpy="0 0 0" />
+  </joint>
+  <link name="door_gasket">
+    <inertial>
+      <origin xyz="0 -0.2214 0.322" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="0.005856625" ixy="0" ixz="0" iyy="0.0107848" iyz="0" izz="0.004928625" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__door_gasket.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.2214 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.444 0.003 0.484" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="door_gasket_joint" type="fixed">
+    <parent link="door" />
+    <child link="door_gasket" />
+    <origin xyz="-0.28 0.2195 0" rpy="0 0 0" />
+  </joint>
+  <link name="door_liner">
+    <inertial>
+      <origin xyz="0 -0.2221 0.322" rpy="0 0 0" />
+      <mass value="1.8" />
+      <inertia ixx="0.027993984" ixy="0" ixz="0" iyy="0.0510432" iyz="0" izz="0.023049984" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__door_liner.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.2221 0.322" rpy="0 0 0" />
+      <geometry>
+        <box size="0.392 0.0016 0.432" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="door_liner_joint" type="fixed">
+    <parent link="door" />
+    <child link="door_liner" />
+    <origin xyz="-0.28 0.2195 0" rpy="0 0 0" />
+  </joint>
+  <link name="door_handle">
+    <inertial>
+      <origin xyz="-0.24 -0.30975 0.31" rpy="0 0 0" />
+      <mass value="0.22" />
+      <inertia ixx="0.000372574583333" ixy="0" ixz="0" iyy="0.000320393333333" iyz="0" izz="7.330125e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__door_handle.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.24 -0.31075 0.31" rpy="0 0 0" />
+      <geometry>
+        <box size="0.024 0.0565 0.13" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="door_handle_joint" type="fixed">
+    <parent link="door" />
+    <child link="door_handle" />
+    <origin xyz="-0.28 0.2195 0" rpy="0 0 0" />
+  </joint>
+  <link name="panel">
+    <inertial>
+      <origin xyz="-0.145 -0.2905 0.489" rpy="0 0 0" />
+      <mass value="0.45" />
+      <inertia ixx="0.00235335" ixy="0" ixz="0" iyy="0.0046875" iyz="0" izz="0.00235335" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__panel.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.195 -0.2905 0.539" rpy="0 0 0" />
+      <geometry>
+        <box size="0.15 0.016 0.15" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panel_joint" type="fixed">
+    <parent link="door" />
+    <child link="panel" />
+    <origin xyz="-0.28 0.2195 0" rpy="0 0 0" />
+  </joint>
+  <link name="panel_print">
+    <inertial>
+      <origin xyz="-0.145 -0.2989 0.489" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="5.20833416667e-06" ixy="0" ixz="0" iyy="1.04166666667e-05" iyz="0" izz="5.20833416667e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__panel_print.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.145 -0.2989 0.489" rpy="0 0 0" />
+      <geometry>
+        <box size="0.25 0.001 0.25" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panel_print_joint" type="fixed">
+    <parent link="panel" />
+    <child link="panel_print" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="display">
+    <inertial>
+      <origin xyz="-0.206 -0.2993 0.576" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="3.22668333333e-06" ixy="0" ixz="0" iyy="1.61333333333e-05" iyz="0" izz="1.29066833333e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__display.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.206 -0.2991 0.576" rpy="0 0 0" />
+      <geometry>
+        <box size="0.088 0.0012 0.044" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="display_joint" type="fixed">
+    <parent link="panel" />
+    <child link="display" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="icon_heating">
+    <inertial>
+      <origin xyz="-0.24208 -0.29985 0.59184" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="2.41244376e-09" ixy="0" ixz="0" iyy="3.3614116224e-09" iyz="0" izz="9.564678624e-10" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__icon_heating.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.24208 -0.29985 0.59184" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01056 0.0003 0.0088" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="icon_heating_joint" type="fixed">
+    <parent link="display" />
+    <child link="icon_heating" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="icon_timer">
+    <inertial>
+      <origin xyz="-0.24208 -0.29985 0.58172" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="2.41244376e-09" ixy="0" ixz="0" iyy="4.81738752e-09" iyz="0" izz="2.41244376e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__icon_timer.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.24208 -0.29985 0.58172" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01056 0.0003 0.0088" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="icon_timer_joint" type="fixed">
+    <parent link="display" />
+    <child link="icon_timer" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="icon_alarm">
+    <inertial>
+      <origin xyz="-0.24208 -0.29985 0.571752065" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="2.2236009527e-09" ixy="0" ixz="0" iyy="3.8748611927e-09" iyz="0" izz="1.65876024e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__icon_alarm.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.24208 -0.29985 0.5716" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01056 0.0003 0.0088" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="icon_alarm_joint" type="fixed">
+    <parent link="display" />
+    <child link="icon_alarm" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="icon_standby">
+    <inertial>
+      <origin xyz="-0.242074285 -0.29985 0.56110291" rpy="0 0 0" />
+      <mass value="0.0005" />
+      <inertia ixx="2.83123755375e-09" ixy="0" ixz="0" iyy="5.61476125325e-09" iyz="0" izz="2.7910236995e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__icon_standby.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.24208 -0.29985 0.56104" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01056 0.0003 0.0088" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="icon_standby_joint" type="fixed">
+    <parent link="display" />
+    <child link="icon_standby" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="btn_up">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="4.625e-08" ixy="0" ixz="0" iyy="8.45e-08" iyz="0" izz="4.625e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__btn_up.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.004 0.013" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="btn_up_joint" type="prismatic">
+    <parent link="panel" />
+    <child link="btn_up" />
+    <origin xyz="-0.244 -0.3005 0.534" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="0.0012" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="btn_down">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="4.625e-08" ixy="0" ixz="0" iyy="8.45e-08" iyz="0" izz="4.625e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__btn_down.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.004 0.013" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="btn_down_joint" type="prismatic">
+    <parent link="panel" />
+    <child link="btn_down" />
+    <origin xyz="-0.225 -0.3005 0.534" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="0.0012" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="btn_ok">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="4.625e-08" ixy="0" ixz="0" iyy="8.45e-08" iyz="0" izz="4.625e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__btn_ok.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.004 0.013" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="btn_ok_joint" type="prismatic">
+    <parent link="panel" />
+    <child link="btn_ok" />
+    <origin xyz="-0.206 -0.3005 0.534" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="0.0012" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="btn_back">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="4.625e-08" ixy="0" ixz="0" iyy="8.45e-08" iyz="0" izz="4.625e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__btn_back.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.004 0.013" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="btn_back_joint" type="prismatic">
+    <parent link="panel" />
+    <child link="btn_back" />
+    <origin xyz="-0.187 -0.3005 0.534" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="0.0012" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="btn_standby">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.003" />
+      <inertia ixx="4.625e-08" ixy="0" ixz="0" iyy="8.45e-08" iyz="0" izz="4.625e-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__btn_standby.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.013 0.004 0.013" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="btn_standby_joint" type="prismatic">
+    <parent link="panel" />
+    <child link="btn_standby" />
+    <origin xyz="-0.168 -0.3005 0.534" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="0.0012" effort="10" velocity="1" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="usb_port">
+    <inertial>
+      <origin xyz="-0.22 -0.2996 0.472" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.57666666667e-08" ixy="0" ixz="0" iyy="1.6875e-07" iyz="0" izz="1.37016666667e-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/binder_fd056__usb_port.obj" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.22 -0.2996 0.472" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.0022 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="usb_port_joint" type="fixed">
+    <parent link="panel" />
+    <child link="usb_port" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+</robot>

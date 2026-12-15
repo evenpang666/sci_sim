@@ -1,0 +1,4417 @@
+{
+ "spec_version": "0.1",
+ "asset_type_id": "instrument.binder_fd056",
+ "ui_class": "parameter_cycle",
+ "title": "BINDER FD 56 R4 controller: LCD with four seven-segment digits, a dot-matrix text line, status icons and the degC / degF indicators; keys Up, Down, OK, Back and Standby; menu pages Set-point, Air flap, Ramp, Safety controller, User menu (password L1: date and time, unit, passwords, language), USB data recording and the Delayed Off timer",
+ "sources": {
+  "manual": "references/manuals/binder_fd056/operating_manual__binder_bd_bf_ed_fd_fed_e3-1_7001-0292.pdf",
+  "manual_text": "references/manuals/binder_fd056/operating_manual__binder_bd_bf_ed_fd_fed_e3-1_7001-0292.txt",
+  "quick_guide": "references/manuals/binder_fd056/quick_guide__binder_bd_bf_ed_fd_fed_quick_start_7001-0329.pdf",
+  "evidence_note": "'manual p.N' is page N of the operating manual PDF (= the N-th form-feed page of the .txt); 'quick guide p.N' the same for the quick start guide.  The screens are drawn on the PDF pages (rendered with pdftoppm): the text line labels (Setp, Flap, Ramp, TLim, Password, Language, Unit, Year ... Minute, DelayOff, Days, Hours, Minutes, USB, Interval, Record), the digits (CLOS / 1 / 2 / 3 / OPEn, GEr / EnG / FrE, L 1 / L 2, StoP / Strt / run, FOn / FOFF) and the Normal display lines ('Setp 25 C', '!TLim 50 C', 'Off 00:10', 'Off _2:10', 'Off FOn', ramp '/ 1   40') are copied from those drawings."
+ },
+ "timing": {
+  "blink_period_s": 1.0,
+  "evidence": "manual p.28 (Standby button held approx. 3 seconds)",
+  "assumption": "flash period not stated: 1 s (0.5 s on, 0.5 s off); only the Standby key has a hold time"
+ },
+ "host_values": {
+  "host.mains": "mains present (plant configured, no outage): the controller works",
+  "host.power_epoch": "count of power-ups and standby changes",
+  "host.timer_dhm": "remaining run-time of the timer in [days, hours, minutes], rounded up to the minute",
+  "host.clock": "controller clock {year, month, day, hour, minute}",
+  "host.password_l1": "password L1 (0 = none)",
+  "host.password_l2": "password L2 (0 = none)"
+ },
+ "inputs": {
+  "btn_up": {
+   "kind": "arrow_key",
+   "label": "up",
+   "name": "arrow-up button",
+   "component_id": "btn_up",
+   "evidence": "manual p.28 (navigate and enter values)"
+  },
+  "btn_down": {
+   "kind": "arrow_key",
+   "label": "down",
+   "name": "arrow-down button",
+   "component_id": "btn_down",
+   "evidence": "manual p.28"
+  },
+  "btn_ok": {
+   "kind": "key",
+   "label": "OK",
+   "name": "OK button",
+   "component_id": "btn_ok",
+   "evidence": "manual p.28 (select parameters, confirm values)"
+  },
+  "btn_back": {
+   "kind": "key",
+   "label": "back",
+   "name": "Back button",
+   "component_id": "btn_back",
+   "evidence": "manual p.28 (reach the preceding level)"
+  },
+  "btn_standby": {
+   "kind": "key",
+   "label": "standby",
+   "name": "Standby button",
+   "long_press_s": 3.0,
+   "component_id": "btn_standby",
+   "evidence": "manual p.28 (pressed down approx. 3 s: standby; again approx. 3 s: on), manual p.27, p.70"
+  }
+ },
+ "displays": {
+  "lcd": {
+   "kind": "segment_lcd",
+   "size": [
+    330,
+    124
+   ],
+   "component_id": "display",
+   "colors": {
+    "background": [
+     12,
+     12,
+     14
+    ],
+    "segment": [
+     236,
+     240,
+     246
+    ],
+    "ghost": [
+     34,
+     36,
+     40
+    ]
+   },
+   "evidence": "manual p.28, p.29; quick guide p.6, p.17, p.28 (white digits and text on a black LCD, icons on the left, degC / degF / % on the right)",
+   "assumption": "drawn to scale from the manual pictures, not traced: 4 digit cells with a colon after the second; a text line of 15 characters (long enough for the documented texts); the % indicator is not used on the FD (no fan-speed setting)",
+   "fields": {
+    "main": {
+     "meaning": "actual temperature (Normal display) or the value of the page",
+     "x": 108,
+     "y": 8,
+     "cells": 4,
+     "cell_w": 40,
+     "cell_h": 72,
+     "gap": 12,
+     "colons": [
+      2
+     ],
+     "colon_gap": 8
+    },
+    "text": {
+     "meaning": "dot-matrix text line: page label, set-point, alarm and timer texts",
+     "font": "5x7",
+     "x": 40,
+     "y": 98,
+     "cells": 15,
+     "scale": 2
+    }
+   },
+   "icons": {
+    "heating": {
+     "kind": "heater",
+     "x": 8,
+     "y": 6,
+     "w": 22,
+     "h": 20,
+     "meaning": "heating active"
+    },
+    "timer": {
+     "kind": "ring",
+     "x": 9,
+     "y": 36,
+     "w": 20,
+     "h": 20,
+     "meaning": "timer operation"
+    },
+    "alarm": {
+     "kind": "label_box",
+     "text": "!",
+     "x": 8,
+     "y": 64,
+     "w": 22,
+     "h": 20,
+     "scale": 2,
+     "meaning": "overtemperature alarm of the safety controller (flashes while the limit is exceeded, steady once cooled down)"
+    },
+    "standby": {
+     "kind": "disc",
+     "x": 11,
+     "y": 94,
+     "w": 16,
+     "h": 16,
+     "meaning": "standby mode"
+    },
+    "unit_c": {
+     "kind": "text",
+     "text": "°C",
+     "x": 314,
+     "y": 8,
+     "scale": 1,
+     "meaning": "degC indicator"
+    },
+    "unit_f": {
+     "kind": "text",
+     "text": "°F",
+     "x": 314,
+     "y": 22,
+     "scale": 1,
+     "meaning": "degF indicator"
+    }
+   }
+  }
+ },
+ "conversions": {
+  "unit": {
+   "when": {
+    "state": "unit",
+    "eq": "F"
+   },
+   "scale": 1.8,
+   "offset": 32.0,
+   "evidence": "manual p.32 ([F] = [C] * 1.8 + 32)"
+  }
+ },
+ "i18n": {
+  "language": {
+   "state": "controller.language"
+  },
+  "tables": {
+   "de": {
+    "Setp": "Soll",
+    "TLim": "TWB",
+    "Off": "Aus",
+    "Fan": "Lüfter"
+   },
+   "fr": {
+    "Setp": "Cons",
+    "TLim": "LimT",
+    "Fan": "Vent"
+   }
+  },
+  "evidence": "quick guide p.6, p.9, p.11 (German: Soll, TWB, Lüfter), p.28, p.31, p.33 (French: Cons, LimT, Vent); manual p.46 (Aus)",
+  "assumption": "only the labels the documents show in German / French are translated; the other labels stay in English"
+ },
+ "vars": {
+  "l2_ok": {
+   "initial": false,
+   "meaning": "password L2 entered since the last Normal display"
+  },
+  "l2_target": {
+   "initial": null,
+   "meaning": "function page that asked for password L2"
+  },
+  "pw_level": {
+   "initial": "L1",
+   "meaning": "password level shown on the password page (the last one selected)"
+  }
+ },
+ "layout_base": {
+  "lcd": {
+   "icons": {
+    "heating": {
+     "state": "indicator.heating"
+    },
+    "timer": {
+     "state": "indicator.timer"
+    },
+    "alarm": {
+     "on": {
+      "state": "indicator.alarm"
+     },
+     "blink": {
+      "state": "alarm.state",
+      "eq": "limit_active"
+     }
+    },
+    "standby": {
+     "state": "indicator.standby"
+    }
+   }
+  }
+ },
+ "power": {
+  "powered": {
+   "state": "host.mains"
+  },
+  "epoch": {
+   "state": "host.power_epoch"
+  },
+  "off_screen": "off",
+  "on_screen": [
+   {
+    "when": {
+     "state": "power.on"
+    },
+    "screen": "home"
+   },
+   {
+    "screen": "standby"
+   }
+  ],
+  "evidence": "manual p.27, p.28 (start-up: Normal display; standby shows only the standby symbol), manual p.27 (power failure: all controller functions shut down; afterwards the same status as before)"
+ },
+ "gates": [
+  {
+   "id": "no_mains",
+   "when": {
+    "not": {
+     "state": "host.mains"
+    }
+   },
+   "except": [],
+   "do": [],
+   "evidence": "manual p.27",
+   "assumption": "without mains the display is dark and no key does anything"
+  }
+ ],
+ "bindings": [
+  {
+   "on": {
+    "event": "press",
+    "input": "btn_standby",
+    "long": true
+   },
+   "when": {
+    "state": "power.on"
+   },
+   "do": [
+    {
+     "do": "invoke",
+     "capability": "power.set",
+     "args": {
+      "on": {
+       "const": false
+      }
+     }
+    }
+   ],
+   "evidence": "manual p.28 (Standby button pressed approx. 3 s: standby mode, from any display)"
+  }
+ ],
+ "editors": {
+  "sp": {
+   "fields": [
+    {
+     "id": "sp",
+     "label": "Setp",
+     "type": "number",
+     "min": 0,
+     "max": 300,
+     "step": 1,
+     "unit": "C",
+     "read": {
+      "cases": [
+       {
+        "when": {
+         "state": "ramp.state",
+         "path": "gradient_k_min",
+         "gt": 0
+        },
+        "state": "ramp.state",
+        "path": "target_k",
+        "offset": -273.15
+       },
+       {
+        "state": "temperature.set_k",
+        "offset": -273.15
+       }
+      ]
+     },
+     "evidence": "manual p.33 (one-degree accuracy for FD), manual p.56 (with a ramp the set-point page sets the target ramp set-point)",
+     "assumption": "the value is entered in whole degC (the controller resolution); with the unit F it is shown converted"
+    }
+   ],
+   "write": {
+    "calls": [
+     {
+      "when": {
+       "state": "ramp.state",
+       "path": "gradient_k_min",
+       "gt": 0
+      },
+      "capability": "ramp.set",
+      "args": {
+       "gradient_k_min": {
+        "state": "ramp.state",
+        "path": "gradient_k_min"
+       },
+       "target_k": {
+        "field": "sp",
+        "offset": 273.15
+       }
+      }
+     },
+     {
+      "when": {
+       "not": {
+        "state": "ramp.state",
+        "path": "gradient_k_min",
+        "gt": 0
+       }
+      },
+      "capability": "temperature.set",
+      "args": {
+       "temperature_k": {
+        "field": "sp",
+        "offset": 273.15
+       }
+      }
+     }
+    ]
+   },
+   "evidence": "manual p.33, p.56"
+  },
+  "flap": {
+   "fields": [
+    {
+     "id": "pos",
+     "label": "Flap",
+     "type": "enum",
+     "options": [
+      {
+       "value": 0,
+       "text": "CLOS"
+      },
+      {
+       "value": 1,
+       "text": "1"
+      },
+      {
+       "value": 2,
+       "text": "2"
+      },
+      {
+       "value": 3,
+       "text": "3"
+      },
+      {
+       "value": 4,
+       "text": "OPEn"
+      }
+     ],
+     "read": {
+      "state": "flap.position"
+     },
+     "evidence": "manual p.35"
+    }
+   ],
+   "write": {
+    "capability": "flap.set",
+    "args": {
+     "position": {
+      "field": "pos",
+      "integer": true
+     }
+    }
+   },
+   "evidence": "manual p.35"
+  },
+  "ramp": {
+   "fields": [
+    {
+     "id": "grad",
+     "label": "/min",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "read": {
+      "state": "ramp.state",
+      "path": "gradient_k_min"
+     },
+     "evidence": "manual p.54 (ED, FD, FED: 1 to 10; 0 turns the ramp off), manual p.55",
+     "assumption": "p.55 writes \"0 up to 9\", p.54 \"1 up to 10\" for the ovens: 0-10 whole degrees per minute"
+    },
+    {
+     "id": "target",
+     "label": "Setp",
+     "type": "number",
+     "min": 0,
+     "max": 300,
+     "step": 1,
+     "read": {
+      "cases": [
+       {
+        "when": {
+         "state": "ramp.state",
+         "path": "gradient_k_min",
+         "gt": 0
+        },
+        "state": "ramp.state",
+        "path": "target_k",
+        "offset": -273.15
+       },
+       {
+        "state": "temperature.set_k",
+        "offset": -273.15
+       }
+      ]
+     },
+     "evidence": "manual p.55, p.57"
+    }
+   ],
+   "write": {
+    "capability": "ramp.set",
+    "args": {
+     "gradient_k_min": {
+      "field": "grad",
+      "integer": true
+     },
+     "target_k": {
+      "field": "target",
+      "offset": 273.15
+     }
+    }
+   },
+   "evidence": "manual p.55, p.57"
+  },
+  "tlim": {
+   "fields": [
+    {
+     "id": "lim",
+     "label": "TLim",
+     "type": "number",
+     "min": 10,
+     "max": 300,
+     "step": 1,
+     "read": {
+      "state": "safety.limit_k",
+      "offset": -273.15
+     },
+     "evidence": "manual p.40 (10 C up to 300 C, one-degree accuracy with ED, FD, FED)"
+    }
+   ],
+   "write": {
+    "capability": "safety.set_limit",
+    "args": {
+     "limit_k": {
+      "field": "lim",
+      "offset": 273.15
+     }
+    }
+   },
+   "evidence": "manual p.40"
+  },
+  "pw_l1": {
+   "fields": [
+    {
+     "id": "hi",
+     "label": "Password",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "step": 1,
+     "initial": 0,
+     "evidence": "manual p.29, p.36",
+     "assumption": "the entry starts at 00 00 (the factory password shown on p.29)"
+    },
+    {
+     "id": "lo",
+     "label": "Password",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "step": 1,
+     "initial": 0,
+     "evidence": "manual p.29, p.37"
+    }
+   ],
+   "evidence": "manual p.29, p.30, p.36",
+   "then": [
+    {
+     "do": "if",
+     "when": {
+      "sum": [
+       {
+        "field": "hi",
+        "scale": 100
+       },
+       {
+        "field": "lo"
+       }
+      ],
+      "same": {
+       "state": "host.password_l1"
+      }
+     },
+     "then": [
+      {
+       "do": "goto",
+       "screen": "u_date"
+      }
+     ],
+     "else": [
+      {
+       "do": "goto",
+       "screen": "user"
+      }
+     ]
+    }
+   ],
+   "cancel": [
+    {
+     "do": "goto",
+     "screen": "user"
+    }
+   ],
+   "assumption": "a wrong password returns to the user-menu page without a message (none documented)"
+  },
+  "pw_l2": {
+   "fields": [
+    {
+     "id": "hi",
+     "label": "Password",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "step": 1,
+     "initial": 0,
+     "evidence": "manual p.29, p.36",
+     "assumption": "the entry starts at 00 00 (the factory password shown on p.29)"
+    },
+    {
+     "id": "lo",
+     "label": "Password",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "step": 1,
+     "initial": 0,
+     "evidence": "manual p.29, p.37"
+    }
+   ],
+   "evidence": "manual p.36, p.37",
+   "then": [
+    {
+     "do": "if",
+     "when": {
+      "sum": [
+       {
+        "field": "hi",
+        "scale": 100
+       },
+       {
+        "field": "lo"
+       }
+      ],
+      "same": {
+       "state": "host.password_l2"
+      }
+     },
+     "then": [
+      {
+       "do": "set_var",
+       "var": "l2_ok",
+       "value": {
+        "const": true
+       }
+      },
+      {
+       "do": "if",
+       "when": {
+        "var": "l2_target",
+        "eq": "setp"
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "setp"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "when": {
+          "var": "l2_target",
+          "eq": "flap"
+         },
+         "then": [
+          {
+           "do": "goto",
+           "screen": "flap"
+          }
+         ],
+         "else": [
+          {
+           "do": "if",
+           "when": {
+            "var": "l2_target",
+            "eq": "ramp"
+           },
+           "then": [
+            {
+             "do": "goto",
+             "screen": "ramp"
+            }
+           ],
+           "else": [
+            {
+             "do": "if",
+             "when": {
+              "var": "l2_target",
+              "eq": "tlim"
+             },
+             "then": [
+              {
+               "do": "goto",
+               "screen": "tlim"
+              }
+             ],
+             "else": [
+              {
+               "do": "if",
+               "when": {
+                "var": "l2_target",
+                "eq": "usb"
+               },
+               "then": [
+                {
+                 "do": "goto",
+                 "screen": "usb"
+                }
+               ],
+               "else": [
+                {
+                 "do": "if",
+                 "when": {
+                  "var": "l2_target",
+                  "eq": "timer"
+                 },
+                 "then": [
+                  {
+                   "do": "goto",
+                   "screen": "timer"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "do": "goto",
+                   "screen": "home"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "do": "if",
+       "when": {
+        "var": "l2_target",
+        "eq": "setp"
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "setp"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "when": {
+          "var": "l2_target",
+          "eq": "flap"
+         },
+         "then": [
+          {
+           "do": "goto",
+           "screen": "flap"
+          }
+         ],
+         "else": [
+          {
+           "do": "if",
+           "when": {
+            "var": "l2_target",
+            "eq": "ramp"
+           },
+           "then": [
+            {
+             "do": "goto",
+             "screen": "ramp"
+            }
+           ],
+           "else": [
+            {
+             "do": "if",
+             "when": {
+              "var": "l2_target",
+              "eq": "tlim"
+             },
+             "then": [
+              {
+               "do": "goto",
+               "screen": "tlim"
+              }
+             ],
+             "else": [
+              {
+               "do": "if",
+               "when": {
+                "var": "l2_target",
+                "eq": "usb"
+               },
+               "then": [
+                {
+                 "do": "goto",
+                 "screen": "usb"
+                }
+               ],
+               "else": [
+                {
+                 "do": "if",
+                 "when": {
+                  "var": "l2_target",
+                  "eq": "timer"
+                 },
+                 "then": [
+                  {
+                   "do": "goto",
+                   "screen": "timer"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "do": "goto",
+                   "screen": "home"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cancel": [
+    {
+     "do": "if",
+     "when": {
+      "var": "l2_target",
+      "eq": "setp"
+     },
+     "then": [
+      {
+       "do": "goto",
+       "screen": "setp"
+      }
+     ],
+     "else": [
+      {
+       "do": "if",
+       "when": {
+        "var": "l2_target",
+        "eq": "flap"
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "flap"
+        }
+       ],
+       "else": [
+        {
+         "do": "if",
+         "when": {
+          "var": "l2_target",
+          "eq": "ramp"
+         },
+         "then": [
+          {
+           "do": "goto",
+           "screen": "ramp"
+          }
+         ],
+         "else": [
+          {
+           "do": "if",
+           "when": {
+            "var": "l2_target",
+            "eq": "tlim"
+           },
+           "then": [
+            {
+             "do": "goto",
+             "screen": "tlim"
+            }
+           ],
+           "else": [
+            {
+             "do": "if",
+             "when": {
+              "var": "l2_target",
+              "eq": "usb"
+             },
+             "then": [
+              {
+               "do": "goto",
+               "screen": "usb"
+              }
+             ],
+             "else": [
+              {
+               "do": "if",
+               "when": {
+                "var": "l2_target",
+                "eq": "timer"
+               },
+               "then": [
+                {
+                 "do": "goto",
+                 "screen": "timer"
+                }
+               ],
+               "else": [
+                {
+                 "do": "goto",
+                 "screen": "home"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "assumption": "a wrong password returns to the page without a message (none documented)"
+  },
+  "date": {
+   "fields": [
+    {
+     "id": "year",
+     "label": "Year",
+     "type": "number",
+     "min": 2000,
+     "max": 2099,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "year"
+     },
+     "evidence": "manual p.30",
+     "assumption": "year: any setting (2000-2099 assumed: four digits of the year)"
+    },
+    {
+     "id": "month",
+     "label": "Month",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "month"
+     },
+     "evidence": "manual p.30"
+    },
+    {
+     "id": "day",
+     "label": "Day",
+     "type": "number",
+     "min": 1,
+     "max": 31,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "day"
+     },
+     "evidence": "manual p.31"
+    },
+    {
+     "id": "hour",
+     "label": "Hour",
+     "type": "number",
+     "min": 0,
+     "max": 23,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "hour"
+     },
+     "evidence": "manual p.31"
+    },
+    {
+     "id": "minute",
+     "label": "Minute",
+     "type": "number",
+     "min": 0,
+     "max": 59,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "minute"
+     },
+     "evidence": "manual p.31"
+    }
+   ],
+   "write": {
+    "capability": "clock.set",
+    "args": {
+     "year": {
+      "field": "year",
+      "integer": true
+     },
+     "month": {
+      "field": "month",
+      "integer": true
+     },
+     "day": {
+      "field": "day",
+      "integer": true
+     },
+     "hour": {
+      "field": "hour",
+      "integer": true
+     },
+     "minute": {
+      "field": "minute",
+      "integer": true
+     }
+    },
+    "on_reject": {
+     "INVALID_DATE": []
+    }
+   },
+   "evidence": "manual p.30, p.31",
+   "assumption": "a date that does not exist (e.g. 31 Feb) is not taken: the entry is lost (no message documented)"
+  },
+  "unit": {
+   "fields": [
+    {
+     "id": "unit",
+     "label": "Unit",
+     "type": "enum",
+     "options": [
+      {
+       "value": "C",
+       "text": "°C"
+      },
+      {
+       "value": "F",
+       "text": "°F"
+      }
+     ],
+     "wrap": true,
+     "read": {
+      "state": "unit"
+     },
+     "evidence": "manual p.32"
+    }
+   ],
+   "write": {
+    "capability": "unit.set",
+    "args": {
+     "unit": {
+      "field": "unit"
+     }
+    }
+   },
+   "evidence": "manual p.32"
+  },
+  "pw_level": {
+   "fields": [
+    {
+     "id": "level",
+     "label": "Password",
+     "type": "enum",
+     "options": [
+      {
+       "value": "L1",
+       "text": "L 1"
+      },
+      {
+       "value": "L2",
+       "text": "L 2"
+      }
+     ],
+     "wrap": true,
+     "read": {
+      "var": "pw_level"
+     },
+     "evidence": "manual p.36 (drawn: L 1 arrow-down L 2, L 2 arrow-up L 1)"
+    }
+   ],
+   "then": [
+    {
+     "do": "set_var",
+     "var": "pw_level",
+     "value": {
+      "field": "level"
+     }
+    },
+    {
+     "do": "edit",
+     "editor": "pw_code"
+    }
+   ],
+   "evidence": "manual p.36"
+  },
+  "pw_code": {
+   "fields": [
+    {
+     "id": "hi",
+     "label": "Password",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "step": 1,
+     "read": {
+      "cases": [
+       {
+        "when": {
+         "var": "pw_level",
+         "eq": "L2"
+        },
+        "state": "host.password_l2",
+        "scale": 0.01,
+        "round": "floor"
+       },
+       {
+        "state": "host.password_l1",
+        "scale": 0.01,
+        "round": "floor"
+       }
+      ]
+     },
+     "evidence": "manual p.36"
+    },
+    {
+     "id": "lo",
+     "label": "Password",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "step": 1,
+     "read": {
+      "cases": [
+       {
+        "when": {
+         "var": "pw_level",
+         "eq": "L2"
+        },
+        "state": "host.password_l2",
+        "mod": 100
+       },
+       {
+        "state": "host.password_l1",
+        "mod": 100
+       }
+      ]
+     },
+     "evidence": "manual p.37"
+    }
+   ],
+   "write": {
+    "capability": "access.set_password",
+    "args": {
+     "level": {
+      "var": "pw_level"
+     },
+     "code": {
+      "sum": [
+       {
+        "field": "hi",
+        "scale": 100
+       },
+       {
+        "field": "lo"
+       }
+      ],
+      "integer": true
+     }
+    }
+   },
+   "evidence": "manual p.36, p.37 (the current password of the level: left two digits flash, then the right two; then the level is shown)"
+  },
+  "lang": {
+   "fields": [
+    {
+     "id": "lang",
+     "label": "Language",
+     "type": "enum",
+     "options": [
+      {
+       "value": "de",
+       "text": "GEr"
+      },
+      {
+       "value": "en",
+       "text": "EnG"
+      },
+      {
+       "value": "fr",
+       "text": "FrE"
+      }
+     ],
+     "read": {
+      "state": "controller.language"
+     },
+     "evidence": "manual p.29 (German GEr, English EnG, French FrE)"
+    }
+   ],
+   "write": {
+    "capability": "language.set",
+    "args": {
+     "language": {
+      "field": "lang"
+     }
+    }
+   },
+   "evidence": "manual p.29"
+  },
+  "timer": {
+   "fields": [
+    {
+     "id": "days",
+     "label": "Days",
+     "type": "number",
+     "min": 0,
+     "max": 9,
+     "step": 1,
+     "read": {
+      "state": "host.timer_dhm",
+      "path": "0"
+     },
+     "evidence": "manual p.44",
+     "assumption": "the entry starts at the remaining run-time (0 without a timer)"
+    },
+    {
+     "id": "hours",
+     "label": "Hours",
+     "type": "number",
+     "min": 0,
+     "max": 23,
+     "step": 1,
+     "read": {
+      "state": "host.timer_dhm",
+      "path": "1"
+     },
+     "evidence": "manual p.44"
+    },
+    {
+     "id": "minutes",
+     "label": "Minutes",
+     "type": "number",
+     "min": 0,
+     "max": 59,
+     "step": 1,
+     "read": {
+      "state": "host.timer_dhm",
+      "path": "2"
+     },
+     "evidence": "manual p.45"
+    },
+    {
+     "id": "fan",
+     "label": "Fan",
+     "type": "enum",
+     "options": [
+      {
+       "value": "on",
+       "text": "FOn"
+      },
+      {
+       "value": "off",
+       "text": "FOFF"
+      }
+     ],
+     "wrap": true,
+     "read": {
+      "state": "timer.state",
+      "path": "fan_after"
+     },
+     "evidence": "manual p.45 (FD: fan On (100 %) or Off (0 %) after the timer)"
+    }
+   ],
+   "write": {
+    "capability": "timer.set",
+    "args": {
+     "days": {
+      "field": "days",
+      "integer": true
+     },
+     "hours": {
+      "field": "hours",
+      "integer": true
+     },
+     "minutes": {
+      "field": "minutes",
+      "integer": true
+     },
+     "fan_after": {
+      "field": "fan"
+     }
+    }
+   },
+   "evidence": "manual p.44, p.45, p.46 (all parameters must be confirmed with OK, otherwise all entries are lost; all zero ends the timer)"
+  },
+  "usb_start": {
+   "fields": [
+    {
+     "id": "year",
+     "label": "Year",
+     "type": "number",
+     "min": 2000,
+     "max": 2099,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "year"
+     },
+     "evidence": "manual p.30",
+     "assumption": "year: any setting (2000-2099 assumed: four digits of the year)"
+    },
+    {
+     "id": "month",
+     "label": "Month",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "month"
+     },
+     "evidence": "manual p.30"
+    },
+    {
+     "id": "day",
+     "label": "Day",
+     "type": "number",
+     "min": 1,
+     "max": 31,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "day"
+     },
+     "evidence": "manual p.31"
+    },
+    {
+     "id": "hour",
+     "label": "Hour",
+     "type": "number",
+     "min": 0,
+     "max": 23,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "hour"
+     },
+     "evidence": "manual p.31"
+    },
+    {
+     "id": "minute",
+     "label": "Minute",
+     "type": "number",
+     "min": 0,
+     "max": 59,
+     "step": 1,
+     "read": {
+      "state": "host.clock",
+      "path": "minute"
+     },
+     "evidence": "manual p.31",
+     "write": {
+      "capability": "clock.set",
+      "args": {
+       "year": {
+        "field": "year",
+        "integer": true
+       },
+       "month": {
+        "field": "month",
+        "integer": true
+       },
+       "day": {
+        "field": "day",
+        "integer": true
+       },
+       "hour": {
+        "field": "hour",
+        "integer": true
+       },
+       "minute": {
+        "field": "minute",
+        "integer": true
+       }
+      },
+      "on_reject": {
+       "INVALID_DATE": [
+        {
+         "do": "goto",
+         "screen": "usb"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "interval",
+     "label": "Interval",
+     "type": "number",
+     "min": 1,
+     "max": 60,
+     "step": 1,
+     "read": {
+      "state": "usb.state",
+      "path": "interval_s",
+      "scale": 0.016666666666666666,
+      "round": "nearest"
+     },
+     "evidence": "manual p.58 (interval in minutes)",
+     "assumption": "range not stated: 1-60 min (the runtime range)"
+    },
+    {
+     "id": "rec",
+     "label": "Record",
+     "type": "enum",
+     "options": [
+      {
+       "value": false,
+       "text": "StoP"
+      },
+      {
+       "value": true,
+       "text": "Strt"
+      }
+     ],
+     "wrap": true,
+     "read": {
+      "state": "usb.state",
+      "path": "recording"
+     },
+     "evidence": "manual p.58, p.59"
+    }
+   ],
+   "write": {
+    "capability": "usb.record",
+    "args": {
+     "on": {
+      "field": "rec"
+     },
+     "interval_min": {
+      "field": "interval",
+      "integer": true
+     }
+    }
+   },
+   "then": [
+    {
+     "do": "goto",
+     "screen": "usb"
+    }
+   ],
+   "cancel": [
+    {
+     "do": "goto",
+     "screen": "usb"
+    }
+   ],
+   "evidence": "manual p.58, p.59 (without the real time clock option the date and time are entered first; after the minute the USB setting continues)"
+  },
+  "usb_stop": {
+   "fields": [
+    {
+     "id": "rec",
+     "label": "Record",
+     "type": "enum",
+     "options": [
+      {
+       "value": true,
+       "text": "run"
+      },
+      {
+       "value": false,
+       "text": "StoP"
+      }
+     ],
+     "wrap": true,
+     "read": {
+      "state": "usb.state",
+      "path": "recording"
+     },
+     "evidence": "manual p.59"
+    }
+   ],
+   "write": {
+    "capability": "usb.record",
+    "args": {
+     "on": {
+      "field": "rec"
+     }
+    }
+   },
+   "evidence": "manual p.59 (10.2 terminating data recording)"
+  }
+ },
+ "screens": {
+  "off": {
+   "style": "static",
+   "meaning": "no mains (plug out, power failure): display dark",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "text": ""
+      },
+      "text": {
+       "text": ""
+      }
+     },
+     "icons": {
+      "heating": false,
+      "timer": false,
+      "alarm": false,
+      "standby": false
+     }
+    }
+   },
+   "evidence": "manual p.27"
+  },
+  "standby": {
+   "style": "static",
+   "meaning": "standby mode: only the standby symbol",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "text": ""
+      },
+      "text": {
+       "text": ""
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_standby",
+      "long": true
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "power.set",
+       "args": {
+        "on": {
+         "const": true
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.27, p.28, p.70 (press the standby button until the display lights up)"
+    }
+   ],
+   "evidence": "manual p.28 (display in standby mode with standby symbol)",
+   "assumption": "in standby only the held Standby key reacts"
+  },
+  "_edit": {
+   "style": "static",
+   "meaning": "shared keys while a value flashes (never shown by itself)",
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "editing": true
+     },
+     "do": [
+      {
+       "do": "nav",
+       "op": "change",
+       "n": 1
+      }
+     ],
+     "evidence": "manual p.28, p.33"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "editing": true
+     },
+     "do": [
+      {
+       "do": "nav",
+       "op": "change",
+       "n": -1
+      }
+     ],
+     "evidence": "manual p.28, p.33"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "editing": true
+     },
+     "do": [
+      {
+       "do": "nav",
+       "op": "confirm"
+      }
+     ],
+     "evidence": "manual p.28, p.33"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "editing": true
+     },
+     "do": [
+      {
+       "do": "nav",
+       "op": "cancel"
+      }
+     ],
+     "evidence": "manual p.28, p.44",
+     "assumption": "Back while a value flashes discards the entry (the timer entries are lost unless all are confirmed, p.44)"
+    }
+   ],
+   "evidence": "manual p.28",
+   "assumption": "one step per key press (no auto-repeat documented); values stop at their limits"
+  },
+  "home": {
+   "style": "static",
+   "meaning": "Normal display: actual temperature; text line with the set-point, or the ramp, timer or alarm",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "src": {
+        "state": "display.temperature"
+       },
+       "fmt": {
+        "decimals": 0
+       }
+      },
+      "text": {
+       "cases": [
+        {
+         "when": {
+          "state": "alarm.state",
+          "eq": "overtemperature"
+         },
+         "text": "Overtemperature"
+        },
+        {
+         "when": {
+          "state": "alarm.state",
+          "in": [
+           "limit_active",
+           "limit_latched"
+          ]
+         },
+         "parts": [
+          {
+           "text": "!TLim"
+          },
+          {
+           "src": {
+            "state": "safety.limit_k",
+            "offset": -273.15,
+            "convert": "unit",
+            "round": "nearest"
+           },
+           "fmt": {
+            "decimals": 0
+           },
+           "pad": 7
+          },
+          {
+           "src": {
+            "state": "unit"
+           },
+           "map": {
+            "C": "°C",
+            "F": "°F"
+           }
+          }
+         ]
+        },
+        {
+         "when": {
+          "state": "timer.state",
+          "path": "expired"
+         },
+         "parts": [
+          {
+           "text": "Off"
+          },
+          {
+           "src": {
+            "state": "timer.state",
+            "path": "fan_after"
+           },
+           "map": {
+            "on": "FOn",
+            "off": "FOFF"
+           },
+           "pad": 9
+          }
+         ]
+        },
+        {
+         "when": {
+          "state": "timer.state",
+          "path": "running"
+         },
+         "parts": [
+          {
+           "text": "Off"
+          },
+          {
+           "text": "    "
+          },
+          {
+           "cases": [
+            {
+             "when": {
+              "state": "host.timer_dhm",
+              "path": "0",
+              "gt": 0
+             },
+             "parts": [
+              {
+               "text": "_"
+              },
+              {
+               "src": {
+                "state": "host.timer_dhm",
+                "path": "0"
+               },
+               "fmt": {
+                "pattern": "{:d}"
+               }
+              },
+              {
+               "text": ":"
+              },
+              {
+               "src": {
+                "state": "host.timer_dhm",
+                "path": "1"
+               },
+               "fmt": {
+                "pattern": "{:02d}"
+               }
+              }
+             ]
+            },
+            {
+             "parts": [
+              {
+               "src": {
+                "state": "host.timer_dhm",
+                "path": "1"
+               },
+               "fmt": {
+                "pattern": "{:02d}"
+               }
+              },
+              {
+               "text": ":"
+              },
+              {
+               "src": {
+                "state": "host.timer_dhm",
+                "path": "2"
+               },
+               "fmt": {
+                "pattern": "{:02d}"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "when": {
+          "state": "ramp.state",
+          "path": "gradient_k_min",
+          "gt": 0
+         },
+         "parts": [
+          {
+           "text": "/"
+          },
+          {
+           "src": {
+            "state": "ramp.state",
+            "path": "gradient_k_min"
+           },
+           "fmt": {
+            "pattern": "{:>2d}"
+           }
+          },
+          {
+           "src": {
+            "state": "ramp.state",
+            "offset": -273.15,
+            "convert": "unit",
+            "round": "nearest",
+            "path": "target_k"
+           },
+           "fmt": {
+            "decimals": 0
+           },
+           "pad": 9
+          }
+         ]
+        },
+        {
+         "parts": [
+          {
+           "text": "Setp"
+          },
+          {
+           "src": {
+            "state": "ramp.state",
+            "offset": -273.15,
+            "convert": "unit",
+            "round": "nearest",
+            "path": "effective_k"
+           },
+           "fmt": {
+            "decimals": 0
+           },
+           "pad": 8
+          },
+          {
+           "src": {
+            "state": "unit"
+           },
+           "map": {
+            "C": "°C",
+            "F": "°F"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "icons": {
+      "unit_c": {
+       "state": "unit",
+       "eq": "C"
+      },
+      "unit_f": {
+       "state": "unit",
+       "eq": "F"
+      }
+     }
+    }
+   },
+   "on_enter": [
+    {
+     "do": "set_var",
+     "var": "l2_ok",
+     "value": {
+      "const": false
+     }
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "setp"
+      }
+     ],
+     "evidence": "manual p.33 (from Normal display with the arrow-up button)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "do": [
+      {
+       "do": "if",
+       "when": {
+        "state": "usb.state",
+        "path": "inserted"
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "usb"
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "timer"
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.44 (arrow-down: Delayed Off; with a USB device: twice), manual p.58"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "state": "timer.state",
+      "path": "expired"
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "timer.set",
+       "args": {
+        "days": {
+         "const": 0
+        },
+        "hours": {
+         "const": 0
+        },
+        "minutes": {
+         "const": 0
+        }
+       }
+      }
+     ],
+     "evidence": "manual p.46, p.47 (after the timer expired: in Normal display press OK to turn off the timer function)"
+    }
+   ],
+   "evidence": "manual p.29 (FD: actual temperature, Setp 25 C), manual p.41 (!TLim), manual p.38 (Overtemperature), manual p.44, p.46 (Off 10:30, Off _2:10, Off FOn), manual p.55 (ramp / 1  40), manual p.71 (1999 sensor rupture)",
+   "assumption": "one text line: Overtemperature before !TLim before the timer before the ramp before the set-point; the set-point line shows the effective set-point"
+  },
+  "setp": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "Set-point entry page",
+   "evidence": "manual p.33, p.56",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "sp"
+         },
+         "src": {
+          "field": "sp",
+          "convert": "unit",
+          "round": "nearest"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "src": {
+          "state": "ramp.state",
+          "offset": -273.15,
+          "convert": "unit",
+          "round": "nearest",
+          "path": "effective_k"
+         },
+         "fmt": {
+          "decimals": 0
+         }
+        }
+       ]
+      },
+      "text": {
+       "text": "Setp"
+      }
+     },
+     "icons": {
+      "unit_c": {
+       "state": "unit",
+       "eq": "C"
+      },
+      "unit_f": {
+       "state": "unit",
+       "eq": "F"
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "flap"
+      }
+     ],
+     "evidence": "manual p.33, p.35"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "home"
+      }
+     ],
+     "evidence": "manual p.33, p.35"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "home"
+      }
+     ],
+     "evidence": "manual p.33, p.35"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "all": [
+       {
+        "not": {
+         "editing": true
+        }
+       },
+       {
+        "state": "host.password_l2",
+        "ne": 0
+       },
+       {
+        "not": {
+         "var": "l2_ok"
+        }
+       }
+      ]
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "l2_target",
+       "value": {
+        "const": "setp"
+       }
+      },
+      {
+       "do": "goto",
+       "screen": "pw_l2"
+      }
+     ],
+     "evidence": "manual p.36, p.37",
+     "assumption": "how L2 blocks the functions is not drawn: OK on a function page first asks for L2 (same entry as L1); after the right password the page is shown again and OK edits; it stays unlocked until the Normal display"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "sp"
+      }
+     ]
+    }
+   ]
+  },
+  "flap": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "Air flap page",
+   "evidence": "manual p.35",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "pos"
+         },
+         "src": {
+          "field": "pos"
+         },
+         "blink": true,
+         "map": {
+          "0": "CLOS",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "OPEn"
+         }
+        },
+        {
+         "src": {
+          "state": "flap.position"
+         },
+         "map": {
+          "0": "CLOS",
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "OPEn"
+         }
+        }
+       ]
+      },
+      "text": {
+       "text": "Flap"
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "ramp"
+      }
+     ],
+     "evidence": "manual p.35, p.55"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "setp"
+      }
+     ],
+     "evidence": "manual p.35, p.55"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "home"
+      }
+     ],
+     "evidence": "manual p.35, p.55"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "all": [
+       {
+        "not": {
+         "editing": true
+        }
+       },
+       {
+        "state": "host.password_l2",
+        "ne": 0
+       },
+       {
+        "not": {
+         "var": "l2_ok"
+        }
+       }
+      ]
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "l2_target",
+       "value": {
+        "const": "flap"
+       }
+      },
+      {
+       "do": "goto",
+       "screen": "pw_l2"
+      }
+     ],
+     "evidence": "manual p.36, p.37",
+     "assumption": "how L2 blocks the functions is not drawn: OK on a function page first asks for L2 (same entry as L1); after the right password the page is shown again and OK edits; it stays unlocked until the Normal display"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "flap"
+      }
+     ]
+    }
+   ]
+  },
+  "ramp": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "Ramp function page",
+   "evidence": "manual p.55, p.57",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "grad"
+         },
+         "src": {
+          "field": "grad"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "target"
+         },
+         "src": {
+          "field": "target",
+          "convert": "unit",
+          "round": "nearest"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "text": ""
+        }
+       ]
+      },
+      "text": {
+       "cases": [
+        {
+         "when": {
+          "editing": "grad"
+         },
+         "text": "/min"
+        },
+        {
+         "when": {
+          "editing": "target"
+         },
+         "text": "Setp"
+        },
+        {
+         "when": {
+          "state": "ramp.state",
+          "path": "gradient_k_min",
+          "gt": 0
+         },
+         "parts": [
+          {
+           "text": "/"
+          },
+          {
+           "src": {
+            "state": "ramp.state",
+            "path": "gradient_k_min"
+           },
+           "fmt": {
+            "pattern": "{:>2d}"
+           }
+          },
+          {
+           "src": {
+            "state": "ramp.state",
+            "offset": -273.15,
+            "convert": "unit",
+            "round": "nearest",
+            "path": "target_k"
+           },
+           "fmt": {
+            "decimals": 0
+           },
+           "pad": 9
+          }
+         ]
+        },
+        {
+         "text": "Ramp"
+        }
+       ]
+      }
+     },
+     "icons": {
+      "unit_c": {
+       "all": [
+        {
+         "editing": true
+        },
+        {
+         "state": "unit",
+         "eq": "C"
+        }
+       ]
+      },
+      "unit_f": {
+       "all": [
+        {
+         "editing": true
+        },
+        {
+         "state": "unit",
+         "eq": "F"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "tlim"
+      }
+     ],
+     "evidence": "manual p.40, p.55"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "flap"
+      }
+     ],
+     "evidence": "manual p.40, p.55"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "home"
+      }
+     ],
+     "evidence": "manual p.40, p.55"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "all": [
+       {
+        "not": {
+         "editing": true
+        }
+       },
+       {
+        "state": "host.password_l2",
+        "ne": 0
+       },
+       {
+        "not": {
+         "var": "l2_ok"
+        }
+       }
+      ]
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "l2_target",
+       "value": {
+        "const": "ramp"
+       }
+      },
+      {
+       "do": "goto",
+       "screen": "pw_l2"
+      }
+     ],
+     "evidence": "manual p.36, p.37",
+     "assumption": "how L2 blocks the functions is not drawn: OK on a function page first asks for L2 (same entry as L1); after the right password the page is shown again and OK edits; it stays unlocked until the Normal display"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "ramp"
+      }
+     ]
+    }
+   ]
+  },
+  "tlim": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "Safety controller set-point page (class 2 temperature limiter); OK resets an alarm once cooled down",
+   "evidence": "manual p.40, p.41",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "lim"
+         },
+         "src": {
+          "field": "lim",
+          "convert": "unit",
+          "round": "nearest"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "src": {
+          "state": "safety.limit_k",
+          "offset": -273.15,
+          "convert": "unit",
+          "round": "nearest"
+         },
+         "fmt": {
+          "decimals": 0
+         }
+        }
+       ]
+      },
+      "text": {
+       "text": "TLim"
+      }
+     },
+     "icons": {
+      "unit_c": {
+       "state": "unit",
+       "eq": "C"
+      },
+      "unit_f": {
+       "state": "unit",
+       "eq": "F"
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "user"
+      }
+     ],
+     "evidence": "manual p.40, p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "ramp"
+      }
+     ],
+     "evidence": "manual p.40, p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "home"
+      }
+     ],
+     "evidence": "manual p.40, p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "all": [
+       {
+        "not": {
+         "editing": true
+        }
+       },
+       {
+        "state": "alarm.state",
+        "eq": "limit_latched"
+       }
+      ]
+     },
+     "do": [
+      {
+       "do": "invoke",
+       "capability": "alarm.acknowledge"
+      }
+     ],
+     "evidence": "manual p.41 (once cooled below the safety set-point the icon is lit permanently: reset the alarm in the safety controller menu with OK)"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "all": [
+       {
+        "not": {
+         "editing": true
+        }
+       },
+       {
+        "state": "host.password_l2",
+        "ne": 0
+       },
+       {
+        "not": {
+         "var": "l2_ok"
+        }
+       }
+      ]
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "l2_target",
+       "value": {
+        "const": "tlim"
+       }
+      },
+      {
+       "do": "goto",
+       "screen": "pw_l2"
+      }
+     ],
+     "evidence": "manual p.36, p.37",
+     "assumption": "how L2 blocks the functions is not drawn: OK on a function page first asks for L2 (same entry as L1); after the right password the page is shown again and OK edits; it stays unlocked until the Normal display"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "tlim"
+      }
+     ]
+    }
+   ]
+  },
+  "user": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "User menu (entered with password L1)",
+   "evidence": "manual p.29, p.30, p.32, p.36, p.42",
+   "assumption": "the page itself is not drawn: it shows \"User\"; the arrow-up chain ends here (the fan-speed, buzzer and Ethernet pages belong to other models or to options this configuration does not have)",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "text": ""
+      },
+      "text": {
+       "text": "User"
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "evidence": "manual p.29",
+     "assumption": "the end of the page chain: the key does nothing"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "tlim"
+      }
+     ],
+     "evidence": "manual p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "home"
+      }
+     ],
+     "evidence": "manual p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "pw_user"
+      }
+     ],
+     "evidence": "manual p.29 (confirm with OK)"
+    }
+   ]
+  },
+  "pw_user": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "password L1 entry for the user menu",
+   "editor": "pw_l1",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "parts": [
+        {
+         "src": {
+          "field": "hi"
+         },
+         "fmt": {
+          "pattern": "{:02.0f}"
+         },
+         "blink": {
+          "editing": "hi"
+         }
+        },
+        {
+         "src": {
+          "field": "lo"
+         },
+         "fmt": {
+          "pattern": "{:02.0f}"
+         },
+         "blink": {
+          "editing": "lo"
+         }
+        }
+       ]
+      },
+      "text": {
+       "text": "Password"
+      }
+     }
+    }
+   },
+   "evidence": "manual p.29, p.30 (enter the password, factory setting 00 00, and confirm each entry with OK)"
+  },
+  "pw_l2": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "password L2 entry before a function page",
+   "editor": "pw_l2",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "parts": [
+        {
+         "src": {
+          "field": "hi"
+         },
+         "fmt": {
+          "pattern": "{:02.0f}"
+         },
+         "blink": {
+          "editing": "hi"
+         }
+        },
+        {
+         "src": {
+          "field": "lo"
+         },
+         "fmt": {
+          "pattern": "{:02.0f}"
+         },
+         "blink": {
+          "editing": "lo"
+         }
+        }
+       ]
+      },
+      "text": {
+       "text": "Password"
+      }
+     }
+    }
+   },
+   "evidence": "manual p.36, p.37",
+   "assumption": "same entry as the L1 password (not drawn for L2)"
+  },
+  "u_date": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "user menu: date and time",
+   "evidence": "manual p.30, p.31 (time on the digits, date on the text line, then year, month, day, hour, minute)",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "year"
+         },
+         "src": {
+          "field": "year"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "month"
+         },
+         "src": {
+          "field": "month"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "day"
+         },
+         "src": {
+          "field": "day"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "hour"
+         },
+         "src": {
+          "field": "hour"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "minute"
+         },
+         "src": {
+          "field": "minute"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "src": {
+          "state": "controller.datetime"
+         },
+         "fmt": {
+          "time": "HH:mm"
+         }
+        }
+       ]
+      },
+      "text": {
+       "cases": [
+        {
+         "when": {
+          "editing": "year"
+         },
+         "text": "Year"
+        },
+        {
+         "when": {
+          "editing": "month"
+         },
+         "text": "Month"
+        },
+        {
+         "when": {
+          "editing": "day"
+         },
+         "text": "Day"
+        },
+        {
+         "when": {
+          "editing": "hour"
+         },
+         "text": "Hour"
+        },
+        {
+         "when": {
+          "editing": "minute"
+         },
+         "text": "Minute"
+        },
+        {
+         "src": {
+          "state": "controller.datetime"
+         },
+         "fmt": {
+          "date": "DD MMMYYYY"
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "u_unit"
+      }
+     ],
+     "evidence": "manual p.30, p.32"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "evidence": "manual p.30, p.32",
+     "assumption": "the end of the page chain: the key does nothing"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "user"
+      }
+     ],
+     "evidence": "manual p.30, p.32"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "date"
+      }
+     ],
+     "evidence": "manual p.30"
+    }
+   ]
+  },
+  "u_unit": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "user menu: temperature unit",
+   "evidence": "manual p.32",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "unit"
+         },
+         "src": {
+          "field": "unit"
+         },
+         "blink": true,
+         "map": {
+          "C": "°C",
+          "F": "°F"
+         }
+        },
+        {
+         "src": {
+          "state": "unit"
+         },
+         "map": {
+          "C": "°C",
+          "F": "°F"
+         }
+        }
+       ]
+      },
+      "text": {
+       "text": "Unit"
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "u_pw"
+      }
+     ],
+     "evidence": "manual p.32, p.36"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "u_date"
+      }
+     ],
+     "evidence": "manual p.32, p.36"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "user"
+      }
+     ],
+     "evidence": "manual p.32, p.36"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "unit"
+      }
+     ],
+     "evidence": "manual p.32"
+    }
+   ]
+  },
+  "u_pw": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "user menu: passwords L1 / L2",
+   "evidence": "manual p.36, p.37",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "level"
+         },
+         "src": {
+          "field": "level"
+         },
+         "blink": true,
+         "map": {
+          "L1": "L 1",
+          "L2": "L 2"
+         }
+        },
+        {
+         "when": {
+          "editing": "hi"
+         },
+         "parts": [
+          {
+           "src": {
+            "field": "hi"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": true
+          },
+          {
+           "src": {
+            "field": "lo"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           }
+          }
+         ]
+        },
+        {
+         "when": {
+          "editing": "lo"
+         },
+         "parts": [
+          {
+           "src": {
+            "field": "hi"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           }
+          },
+          {
+           "src": {
+            "field": "lo"
+           },
+           "fmt": {
+            "pattern": "{:02.0f}"
+           },
+           "blink": true
+          }
+         ]
+        },
+        {
+         "src": {
+          "var": "pw_level"
+         },
+         "map": {
+          "L1": "L 1",
+          "L2": "L 2"
+         }
+        }
+       ]
+      },
+      "text": {
+       "text": "Password"
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "u_lang"
+      }
+     ],
+     "evidence": "manual p.36, p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "u_unit"
+      }
+     ],
+     "evidence": "manual p.36, p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "user"
+      }
+     ],
+     "evidence": "manual p.36, p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "pw_level"
+      }
+     ],
+     "evidence": "manual p.36, p.37 (confirm with OK; to change the other level confirm with OK again)"
+    }
+   ]
+  },
+  "u_lang": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "user menu: menu language",
+   "evidence": "manual p.29",
+   "assumption": "the manual counts 4x arrow-up from the date page to the language page and 2x to the password page; the page between them is not described, so the panel goes from Password straight to Language and the chain stops at its ends (1x unit, 2x password and 4x language all arrive)",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "lang"
+         },
+         "src": {
+          "field": "lang"
+         },
+         "blink": true,
+         "map": {
+          "de": "GEr",
+          "en": "EnG",
+          "fr": "FrE"
+         }
+        },
+        {
+         "src": {
+          "state": "controller.language"
+         },
+         "map": {
+          "de": "GEr",
+          "en": "EnG",
+          "fr": "FrE"
+         }
+        }
+       ]
+      },
+      "text": {
+       "text": "Language"
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "evidence": "manual p.29",
+     "assumption": "the end of the page chain: the key does nothing"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "u_pw"
+      }
+     ],
+     "evidence": "manual p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "user"
+      }
+     ],
+     "evidence": "manual p.29"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "lang"
+      }
+     ],
+     "evidence": "manual p.29"
+    }
+   ]
+  },
+  "usb": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "USB data recording page (only with a USB stick in the panel port)",
+   "evidence": "manual p.58, p.59",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "rec"
+         },
+         "src": {
+          "field": "rec"
+         },
+         "blink": true,
+         "map": {
+          "true": "run",
+          "false": "StoP"
+         }
+        },
+        {
+         "src": {
+          "state": "usb.state",
+          "path": "recording"
+         },
+         "map": {
+          "true": "run",
+          "false": "StoP"
+         }
+        }
+       ]
+      },
+      "text": {
+       "cases": [
+        {
+         "when": {
+          "editing": "rec"
+         },
+         "text": "Record"
+        },
+        {
+         "text": "USB"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "leave": [
+    {
+     "when": {
+      "not": {
+       "state": "usb.state",
+       "path": "inserted"
+      }
+     },
+     "to": "home"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "home"
+      }
+     ],
+     "evidence": "manual p.44, p.58"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "timer"
+      }
+     ],
+     "evidence": "manual p.44, p.58"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "home"
+      }
+     ],
+     "evidence": "manual p.44, p.58"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "all": [
+       {
+        "not": {
+         "editing": true
+        }
+       },
+       {
+        "state": "host.password_l2",
+        "ne": 0
+       },
+       {
+        "not": {
+         "var": "l2_ok"
+        }
+       }
+      ]
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "l2_target",
+       "value": {
+        "const": "usb"
+       }
+      },
+      {
+       "do": "goto",
+       "screen": "pw_l2"
+      }
+     ],
+     "evidence": "manual p.36, p.37",
+     "assumption": "how L2 blocks the functions is not drawn: OK on a function page first asks for L2 (same entry as L1); after the right password the page is shown again and OK edits; it stays unlocked until the Normal display"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "if",
+       "when": {
+        "state": "usb.state",
+        "path": "recording"
+       },
+       "then": [
+        {
+         "do": "edit",
+         "editor": "usb_stop"
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "usb_date"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "usb_date": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "USB start: the date is shown, then date, time, interval and the recording state are entered",
+   "evidence": "manual p.58, p.59",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "year"
+         },
+         "src": {
+          "field": "year"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "month"
+         },
+         "src": {
+          "field": "month"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "day"
+         },
+         "src": {
+          "field": "day"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "hour"
+         },
+         "src": {
+          "field": "hour"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "minute"
+         },
+         "src": {
+          "field": "minute"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "interval"
+         },
+         "src": {
+          "field": "interval"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "rec"
+         },
+         "src": {
+          "field": "rec"
+         },
+         "blink": true,
+         "map": {
+          "true": "Strt",
+          "false": "StoP"
+         }
+        },
+        {
+         "src": {
+          "state": "controller.datetime"
+         },
+         "fmt": {
+          "time": "HH:mm"
+         }
+        }
+       ]
+      },
+      "text": {
+       "cases": [
+        {
+         "when": {
+          "editing": "year"
+         },
+         "text": "Year"
+        },
+        {
+         "when": {
+          "editing": "month"
+         },
+         "text": "Month"
+        },
+        {
+         "when": {
+          "editing": "day"
+         },
+         "text": "Day"
+        },
+        {
+         "when": {
+          "editing": "hour"
+         },
+         "text": "Hour"
+        },
+        {
+         "when": {
+          "editing": "minute"
+         },
+         "text": "Minute"
+        },
+        {
+         "when": {
+          "editing": "interval"
+         },
+         "text": "Interval"
+        },
+        {
+         "when": {
+          "editing": "rec"
+         },
+         "text": "Record"
+        },
+        {
+         "src": {
+          "state": "controller.datetime"
+         },
+         "fmt": {
+          "date": "DD MMMYYYY"
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "leave": [
+    {
+     "when": {
+      "not": {
+       "state": "usb.state",
+       "path": "inserted"
+      }
+     },
+     "to": "home"
+    }
+   ],
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "evidence": "manual p.58"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "evidence": "manual p.58"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "usb"
+      }
+     ],
+     "evidence": "manual p.58"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "usb_start"
+      }
+     ],
+     "evidence": "manual p.58 (for setting proceed as in 6.4)"
+    }
+   ],
+   "assumption": "the arrows do nothing while the date is only shown; a removed stick leaves the page"
+  },
+  "timer": {
+   "style": "static",
+   "extends": "_edit",
+   "meaning": "Timer function Delayed Off page",
+   "evidence": "manual p.44, p.45, p.46, p.47",
+   "layout": {
+    "lcd": {
+     "fields": {
+      "main": {
+       "cases": [
+        {
+         "when": {
+          "editing": "days"
+         },
+         "src": {
+          "field": "days"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "hours"
+         },
+         "src": {
+          "field": "hours"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "minutes"
+         },
+         "src": {
+          "field": "minutes"
+         },
+         "blink": true,
+         "fmt": {
+          "decimals": 0
+         }
+        },
+        {
+         "when": {
+          "editing": "fan"
+         },
+         "src": {
+          "field": "fan"
+         },
+         "blink": true,
+         "map": {
+          "on": "FOn",
+          "off": "FOFF"
+         }
+        },
+        {
+         "when": {
+          "state": "timer.state",
+          "path": "set"
+         },
+         "cases": [
+          {
+           "when": {
+            "state": "host.timer_dhm",
+            "path": "0",
+            "gt": 0
+           },
+           "parts": [
+            {
+             "text": "_"
+            },
+            {
+             "src": {
+              "state": "host.timer_dhm",
+              "path": "0"
+             },
+             "fmt": {
+              "pattern": "{:d}"
+             }
+            },
+            {
+             "text": ":"
+            },
+            {
+             "src": {
+              "state": "host.timer_dhm",
+              "path": "1"
+             },
+             "fmt": {
+              "pattern": "{:02d}"
+             }
+            }
+           ]
+          },
+          {
+           "parts": [
+            {
+             "src": {
+              "state": "host.timer_dhm",
+              "path": "1"
+             },
+             "fmt": {
+              "pattern": "{:02d}"
+             }
+            },
+            {
+             "text": ":"
+            },
+            {
+             "src": {
+              "state": "host.timer_dhm",
+              "path": "2"
+             },
+             "fmt": {
+              "pattern": "{:02d}"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "text": ""
+        }
+       ]
+      },
+      "text": {
+       "cases": [
+        {
+         "when": {
+          "editing": "days"
+         },
+         "text": "Days"
+        },
+        {
+         "when": {
+          "editing": "hours"
+         },
+         "text": "Hours"
+        },
+        {
+         "when": {
+          "editing": "minutes"
+         },
+         "text": "Minutes"
+        },
+        {
+         "when": {
+          "editing": "fan"
+         },
+         "text": "Fan"
+        },
+        {
+         "when": {
+          "state": "timer.state",
+          "path": "set"
+         },
+         "parts": [
+          {
+           "text": "Off"
+          },
+          {
+           "src": {
+            "state": "timer.state",
+            "path": "fan_after"
+           },
+           "map": {
+            "on": "FOn",
+            "off": "FOFF"
+           },
+           "pad": 9
+          }
+         ]
+        },
+        {
+         "text": "DelayOff"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "bindings": [
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_up",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "if",
+       "when": {
+        "state": "usb.state",
+        "path": "inserted"
+       },
+       "then": [
+        {
+         "do": "goto",
+         "screen": "usb"
+        }
+       ],
+       "else": [
+        {
+         "do": "goto",
+         "screen": "home"
+        }
+       ]
+      }
+     ],
+     "evidence": "manual p.44"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_down",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "ignore"
+      }
+     ],
+     "evidence": "manual p.44",
+     "assumption": "the end of the page chain: the key does nothing"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_back",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "goto",
+       "screen": "home"
+      }
+     ],
+     "evidence": "manual p.44"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "all": [
+       {
+        "not": {
+         "editing": true
+        }
+       },
+       {
+        "state": "host.password_l2",
+        "ne": 0
+       },
+       {
+        "not": {
+         "var": "l2_ok"
+        }
+       }
+      ]
+     },
+     "do": [
+      {
+       "do": "set_var",
+       "var": "l2_target",
+       "value": {
+        "const": "timer"
+       }
+      },
+      {
+       "do": "goto",
+       "screen": "pw_l2"
+      }
+     ],
+     "evidence": "manual p.36, p.37",
+     "assumption": "how L2 blocks the functions is not drawn: OK on a function page first asks for L2 (same entry as L1); after the right password the page is shown again and OK edits; it stays unlocked until the Normal display"
+    },
+    {
+     "on": {
+      "event": "press",
+      "input": "btn_ok",
+      "long": false
+     },
+     "when": {
+      "not": {
+       "editing": true
+      }
+     },
+     "do": [
+      {
+       "do": "edit",
+       "editor": "timer"
+      }
+     ]
+    }
+   ],
+   "assumption": "the page shows the remaining run-time hh:mm (_d:hh with days) on the digits while a timer is set"
+  }
+ },
+ "rules": [
+  {
+   "id": "pages",
+   "text": "From the Normal display arrow-up 1x Set-point, 2x Air flap, 3x Ramp, 4x Safety controller, 5x User menu (FD counts as a chamber without fan-speed setting); arrow-down: USB (with a stick), then the Delayed Off timer.",
+   "evidence": "manual p.29, p.33, p.35, p.40, p.44, p.55, p.58"
+  },
+  {
+   "id": "entry",
+   "text": "On a page OK makes the setting flash, the arrow keys change it, OK confirms; multi-part entries (ramp, timer, date, password) step with OK; Back goes to the preceding level.",
+   "evidence": "manual p.28, p.33, p.44"
+  },
+  {
+   "id": "standby",
+   "text": "The Standby key held about 3 s switches to standby (only the standby symbol) and back to the Normal display.",
+   "evidence": "manual p.27, p.28"
+  },
+  {
+   "id": "user_menu",
+   "text": "The user menu asks for password L1 (factory 00 00) as two pairs of digits, then shows date / time; arrow-up: unit, passwords, language; Back twice returns to the Normal display.",
+   "evidence": "manual p.29, p.30, p.32, p.36"
+  },
+  {
+   "id": "password_l2",
+   "text": "With password L2 assigned the controller functions are only available after entering it.",
+   "evidence": "manual p.36, p.37"
+  },
+  {
+   "id": "alarm",
+   "text": "Safety controller class 2: !TLim and a flashing alarm icon, heating off; once cooled below the limit the icon is steady and OK in the safety controller page resets the alarm.",
+   "evidence": "manual p.41"
+  },
+  {
+   "id": "timer",
+   "text": "Delayed Off: days, hours, minutes and (FD) the fan after expiry, all confirmed with OK; all zero ends the timer; after it expired OK in the Normal display ends it.",
+   "evidence": "manual p.44, p.45, p.46, p.47"
+  },
+  {
+   "id": "ramp",
+   "text": "Ramp: gradient (0 = off) and target; the Normal display shows the gradient and the target; the set-point page shows the effective ramp set-point and sets the target.",
+   "evidence": "manual p.54, p.55, p.56, p.57"
+  },
+  {
+   "id": "usb",
+   "text": "USB recording: with a stick, OK on the USB page; date and time first (no real-time clock), then the interval and Start; stopping goes straight to the state.",
+   "evidence": "manual p.58, p.59"
+  },
+  {
+   "id": "unit",
+   "text": "The unit C / F converts the shown set-points and limits.",
+   "evidence": "manual p.32"
+  }
+ ],
+ "assumptions": [
+  "Display drawn to scale from the manual pictures: 4 digit cells with a colon, 15-character text line, icons heating / timer / alarm / standby on the left, degC / degF on the right; flash period 1 s.",
+  "The page chains stop at their ends: arrow-down from the set-point page and arrow-up from the USB / timer pages lead back to the Normal display; the manual documents the counts only from the Normal display.",
+  "No menu time-out (none documented) and no auto-repeat of the arrow keys (one step per press); numbers and lists of more than two choices stop at their ends, either arrow switches a two-choice setting (the L 1 / L 2 drawing on p.36 shows arrow-down L1 -> L2 and arrow-up L2 -> L1).",
+  "The user menu page shows \"User\"; a wrong password returns to it without a message.  The undocumented user-menu page between Password (2x) and Language (4x) is left out; with the chain stopping at its end, 4x still arrives at Language.",
+  "Password L2 (if assigned) is asked when OK is pressed on a function page (set-point, flap, ramp, safety controller, timer, USB); it stays entered until the Normal display.  The alarm reset in the safety controller page is not protected.",
+  "Set-points are entered in whole degC (controller resolution) and shown converted when the unit is F.",
+  "Timer entry starts at the remaining run-time rounded up to the minute; the timer page shows hh:mm (or _d:hh) of the remaining time.",
+  "The date shown after a power failure (no clock option) is 01 Jan 2000 00:00; a date that does not exist is not taken.",
+  "Only the labels shown in German / French in the documents (Soll / Cons, TWB / LimT, Aus, Lüfter / Vent) change with the language."
+ ],
+ "unsupported": [],
+ "errors": {
+  "runtime": {
+   "PLANT_REQUIRED": {
+    "indication": [],
+    "text_zh": "未声明环境（未插电）：面板无反应"
+   },
+   "NO_MAINS": {
+    "indication": [],
+    "text_zh": "停电：显示暗"
+   },
+   "STANDBY": {
+    "indication": [],
+    "text_zh": "待机：只有待机键起作用"
+   },
+   "NO_STICK": {
+    "indication": [],
+    "text_zh": "U盘在输入中途被拔出：USB页离开，记录不变"
+   },
+   "INVALID_DATE": {
+    "indication": [],
+    "text_zh": "日期不存在：输入作废，显示不变"
+   },
+   "INVALID_ARGUMENT": {
+    "indication": [],
+    "text_zh": "参数无效：面板范围内不会发生"
+   }
+  },
+  "device": [
+   {
+    "display": "!TLim",
+    "meaning": "safety controller class 2 tripped: heating off until cooled below the safety set-point and reset with OK in the safety controller page; the alarm icon flashes, then lights steadily",
+    "simulated": true,
+    "evidence": "manual p.41, p.71"
+   },
+   {
+    "display": "Overtemperature",
+    "meaning": "overtemperature protective device class 1 (330 C): disconnect the mains >= 10 s and let cool down",
+    "simulated": true,
+    "evidence": "manual p.38, p.70"
+   },
+   {
+    "display": "1999",
+    "meaning": "sensor rupture between sensor and controller",
+    "simulated": true,
+    "evidence": "manual p.71"
+   },
+   {
+    "display": "!TProt",
+    "meaning": "safety controller class 3.1 (BD, BF only)",
+    "simulated": false,
+    "evidence": "manual p.41"
+   }
+  ],
+  "evidence": "manual p.38, p.41, p.70, p.71",
+  "assumption": "the manual documents no message for refused entries: the display simply stays"
+ },
+ "absent_in_configuration": [
+  {
+   "item": "fan speed set-point page",
+   "reason": "BF and FED only (FD has a fixed fan speed)",
+   "evidence": "manual p.33"
+  },
+  {
+   "item": "timer functions Temperature dependent Delayed Off and Delayed On",
+   "reason": "BF and FED only",
+   "evidence": "manual p.43"
+  },
+  {
+   "item": "alarm buzzer page (user menu)",
+   "reason": "option (audible over-temperature alarm) not in this configuration",
+   "evidence": "manual p.42"
+  },
+  {
+   "item": "Ethernet page (user menu)",
+   "reason": "option (Ethernet interface) not in this configuration",
+   "evidence": "manual p.60"
+  },
+  {
+   "item": "real-time clock",
+   "reason": "option (battery-backed clock) not in this configuration: date and time are lost when the mains fail",
+   "evidence": "manual p.30, p.58; datasheet options (Clock, battery-backed)"
+  }
+ ]
+}

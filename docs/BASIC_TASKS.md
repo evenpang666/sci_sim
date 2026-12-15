@@ -7,8 +7,8 @@ source scripts/activate_wsl.sh  # 本机 WSL；其他 Linux 激活其仿真 venv
 sci-sim demo --task mix_transfer --seed 42
 sci-sim demo --task thermal_cycler --seed 42
 sci-sim demo --task centrifuge --seed 42
-sci-sim demo --task elmasonic_cleaning --seed 42
-sci-sim demo --task ossila_coating --seed 42
+sci-sim demo --task slide_cleaning --seed 42
+sci-sim demo --task spin_coating --seed 42
 ```
 
 `--render` 打开实时窗口，`--seed` 改变布局和规划随机种子。默认使用四路 RGB-D；WSL 软件渲染较慢，无图像的物理/规划验证可用下方验证脚本。
@@ -22,6 +22,10 @@ sci-sim demo --task ossila_coating --seed 42
 动态耗材移动通过关节驱动和夹爪接触完成，运行中不设置这些物体的位姿、不通过固定约束吸附物体。规划使用仿真真实位姿作为专家信息，包含持物碰撞模型和插管前重新测量抓持偏移。另一只臂作为规划障碍物；本版动作按双臂分工顺序执行。
 
 热循环仪/离心机使用机器人抓盖把手、插入导向和按钮接触代理。旋紧采用转角阈值，不模拟真实扭矩；混匀不模拟液体，温控和离心运行采用计时状态机。PCR 板外廓为源模型的 114×76 mm 缩放尺寸，适配 2F-85；耗材管盖固定。管架为程序化带导向孔模型。
+
+热循环任务默认使用 `plate_alignment_mode=per_well`：PCR 板碰撞采用 96 个倒置四棱台代理，C1000 反应块采用 96 个独立槽位，每个槽位由四片渐缩薄壁和一个槽底组成。该模型用于研究逐孔对齐和接触精度，不是厂商 CAD；孔距、间隙和 0.5 mm 的逐孔 XY 判定容差是当前工程假设。`--plate-alignment-mode coarse` 可保留旧的整体板碰撞/判定。`per_well` 的 `Facts` 额外报告 `matched_well_count`、`socket_contact_count`、`wrong_socket_contact_count`、`max_well_xy_error_m` 和 `plate_seat_depth_m`；这些精度指标与热学过程仿真相互独立，当前仍不模拟真实温度场。
+
+专家动作在 96 个槽位接触稳定后将板子切换为运动学承托体，保留落座时的真实接触证据，避免后续关盖/旋钮动作对毫米级薄壁接触施加数值扰动；这不是热循环仪内部的热学或夹紧力仿真。
 
 清洗演示：按“拿下并停放可拆盖 → 将载玻片载架放入独立篮筐 → 把篮筐放入 Elmasonic S60H → 放回盖子并启动 → 等待计时 → 再次拿下盖子、取回载架”执行。清洗过程是明确标注的计时状态代理；见 [Elmasonic 清洗任务](ELMASONIC_S60H_CLEANING.md)。
 

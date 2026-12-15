@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "asset_type_id": "labware.digital_micropipette",
+  "asset_version": "1.1.0",
+  "name_zh": "数字可调移液枪（外观模型）",
+  "category": "移液工具",
+  "asset_kind": "tool",
+  "coverage": "visual_with_simplified_collision",
+  "description_zh": "用于旋涂任务的可抓取移液枪外观与一次性吸头模型；吸液和滴液仍由任务状态适配器判定。",
+  "source": {
+    "page": "https://mint.gg/free-3d-models/digital-micropipette",
+    "download": "https://cdn.mint.gg/owned-artifacts/bc0c213f57cadaa98b11cfdb587b505df9ea01b09b8b010db1c798f9efedd307",
+    "license": "CC0 1.0 (source page declaration)",
+    "retrieved": "2026-12-14",
+    "sha256": "6d30b8c21969cb9126b6c9fb35caa2aaa508a69ab2f1709420f13678f1433549"
+  },
+  "geometry": {
+    "source_bounds_m": [
+      0.5362945,
+      1.9059645,
+      0.3628227
+    ],
+    "simulation_scale": 0.125,
+    "simulation_size_m": [
+      0.0670368,
+      0.2382456,
+      0.0453528
+    ],
+    "source_axis": "long axis local +Y; disposable tip toward local -Y",
+    "runtime_pose": "rest pose rotates the long axis onto world X"
+  },
+  "runtime": {
+    "visual": "model.glb",
+    "collision": {
+      "body": "collision_body.obj (convex octagonal prism, local +Y)",
+      "needle": "thin box, local -Y tip extension",
+      "ears": "omitted from collision proxy",
+      "stand": "separate shallow two-saddle cradle"
+    },
+    "mass_status": "derived from simplified collision proxies; not measured",
+    "liquid_model": "task-level aspiration/dispense facts; no fluid solver"
+  }
+}

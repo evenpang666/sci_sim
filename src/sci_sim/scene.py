@@ -35,8 +35,8 @@ from .resources.bundled_assets.labware.model import (
 CENTRIFUGE_OPEN_ANGLE = 0.16
 
 
-def draw_plate(b):
-    return _draw_plate(b)
+def draw_plate(b, precision=False):
+    return _draw_plate(b, precision=precision)
 
 
 def draw_beaker(b):
@@ -95,6 +95,17 @@ class Station:
     rotor: object = None
     spin_joint: object = None
     spin_joint_index: int = 0
+    power_on: bool = True
+    spin_angle: float = 0.0
+    substrate_follow_relative: object = None
+    substrate_follow_error: float = 0.0
+    substrate_following: bool = False
+    drying_oven_state: object = None
+    drying_oven: object = None
+    drying_oven_metadata: dict | None = None
+    hotplate: object = None
+    hotplate_state: object = None
+    hotplate_metadata: dict | None = None
     drop_visual: object = None
     coating_visual: object = None
     dose_visual: object = None
@@ -107,6 +118,13 @@ class Station:
     moving_visual: object = None
     moving_center: object = None
     _layout_reset: object = field(default=None, repr=False)
+    plate_alignment_mode: str = "coarse"
+    socket_actors: list = field(default_factory=list)
+    socket_centers_local: tuple = ()
+    socket_floor_z: float | None = None
+    plate_seated: bool = False
+    plate_seated_contact_count: int = 0
+    plate_seated_wrong_contact_count: int = 0
 
     def world(self, p):
         return self.origin + np.asarray(p)
@@ -132,7 +150,7 @@ class Station:
         return np.array([0, 0, 1]) if self.button_rotation is None else self.button_rotation[:, 2]
 
     def handle_pose(self, angle):
-        if self.task == "ossila_coating":
+        if self.task == "spin_coating":
             root_pose = self.machine.get_links()[0].pose.sp
             hinge = self.chem["lid_hinge_root"]
             rotation = sapien.Pose(q=[math.cos(angle / 2), -math.sin(angle / 2), 0, 0])
@@ -250,6 +268,10 @@ class Station:
                     matrix[:3, :3] = self.button_rotation
                 matrix[:3, 3] = self.button_point
                 self.button.set_pose(sapien.Pose(matrix))
+        if self.socket_actors:
+            base = sapien.Pose(self.instrument_point([0, 0, 0]))
+            for socket in self.socket_actors:
+                socket.set_pose(base)
         for i, (name, obj) in enumerate(self.objects.items()):
             if name == "plate":
                 point = np.asarray(layout["source_rack"]) + [0, 0, 0.045]
@@ -260,8 +282,10 @@ class Station:
             obj.set_angular_velocity(np.zeros((1, 3)))
 
 
-def build_station(scene, task, origin, prefix, instruments="bundled") -> Station:
+def build_station(scene, task, origin, prefix, instruments="bundled",
+                  plate_alignment_mode="coarse") -> Station:
     s = Station(task, np.asarray(origin), prefix)
+    s.plate_alignment_mode = plate_alignment_mode
     s.furniture = build_table_and_stand(scene, origin, prefix)
     initial = sapien.Pose(s.world([0, 0, TABLE_TOP]))
     if task == "fpga_test":
@@ -269,7 +293,7 @@ def build_station(scene, task, origin, prefix, instruments="bundled") -> Station
 
         s._layout_reset = reset_station
         return build_fpga_test(scene, s, initial)
-    if task in ("elmasonic_cleaning", "ossila_coating"):
+    if task in ("slide_cleaning", "spin_coating"):
         from .resources.bundled_assets.instruments.chemlab_runtime import build_task_station
 
         return build_task_station(scene, s, task, initial)
@@ -290,7 +314,7 @@ def build_station(scene, task, origin, prefix, instruments="bundled") -> Station
     )
     for name in names:
         draw = (
-            draw_plate
+            (lambda b: draw_plate(b, precision=plate_alignment_mode == "per_well"))
             if name == "plate"
             else (lambda b, c=ORANGE if name == "balance" else BLUE: draw_tube(b, c))
         )

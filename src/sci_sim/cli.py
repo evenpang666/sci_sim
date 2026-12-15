@@ -24,6 +24,31 @@ def main(argv=None):
     assets.add_argument("--robots", nargs="+", choices=ROBOTS, default=list(ROBOTS))
     commands.add_parser('prepare-instruments', aliases=['import-instruments'],
                         help='Copy bundled instruments and labware into the writable asset directory')
+    teleop = commands.add_parser(
+        "teleop", aliases=["xbox"], help="Control one EEF with an Xbox controller"
+    )
+    teleop.add_argument("--probe", action="store_true", help="List SDL controllers without loading a scene")
+    teleop.add_argument("--task", choices=TASK_IDS, default="mix_transfer")
+    teleop.add_argument("--robot", choices=ROBOTS, default="ur7e")
+    teleop.add_argument("--width", type=int, default=640)
+    teleop.add_argument("--height", type=int, default=480)
+    teleop.add_argument("--seed", type=int, default=0)
+    teleop.add_argument("--no-randomize", action="store_true")
+    teleop.add_argument("--layout", choices=("single", "lab"), default="single")
+    teleop.add_argument("--arm", choices=("left", "right"), default="left")
+    teleop.add_argument("--frame", choices=("station", "world", "base"), default="station")
+    teleop.add_argument(
+        "--collision-policy", choices=("report", "stop", "ignore"), default="report"
+    )
+    teleop.add_argument("--record", type=Path)
+    teleop.add_argument("--device", type=int, default=0, help="SDL joystick index")
+    teleop.add_argument(
+        "--instruments", choices=("bundled", "procedural", "atombridge"), default="bundled"
+    )
+    teleop.add_argument(
+        "--plate-alignment-mode", choices=("coarse", "per_well"), default="per_well",
+        help="Thermal PCR plate placement predicate and collision model",
+    )
     for command in ("view", "render", "collect", "demo"):
         p = commands.add_parser(command)
         p.add_argument("--task", choices=TASK_IDS, default="mix_transfer")
@@ -33,6 +58,9 @@ def main(argv=None):
         p.add_argument("--seed", type=int, default=0)
         p.add_argument("--no-randomize", action="store_true")
         p.add_argument('--instruments', choices=('bundled', 'procedural', 'atombridge'), default='bundled')
+        p.add_argument('--plate-alignment-mode', choices=('coarse', 'per_well'),
+                       default='per_well',
+                       help='Thermal PCR plate placement predicate and collision model')
         if command not in ('collect', 'demo'):
             p.add_argument("--layout", choices=("single", "lab"), default="lab")
         if command == 'demo':
@@ -60,17 +88,57 @@ def main(argv=None):
         from .bundled_assets import prepare_instruments
         print(json.dumps(prepare_instruments(), indent=2))
         return 0
+    if args.command in ("teleop", "xbox") and args.probe:
+        from .teleop.input import XboxInput
+        try:
+            print(json.dumps(XboxInput.probe(), indent=2, ensure_ascii=False))
+        except RuntimeError as error:
+            print(str(error), file=sys.stderr)
+            return 2
+        return 0
     config = replace(LabConfig(), robot=args.robot, width=args.width, height=args.height,
                      randomize=not args.no_randomize, layout=getattr(args, "layout", "single"),
-                     instruments=args.instruments)
+                     instruments=args.instruments,
+                     plate_alignment_mode=args.plate_alignment_mode,
+                     interactive=args.command in ("teleop", "xbox"))
     if args.command == "collect":
-        if sys.version_info < (3, 12):
+        if sys.version_info < (3, 12):  # noqa: UP036 - package still supports Python 3.10
             parser.error("LeRobot 0.7.0 requires Python 3.12; use the documented Linux environment")
         from .collect import collect
         summary = collect(args.task, args.root, args.repo_id, args.episodes, args.max_attempts,
                           args.seed, args.split, config, args.render)
         print(json.dumps(summary, indent=2))
         return 0 if summary["complete"] else 2
+    if args.command in ("teleop", "xbox"):
+        from .teleop.input import XboxInput
+        from .teleop.session import run_xbox
+
+        try:
+            XboxInput.require_dependency()
+            env = make_env(args.task, config)
+        except (FileNotFoundError, RuntimeError) as error:
+            print(str(error), file=sys.stderr)
+            return 2
+        try:
+            env.reset(seed=args.seed)
+            summary = run_xbox(
+                env,
+                robot=args.robot,
+                task=args.task,
+                seed=args.seed,
+                arm=0 if args.arm == "left" else 1,
+                frame=args.frame,
+                collision_policy=args.collision_policy,
+                record=args.record,
+                device_index=args.device,
+            )
+            print(json.dumps(summary, indent=2, ensure_ascii=False))
+            return 0
+        except RuntimeError as error:
+            print(str(error), file=sys.stderr)
+            return 2
+        finally:
+            env.close()
     env = make_env(args.task, config)
     try:
         obs, _ = env.reset(seed=args.seed)

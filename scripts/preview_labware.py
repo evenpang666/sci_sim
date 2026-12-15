@@ -31,14 +31,14 @@ def main():
             ],
         ),
         (
-            "elmasonic_cleaning",
+            "slide_cleaning",
             [
                 ("source_rack", [0, 0, 0.018], [0.13, -0.22, 0.15], "Graspable slide carrier"),
                 ("instrument", [0, 0, 0.14], [0.20, -0.27, 0.18], "Elmasonic basket and ultrasonic bath"),
             ],
         ),
         (
-            "ossila_coating",
+            "spin_coating",
             [
                 ("source_rack", [0, 0, 0.008], [0.12, -0.18, 0.12], "25 mm square substrate"),
                 ("instrument", [0, -0.30, 0.012], [0.13, -0.20, 0.14], "Dispensing pipette"),
