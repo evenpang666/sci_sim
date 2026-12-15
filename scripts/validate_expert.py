@@ -1,13 +1,14 @@
 """Run actual contact-based experts and retain failures as validation evidence."""
 import argparse
 import json
-from pathlib import Path
-import traceback
 import pickle
+import traceback
 from copy import deepcopy
 from dataclasses import asdict
+from pathlib import Path
 
 import gymnasium as gym
+
 from sci_sim import env as _registered
 from sci_sim.config import TASK_IDS
 from sci_sim.planning import DualArmExpert, EpisodeComplete
@@ -19,21 +20,30 @@ def main():
     parser.add_argument('--task', choices=TASK_IDS, default='mix_transfer')
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--trace', action='store_true', help='Save physical state snapshots for rendering')
+    parser.add_argument('--stride', type=int, default=4, help='Control steps per captured frame')
     args = parser.parse_args()
+    if args.stride < 1:
+        parser.error('--stride must be positive')
     env = gym.make(TASK_IDS[args.task], obs_mode='state_dict', render_backend='none')
     obs, _ = env.reset(seed=args.seed)
     expert = DualArmExpert(env, obs, seed=args.seed)
     snapshots = []
     phases = []
+    def snapshot():
+        base = env.unwrapped
+        snapshots.append({'step': expert.steps, 'phase': base.task_state.phase,
+                          'operation': getattr(expert, 'operation', ''),
+                          'task_state': base.task_state.to_dict(),
+                          'state': deepcopy(base.get_state_dict())})
+
     def capture(*unused):
         phase = env.unwrapped.task_state.phase
         if not phases or phases[-1]['phase'] != phase:
             phases.append({'phase': phase, 'step': expert.steps})
-        if expert.steps % 4 == 0:
-            snapshots.append({'step': expert.steps, 'phase': env.unwrapped.task_state.phase,
-                              'operation': getattr(expert, 'operation', ''),
-                              'state': deepcopy(env.unwrapped.get_state_dict())})
+        if expert.steps % args.stride == 0:
+            snapshot()
     if args.trace:
+        snapshot()
         expert.record = capture
     result = {'task': args.task, 'seed': args.seed}
     try:
@@ -60,15 +70,17 @@ def main():
             result['dryer_door_angle'] = base.station.dryer.lid_angle
             result['dryer_origin'] = base.station.dryer.instrument_point([0, 0, 0]).tolist()
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        snapshots.append({'step': expert.steps, 'phase': base.task_state.phase,
-                          'operation': getattr(expert, 'operation', ''),
-                          'state': deepcopy(base.get_state_dict())})
+        result['layout'] = base.station.layout
+        if not snapshots or snapshots[-1]['step'] != expert.steps:
+            snapshot()
         with args.output.with_suffix('.pkl').open('wb') as f:
-            pickle.dump({'task': args.task, 'seed': args.seed, 'frames': snapshots}, f)
+            pickle.dump({'task': args.task, 'seed': args.seed, 'frames': snapshots,
+                         'control_hz': base.control_freq, 'success': result['task_state']['success']
+                         and 'error' not in result}, f)
         args.output.write_text(json.dumps(result, indent=2))
         print(json.dumps(result), flush=True)
         env.close()
-    return 0 if result['task_state']['success'] else 2
+    return 0 if result['task_state']['success'] and 'error' not in result else 2
 
 
 if __name__ == '__main__':

@@ -135,7 +135,8 @@ class Station:
         if self.task == "ossila_coating":
             root_pose = self.machine.get_links()[0].pose.sp
             hinge = self.chem["lid_hinge_root"]
-            rotation = sapien.Pose(q=[math.cos(angle / 2), -math.sin(angle / 2), 0, 0])
+            # PhysX has already aligned joint-frame +X with URDF axis -X.
+            rotation = sapien.Pose(q=[math.cos(angle / 2), math.sin(angle / 2), 0, 0])
             return root_pose * hinge * rotation * hinge.inv() * self.chem["handle_root"]
         if self.task == "thermal_cycler" and self.lever_joint is not None:
             return self.lever_handle_pose(self.lever_angle, lid_angle=angle)

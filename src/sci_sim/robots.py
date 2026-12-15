@@ -47,10 +47,15 @@ class LabRobotiqArm(XArm6Robotiq):
             if name.startswith(("left_", "right_", "robotiq_")):
                 link.set_collision_group_bit(group=2, bit_idx=20 + index, bit=1)
 
-    def reset_home(self):
+    def reset_home(self, station_task=None):
         qpos = np.zeros(len(self.robot.get_active_joints()), dtype=np.float32)
         indices = {j.name: i for i, j in enumerate(self.robot.get_active_joints())}
         home = MOUNT_HOMES[self.model][int(self._agent_idx or 0) % 2]
+        # The VD 56 occupies the usual left TCP home. Park on the stand
+        # side of the oven at (-.58, -.535, 1.14), solved by collision-aware IK.
+        if (station_task == "ossila_coating" and self.model in ("ur7e", "ur5e")
+                and int(self._agent_idx or 0) % 2 == 0):
+            home = (-1.89061, -3.89816, 2.70352, -3.21313, 3.97649, .43803)
         for name, angle in zip(self.arm_joint_names, home):
             qpos[indices[name]] = angle
         self.reset(qpos)

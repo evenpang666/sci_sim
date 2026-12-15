@@ -144,8 +144,8 @@ class LabEnv(BaseEnv):
         self.task_state = TaskState(self.task_name, self.lab_config.mix_seconds,
                                    self.lab_config.run_seconds,
                                    flash_required=self.lab_config.flash_seconds)
-        for agent in self.agent.agents:
-            agent.reset_home()
+        for i, agent in enumerate(self.agent.agents):
+            agent.reset_home(self.station_tasks[i // 2])
         # ManiSkill seeds this generator in reset(seed=...). Use a local seed in the manifest.
         self.layout_seed = int(self._episode_rng.randint(0, 2**31 - 1))
         rng = np.random.default_rng(self.layout_seed)
@@ -190,11 +190,11 @@ class LabEnv(BaseEnv):
             if name == "slide_rack":
                 if self.task_state.has_cleaned:
                     return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])
-                return s.basket.pose.sp * sapien.Pose([0, 0, .012])
+                return s.basket.pose.sp * sapien.Pose([.060, 0, .001])
             if name == "basket_bath":
                 return s.chem["links"]["tank"].pose.sp * sapien.Pose([0, 0, .1765])
             if name == "basket_table":
-                return sapien.Pose(s.world(np.asarray(s.layout["target_rack"])))
+                return sapien.Pose(s.world(np.asarray(s.layout["basket_rest"]) + [0, 0, .0012]))
         if name in s.target_local:
             return s.instrument_point(s.target_local[name])
         if self.task_name == "mix_transfer":

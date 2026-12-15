@@ -26,7 +26,7 @@ The other two models, `elmasonic_s60h/` and `ossila_spincoater/`, are integrated
 
 | Directory | Task ID | Robot interaction and process boundary |
 |---|---|---|
-| `elmasonic_s60h/` | `elmasonic_cleaning` | Load the graspable slide carrier into the ChemLab basket, move it into the bath, slide the cover, press start, then retrieve the carrier. Cleaning is a timed task-state proxy. |
+| `elmasonic_s60h/` | `elmasonic_cleaning` | Park the removable cover, load the slide carrier into the basket, lower the basket into the bath, replace the cover and press start. After the timer finishes, remove the cover and retrieve the basket and carrier. Cleaning is a timed task-state proxy. |
 | `ossila_spincoater/` | `ossila_coating` | Load a 25 mm square substrate, dispense with the pipette, tap two program keys, operate the hinged lid and start/stop the chuck cycle, then retrieve the substrate. Solvent-property templates are not treated as a validated coating recipe or measured film curve. |
 
 The assets and scene were imported from revision `3b67020dcccb22e60be3235f32b39d03da5959ab`. Local modifications are the derived `model.sim.urdf`, Sci-Sim collision/handling adapters and task-state/trajectory integration.

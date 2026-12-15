@@ -2,6 +2,8 @@
 
 面向实验室具身操作的 ManiSkill 工程原型：六张实验桌、每桌独立柜式双臂架台、随包内置的仪器与耗材模型、四路 RGB-D 和基于 MPlib 的示范采集。包含混匀转移、热循环仪、离心机、Elmasonic S60H 超声清洗、Ossila 旋涂和 FPGA 测试六个操作流程；清洗与旋涂操作周期为明确标注的状态代理。
 
+2026-12-12 更新的六个场景均已用双 UR7e 和 2F-85 夹爪从初始状态运行到成功终态，随机种子为 42。[动作设计与视频复现](docs/SCENE_DEMOS.md) 列出了每个场景的动作、检查项和渲染命令。
+
 2026-11-14：默认 UR7e + 2F-85 的三个任务在种子 42/43 下均已从 reset 完成实际规划与接触操作；24 项回归检查通过，并采集、回读了一条 424 帧的成功 LeRobot 示范。有限回合检查不代表大规模随机化成功率。见 [基本任务说明](docs/BASIC_TASKS.md) 和 [验证记录](docs/STATUS.md)。
 
 2026-11-15：前一版清洗与旋涂任务曾通过 seed 42/43 完整操作；该结果不代表当前 ChemLab 仪器任务已经验证。
@@ -66,7 +68,7 @@ python scripts/validate_scenes.py --output outputs/validation/wsl --steps 100
 
 三台仪器（Vortex-Genie 2、Bio-Rad C1000、Eppendorf 5430）和耗材的 GLB/OBJ、纹理、关节/碰撞参数及来源清单位于 `src/sci_sim/resources/bundled_assets/`，随项目源码提供。从源码安装后即可使用，无需手动打包，也不需要 AtomBridge 仓库、插件或原始 MJCF。默认模式为 `--instruments bundled`；旧参数 `--instruments atombridge` 作为兼容别名，仍然只读取本地资产。`--instruments procedural` 保留旧版预览模型，但没有可操作的热循环仪旋钮，不支持完整热循环专家流程。
 
-机器人资产仍通过 `sci-sim prepare-assets` 从官方来源下载：原始文件在 `upstream/`，URDF/SRDF 在 `robots/`，下载地址与 SHA256 在 `manifest.json`。可写资产目录按以下顺序选择：`SCI_SIM_ASSET_DIR`、源码检出目录下的 `assets/`、安装版的 `${XDG_CACHE_HOME:-~/.cache}/sci-sim/assets/`，不依赖启动目录。仪器和耗材默认直接读取包内资源；可写目录中已有带 `manifest.json` 的对应资产目录时优先使用该副本。动画网格等生成文件只写入可写目录，不修改安装包。保留上游版权与许可文件，不要把仪器近似模型标注为厂家 CAD。
+机器人资产仍通过 `sci-sim prepare-assets` 从官方来源下载：原始文件在 `upstream/`，URDF/SRDF 在 `robots/`，下载地址与 SHA256 在 `manifest.json`。可写资产目录按以下顺序选择：`SCI_SIM_ASSET_DIR`、源码检出目录下的 `assets/`、安装版的 `${XDG_CACHE_HOME:-~/.cache}/sci-sim/assets/`，不依赖启动目录。仪器和耗材默认读取包内资源。可写目录中的同名副本需带有 `manifest.json`。自动选择的仪器副本还需包含混匀仪、热循环仪和离心机的新版 URDF。显式指定 `SCI_SIM_ASSET_DIR` 时仍优先使用该目录中带清单的仪器副本。动画网格等生成文件只写入可写目录，不修改安装包。保留上游版权与许可文件，不要把仪器近似模型标注为厂家 CAD。
 
 可选的 `sci-sim prepare-instruments` 将包内仪器和耗材复制到可写资产目录；`import-instruments` 是此命令的兼容名称，不再接受外部 `--source`。正常运行无需此步骤。
 
@@ -138,9 +140,9 @@ LeRobot 加载器将存储的 uint16 深度转换为 float32 张量，数值仍�
 
 PCR 板采用本地 AtomBridge 模型的 114 × 76 mm 外廓，夹爪直接夹持短边；这是可操作的缩放模型，并非标准 SBS 尺寸。微量管已改为 44 mm 长、10.8 mm 管身直径的程序化锥底薄壁结构，管盖固定；六孔架缩为 112 × 72 mm，采用上下导向孔。100/250/600 mL 烧杯按 DURAN 常见外廓建模，增加薄壁、卷口、导流嘴与刻度。玻片清洗架具有排水开口、定位梳槽及 25 × 75 × 1 mm 玻片。尺寸来源、机器人夹持适配和验证方法见 [耗材资产说明](docs/LABWARE_ASSETS.md)。
 
-当前清洗任务使用 ChemLab Elmasonic S60H 模型。机械臂将载架放入篮筐、操作滑盖和启动按钮，等待定时清洗状态代理后取回载架；此任务不再包含干燥箱。UR7e seed 42 的 reset/静态保持已检查，专家轨迹仍有规划失败，尚无完整成功示范。
+当前清洗任务使用 ChemLab Elmasonic S60H 模型。左臂将可拆卸槽盖停放在左侧，右臂将载架装入篮筐并放入槽内。左臂盖好槽盖并按下启动键。计时结束后，双臂依次移开槽盖、取回篮筐并将载架放到输出托盘。
 
-混匀是接触时长任务，不求解流体；热循环为抽象计时，不模拟温控；离心机为加载与互锁任务，5430 外观下使用 30 个简化垂直槽位、等质量管和固定碰撞槽位与独立转子视觉动画，不模拟真实转子倾角、高速离心动力学或分离过程。尚不包含耗材开盖/拧盖、真实实验程序设置、跨桌移动和双臂交接策略。
+混匀是接触时长任务，不求解流体；热循环为抽象计时，不模拟温控；离心机为加载与互锁任务，按 5430 模型提供的孔位姿态将等质量管装入对置孔位，不模拟高速离心动力学或分离过程。尚不包含耗材开盖/拧盖、真实实验程序设置、跨桌移动和双臂交接策略。
 
 当前完整任务验证限于默认 UR7e 和记录中的随机种子；其他机械臂已验证场景构造与初始保持，尚未验证这些完整操作策略。正式发布 benchmark 数据集前，需要在目标 Linux GPU 上扩大随机种子覆盖、统计全部尝试的成功率，并校准任务代理与实物的差异。
 
@@ -151,7 +153,7 @@ pytest -m 'not integration'
 SCI_SIM_INTEGRATION=1 pytest -m integration
 ```
 
-旋涂任务使用 ChemLab Ossila Spin Coater 模型，包含开合盖、方形基片、滴液操作、面板按键和旋转周期。计时周期只是任务状态代理；ChemLab 配方模板没有实测膜厚曲线，因此不宣称已验证成膜配方、液体铺展或膜厚结果。UR7e seed 42 的 reset/静态保持已检查，专家轨迹仍有盖子路径规划失败，尚无完整成功示范。具体资产与边界见 `src/sci_sim/resources/bundled_assets/instruments/CHEMLAB_ASSETS.md`。
+旋涂任务使用 ChemLab Ossila Spin Coater 模型，包含开合盖、方形基片、滴液操作、面板按键和旋转周期。计时周期只是任务状态代理；ChemLab 配方模板没有实测膜厚曲线，因此不宣称已验证成膜配方、液体铺展或膜厚结果。移液器须回到支架并完成两次程序键接触才能启动，计时结束后需再次开盖并将基片放回输出托盘。具体资产与边界见 `src/sci_sim/resources/bundled_assets/instruments/CHEMLAB_ASSETS.md`。
 
 ## 来源
 

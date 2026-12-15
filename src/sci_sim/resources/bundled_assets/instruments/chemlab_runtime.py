@@ -1,16 +1,13 @@
 """SAPIEN adapters for the ChemLab ultrasonic bath and spin coater."""
 from __future__ import annotations
 
-import json
 import math
 from pathlib import Path
 
 import numpy as np
 import sapien
 
-from ....asset_runtime.primitives import BLUE, WHITE, actor, box
-from ....resources.bundled_assets.labware.model import draw_rack
-
+from ....asset_runtime.primitives import BLUE, DARK, ORANGE, WHITE, actor, box, cylinder
 
 INSTRUMENTS = {
     "elmasonic_cleaning": ("elmasonic_s60h", "Elma Elmasonic S60H"),
@@ -32,6 +29,17 @@ def articulation(scene, station, task, initial):
     loader.disable_self_collisions = True
     loader.set_material(0.75, 0.55, 0)
     builder = loader.parse(str(folder / "model.sim.urdf"))["articulation_builders"][0]
+    if task == "elmasonic_cleaning":
+        # Basket rests on two runners inside the tank. The source basket
+        # was fixed to the tank and had no load-bearing supports.
+        tank = next(link for link in builder.link_builders if link.name == "tank")
+        for x in (-.112, .112):
+            box(tank, (.006, .05, .030), (x, 0, .1405), BLUE)
+    if task == "ossila_coating":
+        # A thin chuck pad supports the whole substrate above the 0.8 mm
+        # raised lip, avoiding an edge-only contact on a recess marker.
+        chuck = next(link for link in builder.link_builders if link.name == "chuck")
+        cylinder(chuck, .011, .0006, (0, 0, .0036), BLUE)
     builder.initial_pose = initial
     station.machine = builder.build(fix_root_link=True)
     links = {link.name: link for link in station.machine.get_links()}
@@ -62,6 +70,8 @@ def articulation(scene, station, task, initial):
         station.chem["handle_root"] = root_pose.inv() * links["lid_handle"].pose.sp
         station.lid = links["lid"]
         station.lid_joint = joints["lid_joint"]
+        # A passive end detent holds the open glass lid against gravity.
+        station.lid_joint.set_friction(.055)
         station.lid_closed_angle = 0.0
         station.spin_joint = joints["chuck_joint"]
         station.chuck = links["chuck"]
@@ -139,11 +149,9 @@ def draw_cleaning_carrier(builder):
     for x in (-.018, -.009, 0, .009, .018):
         box(builder, (.0007, .012, .030), (x, 0, .034), (.72, .89, .93, .38), density=2200)
         box(builder, (.001, .014, .002), (x, 0, .005), WHITE, density=350)
-    # raised, broad handle remains pinchable above the basket rim
-    box(builder, (.020, .003, .003), (0, .025, .005), BLUE, density=350)
-    box(builder, (.020, .003, .003), (0, .025, .050), BLUE, density=350)
-    for x in (-.018, .018):
-        box(builder, (.002, .003, .022), (x, .025, .028), BLUE, density=350)
+    for x in (-.030, .030):
+        box(builder, (.002, .005, .034), (x, 0, .037), BLUE, density=350)
+    box(builder, (.032, .006, .005), (0, 0, .070), BLUE, density=350)
 
 
 def _basket(scene, station, folder, initial):
@@ -151,17 +159,22 @@ def _basket(scene, station, folder, initial):
 
     def draw(builder):
         builder.add_visual_from_file(str(mesh))
-        # Open collision cage from the dataset geometry; the fingertip rail is a
-        # task adapter added for repeatable robotic handling.
-        box(builder, (.145, .055, .003), (0, 0, .002), WHITE, density=350)
-        for x in (-.148, .148):
-            box(builder, (.003, .058, .040), (x, 0, .043), WHITE, density=350)
-        for y in (-.058, .058):
-            box(builder, (.145, .003, .040), (0, y, .043), WHITE, density=350)
-        box(builder, (.075, .008, .006), (0, -.071, .090), BLUE, density=350)
-        box(builder, (.075, .008, .006), (0, -.071, .103), BLUE, density=350)
-        for x in (-.068, .068):
-            box(builder, (.007, .008, .012), (x, -.071, .097), BLUE, density=350)
+        # Use the open cage dimensions in model.urdf. A centered bridge
+        # carries the load without the tipping moment of the old edge grip.
+        def wall(half, center):
+            builder.add_box_collision(half_size=half, pose=sapien.Pose(center), density=350)
+
+        wall((.129, .059, .0006), (0, 0, -.0006))
+        for x in (-.129, .129):
+            wall((.0006, .059, .038), (x, 0, .038))
+        for y in (-.059, .059):
+            wall((.129, .0006, .038), (0, y, .038))
+            box(builder, (.012, .003, .006), (0, y, .070), BLUE)
+        box(builder, (.011, .059, .003), (0, 0, .060), BLUE)
+        box(builder, (.011, .008, .009), (0, 0, .069), BLUE)
+        # Locate the carrier clear of the bridge when lifting the loaded basket.
+        for y in (-.020, .020):
+            box(builder, (.034, .002, .005), (.060, y, .005), BLUE)
         # Source URDF values are engineering estimates, not measured dynamics.
         builder.set_mass_and_inertia(
             .35, sapien.Pose([0, 0, .04185]),
@@ -197,7 +210,7 @@ def _cover(scene, station, folder, initial):
 
 
 def cover_home_pose(station):
-    return station.machine.get_links()[0].pose.sp * sapien.Pose([0, 0, .25])
+    return station.machine.get_links()[0].pose.sp * sapien.Pose([0, 0, .256])
 
 
 def cover_rest_pose(station):
@@ -215,8 +228,11 @@ def build_task_station(scene, station, task, initial):
     if task == "ossila_coating":
         build_vd56(scene, station, initial)
         station.asset_metadata["auxiliary_instrument"] = station.drying_oven_metadata
-    station.fixtures["source_rack"] = actor(scene, station.prefix + "source_rack", draw_rack, initial)
-    station.fixtures["target_rack"] = actor(scene, station.prefix + "target_rack", draw_rack, initial)
+    def tray(builder):
+        box(builder, (.053, .040, .005), (0, 0, .005), BLUE)
+        box(builder, (.046, .034, .0005), (0, 0, .0105), WHITE)
+    for name in ("source_rack", "target_rack"):
+        station.fixtures[name] = actor(scene, station.prefix + name, tray, initial)
     if task == "elmasonic_cleaning":
         station.objects["slide_rack"] = actor(
             scene, station.prefix + "slide_rack", draw_cleaning_carrier, initial, dynamic=True
@@ -228,14 +244,28 @@ def build_task_station(scene, station, task, initial):
         substrate_mesh = folder / "meshes/ossila_spincoater__substrate.obj"
         def draw_substrate(builder):
             builder.add_visual_from_file(str(substrate_mesh))
-            box(builder, (.0115, .0115, .001), (0, 0, 0), (0.45, 0.62, 0.74, 1), density=2200)
+            builder.add_box_collision(half_size=(.0125, .0125, .0006), density=2200)
+            # Removable handling tab, low enough to clear the closed lid.
+            box(builder, (.008, .006, .005), (0, 0, .0056), BLUE, density=500)
         station.objects["substrate"] = actor(
             scene, station.prefix + "substrate", draw_substrate, initial, dynamic=True
         )
+        def pipette_stand(builder):
+            box(builder, (.029, .029, .004), (0, 0, .004), BLUE)
+            for x in (-.016, .016):
+                box(builder, (.003, .022, .035), (x, 0, .043), WHITE)
+                box(builder, (.010, .022, .003), (x, 0, .078), BLUE)
+            for y in (-.015, .015):
+                box(builder, (.006, .009, .003), (0, y, .078), BLUE)
+        station.fixtures["pipette"] = actor(scene, station.prefix + "stand_pipette", pipette_stand, initial)
+
         def draw_pipette(builder):
-            box(builder, (.008, .008, .045), (0, 0, .045), WHITE, density=450)
-            box(builder, (.003, .003, .018), (0, 0, .105), BLUE, density=450)
-            box(builder, (.002, .002, .020), (0, 0, .143), WHITE, density=450)
+            # Keep the body and tip visible against the white worktop in shadow.
+            box(builder, (.008, .008, .045), (0, 0, .045), BLUE, density=450)
+            for z in (.009, .081):
+                box(builder, (.0081, .0081, .003), (0, 0, z), WHITE, collision=False)
+            box(builder, (.003, .003, .018), (0, 0, -.018), ORANGE, density=450)
+            box(builder, (.002, .002, .0185), (0, 0, -.0545), DARK, density=450)
         station.objects["pipette"] = actor(
             scene, station.prefix + "pipette", draw_pipette, initial, dynamic=True
         )
@@ -279,26 +309,16 @@ def reset_station(station, layout):
     for obj in station.objects.values():
         obj.set_linear_velocity(np.zeros((1, 3)))
         obj.set_angular_velocity(np.zeros((1, 3)))
-    for i, obj in enumerate(station.objects.values()):
-        obj.set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]) + [0, i*.05, .012])))
     if station.task == "elmasonic_cleaning":
-        station.objects["slide_rack"].set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]))))
-        station.basket.set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]) + [0, .22, 0])))
-        station.basket.set_linear_velocity(np.zeros((1, 3)))
-        station.basket.set_angular_velocity(np.zeros((1, 3)))
+        station.objects["slide_rack"].set_pose(sapien.Pose(
+            station.world(np.asarray(layout["source_rack"]) + [0, 0, .011])))
+        station.basket.set_pose(sapien.Pose(station.world(np.asarray(layout["basket_rest"]) + [0, 0, .0012])))
         station.cover.set_pose(cover_home_pose(station))
-        station.cover.set_linear_velocity(np.zeros((1, 3)))
-        station.cover.set_angular_velocity(np.zeros((1, 3)))
     else:
-        substrate = station.objects["substrate"]
-        substrate.set_pose(sapien.Pose(station.world(np.asarray(layout["source_rack"]) + [0, 0, .008])))
-        pipette = station.objects["pipette"]
-        # Use the sampled tabletop location; the layout keeps it clear of the
-        # instrument and the VD 56 door sweep.
-        pipette.set_pose(sapien.Pose(
-            station.world(layout["pipette"]),
-            [math.sqrt(.5), 0, math.sqrt(.5), 0],
-        ))
+        station.objects["substrate"].set_pose(sapien.Pose(
+            station.world(np.asarray(layout["source_rack"]) + [0, 0, .0116])))
+        station.objects["pipette"].set_pose(sapien.Pose(
+            station.world(np.asarray(layout["pipette"]) + [0, 0, .081])))
     station.lid_locked = False
     station._cleaning_loaded = station._spin_config_taps = 0
 
@@ -321,7 +341,7 @@ def cleaning_facts(env, facts):
     facts.rack_in_basket = _near(rack, basket, .07, .09)
     target_basket = bath.pose.sp * sapien.Pose([0, 0, .1765])
     facts.basket_in_bath = np.linalg.norm(np.asarray(basket.pose.p)[0] - target_basket.p) < .055
-    facts.basket_on_table = np.linalg.norm(np.asarray(basket.pose.p)[0] - (s.world(np.asarray(s.layout["target_rack"]) + [0, 0, 0]))) < .08
+    facts.basket_on_table = np.linalg.norm(np.asarray(basket.pose.p)[0] - (s.world(s.layout["basket_rest"]))) < .025
     facts.cover_open = _pose_near(cover.pose.sp, cover_rest_pose(s), .025) and not env.is_held(cover)
     facts.cover_closed = _pose_near(cover.pose.sp, cover_home_pose(s), .025) and not env.is_held(cover)
     facts.button_contact = _touch_link(env, s.chem["links"]["button_start"])
@@ -331,14 +351,14 @@ def cleaning_facts(env, facts):
     ) < .025
     facts.dropped = min(float(obj.pose.p[0, 2].item()) for obj in (rack, basket, cover)) < .68
     facts.cleaned = state.has_cleaned
-    facts.carrier_target = np.linalg.norm(np.asarray(rack.pose.p)[0] - s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])) < .10
-    facts.substrate_target = np.linalg.norm(np.asarray(rack.pose.p)[0] - s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])) < .10
+    facts.carrier_target = env.close_to(rack, s.world(s.layout["target_rack"]) + [0, 0, .011]) and env.contact(rack, s.fixtures["target_rack"])
+
     if state.running and facts.basket_in_bath and facts.rack_in_basket:
         facts.cleaned = state.run_dwell >= state.run_required
 
 
 def spin_facts(env, facts):
-    s, state = env.station, env.task_state
+    s = env.station
     plate = s.objects["substrate"]
     lid_angle = float(np.asarray(s.machine.get_qpos()).reshape(-1)[list(s.chem["joints"]).index("lid_joint")])
     facts.lid_open = lid_angle > 1.20
@@ -353,96 +373,38 @@ def spin_facts(env, facts):
     facts.stop_contact = _touch_link(env, s.chem["links"]["button_stop"])
     facts.menu_contact = any(_touch_link(env, s.chem["links"][f"key_menu_{i}"]) for i in range(10))
     pipette = s.objects["pipette"]
+    facts.pipette_returned = (env.close_to(pipette, s.world(s.layout["pipette"]) + [0, 0, .081])
+                              and env.contact(pipette, s.fixtures["pipette"])
+                              and not env.is_held(pipette))
     facts.pipette_at_source = (
-        np.linalg.norm(np.asarray(pipette.pose.p)[0] - s.world(s.layout["pipette"])) < .035
+        np.linalg.norm(np.asarray(pipette.pose.p)[0] - (s.world(s.layout["pipette"]) + [0, 0, .081])) < .035
         and env.is_held(pipette)
     )
     facts.tip_over_sample = (np.linalg.norm(np.asarray(pipette.pose.p)[0, :2] - np.asarray(plate.pose.p)[0, :2]) < .045
                              and np.asarray(pipette.pose.p)[0, 2] > np.asarray(plate.pose.p)[0, 2] + .04
                              and env.is_held(pipette))
-    facts.substrate_target = np.linalg.norm(np.asarray(plate.pose.p)[0] - s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .014])) < .09
+    facts.substrate_target = env.close_to(plate, env.target_position("substrate")) and env.contact(plate, s.fixtures["target_rack"])
     facts.dropped = min(float(plate.pose.p[0, 2].item()), float(pipette.pose.p[0, 2].item())) < .68
 
 
 def update_mechanism(station, state):
     if station.task != "ossila_coating":
         return
+    # A spring catch engages near the open stop. The robot must overcome
+    # the catch through handle contact to start the closing stroke.
+    if station.lid_angle > 1.45:
+        station.lid_joint.set_drive_properties(stiffness=1.5, damping=.15, force_limit=.10)
+        station.lid_joint.set_drive_target(1.65)
+    else:
+        station.lid_joint.set_drive_properties(stiffness=0, damping=.15, force_limit=30)
     joint = station.spin_joint
-    joint.set_drive_velocity_target(24.0 if state.running else 0.0)
-
-
-def tap_ossila_key(expert, name, arm=1):
-    station = expert.base.station
-    link = station.chem["links"][name]
-    frame = station.machine.get_links()[0].pose.sp.inv() * link.pose.sp
-    root = station.machine.get_links()[0].pose.sp
-    frame_world = root * frame
-    matrix = frame_world.to_transformation_matrix()
-    normal, width_axis = matrix[:3, 0], matrix[:3, 1]
-    tcp_z = -normal
-    tcp_x = np.cross(width_axis, tcp_z)
-    rotation = np.column_stack((tcp_x, width_axis, tcp_z))
-    from scipy.spatial.transform import Rotation
-    quaternion = Rotation.from_matrix(rotation).as_quat()[[3, 0, 1, 2]]
-    depth = station.button_specifications[name]["size_m"][2]
-    target = sapien.Pose(frame_world.p + normal * (depth / 2 + .0105), quaternion)
-    expert.grippers[arm] = expert.CLOSED
-    expert.hold(.15)
-    expert.move(arm, sapien.Pose(target.p + normal * .04, target.q))
-    expert.move(arm, target, linear=True, touch=[link])
-    expert.hold(.16)
-    expert.move(arm, sapien.Pose(target.p + normal * .04, target.q), linear=True, touch=[link])
-    expert.hold(.18)
-
-
-def run_elmasonic_cleaning(expert):
-    station = expert.base.station
-    expert.pick("cover", arm=0)
-    expert.place("cover", cover_rest_pose(station), arm=0, support=station.furniture[0])
-    expert.pick("slide_rack", arm=1)
-    carrier_target = station.basket.pose.sp * sapien.Pose([0, 0, .030])
-    expert.place("slide_rack", carrier_target, arm=1)
-    expert.pick("basket", arm=1)
-    bath_target = station.chem["links"]["tank"].pose.sp * sapien.Pose([0, 0, .1765])
-    expert.place("basket", bath_target, arm=1, support=station.chem["links"]["tank"])
-    expert.pick("cover", arm=0)
-    expert.place("cover", cover_home_pose(station), arm=0, support=station.chem["links"]["rim"])
-    expert.press_start(arm=0)
-    expert.pick("cover", arm=0)
-    expert.place("cover", cover_rest_pose(station), arm=0, support=station.furniture[0])
-    expert.pick("basket", arm=1)
-    table_target = sapien.Pose(station.world(np.asarray(station.layout["target_rack"])))
-    expert.place("basket", table_target, arm=1, support=station.furniture[0])
-    expert.pick("slide_rack", arm=1)
-    output = sapien.Pose(station.world(np.asarray(station.layout["target_rack"]) + [0, 0, .01]))
-    expert.place("slide_rack", output, arm=1)
-
-
-def run_ossila_coating(expert):
-    station = expert.base.station
-    expert.operate_lid(True, arm=0)
-    expert.pick("substrate", arm=0)
-    chuck_target = station.chem["links"]["chuck"].pose.sp * sapien.Pose([0, 0, .004])
-    expert.place("substrate", chuck_target, arm=0)
-    expert.pick("pipette", arm=1)
-    substrate = station.objects["substrate"]
-    held = station.objects["pipette"]
-    relative = held.pose.sp.inv() * expert.agents[1].tcp.pose.sp
-    sample_target = sapien.Pose(np.asarray(substrate.pose.p)[0] + [0, 0, .13], [1, 0, 0, 0])
-    pipette_goal = sample_target * relative
-    expert.move(1, sapien.Pose(pipette_goal.p + [0, 0, .06], pipette_goal.q))
-    expert.move(1, pipette_goal, linear=True, touch=[substrate])
-    expert.hold(.55)
-    output_point = station.world(np.asarray(station.layout["target_rack"]) + [0, 0, .08])
-    expert.place("pipette", output_point, arm=1)
-    tap_ossila_key(expert, "key_menu_0", arm=1)
-    tap_ossila_key(expert, "key_menu_1", arm=1)
-    expert.operate_lid(False, arm=1)
-    expert.press_start(arm=1)
-    expert.operate_lid(True, arm=1)
-    expert.pick("substrate", arm=0)
-    output = sapien.Pose(station.world(np.asarray(station.layout["target_rack"]) + [0, 0, .008]))
-    expert.place("substrate", output, arm=0)
+    # Source chuck is bounded to +/- pi and 1 rad/s. Ramp up and down
+    # within its joint limits instead of driving into the end stop.
+    speed = 0.
+    if state.running:
+        elapsed = state.run_dwell
+        speed = max(0., min(1., elapsed / .4, (state.run_required - elapsed) / .4))
+    joint.set_drive_velocity_target(speed)
 
 
 def _touch_link(env, link):

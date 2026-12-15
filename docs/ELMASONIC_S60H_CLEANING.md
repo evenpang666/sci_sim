@@ -7,7 +7,7 @@ The scene uses the MBZUAI ChemLab-Assets Elmasonic S60H model pinned at revision
 
 ## Demonstration sequence
 
-1. Grasp the cover handle, remove the cover from the bath and park it on the clear tabletop area behind the instrument.
+1. Grasp the cover handle, remove the cover from the bath and park it on the clear tabletop area to the left of the instrument.
 2. Pick up the slide carrier and place it into the basket.
 3. Pick up the loaded basket and place it in the bath.
 4. Retrieve the cover from its parking area and place it back on the bath; press Start and wait for the task timer.

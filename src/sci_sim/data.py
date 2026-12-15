@@ -13,7 +13,11 @@ PHASES = ("approach", "grasp", "mix", "place", "open", "load", "close", "start",
           "load_beaker", "load_cleaner", "clean", "return_beaker", "remove_rack", "aspirate", "dispense", "return_pipette", "stop_spin", "reopen_spin", "open_flash",
           "transfer_flash", "close_flash", "flash_start", "flash_run", "open_dryer", "load_dryer", "close_dryer",
           "seat_fpga", "connect_power", "connect_jtag", "power_on", "configure_fpga",
-          "programming_fpga", "start_fpga_test", "testing_fpga", "power_off")
+          "programming_fpga", "start_fpga_test", "testing_fpga", "power_off",
+          "unlock", "remove_cover", "load_carrier", "load_bath", "replace_cover",
+          "start_cleaning", "return_basket", "retrieve_carrier", "open_lid", "load_substrate",
+          "aspirate_sample", "dispense_sample", "configure_program", "close_lid",
+          "start_spin", "spin", "reopen_lid", "retrieve_substrate")
 
 
 def numpy(value):

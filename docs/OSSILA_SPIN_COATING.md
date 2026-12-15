@@ -10,11 +10,11 @@ The station also includes the BINDER VD 56 vacuum drying chamber from the same p
 ## Demonstration sequence
 
 1. Open the lid and place the square substrate on the chuck.
-2. Pick up the pipette and position it above the substrate to dispense the demonstration sample; return it to the output area.
+2. Pick up the pipette and position it above the substrate to dispense the demonstration sample; return it to its upright holder.
 3. Tap two program keys, close the lid and press Start.
 4. Wait for the timed spin cycle, open the lid and place the substrate in the output rack.
 
-Success requires a substrate on the chuck, a pipette dispense gesture, two panel key contacts, a closed lid during the cycle, a completed run and the substrate returned to the output rack. Dropping an object or inter-arm collision remains a failure.
+Success requires a substrate on the chuck, a pipette dispense gesture, return of the pipette to its holder, two panel key contacts, a closed lid during the cycle, a completed run and the substrate returned to the output rack. Dropping an object or inter-arm collision remains a failure.
 
 The liquid dose and run are task-state proxies. The task does not claim validated fluid dynamics, film thickness, or a scientifically validated recipe. The dataset solvent templates report reference properties and explicitly provide no measured spin-coating curves.
 

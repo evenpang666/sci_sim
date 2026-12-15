@@ -324,7 +324,7 @@ def run_fpga_test(expert):
         relative = sp(obj.pose).inv() * sp(expert.agents[arm].tcp.pose)
         goal = sapien.Pose(destination) * relative
         expert.move(arm, sapien.Pose(goal.p + [0, 0, 0.14], goal.q))
-        for height in (0.06, 0.025, 0.001):
+        for height in (0.06, 0.025, 0.008, 0.001):
             relative = sp(obj.pose).inv() * sp(expert.agents[arm].tcp.pose)
             goal = sapien.Pose(destination + [0, 0, height]) * relative
             expert.payload_contacts[arm] = [s.machine]
@@ -354,7 +354,7 @@ def run_fpga_test(expert):
             expert.move(arm, downward(s.world([-0.45, -0.25, 1.20])))
 
     def press(name):
-        expert.operation = "press_" + name
+        expert.operation = "power_off" if name == "power" and expert.base.task_state.powered else "press_" + name
         button = s.fpga.buttons[name]
         target = downward(s.instrument_point(BUTTONS[name]) + [0, 0, 0.015])
         expert.gripper(1, True)

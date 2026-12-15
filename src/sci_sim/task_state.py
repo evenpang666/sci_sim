@@ -108,10 +108,8 @@ class TaskState:
     has_basket_returned: bool = False
     has_substrate_loaded: bool = False
     has_configured: bool = False
-    has_configured: bool = False
     config_taps: int = 0
     previous_menu_contact: bool = False
-    has_spun: bool = False
 
     def update(self, facts: Facts, dt: float):
         self._advance(facts, dt)
@@ -166,19 +164,25 @@ class TaskState:
             self.has_opened |= facts.lid_open
             self.has_substrate_loaded |= self.has_opened and facts.lid_open and facts.substrate_on_chuck and facts.released
             self.has_loaded = self.has_substrate_loaded
-            self.has_aspirated |= facts.pipette_at_source
-            self.has_dispensed |= self.has_aspirated and facts.tip_over_sample
-            if facts.menu_contact and not self.previous_menu_contact:
+            self.has_aspirated |= self.has_loaded and facts.pipette_at_source
+            self.has_dispensed |= self.has_aspirated and facts.tip_over_sample and facts.substrate_on_chuck
+            self.has_pipette_returned |= self.has_dispensed and facts.pipette_returned
+            if self.has_pipette_returned and facts.menu_contact and not self.previous_menu_contact:
                 self.config_taps += 1
             self.previous_menu_contact = facts.menu_contact
             self.has_configured |= self.config_taps >= 2
+            ready = (self.has_substrate_loaded and self.has_dispensed and self.has_configured
+                     and facts.lid_closed and facts.substrate_on_chuck and facts.released
+                     and facts.pipette_returned and not facts.stop_contact)
             if self.running:
+                if not ready:
+                    self.failed, self.failure_reason = True, "spin_interlock_opened_during_run"
+                    return
                 self.run_dwell += dt
                 if self.run_dwell >= self.run_required:
                     self.has_spun = True
                     self.running = False
-            elif (self.has_dispensed and self.has_configured and facts.lid_closed
-                  and facts.button_contact and not self.has_spun):
+            elif ready and facts.button_contact and not self.has_spun:
                 self.running = True
                 self.run_dwell = 0
             self.has_spin_reopened |= self.has_spun and facts.lid_open
@@ -187,8 +191,9 @@ class TaskState:
                 "reopen_lid" if self.has_spun else
                 "spin" if self.running else
                 "start_spin" if self.has_configured and facts.lid_closed else
-                "close_lid" if self.has_dispensed else
-                "configure_program" if self.has_dispensed else
+                "close_lid" if self.has_configured else
+                "configure_program" if self.has_pipette_returned else
+                "return_pipette" if self.has_dispensed else
                 "dispense_sample" if self.has_aspirated else
                 "aspirate_sample" if self.has_substrate_loaded else
                 "load_substrate" if facts.lid_open else "open_lid"

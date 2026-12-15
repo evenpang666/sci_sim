@@ -84,7 +84,14 @@ def bundled_asset_root() -> Path:
 def instrument_asset_root() -> Path:
     # An explicit complete local import may override the bundled instruments.
     local = asset_root() / "instruments"
-    return local if (local / "manifest.json").is_file() else bundled_asset_root() / "instruments"
+    if (local / "manifest.json").is_file():
+        # Older source checkouts may still contain the pre-URDF copies.
+        # An explicitly selected asset directory keeps its original priority.
+        current = ("vortex_mixer_genie_2/vortex.urdf", "thermal_cycler_biorad_c1000/c1000.urdf",
+                   "centrifuge_eppendorf_5430/centrifuge.urdf")
+        if os.environ.get("SCI_SIM_ASSET_DIR") or all((local / path).is_file() for path in current):
+            return local
+    return bundled_asset_root() / "instruments"
 
 
 def labware_asset_root() -> Path:
@@ -163,20 +170,21 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
     if task == 'thermal_cycler':
         sizes.update(source_rack=(.16, .10), target_rack=(.16, .10))
     if task == 'elmasonic_cleaning':
-        nominal = {'source_rack': (-.37, -.32), 'target_rack': (.37, -.32),
-                   'instrument': (0., -.04), 'cover_rest': (0., .28)}
+        nominal = {'source_rack': (.50, -.34), 'target_rack': (.29, -.34),
+                   'instrument': (0., -.14), 'cover_rest': (-.43, -.17),
+                   'basket_rest': (.41, -.12)}
         sizes.update(source_rack=(.11, .09), target_rack=(.11, .09))
-        sizes.update(cover_rest=(.33, .19))
+        sizes.update(cover_rest=(.33, .19), basket_rest=(.31, .13))
     if task == 'ossila_coating':
         # Rotate the VD 56 so its front door opens across the bench, not off
         # the front edge. Its rotated tabletop footprint is 461 x 638 mm.
         # Keep the spin coater and both racks to the right of the door sweep.
-        nominal = {'source_rack': (.56, .06), 'target_rack': (.56, .32),
-                   'instrument': (.56, -.28), 'drying_oven': (-.36, -.02),
+        nominal = {'source_rack': (.457, -.347), 'target_rack': (.607, -.347),
+                   'instrument': (.515, -.133), 'drying_oven': (-.44, -.02),
                    'pipette': (.28, -.38)}
         sizes.update(source_rack=(.11, .09), target_rack=(.11, .09))
         sizes.update(instrument=(.171, .234), drying_oven=(.461, .638),
-                     pipette=(.16, .008))
+                     pipette=(.06, .06))
     if task == 'fpga_test':
         nominal = {'source_rack': (-.32, -.18), 'target_rack': (.32, -.18),
                    'instrument': (0., -.16), 'controller': (.32, .16)}
