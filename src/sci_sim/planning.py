@@ -10,12 +10,13 @@ import signal
 from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
+
+import mplib
 import numpy as np
 import sapien
-import mplib
 from scipy.spatial.transform import Rotation, Slerp
-from .collision import collision_object
 
+from .collision import collision_object
 from .env import array, xyz
 from .scene import CENTRIFUGE_OPEN_ANGLE
 
@@ -65,6 +66,33 @@ def nearest_equivalent_joint_value(value, reference, limits):
         return value
     turns = int(np.clip(round((reference - value) / period), first, last))
     return value + turns * period
+
+
+def straight_transit(planner, qpos, goals, dt):
+    """Test short joint-space connections before falling back to sampled planning.
+
+    Each segment includes the other three arms and both benches. Densify to
+    the same 0.012 rad bound used for the oven trajectory.
+    """
+    group = planner.move_group_joint_indices
+    start = qpos[group]
+    for candidate in goals:
+        goal = np.asarray(candidate)[group]
+        distance = np.max(np.abs(goal - start))
+        if distance < 1e-4:
+            continue
+        count = max(4, math.ceil(distance / .012))
+        path = np.linspace(start, goal, count + 1)
+        for q in path:
+            planner.planning_world.set_qpos_all(q)
+            if planner.planning_world.is_state_colliding():
+                break
+        else:
+            times, position, *_ = planner.TOPP(path, dt)
+            if len(times) > 1:
+                return {"status": "Success", "time": times, "position": position}
+    planner.robot.set_qpos(qpos, True)
+    return None
 
 
 def cartesian_path(planner, goal, qpos, dt):
@@ -135,9 +163,13 @@ class DualArmExpert:
         self.targets = []
         self.grippers = [self.OPEN, self.OPEN]
         self.payloads = [None, None]
+        self.carrying_glass = None
         self.carried_contents = [[], []]
         self.payload_contacts = [[], []]
         self.steps = 0
+        # Idle arms on a connected bench must hold a fixed reference, not
+        # integrate their own tracking error over thousands of control ticks.
+        self.stationary = self.base.hold_action() if self.base.film_line else {}
         mplib.set_global_seed(seed)
         for agent in self.agents:
             names = [j.name for j in agent.robot.get_active_joints()]
@@ -151,6 +183,8 @@ class DualArmExpert:
             active = i - self.base.active_index * 2
             if active in (0, 1):
                 result[key] = np.r_[self.targets[active], self.grippers[active]].astype(np.float32)
+            elif key in self.stationary:
+                result[key] = self.stationary[key]
             else:
                 names = [j.name for j in agent.robot.get_active_joints()]
                 ids = [names.index(n) for n in agent.arm_joint_names]
@@ -172,6 +206,10 @@ class DualArmExpert:
             raise EpisodeComplete()
         if self.base.task_state.failed:
             raise PlanningFailure(self.base.task_state.failure_reason)
+        if self.carrying_glass is not None:
+            facts = self.base.last_facts
+            if not facts.edge_grasp or facts.edge_arm != self.carrying_glass:
+                raise PlanningFailure(f"{self.operation}: glass_edge_contact_lost_at_{self.steps}")
         if bool(array(truncated).any()) and not self.base.task_state.success:
             raise PlanningFailure("time_limit")
         if bool(array(terminated).any()) and not self.base.task_state.success:
@@ -329,8 +367,9 @@ class DualArmExpert:
                         j = planner.user_joint_names.index('wrist_3_joint')
                         goals[:, j] = (goals[:, j]+np.pi) % (2*np.pi)-np.pi
                     # Keep the outward-facing UR shoulder/elbow branch through
-                    # lid arcs; inverted branches fold back through the mast.
-                    if 'elbow_joint' in planner.user_joint_names:
+                    # lid arcs. The coating bench needs alternate elbow branches
+                    # for the fixed oven shelf. Keep full collision checks for each.
+                    if 'elbow_joint' in planner.user_joint_names and self.base.task_name != 'spin_coating':
                         elbow = planner.user_joint_names.index('elbow_joint')
                         pan = planner.user_joint_names.index('shoulder_pan_joint')
                         lift = planner.user_joint_names.index('shoulder_lift_joint')
@@ -380,9 +419,13 @@ class DualArmExpert:
                         if not goals:
                             status = f'IK has no collision-free continuation: {rejected}'
                     goals = goals[:3]
-                result = (planner.plan_qpos(goals, qpos,
-                          time_step=self.base.control_timestep, planning_time=5.0)
-                          if status == 'Success' else {'status': status})
+                result = None
+                if status == "Success" and self.base.film_line:
+                    result = straight_transit(planner, qpos, goals, self.base.control_timestep)
+                if result is None:
+                    result = (planner.plan_qpos(goals, qpos,
+                              time_step=self.base.control_timestep, planning_time=5.0)
+                              if status == 'Success' else {'status': status})
                 if result['status'] != 'Success':
                     # A closest IK branch can be disconnected by the stand.
                     # Allow RRT to connect another collision-free IK solution.
@@ -573,12 +616,6 @@ class DualArmExpert:
             linear=self.base.task_name in ("centrifuge", "mix_transfer", "thermal_cycler"),
             touch=[*insertion_touch, support],
         )
-<<<<<<< HEAD
-        if self.base.task_name == "centrifuge":
-            self.ease_open(arm, .46)
-        else:
-            self.gripper(arm, False)
-=======
         if name == "plate" and self.base.station.plate_alignment_mode == "per_well":
             # Once released, let the plate fall without the opening fingers
             # scraping its rim and injecting lateral momentum.  The plate was
@@ -606,8 +643,10 @@ class DualArmExpert:
                 groups = shape.get_collision_groups()
                 groups[2] |= 1 << 23
                 shape.set_collision_groups(groups)
-        self.gripper(arm, False)
->>>>>>> 15ecca81efc9f8b2c85f5b4b165a1601e5785f2b
+        if self.base.task_name == "centrifuge":
+            self.ease_open(arm, .46)
+        else:
+            self.gripper(arm, False)
         self.payloads[arm] = None
         self.payload_contacts[arm] = []
         if name == "plate" and self.base.station.plate_alignment_mode == "per_well":
@@ -1013,21 +1052,12 @@ class DualArmExpert:
         if task == 'fpga_test':
             from .fpga_test import run_fpga_test
             run_fpga_test(self)
-<<<<<<< HEAD
-        elif task == "ossila_coating":
-            from .chem_expert import run_ossila_coating
-            run_ossila_coating(self)
-        elif task == "elmasonic_cleaning":
-            from .chem_expert import run_elmasonic_cleaning
-            run_elmasonic_cleaning(self)
-=======
         elif task == "spin_coating":
-            from .resources.bundled_assets.instruments.chemlab_runtime import run_spin_coating
+            from .chem_expert import run_spin_coating
             run_spin_coating(self)
         elif task == "slide_cleaning":
-            from .resources.bundled_assets.instruments.chemlab_runtime import run_slide_cleaning
+            from .wash_expert import run_slide_cleaning
             run_slide_cleaning(self)
->>>>>>> 15ecca81efc9f8b2c85f5b4b165a1601e5785f2b
         elif task == "mix_transfer":
             # Clear the target rack workspace before the left arm crosses the table.
             self.move(1, downward(s.world([.45, -.25, 1.20])))

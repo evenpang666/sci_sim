@@ -14,14 +14,15 @@ from PIL import Image, ImageDraw, ImageFont
 from sci_sim.config import TASK_IDS
 from sci_sim.env import array
 from sci_sim.instrument_feedback import update_feedback
+from sci_sim.oven_replay import OVEN_CAPTIONS, OVEN_VIEWS, PIPETTE_CAPTIONS, PIPETTE_VIEWS
 from sci_sim.task_state import Facts, TaskState
 
 TITLES = {
     "mix_transfer": ("混匀与转移", "Vortex-Genie 2"),
     "thermal_cycler": ("热循环仪", "Bio-Rad C1000"),
     "centrifuge": ("离心机", "Eppendorf 5430"),
-    "elmasonic_cleaning": ("超声清洗", "Elmasonic S60H"),
-    "ossila_coating": ("旋涂", "Ossila Standard V3"),
+    "slide_cleaning": ("超声清洗", "Elmasonic S60H"),
+    "spin_coating": ("旋涂", "Ossila Standard V3"),
     "fpga_test": ("FPGA 载板测试", "Power  /  JTAG"),
 }
 
@@ -48,16 +49,22 @@ ACTIONS = {
     "press_test": "启动功能测试",
     "power_off": "测试通过后断电",
     "park_cover": "移开槽盖",
-    "load_carrier": "将玻片架放入篮筐",
+    "load_carrier": "将玻片放入篮筐",
     "load_bath": "将篮筐放入槽内",
     "replace_cover": "放回槽盖",
     "start_cleaning": "按下清洗启动键",
     "return_basket": "取回篮筐",
-    "retrieve_carrier": "将玻片架放到输出托盘",
+    "retrieve_carrier": "将玻片放到输出托盘",
     "load_substrate": "放置方形基片",
-    "dispense_sample": "模拟滴液",
+    **OVEN_CAPTIONS, **PIPETTE_CAPTIONS,
+    "aspirate_sample": "手动按压柱塞并取液",
+    "dispense_sample": "在玻片上方模拟滴液",
+    "transfer_to_plate": "移至热台",
+    "dry_film": "湿膜在热台上脱溶",
+    "anneal_film": "模拟退火",
+    "cool_film": "在输出托盘冷却",
     "return_pipette": "放回移液器",
-    "configure_program": "依次按下两个程序键",
+    "configure_program": "核对预选程序",
     "start_spin": "按下旋涂启动键",
     "reopen_lid": "停转后开盖",
     "retrieve_substrate": "将基片放到输出托盘",
@@ -89,7 +96,7 @@ VIEWS = {
         "insert_power_plug": ([0.67, 0.35, 1.47], [0.17, -0.09, 0.88], 0.66),
         "insert_jtag_plug": ([0.17, 0.50, 1.57], [0.17, -0.09, 0.88], 0.65),
     },
-    "elmasonic_cleaning": {
+    "slide_cleaning": {
         "default": ([-0.34, 0.66, 1.65], [-0.19, -0.17, 0.985], 0.67),
         "load_carrier": ([0.97, -0.47, 1.39], [0.46, -0.20, 0.89], 0.61),
         "load_bath": ([0.38, 0.59, 1.69], [0.22, -0.11, 1.00], 0.68),
@@ -97,9 +104,15 @@ VIEWS = {
         "return_basket": ([0.38, 0.59, 1.69], [0.22, -0.11, 1.00], 0.68),
         "retrieve_carrier": ([1.02, -0.48, 1.44], [0.38, -0.22, 0.88], 0.59),
     },
-    "ossila_coating": {
+    "spin_coating": {
+        **OVEN_VIEWS, **PIPETTE_VIEWS,
         "default": ([1.03, -0.53, 1.36], [0.51, -0.15, 0.94], 0.55),
-        "load_substrate": ([1.03, -0.254, 1.39], [0.505, -0.23, 0.92], 0.68),
+        "load_substrate": ([0.564, 0.353, 1.615], [0.304, -0.077, 0.945], 0.63),
+        "aspirate_sample": ([0.68, -0.48, 1.25], [0.26, -0.31, 0.89], 0.52),
+        "transfer_to_plate": ([0.58, -0.61, 1.43], [0.401, -0.12, 0.89], 0.52),
+        "dry_film": ([0.43, -0.33, 1.07], [0.285, -0.012, 0.845], 0.49),
+        "anneal_film": ([0.43, -0.33, 1.07], [0.285, -0.012, 0.845], 0.49),
+        "cool_film": ([0.72, -0.55, 1.06], [0.607, -0.347, 0.79], 0.43),
         "dispense_sample": ([1.04, -0.264, 1.43], [0.40, -0.27, 0.916], 0.65),
         "return_pipette": ([1.04, -0.264, 1.43], [0.40, -0.27, 0.916], 0.65),
         "configure_program": ([0.87, -0.53, 1.21], [0.53, -0.21, 0.89], 0.52),
@@ -192,6 +205,8 @@ def render(trace, output, preview):
             frame = frames[index]
             base.set_state_dict(frame["state"])
             state = TaskState(**frame["task_state"])
+            if task == "spin_coating":
+                base.station.coating_visual.sync(state.film_phase)
             if base.station.appearance.screen is not None:
                 update_feedback(base.station, state, Facts())
             views = VIEWS[task]

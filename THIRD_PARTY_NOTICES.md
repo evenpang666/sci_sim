@@ -12,3 +12,13 @@ Keep all LICENSE, NOTICE and attribution files in `assets/upstream/` when redist
 - PCR plate and tube visuals in `src/sci_sim/resources/bundled_assets/labware/` are local derivatives of AtomBridge container meshes, fitted to documented benchmark collision dimensions. Source paths and hashes are in `src/sci_sim/resources/bundled_assets/labware/manifest.json`; these bundled files carry no new redistribution permission. Racks, guide sleeves and the plate nest are procedural task fixtures.
 
 Software dependencies keep their own licenses. This file does not grant rights beyond those licenses.
+
+## PASCAL substrate gripper insert
+
+The file `src/sci_sim/resources/bundled_assets/labware/pascal/20210630_1mm_Finger.STL`
+is an unmodified copy of the Fenning Research Group PASCAL project's
+[1 mm Finger](https://github.com/fenning-research-group/PASCAL/blob/c4e8273edef5a81b116f31ac1637f1bedcf8220e/3DP/Grippers/v2%20Linear%20Shafts/20210630%201mm%20Finger.STL)
+at revision `c4e8273edef5a81b116f31ac1637f1bedcf8220e`. Copyright (c) 2020 rishi.
+The MIT license text accompanies the STL in `pascal/LICENSE` and is copied beside
+the cached URDF insert. The mounting block, countersunk fasteners and tray meshes
+are local designs. See [the handling notes](docs/SUBSTRATE_HANDLING.md).
