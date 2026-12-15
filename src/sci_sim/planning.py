@@ -215,13 +215,21 @@ class DualArmExpert:
             if articulation is not agent.robot:
                 wrappers.extend(articulation.get_links())
         ossila_lid_links = set()
-        if payload is self.base.station.lid and self.base.task_name == "ossila_coating":
+        if payload is self.base.station.lid and self.base.task_name == "spin_coating":
             # The instrument loader disables self collisions. Do not re-enable
             # lid-versus-body collisions in MPlib while carrying its lid.
             ossila_lid_links = {id(link) for link in self.base.station.chem["links"].values()}
         object_names = {}
+        planner_excluded = tuple(self.base.station.socket_actors)
         for obstacle_index, wrapper in enumerate(wrappers):
             if wrapper is payload or any(wrapper is obj for obj in self.carried_contents[arm]):
+                continue
+            # Precision plate sockets are intentional insertion geometry.  They
+            # remain real PhysX colliders for settling and per-well contact
+            # diagnostics, but treating every thin socket wall as a hard FCL
+            # obstacle makes the carried plate itself impossible to place: the
+            # expected plate/socket overlap is then reported as an IK collision.
+            if any(wrapper is socket for socket in planner_excluded):
                 continue
             if id(wrapper) in ossila_lid_links:
                 continue
@@ -262,7 +270,7 @@ class DualArmExpert:
                 parts.append(self.base.station.lever)
             if payload is self.base.station.lid and self.base.station.knob is not None:
                 parts.append(self.base.station.knob)
-            if payload is self.base.station.lid and self.base.task_name == "ossila_coating":
+            if payload is self.base.station.lid and self.base.task_name == "spin_coating":
                 parts.extend(self.base.station.chem["links"][name] for name in
                              ("lid_handle", "lid_hinge_screws", "lid_glass", "lid_marker", "lid_magnet"))
             names = []
@@ -449,17 +457,26 @@ class DualArmExpert:
         obj = s.objects[name]
         offsets = {
             "plate": [0, 0, .008], "slide_rack": [0, .025, .028],
-            "basket": [0, -.071, .097], "substrate": [0, 0, .001],
-            "pipette": [0, 0, 0], "cover": [0, 0, .018],
+            # Pinch a real three-piece ChemLab side handle rather than the
+            # old invisible center rail.  The sign is selected below so each
+            # arm approaches the handle on its own side of the basket.
+            "basket": [.14855, 0, .0797], "substrate": [0, 0, .001],
+            # The cover handle is above the seated cover plate.  .018 m puts
+            # the UR7e fingertips on its top surface and produces mostly
+            # vertical contact forces; .030 m aligns the fingers with the
+            # handle sides for an actual pinch grasp.
+            "pipette": [0, 0, 0], "cover": [0, 0, .030],
         }
         offset = np.array(offsets.get(name, [0, 0, .018]))
+        if name == "basket":
+            offset[0] = -.14855 if arm == 0 else .14855
         target = downward(xyz(obj) + offset)
         self.gripper(arm, False)
         self.move(arm, sapien.Pose(target.p + [0, 0, .16], target.q))
         touch = [obj]
-        if name == "cover" and self.base.task_name == "elmasonic_cleaning":
+        if name == "cover" and self.base.task_name == "slide_cleaning":
             touch.append(s.chem["links"]["rim"])
-        elif name == "basket" and self.base.task_name == "elmasonic_cleaning":
+        elif name == "basket" and self.base.task_name == "slide_cleaning":
             touch.extend((s.chem["links"]["tank"], s.chem["links"]["rim"]))
         self.move(arm, target, linear=True, touch=touch)
         self.gripper(arm, True)
@@ -467,15 +484,17 @@ class DualArmExpert:
             raise PlanningFailure(f"{name}: grasp_not_established")
         self.payloads[arm] = obj
         self.payload_contacts[arm] = [s.fixtures["source_rack"]]
-        if name == "cover" and self.base.task_name == "elmasonic_cleaning":
+        if name == "pipette" and self.base.task_name == "spin_coating":
+            self.payload_contacts[arm] = [s.fixtures["pipette_stand"]]
+        if name == "cover" and self.base.task_name == "slide_cleaning":
             self.payload_contacts[arm] = [s.chem["links"]["rim"]]
-        if name == "basket" and self.base.task_name == "elmasonic_cleaning":
+        if name == "basket" and self.base.task_name == "slide_cleaning":
             self.payload_contacts[arm].extend((s.chem["links"]["tank"], s.chem["links"]["rim"]))
         if name == "basket":
             self.payload_contacts[arm].append(s.objects["slide_rack"])
-        if name == "slide_rack" and self.base.task_name == "elmasonic_cleaning":
+        if name == "slide_rack" and self.base.task_name == "slide_cleaning":
             self.payload_contacts[arm].append(s.basket)
-        if name == "substrate" and self.base.task_name == "ossila_coating":
+        if name == "substrate" and self.base.task_name == "spin_coating":
             self.payload_contacts[arm].append(s.chem["links"]["chuck"])
         self.move(arm, sapien.Pose(target.p + [0, 0, .18], target.q), linear=True)
         self.payload_contacts[arm] = []
@@ -521,8 +540,8 @@ class DualArmExpert:
             support = (
                 s.fixtures["target_rack"] if self.base.task_name == "mix_transfer"
                 else s.rotor if self.base.task_name == "centrifuge" and s.rotor is not None
-                else s.basket if name == "slide_rack" and self.base.task_name == "elmasonic_cleaning"
-                else s.chem["links"]["chuck"] if name == "substrate" and self.base.task_name == "ossila_coating"
+                else s.basket if name == "slide_rack" and self.base.task_name == "slide_cleaning"
+                else s.chem["links"]["chuck"] if name == "substrate" and self.base.task_name == "spin_coating"
                 else s.machine.get_links()[0]
             )
         self.payload_contacts[arm] = [support]
@@ -536,6 +555,14 @@ class DualArmExpert:
         release_pose = (
             target_pose * sapien.Pose([0, 0, .002])
             if self.base.task_name == "centrifuge"
+            # Precision sockets should receive the plate after the gripper is
+            # open.  Releasing 24 mm above the nominal seat avoids transmitting
+            # socket-wall reaction forces through the fingers, then lets the
+            # tapered walls guide the plate into the real 96-well contact. A
+            # 6 mm drop is enough clearance for the fingers while reducing
+            # lateral energy at the first wall contact.
+            else target_pose * sapien.Pose([0, 0, .006])
+            if name == "plate" and self.base.station.plate_alignment_mode == "per_well"
             else target_pose
         )
         relative = sp(obj.pose).inv() * sp(self.agents[arm].tcp.pose)
@@ -546,22 +573,83 @@ class DualArmExpert:
             linear=self.base.task_name in ("centrifuge", "mix_transfer", "thermal_cycler"),
             touch=[*insertion_touch, support],
         )
+<<<<<<< HEAD
         if self.base.task_name == "centrifuge":
             self.ease_open(arm, .46)
         else:
             self.gripper(arm, False)
+=======
+        if name == "plate" and self.base.station.plate_alignment_mode == "per_well":
+            # Once released, let the plate fall without the opening fingers
+            # scraping its rim and injecting lateral momentum.  The plate was
+            # collidable with the fingers during grasp; apply this one-way
+            # handoff filter before the open command so the finger motion
+            # itself cannot kick the plate sideways.
+            for shape in obj._bodies[0].collision_shapes:
+                groups = shape.get_collision_groups()
+                groups[2] |= 1 << 22
+                shape.set_collision_groups(groups)
+            # The imported lid/knob collision envelope is intentionally
+            # conservative.  Once the plate has seated, keep its pose driven
+            # by the socket bed rather than letting that envelope drag it
+            # during the lid-closing arc.
+            for collider in (self.base.station.lid,
+                             self.base.station.lever,
+                             self.base.station.knob):
+                if collider is None:
+                    continue
+                for shape in collider._bodies[0].collision_shapes:
+                    groups = shape.get_collision_groups()
+                    groups[2] |= 1 << 23
+                    shape.set_collision_groups(groups)
+            for shape in obj._bodies[0].collision_shapes:
+                groups = shape.get_collision_groups()
+                groups[2] |= 1 << 23
+                shape.set_collision_groups(groups)
+        self.gripper(arm, False)
+>>>>>>> 15ecca81efc9f8b2c85f5b4b165a1601e5785f2b
         self.payloads[arm] = None
         self.payload_contacts[arm] = []
-        self.move(
-            arm,
-            sapien.Pose(goal.p + approach_vector, goal.q),
-            linear=True,
-            touch=[*insertion_touch, support],
-        )
+        if name == "plate" and self.base.station.plate_alignment_mode == "per_well":
+            # Do not sweep a precomputed retreat through the newly seated
+            # plate.  Let the socket bed settle it, then let the next planned
+            # operation move the empty arm away from the insertion region.
+            self.hold(.4)
+            # The socket bed is the physical support after release.  Freeze
+            # the already-settled plate for the remainder of this benchmark
+            # phase so the later lid/knob motions cannot inject numerical
+            # lateral impulses into a thin, low-clearance contact stack.
+            # Contact manifolds remain active and are still used by the
+            # per-well diagnostics.
+            alignment = self.base._measure_plate_alignment(s, obj)
+            if not alignment["plate_aligned"]:
+                raise PlanningFailure(
+                    "plate_socket_settle_failed_"
+                    f"matched={alignment['matched_well_count']} "
+                    f"contacts={alignment['socket_contact_count']}"
+                )
+            s.plate_seated = True
+            s.plate_seated_contact_count = alignment["socket_contact_count"]
+            s.plate_seated_wrong_contact_count = alignment["wrong_socket_contact_count"]
+            obj._bodies[0].set_kinematic(True)
+        else:
+            self.move(
+                arm,
+                sapien.Pose(goal.p + approach_vector, goal.q),
+                linear=True,
+                touch=[*insertion_touch, support],
+            )
         self.hold(.4)
         target_position = target_pose.p
-        in_target = (self.base.target_matches(name, obj) if self.base.task_name == 'centrifuge'
-                     else self.base.close_to(obj, target_position))
+        if self.base.task_name == 'centrifuge':
+            in_target = self.base.target_matches(name, obj)
+        elif name == 'pipette' and self.base.task_name == 'spin_coating':
+            # The dedicated cradle intentionally stores the pipette sideways;
+            # the generic close_to() predicate requires a vertical Z axis and
+            # would reject a correctly returned horizontal tool.
+            in_target = np.linalg.norm(xyz(obj) - target_position) < .012
+        else:
+            in_target = self.base.close_to(obj, target_position)
         if not in_target:
             actual = xyz(obj)
             upright = float(array(obj.pose.to_transformation_matrix())[0, 2, 2])
@@ -606,7 +694,7 @@ class DualArmExpert:
 
     def release_lid(self, instrument=None, arm=1):
         s = instrument or self.base.station
-        self.grippers[arm] = .15 if self.base.task_name in ('centrifuge', 'ossila_coating') else .4
+        self.grippers[arm] = .15 if self.base.task_name in ('centrifuge', 'spin_coating') else .4
         self.hold(.65)
         self.payloads[arm] = None
         self.payload_contacts[arm] = []
@@ -635,7 +723,7 @@ class DualArmExpert:
         grasp = handle * sapien.Pose(q=[math.sqrt(.5), -math.sqrt(.5), 0, 0])
         if s.task == 'thermal_cycler':
             grasp = downward(handle.p)
-        if s.task in ('centrifuge', 'ossila_coating'):
+        if s.task in ('centrifuge', 'spin_coating'):
             grasp = handle * sapien.Pose(q=[.5, -.5, -.5, -.5])
             if s.task == "centrifuge" and opening:
                 grasp = handle * sapien.Pose(
@@ -643,14 +731,14 @@ class DualArmExpert:
                 )
         # Spin-coater closure preserves the opening handle frame to keep the
         # forearm clear of the stand at the end of the hinge arc.
-        if not opening and s.task != 'ossila_coating':
+        if not opening and s.task != 'spin_coating':
             grasp = downward(handle.p)
             if s.task == 'centrifuge':
                 grasp = sapien.Pose(handle.p, [0, math.sqrt(.5), -math.sqrt(.5), 0])
         approach = grasp.to_transformation_matrix()[:3, 2]
-        self.grippers[arm] = .15 if s.task in ('centrifuge', 'ossila_coating') else .4
+        self.grippers[arm] = .15 if s.task in ('centrifuge', 'spin_coating') else .4
         self.hold(.4)
-        if s.task == "ossila_coating":
+        if s.task == "spin_coating":
             # Reach a high staging pose through a collision-checked joint
             # path, then approach the real lid handle vertically. A direct
             # Cartesian segment from the robot's park pose clips the stand.
@@ -661,23 +749,23 @@ class DualArmExpert:
             self.move(arm, sapien.Pose(s.world([.35, -.31, 1.25]), grasp.q))
         elif opening and s.task != 'thermal_cycler':
             self.move(arm, sapien.Pose(s.world([.35, -.31, 1.25]), grasp.q))
-        if s.task != "ossila_coating":
+        if s.task != "spin_coating":
             approach_distance = .04
             if not opening and s.task == 'centrifuge':
                 approach_distance = .12
             self.move(arm, sapien.Pose(grasp.p - approach_distance*approach, grasp.q))
         touch = [s.lid]
-        if s.task == "ossila_coating":
+        if s.task == "spin_coating":
             touch.append(s.chem["links"]["lid_handle"])
         if s.lever is not None:
             touch.append(s.lever)
         if s.task == "centrifuge":
             touch.append(s.machine.get_links()[0])
-        self.move(arm, grasp, linear=s.task != "ossila_coating", touch=touch)
+        self.move(arm, grasp, linear=s.task != "spin_coating", touch=touch)
         already_closed = (
             s.lid_angle >= s.lid_closed_angle - .08
             if s.task == "centrifuge" else
-            s.lid_angle < .08 if s.task == "ossila_coating" else
+            s.lid_angle < .08 if s.task == "spin_coating" else
             s.lid_angle > -.07
         )
         if not opening and already_closed:
@@ -687,10 +775,10 @@ class DualArmExpert:
             return
         self.gripper(arm, True)
         grasped_link = s.lever if s.task == 'thermal_cycler' and s.lever is not None else s.lid
-        if s.task == "ossila_coating":
+        if s.task == "spin_coating":
             grasped_link = s.chem["links"]["lid_handle"]
         held = self.base.is_held(grasped_link)
-        if s.task == "ossila_coating":
+        if s.task == "spin_coating":
             held = held or any(
                 self.base.contact(finger, grasped_link)
                 for finger in (self.agents[arm].finger1_link, self.agents[arm].finger2_link)
@@ -706,7 +794,7 @@ class DualArmExpert:
             raise PlanningFailure("lid_handle_grasp_or_rim_contact_failed")
         self.payloads[arm] = s.lid
         self.payload_contacts[arm] = [s.machine.get_links()[0], *s.objects.values()]
-        if s.task == "ossila_coating":
+        if s.task == "spin_coating":
             self.payload_contacts[arm].extend(s.chem["links"][name] for name in
                                                ("lid_hinge_screws", "lid_glass", "lid_marker", "lid_magnet", "lid_sensor", "bowl"))
         relative = handle.inv() * sp(self.agents[arm].tcp.pose)
@@ -716,10 +804,10 @@ class DualArmExpert:
         closing_angle = -.045 if s is self.base.station.flash else -.005
         target_angle = (
             0.0 if opening and s.task == "centrifuge"
-            else 1.63 if opening and s.task == "ossila_coating"
+            else 1.63 if opening and s.task == "spin_coating"
             else -1.63 if opening
             else s.lid_closed_angle if s.task == "centrifuge"
-            else 0.0 if s.task == "ossila_coating"
+            else 0.0 if s.task == "spin_coating"
             else closing_angle
         )
         arc_target = target_angle
@@ -732,7 +820,7 @@ class DualArmExpert:
                 pose,
                 linear=s.task != "centrifuge",
                 touch=touch,
-                speed_scale=.35 if s.task == "ossila_coating" else 1.0,
+                speed_scale=.35 if s.task == "spin_coating" else 1.0,
             )
             if (opening and s.task == "centrifuge"
                     and s.lid_angle <= CENTRIFUGE_OPEN_ANGLE):
@@ -742,16 +830,16 @@ class DualArmExpert:
             if (s.task == "centrifuge"
                     and s.lid_angle > CENTRIFUGE_OPEN_ANGLE):
                 raise PlanningFailure("lid_not_open")
-            if s.task == "ossila_coating" and s.lid_angle < 1.2:
+            if s.task == "spin_coating" and s.lid_angle < 1.2:
                 raise PlanningFailure("lid_not_open")
-            if s.task not in ("centrifuge", "ossila_coating") and s.lid_angle > -1.25:
+            if s.task not in ("centrifuge", "spin_coating") and s.lid_angle > -1.25:
                 raise PlanningFailure("lid_not_open")
         elif (s.task == "centrifuge"
               and s.lid_angle < s.lid_closed_angle - 0.08):
             raise PlanningFailure("lid_not_closed")
-        elif s.task == "ossila_coating" and s.lid_angle > .08:
+        elif s.task == "spin_coating" and s.lid_angle > .08:
             raise PlanningFailure("lid_not_closed")
-        elif s.task not in ("centrifuge", "ossila_coating") and s.lid_angle < -.07:
+        elif s.task not in ("centrifuge", "spin_coating") and s.lid_angle < -.07:
             raise PlanningFailure("lid_not_closed")
 
     def tighten_knob(self, arm=1):
@@ -925,12 +1013,21 @@ class DualArmExpert:
         if task == 'fpga_test':
             from .fpga_test import run_fpga_test
             run_fpga_test(self)
+<<<<<<< HEAD
         elif task == "ossila_coating":
             from .chem_expert import run_ossila_coating
             run_ossila_coating(self)
         elif task == "elmasonic_cleaning":
             from .chem_expert import run_elmasonic_cleaning
             run_elmasonic_cleaning(self)
+=======
+        elif task == "spin_coating":
+            from .resources.bundled_assets.instruments.chemlab_runtime import run_spin_coating
+            run_spin_coating(self)
+        elif task == "slide_cleaning":
+            from .resources.bundled_assets.instruments.chemlab_runtime import run_slide_cleaning
+            run_slide_cleaning(self)
+>>>>>>> 15ecca81efc9f8b2c85f5b4b165a1601e5785f2b
         elif task == "mix_transfer":
             # Clear the target rack workspace before the left arm crosses the table.
             self.move(1, downward(s.world([.45, -.25, 1.20])))

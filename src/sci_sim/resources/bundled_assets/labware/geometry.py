@@ -22,6 +22,123 @@ RACK_SIZE = (0.112, 0.072, 0.028)
 RACK_SLOTS = [(x, y, 0.030) for y in (-0.018, 0.018) for x in (-0.036, 0, 0.036)]
 SLIDE_CENTERS = (-0.020, -0.010, 0, 0.010, 0.020)
 
+# Ossila's 25 mm square substrate is not a tube.  This is a compact, shallow
+# cassette with three horizontal pockets and open front access.  The geometry
+# is a task-scale PTFE/PP holder approximation, not a claim about a supplied
+# Ossila accessory.  The actor remains a separate substrate so a robot can
+# remove one piece at a time.
+SUBSTRATE_RACK_SIZE = (0.100, 0.066, 0.014)
+SUBSTRATE_RACK_SLOTS = [(-0.029, 0.0, 0.007), (0.0, 0.0, 0.007), (0.029, 0.0, 0.007)]
+SUBSTRATE_RACK_SUBSTRATE_Z = 0.007
+
+# Standard 96-well plate layout. These are engineering proxies for the
+# precision-contact task; the source visual mesh remains the appearance source.
+PCR_ROWS = 8
+PCR_COLUMNS = 12
+PCR_WELL_PITCH_X = 0.009
+PCR_WELL_PITCH_Y = 0.009
+PCR_SOCKET_HEIGHT = 0.006
+PCR_SOCKET_TOP_HALF = 0.0040
+PCR_SOCKET_BOTTOM_HALF = 0.00325
+PCR_SOCKET_WALL = 0.0006
+PCR_PLATE_PROXY_HEIGHT = 0.006
+# Keep the plate-side proxy inside the socket at both ends.  The slightly
+# smaller section and stronger taper leave roughly 0.45--0.60 mm per-side
+# clearance against the socket's 3.25--4.00 mm half-widths.
+PCR_PLATE_PROXY_TOP_HALF = 0.00340
+PCR_PLATE_PROXY_BOTTOM_HALF = 0.00280
+# ``plate.obj`` reaches z=-5 mm at the bottom of its visible wells.  The
+# collision frustum starts at that same local height so the visual and physics
+# bottoms share a datum instead of the proxy hanging 5 mm below the mesh.
+PCR_PLATE_PROXY_Z = -0.005
+
+
+def pcr_well_centers():
+    """Return 96 row-major well centers in the plate/model frame."""
+    return tuple(
+        ((column - (PCR_COLUMNS - 1) / 2) * PCR_WELL_PITCH_X,
+         (row - (PCR_ROWS - 1) / 2) * PCR_WELL_PITCH_Y)
+        for row in range(PCR_ROWS)
+        for column in range(PCR_COLUMNS)
+    )
+
+
+def _cached_convex_proxy(name, vertices, key_parts):
+    """Cache a small convex collision proxy in the writable generated root."""
+    key = sha256(repr((name, tuple(key_parts))).encode()).hexdigest()[:16]
+    path = asset_root() / "generated" / f"{name}-{key}.obj"
+    if not path.is_file():
+        mesh = trimesh.convex.convex_hull(np.asarray(vertices, dtype=float))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        mesh.export(path)
+    return str(path)
+
+
+def square_frustum_proxy(top_half, bottom_half, height):
+    """Return a solid, convex truncated-square proxy, bottom at local z=0."""
+    top_half = float(top_half)
+    bottom_half = float(bottom_half)
+    height = float(height)
+    vertices = [
+        [-bottom_half, -bottom_half, 0],
+        [bottom_half, -bottom_half, 0],
+        [bottom_half, bottom_half, 0],
+        [-bottom_half, bottom_half, 0],
+        [-top_half, -top_half, height],
+        [top_half, -top_half, height],
+        [top_half, top_half, height],
+        [-top_half, top_half, height],
+    ]
+    return _cached_convex_proxy(
+        "pcr-square-frustum",
+        vertices,
+        (top_half, bottom_half, height),
+    )
+
+
+def square_socket_wall_proxy(side, top_half, bottom_half, wall, height):
+    """Return one convex tapered wall of a hollow square socket.
+
+    ``side`` is one of ``north``, ``south``, ``east`` or ``west``. The four
+    returned walls are assembled around a hole by the C1000 builder; keeping
+    them separate preserves the negative space needed for insertion.
+    """
+    top_half = float(top_half)
+    bottom_half = float(bottom_half)
+    wall = float(wall)
+    height = float(height)
+    if side in ("north", "south"):
+        sign = 1 if side == "north" else -1
+        vertices = [
+            [-bottom_half, sign * bottom_half, 0],
+            [bottom_half, sign * bottom_half, 0],
+            [bottom_half, sign * (bottom_half + wall), 0],
+            [-bottom_half, sign * (bottom_half + wall), 0],
+            [-top_half, sign * top_half, height],
+            [top_half, sign * top_half, height],
+            [top_half, sign * (top_half + wall), height],
+            [-top_half, sign * (top_half + wall), height],
+        ]
+    elif side in ("east", "west"):
+        sign = 1 if side == "east" else -1
+        vertices = [
+            [sign * bottom_half, -bottom_half, 0],
+            [sign * (bottom_half + wall), -bottom_half, 0],
+            [sign * (bottom_half + wall), bottom_half, 0],
+            [sign * bottom_half, bottom_half, 0],
+            [sign * top_half, -top_half, height],
+            [sign * (top_half + wall), -top_half, height],
+            [sign * (top_half + wall), top_half, height],
+            [sign * top_half, top_half, height],
+        ]
+    else:
+        raise ValueError(f"invalid square socket wall side: {side}")
+    return _cached_convex_proxy(
+        f"pcr-socket-wall-{side}",
+        vertices,
+        (side, top_half, bottom_half, wall, height),
+    )
+
 
 @lru_cache(maxsize=128)
 def lathe_mesh(profile, spout=0.0):

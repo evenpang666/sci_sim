@@ -8,17 +8,19 @@ TASK_IDS = {
     "mix_transfer": "SciSim-MixTransfer-v0",
     "thermal_cycler": "SciSim-ThermalCycler-v0",
     "centrifuge": "SciSim-Centrifuge-v0",
-    "elmasonic_cleaning": "SciSim-ElmasonicCleaning-v0",
-    "ossila_coating": "SciSim-OssilaCoating-v0",
+    # Keep the original task keys and public Gym IDs for compatibility with
+    # the existing CLI, benchmark configs, and experiment-sim skill.
+    "slide_cleaning": "SciSim-SlideCleaning-v0",
+    "spin_coating": "SciSim-SpinCoating-v0",
     "fpga_test": "SciSim-FPGATest-v0",
 }
 INSTRUCTIONS = {
     "fpga_test": "Seat the FPGA carrier in the test socket, insert the power and JTAG plugs while powered off, switch on, configure the FPGA, run the functional test, then switch off after PASS.",
-    "ossila_coating": "Open the Ossila spin coater, load a square substrate, dispense a sample with the pipette, configure a spin program on the instrument panel, close the lid and start the timed coating demonstration. When it stops, reopen the lid and place the substrate in the output rack.",
+    "spin_coating": "Open the Ossila spin coater, load a square substrate, dispense a sample with the pipette, configure a spin program on the instrument panel, close the lid and start the timed coating demonstration. When it stops, reopen the lid and place the substrate in the output rack.",
     "mix_transfer": "Pick the sample tube, vortex mix it, then place it in the destination rack.",
     "thermal_cycler": "Open the thermal cycler, insert the PCR plate, close the lid, tighten the knob and press start on the screen.",
     "centrifuge": "Open the centrifuge, load sample and balance tubes into opposite slots, close and start.",
-    "elmasonic_cleaning": "Remove and park the Elmasonic cover, load the slide carrier into the basket, lower the basket into the bath, replace the cover, and start the timed cleaning demonstration. After it finishes, remove the cover, return the basket, and place the carrier in the output rack.",
+    "slide_cleaning": "Remove and park the Elmasonic cover, load the slide carrier into the basket, lower the basket into the bath, replace the cover, and start the timed cleaning demonstration. After it finishes, remove the cover, return the basket, and place the carrier in the output rack.",
 }
 ROBOTS = ("ur7e", "ur5e", "franka", "xarm6")
 CAMERAS = ("frontcam", "sidecam", "left_wristcam", "right_wristcam")
@@ -113,6 +115,14 @@ class LabConfig:
     run_seconds: float = 2.0
     flash_seconds: float = 2.0
     instruments: str = 'bundled'
+    # ``coarse`` preserves the original whole-plate placement predicate.
+    # ``per_well`` enables the 96-socket precision contact model.
+    plate_alignment_mode: str = 'per_well'
+    plate_well_tolerance_m: float = 0.0005
+    # Interactive teleoperation keeps task facts live for diagnostics but
+    # masks benchmark terminal signals so a user can inspect a failed contact
+    # without having to reset the entire scene.
+    interactive: bool = False
 
     def __post_init__(self):
         if self.robot not in ROBOTS:
@@ -123,6 +133,10 @@ class LabConfig:
             object.__setattr__(self, 'instruments', 'bundled')
         if self.instruments not in ('bundled', 'procedural'):
             raise ValueError('instruments must be bundled or procedural')
+        if self.plate_alignment_mode not in ('coarse', 'per_well'):
+            raise ValueError("plate_alignment_mode must be coarse or per_well")
+        if self.plate_well_tolerance_m <= 0:
+            raise ValueError("plate_well_tolerance_m must be positive")
         if min(self.width, self.height, self.fps, self.sim_freq, self.max_steps) <= 0:
             raise ValueError("image sizes, frequencies and horizon must be positive")
         if self.sim_freq % self.fps:
@@ -165,26 +179,25 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
              "instrument": {"mix_transfer": (0.122, 0.165),
                             "thermal_cycler": (0.26, 0.47),
                             "centrifuge": (0.24, 0.39),
-                            "elmasonic_cleaning": (0.331, 0.2465), "ossila_coating": (.171, .23395),
+                            "slide_cleaning": (0.331, 0.2465), "spin_coating": (.171, .23395),
                             "fpga_test": (.32, .34)}[task], "beaker": (0.08, 0.08)}
     if task == 'thermal_cycler':
         sizes.update(source_rack=(.16, .10), target_rack=(.16, .10))
     if task == 'elmasonic_cleaning':
-        nominal = {'source_rack': (.50, -.34), 'target_rack': (.29, -.34),
-                   'instrument': (0., -.14), 'cover_rest': (-.43, -.17),
-                   'basket_rest': (.41, -.12)}
+        nominal = {'source_rack': (-.37, -.32), 'target_rack': (.37, -.32),
+                   'instrument': (0., -.04), 'cover_rest': (0., .28)}
         sizes.update(source_rack=(.11, .09), target_rack=(.11, .09))
-        sizes.update(cover_rest=(.33, .19), basket_rest=(.31, .13))
+        sizes.update(cover_rest=(.33, .19))
     if task == 'ossila_coating':
         # Rotate the VD 56 so its front door opens across the bench, not off
         # the front edge. Its rotated tabletop footprint is 461 x 638 mm.
         # Keep the spin coater and both racks to the right of the door sweep.
-        nominal = {'source_rack': (.457, -.347), 'target_rack': (.607, -.347),
-                   'instrument': (.515, -.133), 'drying_oven': (-.44, -.02),
+        nominal = {'source_rack': (.56, .06), 'target_rack': (.56, .32),
+                   'instrument': (.56, -.28), 'drying_oven': (-.36, -.02),
                    'pipette': (.28, -.38)}
         sizes.update(source_rack=(.11, .09), target_rack=(.11, .09))
         sizes.update(instrument=(.171, .234), drying_oven=(.461, .638),
-                     pipette=(.06, .06))
+                     pipette=(.16, .008))
     if task == 'fpga_test':
         nominal = {'source_rack': (-.32, -.18), 'target_rack': (.32, -.18),
                    'instrument': (0., -.16), 'controller': (.32, .16)}
@@ -194,40 +207,48 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
     # Clamp nominal centres before jitter. The imported 5430 is deeper than
     # the procedural 5425, so its old y=-.22 nominal violated the table margin
     # even with randomization disabled.
-    limit = np.asarray(TABLE_SIZE[:2])/2 - .015
-    nominal = {key: np.clip(pos, -limit+np.asarray(sizes[key])/2,
-                           limit-np.asarray(sizes[key])/2)
-               for key, pos in nominal.items()}
+    table_limit = np.asarray(TABLE_SIZE[:2]) / 2 - .015
+    # The FD 56 is the only oversized tabletop asset.  Its rear edge may
+    # overhang the table by up to 100 mm so that its front edge clears the
+    # robot's reset pose; all other fixtures retain the normal table margin.
+    limits = {key: table_limit.copy() for key in nominal}
+    if "drying_oven" in limits:
+        limits["drying_oven"][1] += .10
+    nominal = {
+        key: np.clip(pos, -limits[key] + np.asarray(sizes[key]) / 2,
+                     limits[key] - np.asarray(sizes[key]) / 2)
+        for key, pos in nominal.items()
+    }
     # Front of a T100 is at y=-0.115; side racks stay clear of its body.
     for _ in range(500):
-        poses = {k: np.array(v) + (rng.uniform(-0.018, 0.018, 2) if randomize else 0)
-                 for k, v in nominal.items()}
+        fixed_keys = {"drying_oven"}
+        if task == "spin_coating":
+            # The coater, holders and pipette form one front-row workcell.
+            # Keep this group deterministic; random jitter near the table
+            # edge can push the coater back toward the robot and break IK.
+            fixed_keys.update(("source_rack", "target_rack", "instrument", "pipette"))
+        poses = {
+            k: np.array(v) + (
+                np.zeros(2)
+                if k in fixed_keys
+                else (rng.uniform(-0.018, 0.018, 2) if randomize else 0)
+            )
+            for k, v in nominal.items()
+        }
         valid = True
         keys = list(poses)
         for i, a in enumerate(keys):
             half = np.array(sizes[a]) / 2
-            if np.any(np.abs(poses[a]) + half > np.array(TABLE_SIZE[:2]) / 2 - 0.015):
+            if np.any(np.abs(poses[a]) + half > limits[a]):
                 valid = False
             for b in keys[i + 1:]:
                 if np.all(np.abs(poses[a] - poses[b]) <
                           (np.array(sizes[a]) + sizes[b]) / 2 + 0.012):
                     valid = False
-        if task == 'ossila_coating':
-            # Conservative XY reservation for the opened VD 56 door. The
-            # source door pivot is at local x=+0.286, y=-0.2015 m. After the
-            # +90-degree yaw, reserve its complete 100-degree sweep, including
-            # the door thickness, on the tabletop.
-            sweep_center = poses['drying_oven'] + np.array([.4925, .0455])
-            sweep_size = np.array([.62, .74])
-            if np.any(np.abs(sweep_center) + sweep_size / 2 > limit):
-                valid = False
-            for name in ('source_rack', 'target_rack', 'instrument', 'pipette'):
-                if np.all(np.abs(sweep_center - poses[name]) <
-                          (sweep_size + np.asarray(sizes[name])) / 2 + .012):
-                    valid = False
         if valid:
             result = {k: [float(x), float(y), TABLE_TOP] for k, (x, y) in poses.items()}
-            if task == 'ossila_coating':
-                result['drying_oven_yaw'] = float(np.pi / 2)
+            if task == "spin_coating":
+                # The fixture and the dynamic pipette share one tabletop datum.
+                result["pipette_stand"] = list(result["pipette"])
             return result
     raise RuntimeError("Could not sample a non-overlapping scene")

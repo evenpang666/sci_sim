@@ -33,7 +33,6 @@ class Facts:
     dryer_open: bool = False
     dryer_closed: bool = False
     beaker_in_dryer: bool = False
-    rotor_stopped: bool = False
     flash_lid_open: bool = False
     flash_lid_closed: bool = False
     flash_loaded: bool = False
@@ -56,6 +55,50 @@ class Facts:
     substrate_target: bool = False
     carrier_target: bool = False
     pipette_at_source: bool = False
+    plate_aligned: bool = False
+    matched_well_count: int = 0
+    unmatched_well_count: int = 0
+    wrong_socket_contact_count: int = 0
+    socket_contact_count: int = 0
+    bottom_contact_count: int = 0
+    max_well_xy_error_m: float = 0.0
+    plate_seat_depth_m: float = 0.0
+    power_on: bool = False
+    start_contact: bool = False
+    menu_key_edges: tuple = ()
+    chuck_angle: float = 0.0
+    chuck_speed: float = 0.0
+    chuck_motion_valid: bool = False
+    substrate_following: bool = False
+    substrate_follow_error: float = 0.0
+    rotor_stopped: bool = False
+    oven_door_open: bool = False
+    oven_door_closed: bool = False
+    oven_sample_loaded: bool = False
+    oven_power_on: bool = False
+    oven_pump_connected: bool = False
+    oven_start_contact: bool = False
+    oven_stop_contact: bool = False
+    oven_start_edge: bool = False
+    oven_stop_edge: bool = False
+    oven_ready: bool = False
+    oven_running: bool = False
+    oven_process_complete: bool = False
+    oven_temperature_c: float = 25.0
+    oven_pressure_kpa: float = 101.3
+    oven_failure_reason: str = ""
+    hotplate_sample_loaded: bool = False
+    hotplate_power_on: bool = False
+    hotplate_start_contact: bool = False
+    hotplate_stop_contact: bool = False
+    hotplate_start_edge: bool = False
+    hotplate_stop_edge: bool = False
+    hotplate_ready: bool = False
+    hotplate_running: bool = False
+    hotplate_process_complete: bool = False
+    hotplate_temperature_c: float = 25.0
+    hotplate_setpoint_c: float = 80.0
+    hotplate_failure_reason: str = ""
 
 
 @dataclass
@@ -110,6 +153,18 @@ class TaskState:
     has_configured: bool = False
     config_taps: int = 0
     previous_menu_contact: bool = False
+<<<<<<< HEAD
+=======
+    previous_start_contact: bool = False
+    config_sequence_index: int = 0
+    spin_invalid_dwell: float = 0.0
+
+    def __post_init__(self):
+        # The task decision is that reset represents an already powered unit;
+        # the hard rear switch is still exposed through Facts.power_on.
+        if self.task == "spin_coating":
+            self.powered = True
+>>>>>>> 15ecca81efc9f8b2c85f5b4b165a1601e5785f2b
 
     def update(self, facts: Facts, dt: float):
         self._advance(facts, dt)
@@ -133,7 +188,7 @@ class TaskState:
             self.has_mixed |= self.mix_dwell >= self.mix_required
             self.phase = "place" if self.has_mixed else "mix" if facts.grasped else "grasp"
             complete = self.has_mixed and facts.placed and facts.released and facts.stable
-        elif self.task == "elmasonic_cleaning":
+        elif self.task == "slide_cleaning":
             # For Elmasonic, open means the detached cover is parked; closed means it is seated.
             self.has_rack_loaded |= facts.rack_in_basket and facts.released and facts.stable
             ready = self.has_rack_loaded and facts.rack_in_basket and facts.basket_in_bath
@@ -160,10 +215,11 @@ class TaskState:
                 "load_carrier" if facts.cover_open else "remove_cover"
             )
             complete = self.has_cleaned and self.has_basket_returned and facts.carrier_target and facts.released and facts.stable
-        elif self.task == "ossila_coating":
+        elif self.task == "spin_coating":
             self.has_opened |= facts.lid_open
             self.has_substrate_loaded |= self.has_opened and facts.lid_open and facts.substrate_on_chuck and facts.released
             self.has_loaded = self.has_substrate_loaded
+<<<<<<< HEAD
             self.has_aspirated |= self.has_loaded and facts.pipette_at_source
             self.has_dispensed |= self.has_aspirated and facts.tip_over_sample and facts.substrate_on_chuck
             self.has_pipette_returned |= self.has_dispensed and facts.pipette_returned
@@ -183,8 +239,76 @@ class TaskState:
                     self.has_spun = True
                     self.running = False
             elif ready and facts.button_contact and not self.has_spun:
+=======
+            self.powered = bool(facts.power_on)
+            self.aspirate_dwell = self.aspirate_dwell + dt if facts.pipette_at_source else 0.0
+            self.has_aspirated |= self.aspirate_dwell >= 0.20
+            self.dispense_dwell = (
+                self.dispense_dwell + dt
+                if self.has_aspirated and facts.tip_over_sample else 0.0
+            )
+            self.has_dispensed |= self.dispense_dwell >= 0.30
+
+            # The minimum panel protocol is intentionally explicit.  It
+            # mirrors the expert sequence and prevents arbitrary key presses
+            # from satisfying configuration.
+            panel_sequence = ("key_menu_0", "key_menu_1")
+            for key in facts.menu_key_edges:
+                expected = panel_sequence[self.config_sequence_index]
+                if key == expected:
+                    self.config_sequence_index += 1
+                    self.config_taps = self.config_sequence_index
+                else:
+                    self.config_sequence_index = 0
+                    self.config_taps = 0
+                if self.config_sequence_index == len(panel_sequence):
+                    self.has_configured = True
+                    break
+
+            start_edge = facts.start_contact and not self.previous_start_contact
+            self.previous_start_contact = facts.start_contact
+            self.previous_menu_contact = facts.menu_contact
+            if not facts.power_on and self.running:
+                self.failed, self.failure_reason = True, "power_lost_during_run"
+                self.running = False
+                return
+            if self.running and (not facts.lid_closed or facts.stop_contact):
+                self.failed, self.failure_reason = True, (
+                    "stop_pressed_during_run" if facts.stop_contact
+                    else "interlock_opened_during_run"
+                )
+                self.running = False
+                return
+            if self.running:
+                if facts.chuck_motion_valid and facts.substrate_following:
+                    self.run_dwell += dt
+                    self.spin_invalid_dwell = 0.0
+                else:
+                    self.spin_invalid_dwell += dt
+                if self.spin_invalid_dwell > 1.0:
+                    self.failed, self.failure_reason = True, (
+                        "substrate_not_following" if not facts.substrate_following
+                        else "chuck_not_rotating"
+                    )
+                    self.running = False
+                    return
+                if (self.run_dwell >= self.run_required
+                        and facts.chuck_motion_valid
+                        and facts.substrate_following):
+                    self.has_spun = True
+                    self.running = False
+            elif (self.has_dispensed and self.has_configured and facts.lid_closed
+                  and facts.power_on and not facts.stop_contact
+                  and facts.substrate_on_chuck and start_edge and not self.has_spun):
+>>>>>>> 15ecca81efc9f8b2c85f5b4b165a1601e5785f2b
                 self.running = True
                 self.run_dwell = 0
+                self.spin_invalid_dwell = 0.0
+            elif start_edge and not self.has_spun and not (
+                self.has_dispensed and self.has_configured and facts.lid_closed
+                and facts.power_on and not facts.stop_contact and facts.substrate_on_chuck
+            ):
+                self.failure_reason = "start_precondition_failed"
             self.has_spin_reopened |= self.has_spun and facts.lid_open
             self.phase = (
                 "retrieve_substrate" if self.has_spin_reopened else

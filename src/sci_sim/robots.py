@@ -46,6 +46,10 @@ class LabRobotiqArm(XArm6Robotiq):
         for name, link in self.robot.links_map.items():
             if name.startswith(("left_", "right_", "robotiq_")):
                 link.set_collision_group_bit(group=2, bit_idx=20 + index, bit=1)
+                # Shared release-filter bit: the precision plate can be
+                # separated from either arm after opening without sharing the
+                # socket-vs-gripper bits above.
+                link.set_collision_group_bit(group=2, bit_idx=22, bit=1)
 
     def reset_home(self, station_task=None):
         qpos = np.zeros(len(self.robot.get_active_joints()), dtype=np.float32)

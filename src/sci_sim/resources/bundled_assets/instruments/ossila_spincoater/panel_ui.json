@@ -3783,6 +3783,36 @@
    "assumption": "switching off while spinning: the motor coasts down (runtime)"
   }
  ],
+ "runtime_protocol": {
+  "mode": "minimal_task_adapter",
+  "sequence": [
+   {
+    "event": "rising_edge",
+    "input": "user_left",
+    "component_id": "key_menu_0",
+    "meaning": "select the task profile"
+   },
+   {
+    "event": "rising_edge",
+    "input": "user_right",
+    "component_id": "key_menu_1",
+    "meaning": "confirm the task profile"
+   }
+  ],
+  "edge_policy": "a held key emits one event until contact is released",
+  "start_preconditions": [
+   "host.powered",
+   "host.lid_open == false",
+   "host.stop_contact == false",
+   "host.substrate_on_chuck",
+   "host.panel_ready"
+  ],
+  "unsupported": [
+   "full user/program/step editor",
+   "fluid dynamics",
+   "film thickness solver"
+  ]
+ },
  "errors": {
   "runtime": {
    "PRECONDITION_FAILED": {
