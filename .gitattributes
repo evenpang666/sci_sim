@@ -1,2 +1,0 @@
-# Keep generated evidence available while folding it in GitHub code review.
-src/sci_sim/resources/bundled_assets/instruments/lubancat4/validation/**/*.json linguist-generated=true

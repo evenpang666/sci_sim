@@ -56,6 +56,7 @@ assets/generated/
 outputs/
 # Local LubanCat-4 review renders are reproducible validation outputs.
 src/sci_sim/resources/bundled_assets/instruments/lubancat4/previews/
+src/sci_sim/resources/bundled_assets/instruments/lubancat4/validation/
 data/
 dataset/
 datasets/

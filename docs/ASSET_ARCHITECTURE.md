@@ -73,6 +73,7 @@ or new mass, inertia, or friction estimates are part of this migration.
 
 LubanCat-4 data lives in `instruments/lubancat4/`; its independent process adapter
 and state live in `src/sci_sim/rockchip_flash/`. Editable `.blend` projects, runtime
-meshes, textures, collision definitions, provenance, and validation evidence are
-versioned. One-off model construction scripts and pre-rendered previews are kept
-in the maintainer's local archive. Historical reports retain their original paths.
+meshes, textures, collision definitions, and provenance are versioned. One-off
+model construction scripts, validation output, and pre-rendered previews are kept
+in the maintainer's local archive. Validation commands write fresh reports to a
+caller-selected output directory.

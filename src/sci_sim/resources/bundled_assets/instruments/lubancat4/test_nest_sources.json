@@ -7,7 +7,9 @@
   "geometry_basis": "Placement aid designed around the local board contract; dimensions and friction are engineering assumptions, not manufactured-tooling measurements",
   "board_reference": {
     "file": "asset_contract.json",
-    "sha256": "0b0270c87958361e19f2d29e3246dd94c20c4be075de0d2bc0f341f9ba929459"
+    "sha256": "0ff1ba780400795e594aed804d7a8f577394303ca075e11ec1c2fb9a18ddf7d8",
+    "authoring_contract_sha256": "0b0270c87958361e19f2d29e3246dd94c20c4be075de0d2bc0f341f9ba929459",
+    "note": "Current contract differs from the authoring contract only in validation-report references; geometry and physical parameters are unchanged."
   },
   "license_status": "Original project tooling. No separate license grant is added here. The referenced board and presentation board retain the restrictions recorded in sources.json.",
   "files_sha256": {

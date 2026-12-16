@@ -167,8 +167,7 @@ PYTHONPATH=src uv run --no-project --python .venv/bin/python python scripts/vali
 旧 `fpga_test` 保持 100 步，最大对象位置变化约 1.0003 mm；
 其余旧任务各保持 5 步，新任务也只做 5 步加载检查。
 这次回归未运行 SDL 手柄会话、渲染验收、实际插拔、抓取或完整专家流程。
-最终完整回归已按当前代码重新执行，报告归档于
-[regression_report.json](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/validation/regression_report.json)。
+最终完整回归已按当前代码重新执行并通过；复跑命令会在指定输出目录生成回归报告。
 开发期间发现的数组元数据序列化错误已修复；最终四种场景录制元数据均能往返。
 
 资源闭包、尺度与轴向、碰撞叠加、10 秒静置漂移

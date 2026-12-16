@@ -62,6 +62,7 @@ def main():
         assert (lubancat / "board.glb").is_file()
         assert (lubancat / "lubancat4.blend").is_file()
         assert not (lubancat / "previews").exists()
+        assert not (lubancat / "validation").exists()
         assert not list(target.rglob("*.py"))
 
         previous = os.environ.get("SCI_SIM_ASSET_DIR")
