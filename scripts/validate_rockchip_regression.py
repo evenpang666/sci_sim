@@ -111,7 +111,11 @@ def check_static(output):
                 return ast.literal_eval(node.value)
         raise AssertionError("Missing PHASES")
 
-    old = phases(subprocess.check_output(["git", "show", "HEAD:src/sci_sim/data.py"], text=True))
+    # Pin the upstream schema before Rockchip was added. Comparing with HEAD
+    # would bless reordered indices immediately after committing the change.
+    old = phases(subprocess.check_output([
+        "git", "show", "f83d4f7:src/sci_sim/data.py"
+    ], text=True))
     new = phases(Path("src/sci_sim/data.py").read_text())
     assert new[:len(old)] == old
     assert len(new) == len(set(new))
