@@ -215,7 +215,9 @@ def save_inspections(inspections, output):
     sheet.save(output / "stages.png")
 
 
-def render_stage(task, frames, seed, writer, output, passed, *, connected=False, stock_slot="C2"):
+def render_stage(
+    task, frames, seed, writer, output, passed, *, connected=False, stock_slot="C2", obstacles="none"
+):
     kwargs = {
         "render_backend": "cpu",
         "render_mode": "rgb_array",
@@ -224,7 +226,7 @@ def render_stage(task, frames, seed, writer, output, passed, *, connected=False,
     if connected:
         from sci_sim.film import make_line
 
-        env = make_line(**kwargs)
+        env = make_line(film_obstacles=obstacles, **kwargs)
     else:
         env = gym.make(TASK_IDS[task], obs_mode="state_dict", **kwargs)
     try:
@@ -302,6 +304,7 @@ def render(trace, output, max_frames=200):
                 trace.get("success") is True,
                 connected=trace.get("connected", False),
                 stock_slot=trace.get("stock_slot", "C2"),
+                obstacles=trace.get("obstacles", "none"),
             )
 
 

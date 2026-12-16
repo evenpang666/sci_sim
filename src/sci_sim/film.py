@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
 import pickle
 import traceback
@@ -40,7 +42,38 @@ class Handoff:
         return cls(sample_id, tuple(map(float, relative.p)), tuple(map(float, relative.q)))
 
 
-def _run_stage(task, seed, record, frames, stride, handoff=None, line=None):
+def _play_commands(expert, program):
+    """Reissue the four PD setpoints, never the recorded state or success bit.
+
+    The recorded operation and expected carrying arm are used only by the
+    reporting and contact checks. Every robot, object and interlock still
+    evolves under the usual simulator step, including early termination.
+    """
+    start = 2 * expert.base.active_index
+    for index, command in enumerate(program, 1):
+        action = command["action"]
+        if set(action) != set(expert.keys) or command["carrying"] not in (None, 0, 1):
+            raise ValueError("Incorrect arm set in film commands")
+        expert.operation = command["operation"]
+        expert.carrying_glass = command["carrying"]
+        for i, key in enumerate(expert.keys):
+            u = np.asarray(action[key], dtype=np.float32)
+            if u.shape != expert.stationary[key].shape or not np.isfinite(u).all():
+                raise ValueError(f"Invalid setpoint for {key}")
+            if start <= i < start + 2:
+                expert.targets[i - start] = u[:-1]
+                expert.grippers[i - start] = u[-1]
+            else:
+                expert.stationary[key] = u
+        if index % 500 == 0:
+            print(f"replay {expert.base.task_name} step={index} {expert.operation}", flush=True)
+        expert.step()
+    raise RuntimeError("Recorded commands exhausted before task completion")
+
+
+def _run_stage(
+    task, seed, record, frames, stride, handoff=None, line=None, *, commands=None, playback=None
+):
     import gymnasium as gym
 
     from . import env as _env  # noqa: F401 - register the environment
@@ -103,7 +136,7 @@ def _run_stage(task, seed, record, frames, stride, handoff=None, line=None):
         following_steps = 0
         phase_key = None
 
-        def capture(*_, final=False):
+        def capture(_obs=None, action=None, *_, final=False):
             nonlocal peak_speed, max_follow, min_alignment, following_steps, phase_key
             f = base.last_facts if expert.steps else None
             if f and f.chuck_motion_valid:
@@ -114,6 +147,22 @@ def _run_stage(task, seed, record, frames, stride, handoff=None, line=None):
                 max_follow = max(max_follow, f.substrate_follow_error)
             operation = getattr(expert, "operation", "ready")
             arm = expert.carrying_glass
+            if playback is not None and action is not None:
+                requested = playback[expert.steps - 1]["action"]
+                if any(
+                    not np.array_equal(v, np.asarray(requested[k], dtype=np.float32))
+                    for k, v in action.items()
+                ):
+                    raise RuntimeError("Replay action differs from the baseline")
+                record["matched_commands"] = expert.steps
+            if commands is not None and action is not None:
+                commands.append(
+                    {
+                        "operation": operation,
+                        "carrying": arm,
+                        "action": {k: v.tolist() for k, v in action.items()},
+                    }
+                )
             key = operation, state.phase, state.film_phase, arm
             readings = {}
             if f:
@@ -222,7 +271,10 @@ def _run_stage(task, seed, record, frames, stride, handoff=None, line=None):
         capture()
         expert.record = capture
         try:
-            expert.run()
+            if playback is None:
+                expert.run()
+            else:
+                _play_commands(expert, playback)
         except EpisodeComplete:
             pass
         finally:
@@ -320,8 +372,22 @@ def run_film(
     stock_slot: str = "C2",
     *,
     connected: bool = True,
+    save_actions: bool = False,
+    obstacles: str = "none",
+    replay_actions: Path | None = None,
+    replay_from_coating: bool = False,
 ) -> bool:
     """Save failure diagnostics as well as positive results. Never skip a failed stage."""
+    from .film_obstacles import PRESETS
+
+    if obstacles not in PRESETS or (obstacles != "none" and not connected):
+        raise ValueError("Obstacle presets require a connected film line")
+    if (save_actions or replay_actions is not None) and not connected:
+        raise ValueError("Recording and replay require a connected film line")
+    if replay_from_coating and replay_actions is None:
+        raise ValueError("Coating replay requires a full command tape")
+    if save_actions and replay_actions is not None:
+        raise ValueError("Cannot record and replay together")
     if stride < 1:
         raise ValueError("stride must be positive")
     from .substrate_tray import SLOTS
@@ -345,10 +411,41 @@ def run_film(
         "material_model": "Fixed-shelf oven, manual piston, one preset dose, preset contact plate. Timed film phases. No plasma, PVD or material measurement.",
     }
     replay = {"seed": seed, "stock_slot": stock_slot, "connected": connected, "stages": []}
+    program = {}
+    if replay_actions is not None:
+        content = replay_actions.read_bytes()
+        tape = json.loads(content)
+        if tape["seed"] != seed or tape["stock_slot"] != stock_slot:
+            raise ValueError("Recorded seed or input slot mismatch")
+        program = tape["stages"]
+        if set(program) != {"slide_cleaning", "spin_coating"} or not all(
+            isinstance(seq, list) and seq for seq in program.values()
+        ):
+            raise ValueError("Expected both stages of connected film commands")
+        report["command_sha256"] = hashlib.sha256(content).hexdigest()
+        report["execution"] = "open_loop"
+        if replay_from_coating:
+            # The ordinary wash must pass its physical checks, without a reset
+            # or a pose correction at handoff. Reissue only the second stage.
+            program = {"spin_coating": program["spin_coating"]}
+            report["execution"] = "open_loop_after_wash"
+    elif save_actions or obstacles != "none":
+        report["execution"] = "original_planner"
+    actions = {}
     handoff = line = None
     try:
         if connected:
-            line = make_line()
+            line = make_line(film_obstacles=obstacles)
+            monitor = line.unwrapped.disturbances
+            if monitor is not None:
+                def announce(event, tick, item, body, arm):
+                    step = (tick - 1) // monitor.ratio + 1
+                    print(
+                        f"labware {event} item={item} step={step} tick={tick} body={body} arm={arm}",
+                        flush=True,
+                    )
+
+                monitor.on_event = announce
         for task in ("slide_cleaning", "spin_coating"):
             entry = {
                 "task": task,
@@ -358,7 +455,19 @@ def run_film(
             report["stages"].append(entry)
             frames = [] if trace else None
             replay["stages"].append({"task": task, "frames": frames})
-            handoff = _run_stage(task, seed, entry, frames, stride, handoff, line)
+            if save_actions:
+                actions[task] = []
+            handoff = _run_stage(
+                task,
+                seed,
+                entry,
+                frames,
+                stride,
+                handoff,
+                line,
+                commands=actions.get(task),
+                playback=program.get(task),
+            )
             if handoff:
                 report["handoff"] = asdict(handoff)
             print(task, entry["steps"], entry["state"]["phase"], flush=True)
@@ -377,8 +486,34 @@ def run_film(
         print(report["error"], flush=True)
     finally:
         if line is not None:
+            monitor = line.unwrapped.disturbances
+            if monitor is not None:
+                summary = monitor.summary()
+                report["obstacles"] = summary
+                report["undisturbed_success"] = bool(
+                    report["success"] and not summary["contacts"] and not summary["tipped"]
+                )
+                replay["obstacles"] = obstacles
+                with (output / "obstacles.csv").open("w", newline="") as f:
+                    writer = csv.writer(f)
+                    writer.writerow(
+                        ("step", "item", "x_m", "y_m", "z_m", "qw", "qx", "qy", "qz", "tilt_deg")
+                    )
+                    writer.writerows(monitor.history)
             line.close()
         (output / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+        if save_actions and report["success"]:
+            (output / "commands.json").write_text(
+                json.dumps(
+                    {
+                        "seed": seed,
+                        "stock_slot": stock_slot,
+                        "stages": actions,
+                    },
+                    allow_nan=False,
+                    separators=(",", ":"),
+                )
+            )
         if trace:
             replay["success"] = report["success"]
             with (output / "trace.pkl").open("wb") as file:
