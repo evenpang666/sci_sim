@@ -21,8 +21,16 @@ TASK_IDS = {
     "slide_cleaning": "SciSim-SlideCleaning-v0",
     "spin_coating": "SciSim-SpinCoating-v0",
     "fpga_test": "SciSim-FPGATest-v0",
+    "rockchip_flash": "SciSim-RockchipFlash-v0",
 }
 INSTRUCTIONS = {
+    "rockchip_flash": (
+        "Place the LubanCat-4 board on the test bench. Connect its USB OTG cable and, "
+        "while holding MR, connect power. Release MR after the host reports a MASKROM "
+        "device, start the Debian update.img flash from the host, wait for the first-boot "
+        "configuration and automatic reboot, then disconnect the cables and sort the "
+        "board into the pass or fail area according to the host and board status."
+    ),
     "fpga_test": "Seat the FPGA carrier in the test socket, insert the power and JTAG plugs while powered off, switch on, configure the FPGA, run the functional test, then switch off after PASS.",
     "spin_coating": "Dry the incoming glass in the FD 56, take it from the fixed oven shelf, load the Ossila chuck, use the plunger to aspirate precursor from the beaker, dispense it on the glass and return the pipette. Use the selected program, close the lid, press Start and wait for the chuck to stop. Transfer the coated glass to the thermal stage, then cool it on the output tray.",
     "mix_transfer": "Pick the sample tube, vortex mix it, then place it in the destination rack.",
@@ -125,6 +133,7 @@ class LabConfig:
     mix_seconds: float = 2.0
     run_seconds: float = 2.0
     flash_seconds: float = 2.0
+    rockchip_scenario: str = "success"
     instruments: str = 'bundled'
     # ``coarse`` preserves the original whole-plate placement predicate.
     # ``per_well`` enables the 96-socket precision contact model.
@@ -144,6 +153,12 @@ class LabConfig:
             object.__setattr__(self, 'instruments', 'bundled')
         if self.instruments not in ('bundled', 'procedural'):
             raise ValueError('instruments must be bundled or procedural')
+        if self.rockchip_scenario not in (
+            "success", "not_recognized", "flash_failure", "boot_failure"
+        ):
+            raise ValueError(
+                "rockchip_scenario must be success, not_recognized, flash_failure, or boot_failure"
+            )
         if self.plate_alignment_mode not in ('coarse', 'per_well'):
             raise ValueError("plate_alignment_mode must be coarse or per_well")
         if self.plate_well_tolerance_m <= 0:
@@ -176,6 +191,10 @@ def sample_layout(rng: np.random.Generator, task: str, randomize: bool = True,
     Coordinates are station-local, metres; objects inherit their fixture's transform.
     Rotations are kept at zero in v0 to retain tube/plate insertion clearance.
     """
+    if task == "rockchip_flash":
+        from .rockchip_flash.runtime import sample_layout as sample_rockchip_layout
+
+        return sample_rockchip_layout(rng, randomize, instrument_size)
     nominal = {
         "source_rack": (-0.33, -0.14), "target_rack": (0.33, -0.14),
         "instrument": (0.00, -.22 if task == 'centrifuge' else -.18), "beaker": (0.52, 0.24),

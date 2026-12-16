@@ -213,6 +213,18 @@
     "process_model": "Robot handoff from fixed FD 56 shelf, passive recessed holder, dual-arm piston pipetting, selected program and physical Start contact. Contact heating on IKA RCT digital and tray cooling are timed proxies.",
     "license": "CC BY-NC 4.0"
   },
+  "lubancat4": {
+    "manufacturer": "Embedfire",
+    "model": "LubanCat-4",
+    "selection": "rockchip_flash task",
+    "source": "https://doc.embedfire.com/lubancat-rk/hardware/ebf_lubancat_rk_hardware/zh/latest/board/ebf_lubancat_rk.html",
+    "asset_contract": "instruments/lubancat4/asset_contract.json",
+    "representation": "Independent board and rigid connector assets with simplified contact proxies; cable bodies are visual only",
+    "protocol": "USB OTG; hold MR while connecting power; release after MASKROM recognition; Debian update.img upgrade; first-boot configuration and automatic reboot; disconnect and sort",
+    "process_model": "Deterministic flashing, host recognition and startup proxies; no electrical solver or actual firmware execution",
+    "expert_and_collection": "Not implemented; view, render and teleoperation only",
+    "license": "See the asset source manifest for per-resource provenance and redistribution status"
+  },
   "fpga_test_fixture": {
     "manufacturer": null,
     "model": "Generic FPGA carrier test fixture",

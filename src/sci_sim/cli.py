@@ -55,6 +55,12 @@ def main(argv=None):
     teleop.add_argument("--width", type=int, default=640)
     teleop.add_argument("--height", type=int, default=480)
     teleop.add_argument("--seed", type=int, default=0)
+    teleop.add_argument(
+        "--rockchip-scenario",
+        choices=("success", "not_recognized", "flash_failure", "boot_failure"),
+        default="success",
+        help="Deterministic Rockchip device outcome scenario",
+    )
     teleop.add_argument("--no-randomize", action="store_true")
     teleop.add_argument("--layout", choices=("single", "lab"), default="single")
     teleop.add_argument("--arm", choices=("left", "right"), default="left")
@@ -78,6 +84,12 @@ def main(argv=None):
         p.add_argument("--width", type=int, default=640)
         p.add_argument("--height", type=int, default=480)
         p.add_argument("--seed", type=int, default=0)
+        p.add_argument(
+            "--rockchip-scenario",
+            choices=("success", "not_recognized", "flash_failure", "boot_failure"),
+            default="success",
+            help="Deterministic Rockchip device outcome scenario",
+        )
         p.add_argument("--no-randomize", action="store_true")
         p.add_argument('--instruments', choices=('bundled', 'procedural', 'atombridge'), default='bundled')
         p.add_argument('--plate-alignment-mode', choices=('coarse', 'per_well'),
@@ -97,6 +109,13 @@ def main(argv=None):
             p.add_argument("--split", choices=("train", "validation", "test"), default="train")
             p.add_argument("--render", action="store_true")
     args = parser.parse_args(argv)
+    if getattr(args, "task", None) == "rockchip_flash" and args.command in ("demo", "collect"):
+        print(
+            "rockchip_flash supports view, render, and teleop; an expert policy and "
+            "automatic collection have not been implemented.",
+            file=sys.stderr,
+        )
+        return 2
     if args.command == "film":
         from .film import run_film
         diagnostic = args.obstacles != "none" or args.replay_actions or args.save_actions
@@ -145,6 +164,7 @@ def main(argv=None):
                      randomize=not args.no_randomize, layout=getattr(args, "layout", "single"),
                      instruments=args.instruments,
                      plate_alignment_mode=args.plate_alignment_mode,
+                     rockchip_scenario=args.rockchip_scenario,
                      interactive=args.command in ("teleop", "xbox"))
     if args.command == "collect":
         if sys.version_info < (3, 12):  # noqa: UP036 - package still supports Python 3.10

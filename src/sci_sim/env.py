@@ -40,6 +40,15 @@ def xyz(actor):
     return array(actor.pose.p)[0]
 
 
+def _new_task_state(task, config):
+    if task == "rockchip_flash":
+        from .rockchip_flash.state import RockchipFlashState
+
+        return RockchipFlashState(scenario=config.rockchip_scenario)
+    return TaskState(task, config.mix_seconds, config.run_seconds,
+                     flash_required=config.flash_seconds)
+
+
 class LabEnv(BaseEnv):
     SUPPORTED_ROBOTS = None  # the constructor validates our four registered embodiments
     task_name = "mix_transfer"
@@ -79,7 +88,7 @@ class LabEnv(BaseEnv):
             ensure_edge_tool(self.lab_config.robot)
         uids = tuple(uid + ("_edge" if t in GLASS_TASKS else "")
                      for t in self.station_tasks for _ in range(2))
-        self.task_state = TaskState(self.task_name)
+        self.task_state = _new_task_state(self.task_name, self.lab_config)
         kwargs.setdefault("obs_mode", "rgbd")
         kwargs.setdefault("control_mode", "pd_joint_pos")
         kwargs.setdefault("reward_mode", "sparse")
@@ -130,6 +139,13 @@ class LabEnv(BaseEnv):
         self.station = self.stations[self.active_index]
         from .instrument_feedback import build_feedback
         for station in self.stations:
+            if station.task == "rockchip_flash":
+                from .rockchip_flash.runtime import build_feedback as build_rockchip_feedback
+
+                build_rockchip_feedback(self.scene, station)
+            else:
+                build_feedback(self.scene, station)
+
             build_feedback(self.scene, station)
         if self.film_obstacles != "none":
             from .film_obstacles import Disturbances
@@ -189,9 +205,7 @@ class LabEnv(BaseEnv):
             self.active_index = 0
             self.station = self.stations[0]
             self.task_name = self.station.task
-        self.task_state = TaskState(self.task_name, self.lab_config.mix_seconds,
-                                   self.lab_config.run_seconds,
-                                   flash_required=self.lab_config.flash_seconds)
+        self.task_state = _new_task_state(self.task_name, self.lab_config)
         for i, agent in enumerate(self.agent.agents):
             agent.reset_home(self.station_tasks[i // 2])
         # ManiSkill seeds this generator in reset(seed=...). Use a local seed in the manifest.
@@ -215,8 +229,14 @@ class LabEnv(BaseEnv):
                 shared_key = "target_rack" if station.shared_output else "source_rack"
                 layout[shared_key] = (np.asarray(LINE_TRAY) - station.origin).tolist()
             station.set_layout(layout)
-            from .instrument_feedback import update_feedback
-            update_feedback(station, TaskState(station.task), reset=True)
+            if station.task == "rockchip_flash":
+                from .rockchip_flash.runtime import update_feedback as update_rockchip_feedback
+                update_rockchip_feedback(
+                    station, _new_task_state(station.task, self.lab_config), reset=True
+                )
+            else:
+                from .instrument_feedback import update_feedback
+                update_feedback(station, TaskState(station.task), reset=True)
         handoff = options.get("clean_glass")
         if handoff is not None:
             from .film import Handoff
@@ -417,6 +437,10 @@ class LabEnv(BaseEnv):
         }
 
     def measure_facts(self):
+        if self.task_name == "rockchip_flash":
+            from .rockchip_flash.runtime import measure_facts as measure_rockchip_facts
+
+            return measure_rockchip_facts(self)
         s = self.station
         objs = list(s.objects.values())
         held = [self.is_held(obj) for obj in objs]
@@ -643,6 +667,10 @@ class LabEnv(BaseEnv):
             facts.lid_unlocked = not station.lid_locked
         self.last_facts = facts
         self.task_state.update(facts, self.control_timestep)
+        if self.task_name == "rockchip_flash":
+            from .rockchip_flash.runtime import update_feedback as update_rockchip_feedback
+            update_rockchip_feedback(self.station, self.task_state, facts, self.control_timestep)
+            return
         if self.task_name == "spin_coating":
             self.station.coating_visual.sync(self.task_state.film_phase)
         from .instrument_feedback import update_feedback
@@ -656,6 +684,9 @@ class LabEnv(BaseEnv):
         complete = state.success and not (self.film_line and self.active_index == 0)
         success = torch.tensor([complete], device=self.device)
         failed = torch.tensor([state.failed], device=self.device)
+        device_info = ({"board_result": state.board_result, "result_reason": state.result_reason,
+                        "scenario": state.scenario}
+                       if self.task_name == "rockchip_flash" else {})
         if self.lab_config.interactive:
             # Keep the raw task facts observable while preventing ManiSkill's
             # BaseEnv.step() from terminating the interactive session. The
@@ -667,9 +698,10 @@ class LabEnv(BaseEnv):
                 "task_failed": failed,
                 "phase": state.phase,
                 "failure_reason": state.failure_reason,
+                **device_info,
             }
         return {"success": success, "fail": failed,
-                "phase": state.phase, "failure_reason": state.failure_reason}
+                "phase": state.phase, "failure_reason": state.failure_reason, **device_info}
 
     def compute_dense_reward(self, obs, action, info):
         raise NotImplementedError("v0 benchmark defines sparse success rewards only")
@@ -703,3 +735,8 @@ class OssilaSpinCoatingEnv(LabEnv):
 @register_env(TASK_IDS["fpga_test"], max_episode_steps=8000)
 class FPGATestEnv(LabEnv):
     task_name = "fpga_test"
+
+
+@register_env(TASK_IDS["rockchip_flash"], max_episode_steps=8000)
+class RockchipFlashEnv(LabEnv):
+    task_name = "rockchip_flash"

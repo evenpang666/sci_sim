@@ -1,0 +1,1515 @@
+{
+  "board": {
+    "primitives": [
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          -0.03139996,
+          -0.02689994,
+          0.0
+        ],
+        "size_m": [
+          0.02220008,
+          0.00220012,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          -0.03139996,
+          -0.02449988,
+          0.0
+        ],
+        "size_m": [
+          0.02220008,
+          0.0026,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          -0.03139996,
+          7.1e-08,
+          0.0
+        ],
+        "size_m": [
+          0.02220008,
+          0.046399902,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          -0.03139996,
+          0.024500022,
+          0.0
+        ],
+        "size_m": [
+          0.02220008,
+          0.0026,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          -0.03139996,
+          0.026900011,
+          0.0
+        ],
+        "size_m": [
+          0.02220008,
+          0.002199978,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          -0.01899992,
+          -0.02689994,
+          0.0
+        ],
+        "size_m": [
+          0.0026,
+          0.00220012,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          -0.01899992,
+          7.1e-08,
+          0.0
+        ],
+        "size_m": [
+          0.0026,
+          0.046399902,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          -0.01899992,
+          0.026900011,
+          0.0
+        ],
+        "size_m": [
+          0.0026,
+          0.002199978,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.010000022,
+          -0.02689994,
+          0.0
+        ],
+        "size_m": [
+          0.055399884,
+          0.00220012,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.010000022,
+          -0.02449988,
+          0.0
+        ],
+        "size_m": [
+          0.055399884,
+          0.0026,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.010000022,
+          7.1e-08,
+          0.0
+        ],
+        "size_m": [
+          0.055399884,
+          0.046399902,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.010000022,
+          0.024500022,
+          0.0
+        ],
+        "size_m": [
+          0.055399884,
+          0.0026,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.010000022,
+          0.026900011,
+          0.0
+        ],
+        "size_m": [
+          0.055399884,
+          0.002199978,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.038999964,
+          -0.02689994,
+          0.0
+        ],
+        "size_m": [
+          0.0026,
+          0.00220012,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.038999964,
+          7.1e-08,
+          0.0
+        ],
+        "size_m": [
+          0.0026,
+          0.046399902,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.038999964,
+          0.026900011,
+          0.0
+        ],
+        "size_m": [
+          0.0026,
+          0.002199978,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.041399982,
+          -0.02689994,
+          0.0
+        ],
+        "size_m": [
+          0.002200036,
+          0.00220012,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.041399982,
+          -0.02449988,
+          0.0
+        ],
+        "size_m": [
+          0.002200036,
+          0.0026,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.041399982,
+          7.1e-08,
+          0.0
+        ],
+        "size_m": [
+          0.002200036,
+          0.046399902,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.041399982,
+          0.024500022,
+          0.0
+        ],
+        "size_m": [
+          0.002200036,
+          0.0026,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "PCB strip",
+        "shape": "box",
+        "position_m": [
+          0.041399982,
+          0.026900011,
+          0.0
+        ],
+        "size_m": [
+          0.002200036,
+          0.002199978,
+          0.0016
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "85x56x1.6mm PCB; rounded corners/notch approximated by strips, bores remain open as 2.6mm squares"
+      },
+      {
+        "name": "CAD 1 USB2.0\u00cb\u00ab\u00b2\u00e3\u00be\u00ed\u00b1\u00df \u00c1\u00e3\u00bc\u00fe",
+        "shape": "box",
+        "position_m": [
+          -0.037306443,
+          0.019020226,
+          0.007446179
+        ],
+        "size_m": [
+          0.017587103,
+          0.01567,
+          0.019687643
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 2 USB3.0+2.0\u00be\u00ed\u00b1\u00df\u00d7\u00f9\u00d7\u00d3 \u00c1\u00e3\u00bc\u00fe",
+        "shape": "box",
+        "position_m": [
+          -0.036585027,
+          0.001200203,
+          0.007371179
+        ],
+        "size_m": [
+          0.01746,
+          0.01567,
+          0.019537643
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 3 HR911105A",
+        "shape": "box",
+        "position_m": [
+          -0.034820285,
+          -0.018200279,
+          0.00605
+        ],
+        "size_m": [
+          0.0214,
+          0.01588,
+          0.0165
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 6 \u00b6\u00fa\u00bb\u00fa\u00d7\u00f9\u00d7\u00d3",
+        "shape": "box",
+        "position_m": [
+          0.03116,
+          0.022280009,
+          0.003175
+        ],
+        "size_m": [
+          0.008,
+          0.0145,
+          0.00575
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 7 x05a20l30t",
+        "shape": "box",
+        "position_m": [
+          0.015157899,
+          0.024541888,
+          0.0018
+        ],
+        "size_m": [
+          0.0194,
+          0.0059,
+          0.002
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 8 AXE630124",
+        "shape": "box",
+        "position_m": [
+          -0.003053012,
+          0.0232826,
+          0.00122
+        ],
+        "size_m": [
+          0.0078,
+          0.002,
+          0.00084
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 9 IRM-v838M3 \u00ba\ud3a2\u0379\u01ac",
+        "shape": "box",
+        "position_m": [
+          -0.011920007,
+          0.024723997,
+          0.0023
+        ],
+        "size_m": [
+          0.0066,
+          0.0032,
+          0.003
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 10 1.25X2pin",
+        "shape": "box",
+        "position_m": [
+          -0.020598056,
+          0.016322103,
+          0.00205
+        ],
+        "size_m": [
+          0.0033,
+          0.0045,
+          0.0067
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 11 3PIN",
+        "shape": "box",
+        "position_m": [
+          -0.019005,
+          0.02026,
+          0.003946421
+        ],
+        "size_m": [
+          0.00762,
+          0.00254,
+          0.012695684
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 12 ZH 2P \u00b2\u5f7e1.5MM",
+        "shape": "box",
+        "position_m": [
+          -0.016854904,
+          0.016323087,
+          0.0017
+        ],
+        "size_m": [
+          0.0035,
+          0.0045,
+          0.0072
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 13 \u00b2\u3379LED",
+        "shape": "box",
+        "position_m": [
+          -0.000717,
+          0.026886488,
+          0.0011
+        ],
+        "size_m": [
+          0.00162,
+          0.00116,
+          0.0006
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 14 20X2",
+        "shape": "box",
+        "position_m": [
+          0.010145056,
+          -0.024952,
+          0.003946421
+        ],
+        "size_m": [
+          0.0508,
+          0.00508,
+          0.012695684
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 15 AXE630124",
+        "shape": "box",
+        "position_m": [
+          0.032278489,
+          0.003319115,
+          -0.00122
+        ],
+        "size_m": [
+          0.002,
+          0.0078,
+          0.00084
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 16 AXE630124",
+        "shape": "box",
+        "position_m": [
+          0.032578488,
+          -0.006078886,
+          -0.00122
+        ],
+        "size_m": [
+          0.002,
+          0.0078,
+          0.00084
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 17 x05a20l30t",
+        "shape": "box",
+        "position_m": [
+          0.015148044,
+          0.024541888,
+          -0.0018
+        ],
+        "size_m": [
+          0.0194,
+          0.0059,
+          0.002
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 18 PCIE-52P56H",
+        "shape": "box",
+        "position_m": [
+          -0.01841,
+          -0.00133,
+          -0.00325
+        ],
+        "size_m": [
+          0.00908,
+          0.0299,
+          0.0063
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 19 M2.5X4.5X3X1.5X.15 \u00ba\u00b8\u00bd\u050d\u00ad\u05f9",
+        "shape": "box",
+        "position_m": [
+          0.029678596,
+          0.010770306,
+          -0.00155
+        ],
+        "size_m": [
+          0.0045,
+          0.0044934,
+          0.0045
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 21 MCS-104",
+        "shape": "box",
+        "position_m": [
+          -0.004919798,
+          0.018302493,
+          -0.0016055
+        ],
+        "size_m": [
+          0.0141,
+          0.0183,
+          0.002951
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 22 MINI_HDMI",
+        "shape": "box",
+        "position_m": [
+          0.039444989,
+          -0.002070004,
+          0.001875
+        ],
+        "size_m": [
+          0.008,
+          0.0112,
+          0.00425
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "CAD 23 \u00b2\u3379LED",
+        "shape": "box",
+        "position_m": [
+          -0.005309777,
+          0.026886488,
+          0.0011
+        ],
+        "size_m": [
+          0.00162,
+          0.00116,
+          0.0006
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "U9",
+        "shape": "box",
+        "position_m": [
+          0.017825,
+          -0.00133,
+          0.0014
+        ],
+        "size_m": [
+          0.017150232,
+          0.017150232,
+          0.0012
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Exact DXF XY footprint; main package height from STEP .8mm, SoC 1.2mm; U13 .8mm estimated"
+      },
+      {
+        "name": "U10",
+        "shape": "box",
+        "position_m": [
+          0.01682499,
+          -0.016829982,
+          0.0012
+        ],
+        "size_m": [
+          0.015200097,
+          0.010199903,
+          0.0008
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Exact DXF XY footprint; main package height from STEP .8mm, SoC 1.2mm; U13 .8mm estimated"
+      },
+      {
+        "name": "U11",
+        "shape": "box",
+        "position_m": [
+          0.002324993,
+          -0.000517212,
+          0.0012
+        ],
+        "size_m": [
+          0.010199904,
+          0.015200097,
+          0.0008
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Exact DXF XY footprint; main package height from STEP .8mm, SoC 1.2mm; U13 .8mm estimated"
+      },
+      {
+        "name": "U12",
+        "shape": "box",
+        "position_m": [
+          0.01846,
+          0.014545,
+          0.0012
+        ],
+        "size_m": [
+          0.013607796,
+          0.01210818,
+          0.0008
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Exact DXF XY footprint; main package height from STEP .8mm, SoC 1.2mm; U13 .8mm estimated"
+      },
+      {
+        "name": "U13",
+        "shape": "box",
+        "position_m": [
+          -0.0206306,
+          -0.0006188,
+          0.0012
+        ],
+        "size_m": [
+          0.005000194,
+          0.005000194,
+          0.0008
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Exact DXF XY footprint; main package height from STEP .8mm, SoC 1.2mm; U13 .8mm estimated"
+      },
+      {
+        "name": "power shell side",
+        "shape": "box",
+        "position_m": [
+          0.039494989,
+          -0.020915914,
+          0.002405
+        ],
+        "size_m": [
+          0.0079,
+          0.00025,
+          0.00321
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "power shell roof/floor",
+        "shape": "box",
+        "position_m": [
+          0.039494989,
+          -0.016570915,
+          0.000925
+        ],
+        "size_m": [
+          0.0079,
+          0.00844,
+          0.00025
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "power shell side",
+        "shape": "box",
+        "position_m": [
+          0.039494989,
+          -0.012225915,
+          0.002405
+        ],
+        "size_m": [
+          0.0079,
+          0.00025,
+          0.00321
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "power shell roof/floor",
+        "shape": "box",
+        "position_m": [
+          0.039494989,
+          -0.016570915,
+          0.003885
+        ],
+        "size_m": [
+          0.0079,
+          0.00844,
+          0.00025
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "power back stop",
+        "shape": "box",
+        "position_m": [
+          0.035694989,
+          -0.016570915,
+          0.002405
+        ],
+        "size_m": [
+          0.0003,
+          0.00894,
+          0.00321
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "usb shell side",
+        "shape": "box",
+        "position_m": [
+          0.039494989,
+          0.00805497,
+          0.002405
+        ],
+        "size_m": [
+          0.0079,
+          0.00025,
+          0.00321
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "usb shell roof/floor",
+        "shape": "box",
+        "position_m": [
+          0.039494989,
+          0.01239997,
+          0.000925
+        ],
+        "size_m": [
+          0.0079,
+          0.00844,
+          0.00025
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "usb shell side",
+        "shape": "box",
+        "position_m": [
+          0.039494989,
+          0.01674497,
+          0.002405
+        ],
+        "size_m": [
+          0.0079,
+          0.00025,
+          0.00321
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "usb shell roof/floor",
+        "shape": "box",
+        "position_m": [
+          0.039494989,
+          0.01239997,
+          0.003885
+        ],
+        "size_m": [
+          0.0079,
+          0.00844,
+          0.00025
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "usb back stop",
+        "shape": "box",
+        "position_m": [
+          0.035694989,
+          0.01239997,
+          0.002405
+        ],
+        "size_m": [
+          0.0003,
+          0.00894,
+          0.00321
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "SW base",
+        "shape": "box",
+        "position_m": [
+          0.031414,
+          -0.00768,
+          0.0013
+        ],
+        "size_m": [
+          0.0029,
+          0.0048,
+          0.001
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "SW actuator",
+        "shape": "box",
+        "position_m": [
+          0.031414,
+          -0.00768,
+          0.00255
+        ],
+        "size_m": [
+          0.0017,
+          0.0032,
+          0.0004
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "SW base",
+        "shape": "box",
+        "position_m": [
+          0.031414,
+          -0.001457,
+          0.0013
+        ],
+        "size_m": [
+          0.0029,
+          0.0048,
+          0.001
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "SW actuator",
+        "shape": "box",
+        "position_m": [
+          0.031414,
+          -0.001457,
+          0.00255
+        ],
+        "size_m": [
+          0.0017,
+          0.0032,
+          0.0004
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "SW base",
+        "shape": "box",
+        "position_m": [
+          0.031414,
+          0.004766,
+          0.0013
+        ],
+        "size_m": [
+          0.0029,
+          0.0048,
+          0.001
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      },
+      {
+        "name": "SW actuator",
+        "shape": "box",
+        "position_m": [
+          0.031414,
+          0.004766,
+          0.00255
+        ],
+        "size_m": [
+          0.0017,
+          0.0032,
+          0.0004
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Official STEP bounding envelope, simplified"
+      }
+    ],
+    "approximation": "Independent boxes; all socket entry paths open. Small passives omitted from collision. Mounting bores square. Optional WiFi/card parts omitted."
+  },
+  "power_plug": {
+    "primitives": [
+      {
+        "name": "Molded grip",
+        "shape": "box",
+        "position_m": [
+          0.012,
+          0.0,
+          0.0
+        ],
+        "size_m": [
+          0.02,
+          0.0115,
+          0.0065
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Original proxy grip dimensions matching generated prop"
+      },
+      {
+        "name": "Strain relief",
+        "shape": "box",
+        "position_m": [
+          0.025,
+          0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.006,
+          0.0048
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Original prop"
+      },
+      {
+        "name": "Mating shell centre",
+        "shape": "box",
+        "position_m": [
+          -0.0015,
+          0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.00568,
+          0.0026
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "USB-C rounded shell proxy; solid centre and semicircular ends, internal tongue omitted"
+      },
+      {
+        "name": "Mating shell rounded end",
+        "shape": "cylinder",
+        "position_m": [
+          -0.0015,
+          -0.00284,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "radius_m": 0.0013,
+        "length_m": 0.007,
+        "basis": "X-axis cylinder combined with centre box to retain exact 8.28x2.60mm rounded envelope"
+      },
+      {
+        "name": "Mating shell rounded end",
+        "shape": "cylinder",
+        "position_m": [
+          -0.0015,
+          0.00284,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "radius_m": 0.0013,
+        "length_m": 0.007,
+        "basis": "X-axis cylinder combined with centre box to retain exact 8.28x2.60mm rounded envelope"
+      }
+    ]
+  },
+  "usb_plug": {
+    "primitives": [
+      {
+        "name": "Molded grip",
+        "shape": "box",
+        "position_m": [
+          0.012,
+          0.0,
+          0.0
+        ],
+        "size_m": [
+          0.02,
+          0.0115,
+          0.0065
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Original proxy grip dimensions matching generated prop"
+      },
+      {
+        "name": "Strain relief",
+        "shape": "box",
+        "position_m": [
+          0.025,
+          0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.006,
+          0.0048
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "Original prop"
+      },
+      {
+        "name": "Mating shell centre",
+        "shape": "box",
+        "position_m": [
+          -0.0015,
+          0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.00568,
+          0.0026
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basis": "USB-C rounded shell proxy; solid centre and semicircular ends, internal tongue omitted"
+      },
+      {
+        "name": "Mating shell rounded end",
+        "shape": "cylinder",
+        "position_m": [
+          -0.0015,
+          -0.00284,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "radius_m": 0.0013,
+        "length_m": 0.007,
+        "basis": "X-axis cylinder combined with centre box to retain exact 8.28x2.60mm rounded envelope"
+      },
+      {
+        "name": "Mating shell rounded end",
+        "shape": "cylinder",
+        "position_m": [
+          -0.0015,
+          0.00284,
+          0
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "radius_m": 0.0013,
+        "length_m": 0.007,
+        "basis": "X-axis cylinder combined with centre box to retain exact 8.28x2.60mm rounded envelope"
+      }
+    ]
+  }
+}

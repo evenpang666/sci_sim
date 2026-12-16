@@ -27,6 +27,10 @@ instruments:
   fpga_test: procedural_carrier_fixture_with_power_and_jtag_plugs
   fpga_configuration_seconds: 1.0
   fpga_functional_test: timed_proxy_followed_by_power_off
+  rockchip_flash: LubanCat4_independent_asset_and_task_adapter
+  rockchip_process: Debian_update_img_emmc_flash_and_first_boot_proxies
+  rockchip_fault_scenarios: [success, not_recognized, flash_failure, boot_failure]
+  rockchip_expert_and_collection: not_implemented
 tasks:
   - SciSim-MixTransfer-v0
   - SciSim-ThermalCycler-v0
@@ -34,6 +38,7 @@ tasks:
   - SciSim-SlideCleaning-v0
   - SciSim-SpinCoating-v0
   - SciSim-FPGATest-v0
+  - SciSim-RockchipFlash-v0
 cameras:
   names: [frontcam, sidecam, left_wristcam, right_wristcam]
   modality: rgbd
