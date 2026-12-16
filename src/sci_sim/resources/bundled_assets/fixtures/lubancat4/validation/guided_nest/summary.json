@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-16",
+  "fixture_revision": "task-tooling-v5-shallow",
+  "scope": "Shallow placement aid and local access; user does not require reliable passive automatic capture",
+  "nominal_runtime": {
+    "passed": true,
+    "source_max_drift_m": {
+      "board": 0.0,
+      "power_plug": 0.0,
+      "usb_plug": 0.0
+    },
+    "workbench_rest": {
+      "scope": "Initial diagnostic placement on actual workbench, followed by physics; not a robot transfer",
+      "settling_seconds": 1,
+      "measured_seconds": 10,
+      "max_translation_m": 0.0,
+      "max_rotation_degrees": 0.0,
+      "supporting_contact_and_region": true,
+      "facts": {
+        "board_on_bench": true,
+        "board_stable": true,
+        "board_released": true,
+        "usb_connected": false,
+        "power_connected": false,
+        "mr_pressed": false,
+        "host_start_pressed": false,
+        "board_in_pass": false,
+        "board_in_fail": false,
+        "dropped": false,
+        "robot_collision": false,
+        "wrong_port": false
+      },
+      "passed": true
+    },
+    "loaded_task_triangles": 280635
+  },
+  "local_contacts": {
+    "board": true,
+    "power": true,
+    "usb": true,
+    "mr": true,
+    "host": true
+  },
+  "notch_extraction": {
+    "passed": true,
+    "pad_size_m": [
+      0.014,
+      0.006,
+      0.01
+    ],
+    "grip_x_m": -0.02,
+    "bilateral_contact": true,
+    "actual_lift_m": 0.04499232769012451,
+    "released": true,
+    "pad_fixture_contacts": [],
+    "board_on_bench_after_release": true,
+    "initial_pose": {
+      "position_m": [
+        -0.02000000700354576,
+        -0.15000000596046448,
+        0.7808000445365906
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        1.0272272277234151e-07,
+        1.1539003708094242e-07,
+        1.782375704806327e-07
+      ]
+    },
+    "final_pose": {
+      "position_m": [
+        -0.02003910019993782,
+        -0.15001557767391205,
+        0.7807999849319458
+      ],
+      "quaternion_wxyz": [
+        0.9999997019767761,
+        6.613699099489168e-08,
+        -1.2257129533566058e-08,
+        -0.0008603207534179091
+      ]
+    },
+    "scope": "Actual local pad descent, close, 45 mm lift, replace and release through opposing notches; no UR7e reachability claim",
+    "phases": {
+      "setup": {
+        "steps": 120,
+        "max_contact_force_n": 0.2372298471494029,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2372298471494029
+        },
+        "max_penetration_m": 1.862645149230957e-08,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.862645149230957e-08
+        }
+      },
+      "enter_open_notches": {
+        "steps": 240,
+        "max_contact_force_n": 0.23559980028473096,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.23559980028473096
+        },
+        "max_penetration_m": 0.0,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+        }
+      },
+      "grasp_close": {
+        "steps": 168,
+        "max_contact_force_n": 45.69073796395475,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_0",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_1",
+            "scene-0_station0_lubancat4_board"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2359249042375583,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 45.69073796395475,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 44.911731523412385
+        },
+        "max_penetration_m": 7.259634730871767e-05,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.4796071329546976e-07,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 7.259634730871767e-05,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 2.4680062438164896e-08
+        }
+      },
+      "extract": {
+        "steps": 372,
+        "max_contact_force_n": 58.19912964557673,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_0",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_1",
+            "scene-0_station0_lubancat4_board"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 58.19912964557673,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 57.083991862183105
+        },
+        "max_penetration_m": 0.00015855630044825375,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.5636634859438345e-07,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 0.00015855630044825375,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 1.1298918423108262e-07
+        }
+      },
+      "guided_replace": {
+        "steps": 312,
+        "max_contact_force_n": 59.243824568773235,
+        "contact_pairs": [
+          [
+            "scene-0_local_probe_nest_extract_0",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_1",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 59.243824568773235,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 54.520572556045735,
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.6696171073367618
+        },
+        "max_penetration_m": 0.00016667484305799007,
+        "pair_max_penetration_m": {
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 0.00016667484305799007,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 1.9101602788396121e-07,
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+        }
+      },
+      "release": {
+        "steps": 624,
+        "max_contact_force_n": 35.76024824077435,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_0",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_1",
+            "scene-0_station0_lubancat4_board"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.22382652549561394,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 35.76024824077435,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 31.794986258711347
+        },
+        "max_penetration_m": 0.0001667595497565344,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.8593024719848472e-07,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 0.0001667595497565344,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 1.368315416527821e-08
+        }
+      }
+    }
+  },
+  "exploratory_drops": {
+    "case_count": 31,
+    "strict_capture_pass_count": 6,
+    "full_capture_accepted": false,
+    "grid": "27 cases: X/Y=-2,0,+2 mm and yaw=-3,0,+3 deg; 4 extra cases: XY +/-3 mm and roll/pitch +/-2 deg; 14 mm nominal release height",
+    "interpretation": "6/31 satisfy the unchanged tight capture diagnostic; other cases retain offset, hang, tilt or leave the nest. This is not a robot placement success rate or a guaranteed tolerance envelope.",
+    "report_passed": false
+  },
+  "regression_status": "passed",
+  "no_production_predicate_changes": true,
+  "limitations": [
+    "Lab pads 14x6x10 mm and estimated friction; no actual UR7e reachability or full robot episode",
+    "Guide lead-in provides assistance but does not guarantee passive centering",
+    "No clamp or snap; support and guide friction are estimates",
+    "Screws are cosmetic outside interaction paths, cables remain visual",
+    "Board CAD revision and redistribution issues remain recorded separately"
+  ],
+  "sha256": {
+    "src/sci_sim/rockchip_flash/runtime.py": "93b55b4ab3c6c62e68067f43c3e93e0a3b7f68e8b652b0f60501c11b42a80932",
+    "scripts/assets/build_lubancat4_test_nest.py": "f413ea02377b8eb10504bcf0d4efe3daa41d1889045cfe6d42a7d8f349efcbe4",
+    "scripts/assets/render_lubancat4_test_nest.py": "8a5cdcf02541d6bbd1d162eb0bee48ea136fbdfe3496a3e1436c4b7cc5fc6a52",
+    "scripts/validate_rockchip_nest.py": "af8174e4482da916d45b92277f3077e3fda2706417168572e24fa52383daae9b",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_sources.json": "927beccd846da19a3ef5c651502d2f09f6fcf070c93f42f2372ba7289b78d82c",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/guided_test_nest.blend": "f576917d7243793dc1630c359e03a22b292e3e176a3c87c0f69eb6da1c019e04",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/guided_test_nest.glb": "67b24bdfd2b82761ee86747c0bddf7c0ba5e76916c2c1636034fa73fe8e9d712",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest.json": "134ac9888b304049d7fffad43d15e6f6d17d3a4ad364e757c827eab5917cc6b8",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision.json": "084ffa732629733c37b2b3c145f0b452e21bf7d2a7c9ca6c586bbda5415fa57c",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision/guide_y-1_0.obj": "9a964b1f985ed8a3f07e5491077a9d8e209347bbfcd18c7bdecef0512887de9e",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision/guide_y-1_1.obj": "644db6496694df4f50f53baf358dbef2b442fbe8beee638a3984863105bfc50f",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision/guide_y1_0.obj": "430562ffdc93aef0c6ac89b2b2969e353a4730c44eb00c2ed3dbf3874615f243",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision/guide_y1_1.obj": "4fdc8a845cc360e8f8954983c32c301469272831e2b97094bc00e69a3b36dab9",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision/guide_y1_2.obj": "6a87fa3c0240b0ce83f6ae433ac02d719ad7b05fdaf6780b3c52e3ceabebf1ec",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision/guide_rear_0.obj": "a38a9d643595a0bd654e3cb4247878017deec387535d784c6893ba4218d1661c",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision/guide_rear_1.obj": "b354fe3d6373a11f7c076bf6a78ecc780c0000e5da65ede78d9e3076225b4db0",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision/guide_front_0.obj": "a39c2c4ae3d6e6cf17719ec41808615d0e7cd40f01c7f0f120455b493e0ddf2c",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision/guide_front_1.obj": "220c1e78a6748d04f39bd0609c6ebfee7a6370f0537b10cf26b4b5e2ceeb31a0",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_2_-2_0_0_0.json": "b11dcc58ec4bfe15e08cdafdc100628fe6413a8351469dccca4bb909007f8086",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_2_-2_0_0_3.json": "aaf2874bb6a3b9dbf1299e7f34c0f7b261da29f66ac7140524bf959d761ae115",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_0_-2_0_0_0.json": "fcaf8a23a9d09a6a06bf4d3b444990e64fed6ae946f3fcabe0769332096f7312",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-2_2_0_0_0.json": "3a05f923d6f676d7164a6e81686ea5e650b150439e5bed4bfc73b13daec706fe",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-2_0_0_0_-3.json": "71761e11701f08918a7716e8b77ce4e66ff0f6aefbfae3d53fe8f29dd388e8cc",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_3_3_2_2_-3.json": "ec59a443e42be0c30534e13b1c2fdada8c727b4f72f144cba0231a20c8ad6150",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-2_-2_0_0_0.json": "77043953f95c6716e09f0c627c39c5725b50d33279fce2ccc7c0b4ba9d71e034",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-2_2_0_0_3.json": "ee37874d0ed980dff4095b4a6869111fdb0557c2ec0ceafa5fa0ef80b0470e35",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_0_0_0_0_0.json": "e20c3555a837bce13a2e3ee035d5c6041bcd158a764d4ab1b5247cc6c6e8d098",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_3_-3_-2_-2_3.json": "69499aca32364defde13f66e44d4ba8451fd28923ebaab69f169a09e7826de47",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_2_2_0_0_0.json": "1def0100fb409d7bf57dfe36b0535643560cf73ef3ac044702567f4d1c1c80b6",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_0_2_0_0_0.json": "3c7f22e621085d636e31eeb7dde84888e98b84c3f8c1854aeeaf463b4914acd4",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_0_-2_0_0_3.json": "d6ad52b61088230d53143766ed77236de0e75b5ede1ea8c44ec987526fc28193",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-2_0_0_0_3.json": "35680e7b4d1c25637cf20d898c9cfb54f28d7378536ba995fe8419d8ea3601a1",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_0_2_0_0_-3.json": "e80a01ad1d452a56e0d7678bd26276f4f5192d989feeec750fa4e4f185ab6120",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_2_2_0_0_3.json": "c4546954c0dbebc1aee9048ed461ee80f5bd05fb9e1c550bf3edbe9fddde8015",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_2_2_0_0_-3.json": "57dbd90f72732969f978925d2b2343edb2321382a9370a249d0ffda9fa3f2c40",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/nest_extraction.json": "3a9916fc63d6ebfd21f1e36b9e28551ab77d43f37720e3134969941358a9e418",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-3_3_-2_2_3.json": "60cbfea6deb8cf9f7b562319989e568ee27e4e132bee07870de512d69f6ce1af",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-2_0_0_0_0.json": "72156ae61f2580324ec9ea6c4fcca1a53772d16ac0deca682560e0bfe561a79c",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_0_0_0_0_-3.json": "b56a77bc2a3b7f94b83fd9314f1932fd61299cdd21c3dcd1afff5703fba88e82",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_2_0_0_0_3.json": "2790dcafa3f2c2fa4f5570c1ce47322926df7eee12ad51cc68a62f1861886e9e",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_0_0_0_0_3.json": "c6e84de7d8e9432f5c6b3dbff7a65c4935a654130bd5e5b8891bf4c4f713fad3",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_2_0_0_0_-3.json": "892b5e29fa9223da771bb4af4882e9a0083e17ed858ccaea244d139a5bbf808b",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-2_2_0_0_-3.json": "1078221c86de7eadf96fb93a0e38419728a6294e6d042f5f251efd2318c4b9b6",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-2_-2_0_0_-3.json": "c92e15f3a0d37a74c2c2d5e1d2721853c35147e44bb4b26f6c3e2c2faf226675",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_0_-2_0_0_-3.json": "96604fb98676b0bff9b4fd72d273d26a536f427d3810854406b9e2db1cbbe8f3",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-2_-2_0_0_3.json": "9fa825bb4ac7b0a58fde1b8fea868f4e8a01ccc171f92fe22754fa64ce118d6c",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_2_0_0_0_0.json": "2728733c07c48af1dfa68be92f99e6331a7340438803adb4b9d6c86938b44d39",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_0_2_0_0_3.json": "5081bd8b3da323fe363be5a95e7f4f1fab9e44cd726c1ad3b162476a1fd47895",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/nest_report.json": "fc4d84ee2a414683d671510250c561ac9d61fb9aaf3d182b8ad7e535494a9a18",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_2_-2_0_0_-3.json": "585ac72c34d017dc5b273e27a43327ad9408edd4b77cc63afeffb667b4f43ec0",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/drop_-3_-3_2_-2_-3.json": "8699fa73df83e942f330c5e34d00e3d220a2643a54ccbdbac3a6e6be75bdba51",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/wrong_port/contact_report.json": "f67e527d8638a38320c3fd9d883360f0b37a9d431e47482dd5882b8ba56d7b56",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/wrong_port/usb_wrong_power_insert_withdraw.json": "162d15a37f836e64265ec11a945894ef8c46a2fe9c9b53e00378f0f45c478de0",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/regression/report.json": "7686074f5ad62bc18dea0a62d90f5b03d8fab0886f5a21d5d9ecbcbdd2cf5c3a",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/runtime/runtime_report.json": "c26bd4ba56f74b04b4a3253fcdf1f44ff999869f848256d5a18a1db116adfe0d",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/contacts/board_grasp_release.json": "1786bcd06555118babdf7ce61d55de58c041940af4dbd222d9216f04faaee026",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/contacts/usb_insert_withdraw.json": "1a82d6d533bb64efddd203f6639f9b5e8bb13324c607a99005598e67173ab6b9",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/contacts/contact_report.json": "acbb9679045315e05d7855a32f19296e7ab7bbcc51971bfb7ca13287447396e8",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/contacts/power_insert_withdraw.json": "8573818bdba7f469bd53d9823534beaa0fe38583770309ec047a06cef2f3c9ec",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/contacts/mr_press_release.json": "558646b4cfa06d7c2cd90ff62a6db1618b85e98f0678086c9b4d7f6cb14f0a41",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/contacts/host_press_release.json": "c5114ea1b6a241a6f8da0963c6eb6db2bfc8c7f4a1728cd2a2ce8e58dcafcdee"
+  }
+}

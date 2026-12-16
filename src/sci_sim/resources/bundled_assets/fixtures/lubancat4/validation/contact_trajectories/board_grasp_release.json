@@ -1,0 +1,2177 @@
+{
+  "executed": true,
+  "passed": true,
+  "initial_pose": {
+    "position_m": [
+      -0.3100000321865082,
+      -0.16999998688697815,
+      0.7807999849319458
+    ],
+    "quaternion_wxyz": [
+      1.0,
+      1.5525010166328457e-09,
+      -1.3372905982578231e-07,
+      1.931513438080401e-08
+    ]
+  },
+  "final_pose": {
+    "position_m": [
+      -0.3100017309188843,
+      -0.16999821364879608,
+      0.7808000445365906
+    ],
+    "quaternion_wxyz": [
+      1.0,
+      1.6644190736769815e-07,
+      -1.5070150993778952e-07,
+      2.5918814571923576e-05
+    ]
+  },
+  "grasp_region_used": {
+    "name": "free_edges_near_com",
+    "center_m": [
+      -0.02,
+      0,
+      0
+    ],
+    "closing_axis_local": [
+      0,
+      1,
+      0
+    ],
+    "approach_axis_local": [
+      0,
+      0,
+      1
+    ],
+    "grip_width_m": 0.056,
+    "probe_pad_size_m": [
+      0.003,
+      0.002,
+      0.0014
+    ],
+    "size_m": [
+      0.003,
+      0.056,
+      0.0016
+    ],
+    "basis": "Clear PCB edges checked against official STEP; 3x2x1.4mm local physical pads lifted 24.937mm and released. UR gripper access not yet validated"
+  },
+  "bilateral_grasp_contact": true,
+  "actual_lift_m": 0.02477806806564331,
+  "released": true,
+  "scope": "Frictional two-pad grasp/release of actual dynamic board; not a robot gripper policy",
+  "phases": {
+    "setup": {
+      "steps": 96,
+      "max_contact_force_n": 0.5104371982788409,
+      "contact_pairs": [
+        [
+          "scene-0_station0_lubancat4_board",
+          "scene-0_station0_rockchip_source_rack"
+        ]
+      ],
+      "pair_max_force_n": {
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 0.5104371982788409
+      },
+      "max_penetration_m": 1.4047125773686275e-07,
+      "pair_max_penetration_m": {
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 1.4047125773686275e-07
+      }
+    },
+    "grasp_close": {
+      "steps": 144,
+      "max_contact_force_n": 49.84947115502285,
+      "contact_pairs": [
+        [
+          "scene-0_station0_lubancat4_board",
+          "scene-0_station0_rockchip_source_rack"
+        ],
+        [
+          "scene-0_local_probe_board_0",
+          "scene-0_station0_lubancat4_board"
+        ],
+        [
+          "scene-0_local_probe_board_1",
+          "scene-0_station0_lubancat4_board"
+        ]
+      ],
+      "pair_max_force_n": {
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 0.2607032963412318,
+        "scene-0_local_probe_board_0 | scene-0_station0_lubancat4_board": 49.84947115502285,
+        "scene-0_local_probe_board_1 | scene-0_station0_lubancat4_board": 48.58643751791731
+      },
+      "max_penetration_m": 0.00010902486246777698,
+      "pair_max_penetration_m": {
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 2.934135920895642e-07,
+        "scene-0_local_probe_board_0 | scene-0_station0_lubancat4_board": 0.0,
+        "scene-0_local_probe_board_1 | scene-0_station0_lubancat4_board": 0.00010902486246777698
+      }
+    },
+    "grasp_lift": {
+      "steps": 300,
+      "max_contact_force_n": 56.04345044267064,
+      "contact_pairs": [
+        [
+          "scene-0_station0_lubancat4_board",
+          "scene-0_station0_rockchip_source_rack"
+        ],
+        [
+          "scene-0_local_probe_board_0",
+          "scene-0_station0_lubancat4_board"
+        ],
+        [
+          "scene-0_local_probe_board_1",
+          "scene-0_station0_lubancat4_board"
+        ]
+      ],
+      "pair_max_force_n": {
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 0.08430285758036563,
+        "scene-0_local_probe_board_0 | scene-0_station0_lubancat4_board": 56.04345044267064,
+        "scene-0_local_probe_board_1 | scene-0_station0_lubancat4_board": 54.58723372134089
+      },
+      "max_penetration_m": 0.0001525566476630047,
+      "pair_max_penetration_m": {
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 3.3895016713358928e-06,
+        "scene-0_local_probe_board_0 | scene-0_station0_lubancat4_board": 0.0,
+        "scene-0_local_probe_board_1 | scene-0_station0_lubancat4_board": 0.0001525566476630047
+      }
+    },
+    "grasp_lower": {
+      "steps": 240,
+      "max_contact_force_n": 56.00856982499371,
+      "contact_pairs": [
+        [
+          "scene-0_local_probe_board_0",
+          "scene-0_station0_lubancat4_board"
+        ],
+        [
+          "scene-0_local_probe_board_1",
+          "scene-0_station0_lubancat4_board"
+        ],
+        [
+          "scene-0_station0_lubancat4_board",
+          "scene-0_station0_rockchip_source_rack"
+        ]
+      ],
+      "pair_max_force_n": {
+        "scene-0_local_probe_board_0 | scene-0_station0_lubancat4_board": 56.00856982499371,
+        "scene-0_local_probe_board_1 | scene-0_station0_lubancat4_board": 54.560894505242864,
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 0.3038694446285359
+      },
+      "max_penetration_m": 0.00015249894931912422,
+      "pair_max_penetration_m": {
+        "scene-0_local_probe_board_0 | scene-0_station0_lubancat4_board": 0.0,
+        "scene-0_local_probe_board_1 | scene-0_station0_lubancat4_board": 0.00015249894931912422,
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 7.602193363709375e-08
+      }
+    },
+    "release": {
+      "steps": 264,
+      "max_contact_force_n": 45.884950673620004,
+      "contact_pairs": [
+        [
+          "scene-0_station0_lubancat4_board",
+          "scene-0_station0_rockchip_source_rack"
+        ],
+        [
+          "scene-0_local_probe_board_0",
+          "scene-0_station0_lubancat4_board"
+        ],
+        [
+          "scene-0_local_probe_board_1",
+          "scene-0_station0_lubancat4_board"
+        ]
+      ],
+      "pair_max_force_n": {
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 0.21391269113722383,
+        "scene-0_local_probe_board_0 | scene-0_station0_lubancat4_board": 45.884950673620004,
+        "scene-0_local_probe_board_1 | scene-0_station0_lubancat4_board": 44.81933571488565
+      },
+      "max_penetration_m": 0.00015211052959784865,
+      "pair_max_penetration_m": {
+        "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_source_rack": 1.2084802847311948e-07,
+        "scene-0_local_probe_board_0 | scene-0_station0_lubancat4_board": 0.0,
+        "scene-0_local_probe_board_1 | scene-0_station0_lubancat4_board": 0.00015211052959784865
+      }
+    }
+  },
+  "trajectory": [
+    {
+      "time_s": 0.041666668839752674,
+      "phase": "setup",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7807999849319458
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.4668850667476363e-07,
+            -2.0816645474042161e-07,
+            3.575013618473122e-10
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.08333333767950535,
+      "phase": "setup",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            -4.971043021662069e-10,
+            -6.970751087465032e-08,
+            3.344822019357707e-08
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.12500000651925802,
+      "phase": "setup",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000023841858,
+            -0.16999998688697815,
+            0.7807999849319458
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            4.8483830283885254e-09,
+            -8.949243124334316e-09,
+            -1.4039066797977284e-08
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.1666666753590107,
+      "phase": "setup",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.31000006198883057,
+            -0.16999998688697815,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            9.629910202590963e-09,
+            -2.1787147375107452e-07,
+            2.289968961122213e-07
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.20833334419876337,
+      "phase": "setup",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.31000006198883057,
+            -0.16999998688697815,
+            0.7807999849319458
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            9.636892173148226e-08,
+            -1.1589362003405768e-07,
+            2.1402365746325813e-07
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.25000001303851604,
+      "phase": "setup",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.31000006198883057,
+            -0.17000000178813934,
+            0.7807999849319458
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6559822313411132e-07,
+            -1.352567977619401e-07,
+            1.2676370886310906e-07
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.2916666818782687,
+      "phase": "setup",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.17000000178813934,
+            0.7807999849319458
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            5.194367158622981e-09,
+            -8.916512683754263e-08,
+            2.6158832611145044e-07
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.3333333507180214,
+      "phase": "setup",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.31000006198883057,
+            -0.16999998688697815,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            9.447910898074952e-09,
+            -6.099939753312356e-08,
+            6.004463415365535e-08
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.37500001955777407,
+      "phase": "setup",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999997198581696,
+            0.7807999849319458
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            -2.7696631654805515e-09,
+            7.0378303185236746e-09,
+            -1.3616507921199172e-08
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.41666668839752674,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.4583333572372794,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.5000000260770321,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.5416666949167848,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.5833333637565374,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.6250000325962901,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.6666667014360428,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.7083333702757955,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.7500000391155481,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.7916667079553008,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.8333333767950535,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.8750000456348062,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.9166667144745588,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100000321865082,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            7.087205933231644e-09,
+            -1.967970035821054e-07,
+            5.513729917083765e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 0.9583333833143115,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.31000006198883057,
+            -0.16999998688697815,
+            0.7808001041412354
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            -9.436916137417484e-09,
+            2.665804998969179e-08,
+            7.547106939398418e-09
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.0000000521540642,
+      "phase": "grasp_close",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998021364212036,
+            -0.16993017494678497,
+            0.7808032631874084
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            -5.0479529818403535e-06,
+            4.114871990168467e-05,
+            -0.00017281771579291672
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.0416667209938169,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998334288597107,
+            -0.16992776095867157,
+            0.7815164923667908
+          ],
+          "quaternion_wxyz": [
+            0.9999655485153198,
+            -0.00023292556579690427,
+            0.008299603126943111,
+            -0.00011247850488871336
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.0833333898335695,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998149514198303,
+            -0.16992849111557007,
+            0.7826961278915405
+          ],
+          "quaternion_wxyz": [
+            0.9999883770942688,
+            -0.00012723912368528545,
+            0.004818380810320377,
+            -0.00012971308024134487
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.1250000586733222,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099813759326935,
+            -0.1699286699295044,
+            0.7837361693382263
+          ],
+          "quaternion_wxyz": [
+            0.999988317489624,
+            -0.00012531582615338266,
+            0.004841882269829512,
+            -0.00013418363232631236
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.1666667275130749,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998262763023376,
+            -0.16992798447608948,
+            0.7846784591674805
+          ],
+          "quaternion_wxyz": [
+            0.999972939491272,
+            -0.0002031021867878735,
+            0.00735380919650197,
+            -0.00011945874575758353
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.2083333963528275,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099824786186218,
+            -0.16992807388305664,
+            0.7857388854026794
+          ],
+          "quaternion_wxyz": [
+            0.9999762177467346,
+            -0.00018994217680301517,
+            0.006891633849591017,
+            -0.00011970524064963683
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.2500000651925802,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099815547466278,
+            -0.1699284315109253,
+            0.7868486046791077
+          ],
+          "quaternion_wxyz": [
+            0.9999866485595703,
+            -0.00013689766637980938,
+            0.005169063340872526,
+            -0.00012927483476232737
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.291666734032333,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998173356056213,
+            -0.16992837190628052,
+            0.7878649234771729
+          ],
+          "quaternion_wxyz": [
+            0.9999832510948181,
+            -0.00015558824816253036,
+            0.005801512859761715,
+            -0.00012778883683495224
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.3333334028720856,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998241901397705,
+            -0.16992805898189545,
+            0.7888620495796204
+          ],
+          "quaternion_wxyz": [
+            0.9999759197235107,
+            -0.00019069114932790399,
+            0.006932450458407402,
+            -0.00012077715655323118
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.3750000717118382,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099821209907532,
+            -0.169928178191185,
+            0.7899295687675476
+          ],
+          "quaternion_wxyz": [
+            0.9999803304672241,
+            -0.00017107452731579542,
+            0.006281402427703142,
+            -0.000123197038192302
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.416666740551591,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998173356056213,
+            -0.16992835700511932,
+            0.7909988164901733
+          ],
+          "quaternion_wxyz": [
+            0.9999844431877136,
+            -0.00014913984341546893,
+            0.005581843201071024,
+            -0.0001276195253012702
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.4583334093913436,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982031583786,
+            -0.16992822289466858,
+            0.7920169830322266
+          ],
+          "quaternion_wxyz": [
+            0.9999809861183167,
+            -0.00016726758622098714,
+            0.0061746397987008095,
+            -0.00012520040036179125
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.5000000782310963,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998221039772034,
+            -0.16992813348770142,
+            0.7930430173873901
+          ],
+          "quaternion_wxyz": [
+            0.9999784827232361,
+            -0.00017973339708987623,
+            0.006569401826709509,
+            -0.00012222104123793542
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.541666747070849,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998197197914124,
+            -0.16992820799350739,
+            0.7941043972969055
+          ],
+          "quaternion_wxyz": [
+            0.9999815225601196,
+            -0.000164883240358904,
+            0.006076236255466938,
+            -0.00012463924940675497
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.5833334159106016,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099818229675293,
+            -0.16992829740047455,
+            0.7951538562774658
+          ],
+          "quaternion_wxyz": [
+            0.9999827742576599,
+            -0.00015813755453564227,
+            0.005871874280273914,
+            -0.00012634863378480077
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.6250000847503543,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982031583786,
+            -0.1699281930923462,
+            0.796180009841919
+          ],
+          "quaternion_wxyz": [
+            0.9999803900718689,
+            -0.00017025198030751199,
+            0.006267364602535963,
+            -0.0001244268933078274
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.666666753590107,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099821209907532,
+            -0.1699281632900238,
+            0.7972186207771301
+          ],
+          "quaternion_wxyz": [
+            0.9999798536300659,
+            -0.00017286547517869622,
+            0.006344430614262819,
+            -0.0001233271905221045
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.7083334224298596,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998197197914124,
+            -0.16992825269699097,
+            0.7982721924781799
+          ],
+          "quaternion_wxyz": [
+            0.9999817609786987,
+            -0.0001635108928894624,
+            0.006043152417987585,
+            -0.0001250207278644666
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.7500000912696123,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998194217681885,
+            -0.16992825269699097,
+            0.7993137836456299
+          ],
+          "quaternion_wxyz": [
+            0.9999818205833435,
+            -0.00016318568668793887,
+            0.0060423300601542,
+            -0.00012531608808785677
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.791666760109365,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099820017814636,
+            -0.1699281930923462,
+            0.8003469109535217
+          ],
+          "quaternion_wxyz": [
+            0.9999803900718689,
+            -0.00017016817582771182,
+            0.006261808797717094,
+            -0.00012413105287123471
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.8333334289491177,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099820613861084,
+            -0.16992822289466858,
+            0.8013901710510254
+          ],
+          "quaternion_wxyz": [
+            0.999980628490448,
+            -0.0001693130616331473,
+            0.006223446689546108,
+            -0.00012422824511304498
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.8750000977888703,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998197197914124,
+            -0.16992825269699097,
+            0.8024374842643738
+          ],
+          "quaternion_wxyz": [
+            0.9999815225601196,
+            -0.00016474202857352793,
+            0.00607861764729023,
+            -0.0001248836051672697
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.916666766628623,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998197197914124,
+            -0.16992823779582977,
+            0.8034771680831909
+          ],
+          "quaternion_wxyz": [
+            0.9999812841415405,
+            -0.00016612432955298573,
+            0.006129857152700424,
+            -0.00012486132618505508
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 1.9583334354683757,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099820017814636,
+            -0.16992820799350739,
+            0.8045154809951782
+          ],
+          "quaternion_wxyz": [
+            0.9999806880950928,
+            -0.0001687794429017231,
+            0.0062141502276062965,
+            -0.00012443008017726243
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.0000001043081284,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982031583786,
+            -0.16992823779582977,
+            0.8055589199066162
+          ],
+          "quaternion_wxyz": [
+            0.9999809861183167,
+            -0.00016751213115639985,
+            0.0061699505895376205,
+            -0.00012444000458344817
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.041666773147881,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998292565345764,
+            -0.16992786526679993,
+            0.805496096611023
+          ],
+          "quaternion_wxyz": [
+            0.9999698996543884,
+            -0.00021585458307527006,
+            0.00775501923635602,
+            -0.000115861083031632
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.0833334419876337,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099818229675293,
+            -0.16992829740047455,
+            0.8055745959281921
+          ],
+          "quaternion_wxyz": [
+            0.9999833106994629,
+            -0.00015649445413146168,
+            0.005781386513262987,
+            -0.00012512903776951134
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.1250001108273864,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099815845489502,
+            -0.16992847621440887,
+            0.8056024312973022
+          ],
+          "quaternion_wxyz": [
+            0.9999871253967285,
+            -0.00013275942183099687,
+            0.0050682746805250645,
+            -0.00013120833318680525
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.166666779667139,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998218059539795,
+            -0.1699281483888626,
+            0.8055407404899597
+          ],
+          "quaternion_wxyz": [
+            0.9999780058860779,
+            -0.0001809383975341916,
+            0.0066243866458535194,
+            -0.000123217876534909
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.2083334485068917,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099823594093323,
+            -0.16992804408073425,
+            0.8055321574211121
+          ],
+          "quaternion_wxyz": [
+            0.9999765157699585,
+            -0.00018829418695531785,
+            0.006848690565675497,
+            -0.00012045026232954115
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.2500001173466444,
+      "phase": "grasp_lift",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099817633628845,
+            -0.16992828249931335,
+            0.8055780529975891
+          ],
+          "quaternion_wxyz": [
+            0.9999838471412659,
+            -0.00015285077097360045,
+            0.005687730852514505,
+            -0.0001263634185306728
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.291666786186397,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982568025589,
+            -0.1699279248714447,
+            0.8044699430465698
+          ],
+          "quaternion_wxyz": [
+            0.999972939491272,
+            -0.00020359728659968823,
+            0.007362845353782177,
+            -0.00011833093594759703
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.3333334550261497,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099821209907532,
+            -0.1699281930923462,
+            0.8034746050834656
+          ],
+          "quaternion_wxyz": [
+            0.9999807476997375,
+            -0.00016872817650437355,
+            0.006197215057909489,
+            -0.00012326818250585347
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.3750001238659024,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099816143512726,
+            -0.1699284315109253,
+            0.8024693131446838
+          ],
+          "quaternion_wxyz": [
+            0.9999861121177673,
+            -0.0001399469474563375,
+            0.005273533519357443,
+            -0.00012955715646967292
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.416666792705655,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982031583786,
+            -0.16992820799350739,
+            0.8013878464698792
+          ],
+          "quaternion_wxyz": [
+            0.9999803304672241,
+            -0.0001703737216303125,
+            0.006277215201407671,
+            -0.00012496620183810592
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.4583334615454078,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099823594093323,
+            -0.16992807388305664,
+            0.8003271222114563
+          ],
+          "quaternion_wxyz": [
+            0.9999771118164062,
+            -0.00018552223627921194,
+            0.006761827506124973,
+            -0.00012127228546887636
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.5000001303851604,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998191237449646,
+            -0.16992825269699097,
+            0.7993172407150269
+          ],
+          "quaternion_wxyz": [
+            0.9999822378158569,
+            -0.00016103958478197455,
+            0.00595898786559701,
+            -0.0001250951609108597
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.541666799224913,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099817633628845,
+            -0.16992829740047455,
+            0.7982837557792664
+          ],
+          "quaternion_wxyz": [
+            0.9999834895133972,
+            -0.0001544883125461638,
+            0.005749860778450966,
+            -0.00012719683581963181
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.583333468064666,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982031583786,
+            -0.1699281632900238,
+            0.7972177267074585
+          ],
+          "quaternion_wxyz": [
+            0.9999797940254211,
+            -0.00017317732272204012,
+            0.006366382353007793,
+            -0.00012405464076437056
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.6250001369044185,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099822402000427,
+            -0.16992813348770142,
+            0.7961745262145996
+          ],
+          "quaternion_wxyz": [
+            0.9999794363975525,
+            -0.0001749807852320373,
+            0.006409513298422098,
+            -0.00012288682046346366
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.666666805744171,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998191237449646,
+            -0.16992826759815216,
+            0.7951507568359375
+          ],
+          "quaternion_wxyz": [
+            0.9999822974205017,
+            -0.00016078451881185174,
+            0.005955317057669163,
+            -0.00012540041643660516
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.708333474583924,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099818825721741,
+            -0.16992825269699097,
+            0.79410719871521
+          ],
+          "quaternion_wxyz": [
+            0.9999820590019226,
+            -0.00016209240129683167,
+            0.006001487839967012,
+            -0.00012572882405947894
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.7500001434236765,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982031583786,
+            -0.1699281930923462,
+            0.7930529713630676
+          ],
+          "quaternion_wxyz": [
+            0.9999800324440002,
+            -0.00017188343917950988,
+            0.0063178809359669685,
+            -0.00012391593190841377
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.791666812263429,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099820911884308,
+            -0.1699281930923462,
+            0.7920147180557251
+          ],
+          "quaternion_wxyz": [
+            0.9999805688858032,
+            -0.00016977703489828855,
+            0.006235702894628048,
+            -0.00012397162208799273
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.833333481103182,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998194217681885,
+            -0.16992826759815216,
+            0.7909813523292542
+          ],
+          "quaternion_wxyz": [
+            0.9999819397926331,
+            -0.00016282769502140582,
+            0.0060208565555512905,
+            -0.00012514967238530517
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.8750001499429345,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998194217681885,
+            -0.16992823779582977,
+            0.7899360060691833
+          ],
+          "quaternion_wxyz": [
+            0.9999812841415405,
+            -0.00016559437790419906,
+            0.006117105949670076,
+            -0.00012496982526499778
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.916666818782687,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099820613861084,
+            -0.1699281930923462,
+            0.7888888716697693
+          ],
+          "quaternion_wxyz": [
+            0.9999804496765137,
+            -0.00016992499877233058,
+            0.006256211549043655,
+            -0.00012408899783622473
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 2.95833348762244,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982031583786,
+            -0.16992822289466858,
+            0.7878508567810059
+          ],
+          "quaternion_wxyz": [
+            0.9999809861183167,
+            -0.0001673097285674885,
+            0.006163064856082201,
+            -0.0001244813174707815
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.0000001564621925,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998194217681885,
+            -0.16992825269699097,
+            0.7868126034736633
+          ],
+          "quaternion_wxyz": [
+            0.9999815225601196,
+            -0.00016456843877676874,
+            0.006077638827264309,
+            -0.0001249036140507087
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.041666825301945,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099820017814636,
+            -0.16992820799350739,
+            0.7857677340507507
+          ],
+          "quaternion_wxyz": [
+            0.9999810457229614,
+            -0.00016707238683011383,
+            0.006160025484859943,
+            -0.00012470992805901915
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.083333494141698,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982031583786,
+            -0.16992820799350739,
+            0.7847239375114441
+          ],
+          "quaternion_wxyz": [
+            0.9999807476997375,
+            -0.00016862578922882676,
+            0.006213060580193996,
+            -0.00012418077676557004
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.1250001629814506,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.309982031583786,
+            -0.16992823779582977,
+            0.7836850881576538
+          ],
+          "quaternion_wxyz": [
+            0.999981164932251,
+            -0.00016661094559822232,
+            0.0061404830776154995,
+            -0.00012460254947654903
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.1666668318212032,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998194217681885,
+            -0.16992823779582977,
+            0.7826443910598755
+          ],
+          "quaternion_wxyz": [
+            0.9999813437461853,
+            -0.0001658085675444454,
+            0.006116192787885666,
+            -0.00012492014502640814
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.208333500660956,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.30998197197914124,
+            -0.16992820799350739,
+            0.7816007733345032
+          ],
+          "quaternion_wxyz": [
+            0.9999809861183167,
+            -0.00016721803694963455,
+            0.006164015270769596,
+            -0.00012457789853215218
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.2500001695007086,
+      "phase": "grasp_lower",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3099806010723114,
+            -0.1699296236038208,
+            0.7808022499084473
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.2802086075680563e-06,
+            2.5750978238647804e-05,
+            -0.0001570190506754443
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.2916668383404613,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            -4.192504832190025e-08,
+            -1.2853514874677785e-07,
+            2.543835580581799e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.333333507180214,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017011165619,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            -8.598605383269842e-09,
+            -1.228358144089725e-07,
+            2.5440440367674455e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.3750001760199666,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.31000179052352905,
+            -0.16999822854995728,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            5.15382900800887e-08,
+            -1.1705529345817922e-07,
+            2.552022851887159e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.4166668448597193,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.0599686106615991e-07,
+            -8.474997059693123e-08,
+            2.5632021788624115e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.458333513699472,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.0801097261037285e-07,
+            -9.716739413079267e-08,
+            2.5881159672280774e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.5000001825392246,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.0507952907801155e-07,
+            -8.924359917727998e-08,
+            2.587228846095968e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.5416668513789773,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.0665667105058674e-07,
+            -8.865774248079106e-08,
+            2.5878898668452166e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.58333352021873,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.0843260866977289e-07,
+            -8.746746971155517e-08,
+            2.5894551072269678e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.6250001890584826,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.0568913211272957e-07,
+            -8.32884197166095e-08,
+            2.5900806576828472e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.6666668578982353,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.0592171406642592e-07,
+            -8.386615490962868e-08,
+            2.5886609364533797e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.708333526737988,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.7500001955777407,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.7916668644174933,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.833333533257246,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.8750002020969987,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.9166668709367514,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 3.958333539776504,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 4.000000208616257,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 4.041666877456009,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 4.083333546295762,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 4.125000215135515,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 4.166666883975267,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 4.20833355281502,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 4.250000221654773,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 4.291666890494525,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    },
+    {
+      "time_s": 4.333333559334278,
+      "phase": "release",
+      "objects": {
+        "station0_lubancat4_board": {
+          "position_m": [
+            -0.3100017309188843,
+            -0.16999821364879608,
+            0.7808000445365906
+          ],
+          "quaternion_wxyz": [
+            1.0,
+            1.6644190736769815e-07,
+            -1.5070150993778952e-07,
+            2.5918814571923576e-05
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,745 @@
+{
+  "asset_directory": "/mnt/Project/EIWorkspace/sci_sim/src/sci_sim/resources/bundled_assets/fixtures/lubancat4",
+  "seed": 42,
+  "scope": "Real-asset loading/reset/10-second rest and visual update invariants",
+  "not_validated": [
+    "robot grasp/release",
+    "physical plug insertion/removal",
+    "MR fingertip press",
+    "expert episode"
+  ],
+  "asset_revision": "EBF410116V1R2_20251107 reference; see documented inherited CAD/silk discrepancies",
+  "proxy_scope": "Firmware, timing, first-boot/reboot, host messages and indicators are simulation proxies",
+  "dependency_check": {
+    "legacy_task_imports": []
+  },
+  "glb_assets": {
+    "board": {
+      "path": "/mnt/Project/EIWorkspace/sci_sim/src/sci_sim/resources/bundled_assets/fixtures/lubancat4/board.glb",
+      "bytes": 18570568,
+      "sha256": "45fb59c952560341b1c15e76b2cfc857d05904a78fc04619b49973a8fa32b707",
+      "triangle_count": 263109,
+      "self_contained": true,
+      "bounds_m": [
+        [
+          -0.04610000178217888,
+          -0.02800000086426735,
+          -0.006400000303983688
+        ],
+        [
+          0.04344499111175537,
+          0.029530011117458344,
+          0.01729000173509121
+        ]
+      ],
+      "size_m": [
+        0.08954499289393425,
+        0.05753001198172569,
+        0.023690002039074898
+      ],
+      "embedded_images": [
+        {
+          "name": "pcb_top",
+          "mime_type": "image/png",
+          "size_px": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "pcb_top_orm",
+          "mime_type": "image/png",
+          "size_px": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "pcb_bottom",
+          "mime_type": "image/png",
+          "size_px": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "pcb_bottom_orm",
+          "mime_type": "image/png",
+          "size_px": [
+            4096,
+            4096
+          ]
+        }
+      ]
+    },
+    "power_plug": {
+      "path": "/mnt/Project/EIWorkspace/sci_sim/src/sci_sim/resources/bundled_assets/fixtures/lubancat4/power_plug.glb",
+      "bytes": 17184,
+      "sha256": "c87d22ec56cc930771336b437844991fa2594c9d1c599c130cf6889257bfa951",
+      "triangle_count": 580,
+      "self_contained": true,
+      "bounds_m": [
+        [
+          -0.004999999888241291,
+          -0.005750000011175871,
+          -0.0032500000670552254
+        ],
+        [
+          0.02850000048056245,
+          0.005750000011175871,
+          0.0032500000670552254
+        ]
+      ],
+      "size_m": [
+        0.03350000036880374,
+        0.011500000022351742,
+        0.006500000134110451
+      ],
+      "embedded_images": []
+    },
+    "usb_plug": {
+      "path": "/mnt/Project/EIWorkspace/sci_sim/src/sci_sim/resources/bundled_assets/fixtures/lubancat4/usb_plug.glb",
+      "bytes": 17124,
+      "sha256": "a17f851d2690834e7b1f426f8d69394faf9fa7572cb2c729cd56d7263b920908",
+      "triangle_count": 580,
+      "self_contained": true,
+      "bounds_m": [
+        [
+          -0.004999999888241291,
+          -0.005750000011175871,
+          -0.0032500000670552254
+        ],
+        [
+          0.02850000048056245,
+          0.005750000011175871,
+          0.0032500000670552254
+        ]
+      ],
+      "size_m": [
+        0.03350000036880374,
+        0.011500000022351742,
+        0.006500000134110451
+      ],
+      "embedded_images": []
+    }
+  },
+  "total_runtime_triangles": 264269,
+  "triangle_budget_pass": true,
+  "task_actor_triangles": {
+    "station0_rockchip_workbench": 5680,
+    "station0_rockchip_source_rack": 264,
+    "station0_rockchip_pass_area": 72,
+    "station0_rockchip_fail_area": 72,
+    "station0_rockchip_cable_rest": 60,
+    "station0_rockchip_host": 80,
+    "station0_lubancat4_board": 263109,
+    "station0_lubancat4_power_plug": 580,
+    "station0_lubancat4_usb_plug": 580,
+    "station0_rockchip_screen": 2,
+    "station0_rkdevtool_upgrade_key": 12,
+    "station0_rockchip_label_source_rack": 2,
+    "station0_rockchip_label_instrument": 2,
+    "station0_rockchip_label_pass_area": 2,
+    "station0_rockchip_label_fail_area": 2,
+    "station0_rockchip_label_cable_rack": 2,
+    "station0_rockchip_label_host_key": 2,
+    "station0_rockchip_power_cable_0": 64,
+    "station0_rockchip_power_cable_1": 64,
+    "station0_rockchip_power_cable_2": 64,
+    "station0_rockchip_power_cable_3": 64,
+    "station0_rockchip_power_cable_4": 64,
+    "station0_rockchip_power_cable_5": 64,
+    "station0_rockchip_power_cable_6": 64,
+    "station0_rockchip_power_cable_7": 64,
+    "station0_rockchip_power_cable_8": 64,
+    "station0_rockchip_power_cable_9": 64,
+    "station0_rockchip_power_cable_10": 64,
+    "station0_rockchip_power_cable_11": 64,
+    "station0_rockchip_power_cable_12": 64,
+    "station0_rockchip_power_cable_13": 64,
+    "station0_rockchip_power_cable_14": 64,
+    "station0_rockchip_power_cable_15": 64,
+    "station0_rockchip_power_cable_16": 64,
+    "station0_rockchip_power_cable_17": 64,
+    "station0_rockchip_power_cable_18": 64,
+    "station0_rockchip_power_cable_19": 64,
+    "station0_rockchip_power_cable_20": 64,
+    "station0_rockchip_power_cable_21": 64,
+    "station0_rockchip_power_cable_22": 64,
+    "station0_rockchip_power_cable_23": 64,
+    "station0_rockchip_power_cable_24": 64,
+    "station0_rockchip_power_cable_25": 64,
+    "station0_rockchip_power_cable_26": 64,
+    "station0_rockchip_power_cable_27": 64,
+    "station0_rockchip_power_cable_28": 64,
+    "station0_rockchip_power_cable_29": 64,
+    "station0_rockchip_power_cable_30": 64,
+    "station0_rockchip_power_cable_31": 64,
+    "station0_rockchip_power_cable_32": 64,
+    "station0_rockchip_power_cable_33": 64,
+    "station0_rockchip_power_cable_34": 64,
+    "station0_rockchip_power_cable_35": 64,
+    "station0_rockchip_power_cable_36": 64,
+    "station0_rockchip_power_cable_37": 64,
+    "station0_rockchip_power_cable_38": 64,
+    "station0_rockchip_power_cable_39": 64,
+    "station0_rockchip_power_cable_40": 64,
+    "station0_rockchip_power_cable_41": 64,
+    "station0_rockchip_power_cable_42": 64,
+    "station0_rockchip_power_cable_43": 64,
+    "station0_rockchip_power_cable_44": 64,
+    "station0_rockchip_power_cable_45": 64,
+    "station0_rockchip_power_cable_46": 64,
+    "station0_rockchip_power_cable_47": 64,
+    "station0_rockchip_power_cable_48": 64,
+    "station0_rockchip_power_cable_49": 64,
+    "station0_rockchip_power_cable_50": 64,
+    "station0_rockchip_power_cable_51": 64,
+    "station0_rockchip_power_cable_52": 64,
+    "station0_rockchip_power_cable_53": 64,
+    "station0_rockchip_power_cable_54": 64,
+    "station0_rockchip_power_cable_55": 64,
+    "station0_rockchip_power_cable_56": 64,
+    "station0_rockchip_power_cable_57": 64,
+    "station0_rockchip_power_cable_58": 64,
+    "station0_rockchip_power_cable_59": 64,
+    "station0_rockchip_power_cable_60": 64,
+    "station0_rockchip_power_cable_61": 64,
+    "station0_rockchip_power_cable_62": 64,
+    "station0_rockchip_power_cable_63": 64,
+    "station0_rockchip_usb_cable_0": 64,
+    "station0_rockchip_usb_cable_1": 64,
+    "station0_rockchip_usb_cable_2": 64,
+    "station0_rockchip_usb_cable_3": 64,
+    "station0_rockchip_usb_cable_4": 64,
+    "station0_rockchip_usb_cable_5": 64,
+    "station0_rockchip_usb_cable_6": 64,
+    "station0_rockchip_usb_cable_7": 64,
+    "station0_rockchip_usb_cable_8": 64,
+    "station0_rockchip_usb_cable_9": 64,
+    "station0_rockchip_usb_cable_10": 64,
+    "station0_rockchip_usb_cable_11": 64,
+    "station0_rockchip_usb_cable_12": 64,
+    "station0_rockchip_usb_cable_13": 64,
+    "station0_rockchip_usb_cable_14": 64,
+    "station0_rockchip_usb_cable_15": 64,
+    "station0_rockchip_usb_cable_16": 64,
+    "station0_rockchip_usb_cable_17": 64,
+    "station0_rockchip_usb_cable_18": 64,
+    "station0_rockchip_usb_cable_19": 64,
+    "station0_rockchip_usb_cable_20": 64,
+    "station0_rockchip_usb_cable_21": 64,
+    "station0_rockchip_usb_cable_22": 64,
+    "station0_rockchip_usb_cable_23": 64,
+    "station0_rockchip_usb_cable_24": 64,
+    "station0_rockchip_usb_cable_25": 64,
+    "station0_rockchip_usb_cable_26": 64,
+    "station0_rockchip_usb_cable_27": 64,
+    "station0_rockchip_usb_cable_28": 64,
+    "station0_rockchip_usb_cable_29": 64,
+    "station0_rockchip_usb_cable_30": 64,
+    "station0_rockchip_usb_cable_31": 64,
+    "station0_rockchip_usb_cable_32": 64,
+    "station0_rockchip_usb_cable_33": 64,
+    "station0_rockchip_usb_cable_34": 64,
+    "station0_rockchip_usb_cable_35": 64,
+    "station0_rockchip_usb_cable_36": 64,
+    "station0_rockchip_usb_cable_37": 64,
+    "station0_rockchip_usb_cable_38": 64,
+    "station0_rockchip_usb_cable_39": 64,
+    "station0_rockchip_usb_cable_40": 64,
+    "station0_rockchip_usb_cable_41": 64,
+    "station0_rockchip_usb_cable_42": 64,
+    "station0_rockchip_usb_cable_43": 64,
+    "station0_rockchip_usb_cable_44": 64,
+    "station0_rockchip_usb_cable_45": 64,
+    "station0_rockchip_usb_cable_46": 64,
+    "station0_rockchip_usb_cable_47": 64,
+    "station0_rockchip_usb_cable_48": 64,
+    "station0_rockchip_usb_cable_49": 64,
+    "station0_rockchip_usb_cable_50": 64,
+    "station0_rockchip_usb_cable_51": 64,
+    "station0_rockchip_usb_cable_52": 64,
+    "station0_rockchip_usb_cable_53": 64,
+    "station0_rockchip_usb_cable_54": 64,
+    "station0_rockchip_usb_cable_55": 64,
+    "station0_rockchip_usb_cable_56": 64,
+    "station0_rockchip_usb_cable_57": 64,
+    "station0_rockchip_usb_cable_58": 64,
+    "station0_rockchip_usb_cable_59": 64,
+    "station0_rockchip_usb_cable_60": 64,
+    "station0_rockchip_usb_cable_61": 64,
+    "station0_rockchip_usb_cable_62": 64,
+    "station0_rockchip_usb_cable_63": 64,
+    "station0_rockchip_led_0": 960,
+    "station0_rockchip_led_1": 960
+  },
+  "total_scene_task_triangles": 280635,
+  "task_triangle_budget_pass": true,
+  "triangle_scope": "Loaded board, plugs, task fixtures, host, labels, visual cables and indicators; robot/table excluded",
+  "collision_file_consistent": true,
+  "asset_contract_sha256": "0b0270c87958361e19f2d29e3246dd94c20c4be075de0d2bc0f341f9ba929459",
+  "collision_file_sha256": "d4c975a3fcb7d36b8804f7648bfd9f1aaec67235c04d66a37acd3ba5c3d33442",
+  "environment": {
+    "physics_backend": "physx_cpu",
+    "render_backend": "sapien_cuda",
+    "simulation_frequency_hz": 240,
+    "control_frequency_hz": 20
+  },
+  "settling_seconds": 1.0,
+  "measured_seconds": 10.0,
+  "max_translation_m": {
+    "board": 0.0,
+    "power_plug": 0.0,
+    "usb_plug": 0.0
+  },
+  "max_rotation_degrees": {
+    "board": 0.0,
+    "power_plug": 0.0,
+    "usb_plug": 0.0
+  },
+  "feedback_preserves_rigid_poses": true,
+  "facts_after_rest": {
+    "board_on_bench": false,
+    "board_stable": true,
+    "board_released": true,
+    "usb_connected": false,
+    "power_connected": false,
+    "mr_pressed": false,
+    "host_start_pressed": false,
+    "board_in_pass": false,
+    "board_in_fail": false,
+    "dropped": false,
+    "robot_collision": false,
+    "wrong_port": false
+  },
+  "measured": {
+    "facts": {
+      "board_on_bench": false,
+      "board_stable": true,
+      "board_released": true,
+      "usb_connected": false,
+      "power_connected": false,
+      "mr_pressed": false,
+      "host_start_pressed": false,
+      "board_in_pass": false,
+      "board_in_fail": false,
+      "dropped": false,
+      "robot_collision": false,
+      "wrong_port": false
+    },
+    "insertions": {
+      "power": {
+        "seated": false,
+        "within_mating_envelope": false,
+        "axial_error_m": -0.06333617774661277,
+        "lateral_error_m": 0.22174631384708376,
+        "axis_alignment": 0.9999999999999957,
+        "roll_ok": true,
+        "physical_contact": false
+      },
+      "usb": {
+        "seated": false,
+        "within_mating_envelope": false,
+        "axial_error_m": 0.012663827260177328,
+        "lateral_error_m": 0.19282389019027174,
+        "axis_alignment": 0.9999999999999957,
+        "roll_ok": true,
+        "physical_contact": false
+      }
+    },
+    "board_linear_speed_m_s": 0.0,
+    "board_angular_speed_rad_s": 0.0
+  },
+  "state_after_rest": {
+    "scenario": "success",
+    "timing": {
+      "detection_seconds": 0.25,
+      "detection_timeout_seconds": 3.0,
+      "flash_seconds": 3.0,
+      "first_boot_seconds": 2.0,
+      "reboot_seconds": 1.0,
+      "boot_seconds": 2.0,
+      "settle_seconds": 0.3
+    },
+    "phase": "place_board",
+    "success": false,
+    "failed": false,
+    "failure_reason": "",
+    "board_result": "pending",
+    "result_reason": "",
+    "powered": false,
+    "maskrom_recognized": false,
+    "mr_was_held_at_power_on": false,
+    "host_status": "Place the board on the bench",
+    "progress": 0.0,
+    "detection_dwell": 0.0,
+    "detection_elapsed": 0.0,
+    "flash_dwell": 0.0,
+    "first_boot_dwell": 0.0,
+    "reboot_dwell": 0.0,
+    "boot_dwell": 0.0,
+    "settle_dwell": 0.0,
+    "previous_host_start_pressed": false,
+    "previous_power_connected": false
+  },
+  "contact_validation": "Not executed; resting contacts only",
+  "rest_stability_pass": true,
+  "workbench_rest": {
+    "scope": "Initial diagnostic placement on actual workbench, followed by physics; not a robot transfer",
+    "settling_seconds": 1,
+    "measured_seconds": 10,
+    "max_translation_m": 0.0,
+    "max_rotation_degrees": 0.0,
+    "supporting_contact_and_region": true,
+    "facts": {
+      "board_on_bench": true,
+      "board_stable": true,
+      "board_released": true,
+      "usb_connected": false,
+      "power_connected": false,
+      "mr_pressed": false,
+      "host_start_pressed": false,
+      "board_in_pass": false,
+      "board_in_fail": false,
+      "dropped": false,
+      "robot_collision": false,
+      "wrong_port": false
+    },
+    "passed": true
+  },
+  "sorting_diagnostics": {
+    "cases": [
+      {
+        "board_result": "pass",
+        "diagnostic_region": "pass_area",
+        "settling_seconds": 1.0,
+        "initial_board_pose": [
+          [
+            0.9983924627304077,
+            0.00012084838090231642,
+            0.05667844042181969,
+            0.28551486134529114
+          ],
+          [
+            -0.00012065011105732992,
+            1.0,
+            -6.919914085301571e-06,
+            -0.2255796194076538
+          ],
+          [
+            -0.05667844042181969,
+            7.052972250676248e-08,
+            0.9983924627304077,
+            0.773603618144989
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "measured_facts": {
+          "board_on_bench": false,
+          "board_stable": true,
+          "board_released": true,
+          "usb_connected": false,
+          "power_connected": false,
+          "mr_pressed": false,
+          "host_start_pressed": false,
+          "board_in_pass": true,
+          "board_in_fail": false,
+          "dropped": false,
+          "robot_collision": false,
+          "wrong_port": false
+        },
+        "supporting_contact_and_region": true,
+        "opposite_region_false": true,
+        "expected_task_success": true,
+        "task_success": true,
+        "task_failed": false,
+        "failure_reason": "",
+        "phase": "complete",
+        "scope": "Initial diagnostic placement on real tray before state updates; no robot transfer was executed",
+        "passed": true
+      },
+      {
+        "board_result": "pass",
+        "diagnostic_region": "fail_area",
+        "settling_seconds": 1.0,
+        "initial_board_pose": [
+          [
+            0.9983925223350525,
+            0.00012035639520036057,
+            0.0566779300570488,
+            0.2844599187374115
+          ],
+          [
+            -0.00012016209802823141,
+            1.0,
+            -6.836093234596774e-06,
+            -0.02908943220973015
+          ],
+          [
+            -0.0566779300570488,
+            1.456510290154256e-08,
+            0.9983925223350525,
+            0.773603618144989
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "measured_facts": {
+          "board_on_bench": false,
+          "board_stable": true,
+          "board_released": true,
+          "usb_connected": false,
+          "power_connected": false,
+          "mr_pressed": false,
+          "host_start_pressed": false,
+          "board_in_pass": false,
+          "board_in_fail": true,
+          "dropped": false,
+          "robot_collision": false,
+          "wrong_port": false
+        },
+        "supporting_contact_and_region": true,
+        "opposite_region_false": true,
+        "expected_task_success": false,
+        "task_success": false,
+        "task_failed": true,
+        "failure_reason": "incorrect_sort",
+        "phase": "failed",
+        "scope": "Initial diagnostic placement on real tray before state updates; no robot transfer was executed",
+        "passed": true
+      },
+      {
+        "board_result": "fail",
+        "diagnostic_region": "pass_area",
+        "settling_seconds": 1.0,
+        "initial_board_pose": [
+          [
+            0.9983924627304077,
+            0.0001277402334380895,
+            0.05667843297123909,
+            0.2855149805545807
+          ],
+          [
+            -0.00012753720511682332,
+            1.0,
+            -7.199500032584183e-06,
+            -0.22557948529720306
+          ],
+          [
+            -0.05667843297123909,
+            -4.0681925383978523e-08,
+            0.9983924627304077,
+            0.773603618144989
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "measured_facts": {
+          "board_on_bench": false,
+          "board_stable": true,
+          "board_released": true,
+          "usb_connected": false,
+          "power_connected": false,
+          "mr_pressed": false,
+          "host_start_pressed": false,
+          "board_in_pass": true,
+          "board_in_fail": false,
+          "dropped": false,
+          "robot_collision": false,
+          "wrong_port": false
+        },
+        "supporting_contact_and_region": true,
+        "opposite_region_false": true,
+        "expected_task_success": false,
+        "task_success": false,
+        "task_failed": true,
+        "failure_reason": "incorrect_sort",
+        "phase": "failed",
+        "scope": "Initial diagnostic placement on real tray before state updates; no robot transfer was executed",
+        "passed": true
+      },
+      {
+        "board_result": "fail",
+        "diagnostic_region": "fail_area",
+        "settling_seconds": 1.0,
+        "initial_board_pose": [
+          [
+            0.9983924627304077,
+            0.00012650821008719504,
+            0.05667837709188461,
+            0.2844599783420563
+          ],
+          [
+            -0.00012631432036869228,
+            1.0,
+            -7.003219252510462e-06,
+            -0.029089273884892464
+          ],
+          [
+            -0.05667837709188461,
+            -1.6732951735320967e-07,
+            0.9983924627304077,
+            0.773603618144989
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "measured_facts": {
+          "board_on_bench": false,
+          "board_stable": true,
+          "board_released": true,
+          "usb_connected": false,
+          "power_connected": false,
+          "mr_pressed": false,
+          "host_start_pressed": false,
+          "board_in_pass": false,
+          "board_in_fail": true,
+          "dropped": false,
+          "robot_collision": false,
+          "wrong_port": false
+        },
+        "supporting_contact_and_region": true,
+        "opposite_region_false": true,
+        "expected_task_success": true,
+        "task_success": true,
+        "task_failed": false,
+        "failure_reason": "",
+        "phase": "complete",
+        "scope": "Initial diagnostic placement on real tray before state updates; no robot transfer was executed",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "resets": [
+    {
+      "seed": 42,
+      "phase": "place_board",
+      "scenario": "success",
+      "layout": {
+        "source_rack": [
+          -0.31929946048981356,
+          -0.15937108421177665,
+          0.76
+        ],
+        "instrument": [
+          -0.012953194158076664,
+          -0.159766679640514,
+          0.76
+        ],
+        "pass_area": [
+          0.2851499436193976,
+          -0.22557659379268066,
+          0.76
+        ],
+        "fail_area": [
+          0.2840949262682936,
+          -0.029086481505583697,
+          0.76
+        ],
+        "cable_rack": [
+          -0.3021906355658152,
+          0.04548182200842883,
+          0.76
+        ],
+        "controller": [
+          -0.006688576375715005,
+          0.19291297392195814,
+          0.76
+        ]
+      },
+      "facts": {
+        "board_on_bench": false,
+        "board_stable": true,
+        "board_released": true,
+        "usb_connected": false,
+        "power_connected": false,
+        "mr_pressed": false,
+        "host_start_pressed": false,
+        "board_in_pass": false,
+        "board_in_fail": false,
+        "dropped": false,
+        "robot_collision": false,
+        "wrong_port": false
+      }
+    },
+    {
+      "seed": 43,
+      "phase": "place_board",
+      "scenario": "success",
+      "layout": {
+        "source_rack": [
+          -0.3088992223294607,
+          -0.1696982474582199,
+          0.76
+        ],
+        "instrument": [
+          -0.02398675130767218,
+          -0.15683104596379366,
+          0.76
+        ],
+        "pass_area": [
+          0.2680269466329837,
+          -0.22180475895336232,
+          0.76
+        ],
+        "fail_area": [
+          0.27702557326000676,
+          -0.012471439413593445,
+          0.76
+        ],
+        "cable_rack": [
+          -0.31053655738758545,
+          0.04787090888383004,
+          0.76
+        ],
+        "controller": [
+          0.0086702576149577,
+          0.17884248456460136,
+          0.76
+        ]
+      },
+      "facts": {
+        "board_on_bench": false,
+        "board_stable": true,
+        "board_released": true,
+        "usb_connected": false,
+        "power_connected": false,
+        "mr_pressed": false,
+        "host_start_pressed": false,
+        "board_in_pass": false,
+        "board_in_fail": false,
+        "dropped": false,
+        "robot_collision": false,
+        "wrong_port": false
+      }
+    }
+  ],
+  "preview_seed": 43,
+  "preview_views": [
+    "board_close",
+    "host_close",
+    "station_top",
+    "board_collision_overlay",
+    "board_collision_proxy"
+  ],
+  "passed": true
+}

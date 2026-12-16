@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "authored_date": "2026-12-16",
+  "authoring": "Original repository fixture tooling, authored in Blender 5.3.0",
+  "revision": "task-tooling-v5-shallow",
+  "source_class": "Original fixture geometry; no official CAD mesh is copied into the fixture",
+  "geometry_basis": "Placement aid designed around the local board contract; dimensions and friction are engineering assumptions, not manufactured-tooling measurements",
+  "board_reference": {
+    "file": "asset_contract.json",
+    "sha256": "0b0270c87958361e19f2d29e3246dd94c20c4be075de0d2bc0f341f9ba929459"
+  },
+  "license_status": "Original project tooling. No separate license grant is added here. The referenced board and presentation board retain the restrictions recorded in sources.json.",
+  "builder": "scripts/assets/build_lubancat4_test_nest.py",
+  "files_sha256": {
+    "guided_test_nest.blend": "f576917d7243793dc1630c359e03a22b292e3e176a3c87c0f69eb6da1c019e04",
+    "guided_test_nest.glb": "67b24bdfd2b82761ee86747c0bddf7c0ba5e76916c2c1636034fa73fe8e9d712",
+    "test_nest.json": "134ac9888b304049d7fffad43d15e6f6d17d3a4ad364e757c827eab5917cc6b8",
+    "test_nest_collision.json": "084ffa732629733c37b2b3c145f0b452e21bf7d2a7c9ca6c586bbda5415fa57c",
+    "test_nest_collision/guide_y-1_0.obj": "9a964b1f985ed8a3f07e5491077a9d8e209347bbfcd18c7bdecef0512887de9e",
+    "test_nest_collision/guide_y-1_1.obj": "644db6496694df4f50f53baf358dbef2b442fbe8beee638a3984863105bfc50f",
+    "test_nest_collision/guide_y1_0.obj": "430562ffdc93aef0c6ac89b2b2969e353a4730c44eb00c2ed3dbf3874615f243",
+    "test_nest_collision/guide_y1_1.obj": "4fdc8a845cc360e8f8954983c32c301469272831e2b97094bc00e69a3b36dab9",
+    "test_nest_collision/guide_y1_2.obj": "6a87fa3c0240b0ce83f6ae433ac02d719ad7b05fdaf6780b3c52e3ceabebf1ec",
+    "test_nest_collision/guide_rear_0.obj": "a38a9d643595a0bd654e3cb4247878017deec387535d784c6893ba4218d1661c",
+    "test_nest_collision/guide_rear_1.obj": "b354fe3d6373a11f7c076bf6a78ecc780c0000e5da65ede78d9e3076225b4db0",
+    "test_nest_collision/guide_front_0.obj": "a39c2c4ae3d6e6cf17719ec41808615d0e7cd40f01c7f0f120455b493e0ddf2c",
+    "test_nest_collision/guide_front_1.obj": "220c1e78a6748d04f39bd0609c6ebfee7a6370f0537b10cf26b4b5e2ceeb31a0"
+  }
+}

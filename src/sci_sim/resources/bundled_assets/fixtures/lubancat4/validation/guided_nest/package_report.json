@@ -1,0 +1,83 @@
+{
+  "wheel": ".agents/validation/rockchip-guided-wheel/sci_sim-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "80412a1284e525f03bba349219d412dafb57dbd5fd056bdb02f266eff21cf2c8",
+  "files": {
+    "guided_test_nest.blend": {
+      "matched": true,
+      "sha256": "f576917d7243793dc1630c359e03a22b292e3e176a3c87c0f69eb6da1c019e04"
+    },
+    "guided_test_nest.glb": {
+      "matched": true,
+      "sha256": "67b24bdfd2b82761ee86747c0bddf7c0ba5e76916c2c1636034fa73fe8e9d712"
+    },
+    "test_nest.json": {
+      "matched": true,
+      "sha256": "134ac9888b304049d7fffad43d15e6f6d17d3a4ad364e757c827eab5917cc6b8"
+    },
+    "test_nest_sources.json": {
+      "matched": true,
+      "sha256": "927beccd846da19a3ef5c651502d2f09f6fcf070c93f42f2372ba7289b78d82c"
+    },
+    "test_nest_collision.json": {
+      "matched": true,
+      "sha256": "084ffa732629733c37b2b3c145f0b452e21bf7d2a7c9ca6c586bbda5415fa57c"
+    },
+    "test_nest_collision/guide_y-1_0.obj": {
+      "matched": true,
+      "sha256": "9a964b1f985ed8a3f07e5491077a9d8e209347bbfcd18c7bdecef0512887de9e"
+    },
+    "test_nest_collision/guide_y-1_1.obj": {
+      "matched": true,
+      "sha256": "644db6496694df4f50f53baf358dbef2b442fbe8beee638a3984863105bfc50f"
+    },
+    "test_nest_collision/guide_y1_0.obj": {
+      "matched": true,
+      "sha256": "430562ffdc93aef0c6ac89b2b2969e353a4730c44eb00c2ed3dbf3874615f243"
+    },
+    "test_nest_collision/guide_y1_1.obj": {
+      "matched": true,
+      "sha256": "4fdc8a845cc360e8f8954983c32c301469272831e2b97094bc00e69a3b36dab9"
+    },
+    "test_nest_collision/guide_y1_2.obj": {
+      "matched": true,
+      "sha256": "6a87fa3c0240b0ce83f6ae433ac02d719ad7b05fdaf6780b3c52e3ceabebf1ec"
+    },
+    "test_nest_collision/guide_rear_0.obj": {
+      "matched": true,
+      "sha256": "a38a9d643595a0bd654e3cb4247878017deec387535d784c6893ba4218d1661c"
+    },
+    "test_nest_collision/guide_rear_1.obj": {
+      "matched": true,
+      "sha256": "b354fe3d6373a11f7c076bf6a78ecc780c0000e5da65ede78d9e3076225b4db0"
+    },
+    "test_nest_collision/guide_front_0.obj": {
+      "matched": true,
+      "sha256": "a39c2c4ae3d6e6cf17719ec41808615d0e7cd40f01c7f0f120455b493e0ddf2c"
+    },
+    "test_nest_collision/guide_front_1.obj": {
+      "matched": true,
+      "sha256": "220c1e78a6748d04f39bd0609c6ebfee7a6370f0537b10cf26b4b5e2ceeb31a0"
+    },
+    "board.glb": {
+      "matched": true,
+      "sha256": "45fb59c952560341b1c15e76b2cfc857d05904a78fc04619b49973a8fa32b707"
+    },
+    "asset_contract.json": {
+      "matched": true,
+      "sha256": "0b0270c87958361e19f2d29e3246dd94c20c4be075de0d2bc0f341f9ba929459"
+    },
+    "power_plug.glb": {
+      "matched": true,
+      "sha256": "c87d22ec56cc930771336b437844991fa2594c9d1c599c130cf6889257bfa951"
+    },
+    "usb_plug.glb": {
+      "matched": true,
+      "sha256": "a17f851d2690834e7b1f426f8d69394faf9fa7572cb2c729cd56d7263b920908"
+    },
+    "runtime.py": {
+      "matched": true
+    }
+  },
+  "all_package_bytes_match": true,
+  "scope": "Current source, visual, collision and contract bytes in final wheel; isolated installed contract loading checked separately. Not a new installed physics episode."
+}

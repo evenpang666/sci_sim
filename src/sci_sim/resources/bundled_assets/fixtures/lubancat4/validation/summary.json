@@ -1,0 +1,111 @@
+{
+  "packaged_at": "2026-12-16T11:20:15.616772+08:00",
+  "scope": "Local engineering review and physical laboratory probes; not full robot task execution",
+  "verdict": {
+    "local_runtime_and_probes": "SHIP WITH NOTES",
+    "exact_v1r2_visual_acceptance": "NO-SHIP",
+    "complete_robot_expert": "NOT EXECUTED"
+  },
+  "seed": 42,
+  "environment": {
+    "mani_skill": "3.0.1",
+    "sapien": "3.0.3",
+    "gymnasium": "1.4.0",
+    "numpy": "1.26.4"
+  },
+  "metrics": {
+    "asset_glb_triangles": 264269,
+    "loaded_task_triangles_excluding_robot_table": 275219,
+    "source_rest_max_translation_m": {
+      "board": 0.0,
+      "power_plug": 0.0,
+      "usb_plug": 0.0
+    },
+    "source_rest_max_rotation_degrees": {
+      "board": 0.0,
+      "power_plug": 0.0,
+      "usb_plug": 0.0
+    },
+    "workbench_rest_max_translation_m": 0.0,
+    "workbench_rest_max_rotation_degrees": 0.0,
+    "board_local_probe_lift_m": 0.02477806806564331,
+    "power_retention": {
+      "measured_seconds": 10.000000521540642,
+      "sampled_physics_steps": 2400,
+      "all_steps_seated": true,
+      "unseated_steps": 0,
+      "max_drift_from_inserted_pose_m": 8.700590115040541e-05,
+      "max_axial_error_m": 2.9485426044399796e-06,
+      "max_lateral_error_m": 5.5639220751879335e-05
+    },
+    "usb_retention": {
+      "measured_seconds": 10.000000521540642,
+      "sampled_physics_steps": 2400,
+      "all_steps_seated": true,
+      "unseated_steps": 0,
+      "max_drift_from_inserted_pose_m": 8.822273230180144e-05,
+      "max_axial_error_m": 6.259231416908398e-06,
+      "max_lateral_error_m": 5.512175108848381e-05
+    },
+    "wrong_port_retention": {
+      "measured_seconds": 10.000000521540642,
+      "sampled_physics_steps": 2400,
+      "all_steps_seated": true,
+      "unseated_steps": 0,
+      "max_drift_from_inserted_pose_m": 8.838313806336373e-05,
+      "max_axial_error_m": 2.7695936148403364e-06,
+      "max_lateral_error_m": 5.305929085006388e-05
+    },
+    "mr_contact_and_release": true,
+    "four_sorting_pairs_pass": true,
+    "host_press_release": {
+      "fact_edge_sequence": [
+        true,
+        false
+      ],
+      "mr_false_throughout": true,
+      "max_contact_force_n": 0.26304757595062256
+    }
+  },
+  "artifact_hash_capture": "Current asset and code hashes captured after final runtime, regression, all contact actions and wrong-port reruns; final checks use the delivered contract metadata",
+  "sha256": {
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/asset_contract.json": "0b0270c87958361e19f2d29e3246dd94c20c4be075de0d2bc0f341f9ba929459",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/collision.json": "d4c975a3fcb7d36b8804f7648bfd9f1aaec67235c04d66a37acd3ba5c3d33442",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/sources.json": "9e9846db8b474935175b771dea494bb18d00519625a4d5f70acbd61c6f833892",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/board.glb": "45fb59c952560341b1c15e76b2cfc857d05904a78fc04619b49973a8fa32b707",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/power_plug.glb": "c87d22ec56cc930771336b437844991fa2594c9d1c599c130cf6889257bfa951",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/usb_plug.glb": "a17f851d2690834e7b1f426f8d69394faf9fa7572cb2c729cd56d7263b920908",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/runtime_report.json": "cac2c6734751f748a1d8bda81f92ccef628ddd986e2bacd70b77a0deb7fe2609",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/contact_report.json": "7d22231068da10254ec14b02891adb2e458f046e66b1b7344c3dfe9a6862449e",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/wrong_port_report.json": "3cac42ae3329b7968bb93638def5f1710fe495d026b139efd0f920592fbac8f5",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/regression_report.json": "8750f87a61e3c13462f5b302523e903085a39526e10ae7117f82643aad44fefe",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/contact_trajectories/board_grasp_release.json": "f23e83fa9aa471678bc40de59db29d9fd77fbd1860676001f0e25384ff584285",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/contact_trajectories/usb_insert_withdraw.json": "c968dd23d4efd549488c8ba8b14c2a9ab63c86172d622173d9cd715874ff0f5a",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/contact_trajectories/power_insert_withdraw.json": "b2b723669bc5735079c27f8d1b2e8af1e8beb2763bfa17533fd15cb622f18d9a",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/contact_trajectories/usb_wrong_power_insert_withdraw.json": "742a886edd6632688db1eba6b41aa6618040d1829c13e216a9a9b5668124d294",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/contact_trajectories/mr_press_release.json": "cdb1735b88cfbeb4ccfe67d0146010b3dd2c9e1e326cd5177e8e2f090f77bfc2",
+    "src/sci_sim/rockchip_flash/runtime.py": "e27c02cb46ce12aca195222728983bf79d64d9a9de2c0adcd76fc67def69afad",
+    "src/sci_sim/rockchip_flash/state.py": "e0edcd382497581b99b8891a38d8509658e96a5cb1b373cbfd21d8c639a7d933",
+    "scripts/validate_rockchip_runtime.py": "421b38ed8c512d2135bdfd6912eca75d1df0b62c380b3a19033c523414ab99a4",
+    "scripts/validate_rockchip_contacts.py": "b60878162d8d98627c7f00871323c8b1169ce0dfb2db7943f5fbdfa72ace5742",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/lubancat4.blend": "8dfd8ba82c0b91f5455f500ece8d61329b303aa1778f0afe20f01a25f5a495a1",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/state_report.json": "3a315dd53db384a3ac0ba72c0d988c576353b7fbccf341f817cddc6402ce54bb",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/blender_report.json": "c6b10b94a7bece7d38b1dcd5e35eee42df2f4b30203e267a7b2d0096b21e75a4",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/host_report.json": "b022418d932e53f5bf1e95d6fd4481238cc57f873ee00dd3e07ffbfbb71cc2bb",
+    "src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/contact_trajectories/host_press_release.json": "055f5f4bd5958bce9eff497d92310dcf80470b9b8a25dd1e796ef47ef7ff6fc5",
+    "scripts/assets/prepare_lubancat4_contract.py": "0d66e5187ae249da2b8ffa38b9d2e5cefe332da19380610b0da23ca37cdd8112",
+    "scripts/assets/audit_lubancat4_blend.py": "7cb55c12afac6dcc937435ffa2aa3b0650df7e60e624af400fe658b2d21bdf9d",
+    "scripts/assets/build_lubancat4.py": "7cb3383c07e77edcff493e3be8540dc4c5c505c85ee37e5558b3cd5552de2116",
+    "scripts/assets/tessellate_lubancat4.py": "41bb90c74279840e5bc11eadcd8882ff86e25c1012add79230d359725c28bc96",
+    "scripts/prepare_lubancat4_textures.py": "99d5b68824b904c4fd003cb3c908705e4897fa8c870575f3f3ed1a02836079dc"
+  },
+  "limitations": [
+    "Official STEP reused across hardware revisions; bottom DXF carries older revision text; exact V1R2 per-component visual match is unaccepted",
+    "Official CAD-derived redistribution permission remains unverified",
+    "Physical tests use ideal kinematic laboratory pads and estimated friction; no UR7e reachability or full robot transfer",
+    "Contact forces diagnose the solver and ideal actuator; no damage/connector detent/spring/electrical model",
+    "Cables are visual only; board/plug mass, inertia and friction remain estimates",
+    "Firmware, recognition, timing, boot, reboot, host feedback and LEDs are simulation proxies",
+    "Host key test substitutes a compliant laboratory fingertip for one diagnostic finger reference; production fact measurement and thresholds remain unchanged"
+  ]
+}

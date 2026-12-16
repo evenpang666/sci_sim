@@ -1,0 +1,558 @@
+{
+  "scope": "Local physical laboratory probes; not expert execution",
+  "actions": {
+    "usb": {
+      "executed": true,
+      "passed": true,
+      "plug": "usb",
+      "socket": "power",
+      "facts_at_insertion": {
+        "board_on_bench": true,
+        "board_stable": true,
+        "board_released": true,
+        "usb_connected": false,
+        "power_connected": false,
+        "mr_pressed": false,
+        "host_start_pressed": false,
+        "board_in_pass": false,
+        "board_in_fail": false,
+        "dropped": false,
+        "robot_collision": false,
+        "wrong_port": true
+      },
+      "expected_connection_facts_pass": true,
+      "bilateral_grasp_contact": true,
+      "gravity_retention_error_m": 6.291510362643749e-05,
+      "initial_pose": {
+        "position_m": [
+          0.04244498163461685,
+          -0.16657091677188873,
+          0.783204972743988
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          5.377636114189954e-09,
+          4.065277003917345e-09,
+          4.9674632407459285e-08
+        ]
+      },
+      "insertion_pose": {
+        "position_m": [
+          0.02238617092370987,
+          -0.16652525961399078,
+          0.7832098603248596
+        ],
+        "quaternion_wxyz": [
+          0.9999977350234985,
+          0.0008705234504304826,
+          0.00012080587475793436,
+          0.0019345816690474749
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          0.04240792244672775,
+          -0.16664738953113556,
+          0.7831758260726929
+        ],
+        "quaternion_wxyz": [
+          0.9999613165855408,
+          -0.0004970540176145732,
+          0.008782632648944855,
+          -0.0001418525498593226
+        ]
+      },
+      "pre_release_insertion": {
+        "seated": false,
+        "within_mating_envelope": true,
+        "axial_error_m": -5.878041265421547e-05,
+        "lateral_error_m": 2.698888290396609e-05,
+        "axis_alignment": 0.9999924914340167,
+        "roll_ok": true,
+        "physical_contact": false
+      },
+      "insertion": {
+        "seated": true,
+        "within_mating_envelope": true,
+        "axial_error_m": -2.9877286121424173e-05,
+        "lateral_error_m": 5.5990526065822175e-05,
+        "axis_alignment": 0.9998422752439718,
+        "roll_ok": true,
+        "physical_contact": true
+      },
+      "released_connection": {
+        "seated": true,
+        "within_mating_envelope": true,
+        "axial_error_m": -2.9877286121424173e-05,
+        "lateral_error_m": 5.5990526065822175e-05,
+        "axis_alignment": 0.9998422752439718,
+        "roll_ok": true,
+        "physical_contact": true
+      },
+      "release_drift_m": 6.76633499097079e-05,
+      "withdrawal": {
+        "seated": false,
+        "within_mating_envelope": false,
+        "axial_error_m": 0.01996373259523697,
+        "lateral_error_m": 9.521272933952914e-05,
+        "axis_alignment": 0.999845683597725,
+        "roll_ok": true,
+        "physical_contact": false
+      },
+      "retention": {
+        "measured_seconds": 10.000000521540642,
+        "sampled_physics_steps": 2400,
+        "all_steps_seated": true,
+        "unseated_steps": 0,
+        "max_drift_from_inserted_pose_m": 6.76633499097079e-05,
+        "max_axial_error_m": 2.9877286121424173e-05,
+        "max_lateral_error_m": 5.5990526065822175e-05
+      },
+      "board_final_pose": {
+        "position_m": [
+          -0.020000023767352104,
+          -0.15000000596046448,
+          0.7807999849319458
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          4.233732919800559e-09,
+          -1.2429550722004024e-09,
+          -1.1406698519067504e-07
+        ]
+      },
+      "scope": "Two-pad physical rigid connector insertion/withdrawal, no flexible cable force or electrical contact model",
+      "phases": {
+        "setup": {
+          "steps": 96,
+          "max_contact_force_n": 0.19785751734531237,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.19785751734531237
+          },
+          "max_penetration_m": 2.60770320892334e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.60770320892334e-08
+          }
+        },
+        "plug_grasp": {
+          "steps": 168,
+          "max_contact_force_n": 11.06420224329662,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_local_probe_usb_support",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_0",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_1",
+              "scene-0_station0_lubancat4_usb_plug"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.19673178764821056,
+            "scene-0_local_probe_usb_support | scene-0_station0_lubancat4_usb_plug": 0.08823524147395648,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 11.057874523810252,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 11.06420224329662
+          },
+          "max_penetration_m": 0.00015403024735860527,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.816079020500183e-08,
+            "scene-0_local_probe_usb_support | scene-0_station0_lubancat4_usb_plug": 1.781162097813649e-07,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 6.662448299721291e-07,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 0.00015403024735860527
+          }
+        },
+        "lower_setup_support": {
+          "steps": 96,
+          "max_contact_force_n": 11.797850410752472,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_local_probe_usb_support",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_0",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_1",
+              "scene-0_station0_lubancat4_usb_plug"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.19673178764821056,
+            "scene-0_local_probe_usb_support | scene-0_station0_lubancat4_usb_plug": 0.0460222304544926,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 11.797850410752472,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 11.796888862047929
+          },
+          "max_penetration_m": 0.00019245977455284446,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.816079020500183e-08,
+            "scene-0_local_probe_usb_support | scene-0_station0_lubancat4_usb_plug": 3.904664822584891e-07,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 5.31178193341475e-06,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 0.00019245977455284446
+          }
+        },
+        "plug_hold_against_gravity": {
+          "steps": 72,
+          "max_contact_force_n": 11.689422942787452,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_local_probe_usb_0",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_1",
+              "scene-0_station0_lubancat4_usb_plug"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.19673178764821056,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 11.689422942787452,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 11.689419170916073
+          },
+          "max_penetration_m": 0.00019034475553780794,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.816079020500183e-08,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 5.2366071940923575e-06,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 0.00019034475553780794
+          }
+        },
+        "insert": {
+          "steps": 528,
+          "max_contact_force_n": 11.770555559705599,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_local_probe_usb_0",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_1",
+              "scene-0_station0_lubancat4_usb_plug"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.19704320326764407,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 11.713474067271937,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 11.770555559705599
+          },
+          "max_penetration_m": 0.00019247269665356725,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.909211277961731e-08,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 7.443683443852933e-06,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 0.00019247269665356725
+          }
+        },
+        "release_inserted_plug": {
+          "steps": 120,
+          "max_contact_force_n": 10.022788014917506,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_local_probe_usb_0",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_1",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_lubancat4_usb_plug"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2507554443997651,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 9.960773055289792,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 10.022788014917506,
+            "scene-0_station0_lubancat4_board | scene-0_station0_lubancat4_usb_plug": 0.4614084345859923
+          },
+          "max_penetration_m": 0.0001919422356877476,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 3.119930624961853e-08,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 7.302702215383761e-06,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 0.0001919422356877476,
+            "scene-0_station0_lubancat4_board | scene-0_station0_lubancat4_usb_plug": 1.7524613213026896e-05
+          }
+        },
+        "released_connection_retention": {
+          "steps": 2400,
+          "max_contact_force_n": 0.2221261344606465,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_lubancat4_usb_plug"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2221261344606465,
+            "scene-0_station0_lubancat4_board | scene-0_station0_lubancat4_usb_plug": 0.14866303365119457
+          },
+          "max_penetration_m": 6.019320721861732e-07,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0,
+            "scene-0_station0_lubancat4_board | scene-0_station0_lubancat4_usb_plug": 6.019320721861732e-07
+          }
+        },
+        "regrasp_inserted_plug": {
+          "steps": 144,
+          "max_contact_force_n": 10.138846603892796,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_1",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_0",
+              "scene-0_station0_lubancat4_usb_plug"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2263493965758864,
+            "scene-0_station0_lubancat4_board | scene-0_station0_lubancat4_usb_plug": 0.1517727472826443,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 10.112800950918635,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 10.138846603892796
+          },
+          "max_penetration_m": 0.0001312035310547799,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 3.073364140959711e-08,
+            "scene-0_station0_lubancat4_board | scene-0_station0_lubancat4_usb_plug": 5.908681487198919e-06,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 0.0001312035310547799,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 0.0
+          }
+        },
+        "withdraw": {
+          "steps": 528,
+          "max_contact_force_n": 22.096578330071917,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_local_probe_usb_0",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_local_probe_usb_1",
+              "scene-0_station0_lubancat4_usb_plug"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_lubancat4_usb_plug"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2242619380922142,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 22.096578330071917,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 22.002519133428414,
+            "scene-0_station0_lubancat4_board | scene-0_station0_lubancat4_usb_plug": 0.06889635570682567
+          },
+          "max_penetration_m": 0.00020565612067002803,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.471489525783909e-07,
+            "scene-0_local_probe_usb_0 | scene-0_station0_lubancat4_usb_plug": 0.00020565612067002803,
+            "scene-0_local_probe_usb_1 | scene-0_station0_lubancat4_usb_plug": 0.00016274918743874878,
+            "scene-0_station0_lubancat4_board | scene-0_station0_lubancat4_usb_plug": 7.308779458981007e-06
+          }
+        }
+      }
+    }
+  },
+  "seed": 42,
+  "selection": {
+    "action": "usb",
+    "socket": "power",
+    "board_grasp_center_x": null
+  },
+  "pad_friction_estimate": {
+    "static": 1.0,
+    "dynamic": 0.8
+  },
+  "limitations": [
+    "Simple probes do not establish UR7e gripper reachability",
+    "Kinematic probes idealize actuator stiffness; measured contact forces are diagnostic and no damage model is simulated",
+    "No flexible cable physics",
+    "No connector spring/detent/electrical contact model"
+  ],
+  "asset_metadata": {
+    "model": "LubanCat-4",
+    "contract": "fixtures/lubancat4/asset_contract.json",
+    "contract_sha256": "0b0270c87958361e19f2d29e3246dd94c20c4be075de0d2bc0f341f9ba929459",
+    "source_step_sha256": "8f14c9132006c7136013e8ffd373dd4a31ad18f30ddf61867e4e0b7a09e347fc",
+    "sources_manifest_sha256": "9e9846db8b474935175b771dea494bb18d00519625a4d5f70acbd61c6f833892",
+    "visual_sha256": {
+      "board": "45fb59c952560341b1c15e76b2cfc857d05904a78fc04619b49973a8fa32b707",
+      "power_plug": "c87d22ec56cc930771336b437844991fa2594c9d1c599c130cf6889257bfa951",
+      "usb_plug": "a17f851d2690834e7b1f426f8d69394faf9fa7572cb2c729cd56d7263b920908"
+    },
+    "collision_file_sha256": "d4c975a3fcb7d36b8804f7648bfd9f1aaec67235c04d66a37acd3ba5c3d33442",
+    "hardware_revision": "EBF410116V1R2_20251107 reference; see documented inherited CAD/silk discrepancies",
+    "physics": "Independent primitive/convex proxies with contract mass and inertia",
+    "abstraction": "Host recognition, flashing, first boot, reboot and LEDs are simulation proxies; cables visual only",
+    "indicator_proxy": {
+      "power": "Constant while powered",
+      "sys": "After final boot pass only: two pulses per 1 second, [0,.12) and [.24,.36); timing is a display proxy. Earlier patterns are not simulated"
+    },
+    "fixture_dimension_basis": "Original simulation prop design; not manufacturer CAD",
+    "guided_test_nest": {
+      "spec_sha256": "134ac9888b304049d7fffad43d15e6f6d17d3a4ad364e757c827eab5917cc6b8",
+      "collision_sha256": "084ffa732629733c37b2b3c145f0b452e21bf7d2a7c9ca6c586bbda5415fa57c",
+      "visual_sha256": "67b24bdfd2b82761ee86747c0bddf7c0ba5e76916c2c1636034fa73fe8e9d712",
+      "convex_mesh_sha256": {
+        "test_nest_collision/guide_y-1_0.obj": "9a964b1f985ed8a3f07e5491077a9d8e209347bbfcd18c7bdecef0512887de9e",
+        "test_nest_collision/guide_y-1_1.obj": "644db6496694df4f50f53baf358dbef2b442fbe8beee638a3984863105bfc50f",
+        "test_nest_collision/guide_y1_0.obj": "430562ffdc93aef0c6ac89b2b2969e353a4730c44eb00c2ed3dbf3874615f243",
+        "test_nest_collision/guide_y1_1.obj": "4fdc8a845cc360e8f8954983c32c301469272831e2b97094bc00e69a3b36dab9",
+        "test_nest_collision/guide_y1_2.obj": "6a87fa3c0240b0ce83f6ae433ac02d719ad7b05fdaf6780b3c52e3ceabebf1ec",
+        "test_nest_collision/guide_rear_0.obj": "a38a9d643595a0bd654e3cb4247878017deec387535d784c6893ba4218d1661c",
+        "test_nest_collision/guide_rear_1.obj": "b354fe3d6373a11f7c076bf6a78ecc780c0000e5da65ede78d9e3076225b4db0",
+        "test_nest_collision/guide_front_0.obj": "a39c2c4ae3d6e6cf17719ec41808615d0e7cd40f01c7f0f120455b493e0ddf2c",
+        "test_nest_collision/guide_front_1.obj": "220c1e78a6748d04f39bd0609c6ebfee7a6370f0537b10cf26b4b5e2ceeb31a0"
+      },
+      "specification": {
+        "schema_version": 1,
+        "name": "LubanCat-4 guided test nest",
+        "revision": "task-tooling-v5-shallow",
+        "unit": "m",
+        "up": "+Z",
+        "origin": "Test platform centre at tabletop top; instrument anchor",
+        "basis": "Original tooling design assumptions; not vendor CAD or measured manufactured tooling",
+        "visual": "guided_test_nest.glb",
+        "source_blend": "guided_test_nest.blend",
+        "collision": "test_nest_collision.json",
+        "board_seated_center_m": [
+          0,
+          0,
+          0.0208
+        ],
+        "lead_in": {
+          "height_m": 0.006,
+          "pcb_y_throat_height_m": 0.02,
+          "rear_shell_x_throat_height_m": 0.0165,
+          "front_pcb_x_throat_height_m": 0.02,
+          "top_height_m": 0.026,
+          "purpose": "Shallow placement aid, without a guaranteed passive capture envelope",
+          "horizontal_relief_m": 0.006,
+          "angle_degrees": 45,
+          "nominal_pcb_edge_clearance_m": 0.00055
+        },
+        "grip_notches": {
+          "x_interval_m": [
+            -0.031,
+            -0.008
+          ],
+          "sides": [
+            "+Y",
+            "-Y"
+          ],
+          "width_m": 0.023,
+          "clear_down_to_m": 0.0095,
+          "grip_x_m": -0.02
+        },
+        "connector_opening": {
+          "edge": "+X",
+          "y_interval_m": [
+            -0.023,
+            0.0225
+          ]
+        },
+        "guide_friction_estimate": {
+          "static": 0.18,
+          "dynamic": 0.12,
+          "restitution": 0
+        },
+        "limitations": [
+          "Passive lead-in; no clamp, snap, magnet or pose correction",
+          "Placement envelope requires physical validation; no robot reachability claim",
+          "Protruding connector shells may hang on guides during large-offset drops; capture is not guaranteed"
+        ]
+      }
+    },
+    "fixture_geometry_m": {
+      "workbench": [
+        0.24,
+        0.2,
+        0.026
+      ],
+      "source_rack": [
+        0.16,
+        0.12,
+        0.02
+      ],
+      "pass_area": [
+        0.16,
+        0.12,
+        0.012
+      ],
+      "fail_area": [
+        0.16,
+        0.12,
+        0.012
+      ],
+      "cable_rack": [
+        0.17,
+        0.08,
+        0.012
+      ],
+      "controller_with_key": [
+        0.29,
+        0.19,
+        0.029
+      ],
+      "board_support_collar": {
+        "height": 0.012,
+        "outer_width": 0.0043,
+        "bore_width": 0.0029,
+        "scope": "source rack only; workbench bearing lands are in test_nest_collision.json"
+      }
+    }
+  },
+  "environment": {
+    "physics_backend": "physx_cpu",
+    "render_backend": "none",
+    "simulation_frequency_hz": 240,
+    "control_frequency_hz": 20
+  },
+  "passed": true
+}

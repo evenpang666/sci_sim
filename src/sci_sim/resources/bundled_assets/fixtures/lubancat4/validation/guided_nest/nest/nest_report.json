@@ -1,0 +1,3210 @@
+{
+  "scope": "Passive free drop and local extraction; not actual robot placement",
+  "seed": 42,
+  "no_pose_correction_after_setup": true,
+  "asset_metadata": {
+    "model": "LubanCat-4",
+    "contract": "fixtures/lubancat4/asset_contract.json",
+    "contract_sha256": "0b0270c87958361e19f2d29e3246dd94c20c4be075de0d2bc0f341f9ba929459",
+    "source_step_sha256": "8f14c9132006c7136013e8ffd373dd4a31ad18f30ddf61867e4e0b7a09e347fc",
+    "sources_manifest_sha256": "9e9846db8b474935175b771dea494bb18d00519625a4d5f70acbd61c6f833892",
+    "visual_sha256": {
+      "board": "45fb59c952560341b1c15e76b2cfc857d05904a78fc04619b49973a8fa32b707",
+      "power_plug": "c87d22ec56cc930771336b437844991fa2594c9d1c599c130cf6889257bfa951",
+      "usb_plug": "a17f851d2690834e7b1f426f8d69394faf9fa7572cb2c729cd56d7263b920908"
+    },
+    "collision_file_sha256": "d4c975a3fcb7d36b8804f7648bfd9f1aaec67235c04d66a37acd3ba5c3d33442",
+    "hardware_revision": "EBF410116V1R2_20251107 reference; see documented inherited CAD/silk discrepancies",
+    "physics": "Independent primitive/convex proxies with contract mass and inertia",
+    "abstraction": "Host recognition, flashing, first boot, reboot and LEDs are simulation proxies; cables visual only",
+    "indicator_proxy": {
+      "power": "Constant while powered",
+      "sys": "After final boot pass only: two pulses per 1 second, [0,.12) and [.24,.36); timing is a display proxy. Earlier patterns are not simulated"
+    },
+    "fixture_dimension_basis": "Original simulation prop design; not manufacturer CAD",
+    "guided_test_nest": {
+      "spec_sha256": "134ac9888b304049d7fffad43d15e6f6d17d3a4ad364e757c827eab5917cc6b8",
+      "collision_sha256": "084ffa732629733c37b2b3c145f0b452e21bf7d2a7c9ca6c586bbda5415fa57c",
+      "visual_sha256": "67b24bdfd2b82761ee86747c0bddf7c0ba5e76916c2c1636034fa73fe8e9d712",
+      "convex_mesh_sha256": {
+        "test_nest_collision/guide_y-1_0.obj": "9a964b1f985ed8a3f07e5491077a9d8e209347bbfcd18c7bdecef0512887de9e",
+        "test_nest_collision/guide_y-1_1.obj": "644db6496694df4f50f53baf358dbef2b442fbe8beee638a3984863105bfc50f",
+        "test_nest_collision/guide_y1_0.obj": "430562ffdc93aef0c6ac89b2b2969e353a4730c44eb00c2ed3dbf3874615f243",
+        "test_nest_collision/guide_y1_1.obj": "4fdc8a845cc360e8f8954983c32c301469272831e2b97094bc00e69a3b36dab9",
+        "test_nest_collision/guide_y1_2.obj": "6a87fa3c0240b0ce83f6ae433ac02d719ad7b05fdaf6780b3c52e3ceabebf1ec",
+        "test_nest_collision/guide_rear_0.obj": "a38a9d643595a0bd654e3cb4247878017deec387535d784c6893ba4218d1661c",
+        "test_nest_collision/guide_rear_1.obj": "b354fe3d6373a11f7c076bf6a78ecc780c0000e5da65ede78d9e3076225b4db0",
+        "test_nest_collision/guide_front_0.obj": "a39c2c4ae3d6e6cf17719ec41808615d0e7cd40f01c7f0f120455b493e0ddf2c",
+        "test_nest_collision/guide_front_1.obj": "220c1e78a6748d04f39bd0609c6ebfee7a6370f0537b10cf26b4b5e2ceeb31a0"
+      },
+      "specification": {
+        "schema_version": 1,
+        "name": "LubanCat-4 guided test nest",
+        "revision": "task-tooling-v5-shallow",
+        "unit": "m",
+        "up": "+Z",
+        "origin": "Test platform centre at tabletop top; instrument anchor",
+        "basis": "Original tooling design assumptions; not vendor CAD or measured manufactured tooling",
+        "visual": "guided_test_nest.glb",
+        "source_blend": "guided_test_nest.blend",
+        "collision": "test_nest_collision.json",
+        "board_seated_center_m": [
+          0,
+          0,
+          0.0208
+        ],
+        "lead_in": {
+          "height_m": 0.006,
+          "pcb_y_throat_height_m": 0.02,
+          "rear_shell_x_throat_height_m": 0.0165,
+          "front_pcb_x_throat_height_m": 0.02,
+          "top_height_m": 0.026,
+          "purpose": "Shallow placement aid, without a guaranteed passive capture envelope",
+          "horizontal_relief_m": 0.006,
+          "angle_degrees": 45,
+          "nominal_pcb_edge_clearance_m": 0.00055
+        },
+        "grip_notches": {
+          "x_interval_m": [
+            -0.031,
+            -0.008
+          ],
+          "sides": [
+            "+Y",
+            "-Y"
+          ],
+          "width_m": 0.023,
+          "clear_down_to_m": 0.0095,
+          "grip_x_m": -0.02
+        },
+        "connector_opening": {
+          "edge": "+X",
+          "y_interval_m": [
+            -0.023,
+            0.0225
+          ]
+        },
+        "guide_friction_estimate": {
+          "static": 0.18,
+          "dynamic": 0.12,
+          "restitution": 0
+        },
+        "limitations": [
+          "Passive lead-in; no clamp, snap, magnet or pose correction",
+          "Placement envelope requires physical validation; no robot reachability claim",
+          "Protruding connector shells may hang on guides during large-offset drops; capture is not guaranteed"
+        ]
+      }
+    },
+    "fixture_geometry_m": {
+      "workbench": [
+        0.24,
+        0.2,
+        0.026
+      ],
+      "source_rack": [
+        0.16,
+        0.12,
+        0.02
+      ],
+      "pass_area": [
+        0.16,
+        0.12,
+        0.012
+      ],
+      "fail_area": [
+        0.16,
+        0.12,
+        0.012
+      ],
+      "cable_rack": [
+        0.17,
+        0.08,
+        0.012
+      ],
+      "controller_with_key": [
+        0.29,
+        0.19,
+        0.029
+      ],
+      "board_support_collar": {
+        "height": 0.012,
+        "outer_width": 0.0043,
+        "bore_width": 0.0029,
+        "scope": "source rack only; workbench bearing lands are in test_nest_collision.json"
+      }
+    }
+  },
+  "guide_glb": {
+    "path": "/mnt/Project/EIWorkspace/sci_sim/src/sci_sim/resources/bundled_assets/fixtures/lubancat4/guided_test_nest.glb",
+    "bytes": 255500,
+    "sha256": "67b24bdfd2b82761ee86747c0bddf7c0ba5e76916c2c1636034fa73fe8e9d712",
+    "triangle_count": 5608,
+    "self_contained": true,
+    "bounds_m": [
+      [
+        -0.07000000029802322,
+        -0.050999999046325684,
+        0.00800000037997961
+      ],
+      [
+        0.07000000029802322,
+        0.050999999046325684,
+        0.026000000536441803
+      ]
+    ],
+    "size_m": [
+      0.14000000059604645,
+      0.10199999809265137,
+      0.018000000156462193
+    ],
+    "embedded_images": []
+  },
+  "loaded_task_triangle_count": 280635,
+  "builder_sha256": "f413ea02377b8eb10504bcf0d4efe3daa41d1889045cfe6d42a7d8f349efcbe4",
+  "drops": [
+    {
+      "passed": true,
+      "initial_offset_mm": [
+        -2.0,
+        -2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.02199999988079071,
+          -0.15199999511241913,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.020885422825813293,
+          -0.15049809217453003,
+          0.7808000445365906
+        ],
+        "quaternion_wxyz": [
+          0.9999998211860657,
+          -4.131089212933148e-07,
+          -1.129699995772171e-07,
+          -0.0005892620538361371
+        ]
+      },
+      "final_error_m": [
+        -0.000885422825813293,
+        -0.0004980921745300348,
+        4.453659052661152e-08
+      ],
+      "final_euler_xyz_deg": [
+        -4.73311591280053e-05,
+        -1.2973301139572874e-05,
+        -0.06752446167749711
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 2.4540435881573757,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.4540435881573757
+          },
+          "max_penetration_m": 0.0011168697383254766,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0011168697383254766
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.23052709044449976,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.23052709044449976
+          },
+          "max_penetration_m": 2.933663623139182e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.933663623139182e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -2.0,
+        -2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.02199999988079071,
+          -0.15199999511241913,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.021988851949572563,
+          -0.15077939629554749,
+          0.7816808223724365
+        ],
+        "quaternion_wxyz": [
+          0.9998713135719299,
+          -0.016042960807681084,
+          4.645880835596472e-06,
+          0.00029441030346788466
+        ]
+      },
+      "final_error_m": [
+        -0.0019888519495725628,
+        -0.0007793962955474909,
+        0.0008808223724364739
+      ],
+      "final_euler_xyz_deg": [
+        -1.8384664245493403,
+        0.0010735504399795395,
+        0.03372405159582301
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 3.433650478455772,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 3.433650478455772
+          },
+          "max_penetration_m": 1.6127887647598982e-07,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.6127887647598982e-07
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.28526832378845324,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.28526832378845324
+          },
+          "max_penetration_m": 9.3706177040076e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 9.3706177040076e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -2.0,
+        -2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.02199999988079071,
+          -0.15199999511241913,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.023095695301890373,
+          -0.1493978500366211,
+          0.7812337279319763
+        ],
+        "quaternion_wxyz": [
+          0.9996312856674194,
+          -0.011651868931949139,
+          0.023545414209365845,
+          -0.006879833992570639
+        ]
+      },
+      "final_error_m": [
+        -0.003095695301890373,
+        0.0006021499633789007,
+        0.0004337279319762688
+      ],
+      "final_euler_xyz_deg": [
+        -1.3548936841469006,
+        2.688911308595104,
+        -0.8204493808619262
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 980.6189695524265,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 980.6189695524265
+          },
+          "max_penetration_m": 0.002229125704616308,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.002229125704616308
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 270.3761792158533,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 270.3761792158533
+          },
+          "max_penetration_m": 0.0008842981769703329,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0008842981769703329
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -2.0,
+        0.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.02199999988079071,
+          -0.15000000596046448,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.021826326847076416,
+          -0.15023007988929749,
+          0.7816770672798157
+        ],
+        "quaternion_wxyz": [
+          0.9998388290405273,
+          -0.01630011573433876,
+          -0.00012248748680576682,
+          -0.007523855194449425
+        ]
+      },
+      "final_error_m": [
+        -0.0018263268470764156,
+        -0.0002300798892974909,
+        0.0008770672798156243
+      ],
+      "final_euler_xyz_deg": [
+        -1.8677800412090513,
+        -0.028087246581487414,
+        -0.8618351524365714
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 338.112575472633,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 338.112575472633
+          },
+          "max_penetration_m": 0.0008652154356241226,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0008652154356241226
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.2821671163650616,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2821671163650616
+          },
+          "max_penetration_m": 0.0,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -2.0,
+        0.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.02199999988079071,
+          -0.15000000596046448,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.02171255275607109,
+          -0.15032117068767548,
+          0.7808000445365906
+        ],
+        "quaternion_wxyz": [
+          0.999996542930603,
+          -2.455512460031173e-09,
+          -6.728267276656652e-09,
+          0.002644195919856429
+        ]
+      },
+      "final_error_m": [
+        -0.0017125527560710903,
+        -0.0003211706876754816,
+        4.453659052661152e-08
+      ],
+      "final_euler_xyz_deg": [
+        -2.834186882630185e-07,
+        -7.702558807042613e-07,
+        0.30300287415213556
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 741.3480284479543,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 741.3480284479543
+          },
+          "max_penetration_m": 0.00151280767749995,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.00151280767749995
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.21868485221012673,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.21868485221012673
+          },
+          "max_penetration_m": 0.0,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -2.0,
+        0.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.02199999988079071,
+          -0.15000000596046448,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          0.20752128958702087,
+          -0.17809465527534485,
+          0.7789576053619385
+        ],
+        "quaternion_wxyz": [
+          -0.13027170300483704,
+          0.4458658993244171,
+          -0.8818343281745911,
+          0.08124726265668869
+        ]
+      },
+      "final_error_m": [
+        0.22752128958702086,
+        -0.028094655275344854,
+        -0.001842394638061573
+      ],
+      "final_euler_xyz_deg": [
+        -164.76778814520827,
+        9.050523499723768,
+        -125.14393087370992
+      ],
+      "board_on_bench": false,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 1433.9818206587975,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_table"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_pass_area"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1433.9818206587975,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 10.337266978913032,
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_pass_area": 2.7624386598388058
+          },
+          "max_penetration_m": 0.009817104786634445,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.009817104786634445,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 3.9138831198215485e-07,
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_pass_area": 1.0376011232438032e-05
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.3406674050936711,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_table"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_pass_area"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 0.15894261291177356,
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_pass_area": 0.3406674050936711
+          },
+          "max_penetration_m": 8.568167686462402e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 8.568167686462402e-08,
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_pass_area": 4.6566128730773926e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -2.0,
+        2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.02199999988079071,
+          -0.14800000190734863,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.021100612357258797,
+          -0.1469239592552185,
+          0.7830261588096619
+        ],
+        "quaternion_wxyz": [
+          0.9988680481910706,
+          0.04339132830500603,
+          0.004500438459217548,
+          -0.018962528556585312
+        ]
+      },
+      "final_error_m": [
+        -0.0011006123572587963,
+        0.0030760407447814886,
+        0.0022261588096618157
+      ],
+      "final_euler_xyz_deg": [
+        4.96335806423339,
+        0.6094269797857803,
+        -2.148733724923785
+      ],
+      "board_on_bench": false,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 882.2959110529764,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 882.2959110529764
+          },
+          "max_penetration_m": 0.00253971922211349,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.00253971922211349
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 121.19332312785453,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 121.19332312785453
+          },
+          "max_penetration_m": 0.0006157606840133667,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0006157606840133667
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -2.0,
+        2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.02199999988079071,
+          -0.14800000190734863,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.02152106910943985,
+          -0.15019451081752777,
+          0.780799925327301
+        ],
+        "quaternion_wxyz": [
+          0.9999990463256836,
+          3.81307359020866e-07,
+          3.994560699993599e-07,
+          -0.0013959577772766352
+        ]
+      },
+      "final_error_m": [
+        -0.0015210691094398494,
+        -0.00019451081752777655,
+        -7.467269902416973e-08
+      ],
+      "final_euler_xyz_deg": [
+        4.3630662282321704e-05,
+        4.583524410344082e-05,
+        -0.15996502666202106
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 3.1441860496304757,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 3.1441860496304757
+          },
+          "max_penetration_m": 0.0005054336506873369,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0005054336506873369
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.2627415078682508,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2627415078682508
+          },
+          "max_penetration_m": 2.5715729989883584e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.5715729989883584e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -2.0,
+        2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.02199999988079071,
+          -0.14800000190734863,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.01717565208673477,
+          -0.1500708907842636,
+          0.781628429889679
+        ],
+        "quaternion_wxyz": [
+          0.9998510479927063,
+          -6.195951755216811e-06,
+          -0.01726078800857067,
+          0.0003574474831111729
+        ]
+      },
+      "final_error_m": [
+        0.0028243479132652287,
+        -7.089078426361639e-05,
+        0.0008284298896789055
+      ],
+      "final_euler_xyz_deg": [
+        -0.0014177524459456335,
+        -1.9780382780701649,
+        0.0409910398304912
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 347.7673350321401,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 347.7673350321401
+          },
+          "max_penetration_m": 0.009817108511924744,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.009817108511924744
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.27427888068934686,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.27427888068934686
+          },
+          "max_penetration_m": 3.496954192883095e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 3.496954192883095e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": true,
+      "initial_offset_mm": [
+        0.0,
+        -2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.019999999552965164,
+          -0.15199999511241913,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.02030118554830551,
+          -0.15027178823947906,
+          0.7808000445365906
+        ],
+        "quaternion_wxyz": [
+          0.999995768070221,
+          -7.261641030709143e-07,
+          3.18506664598317e-07,
+          0.0029231717344373465
+        ]
+      },
+      "final_error_m": [
+        -0.00030118554830551106,
+        -0.0002717882394790705,
+        4.453659052661152e-08
+      ],
+      "final_euler_xyz_deg": [
+        -8.3105227357835e-05,
+        3.6741261590405634e-05,
+        0.3349712697944244
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 6.649380158159047,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 6.649380158159047
+          },
+          "max_penetration_m": 0.0004391833208501339,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0004391833208501339
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.23294552789648557,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.23294552789648557
+          },
+          "max_penetration_m": 9.880168363451958e-07,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 9.880168363451958e-07
+          }
+        }
+      }
+    },
+    {
+      "passed": true,
+      "initial_offset_mm": [
+        0.0,
+        -2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.019999999552965164,
+          -0.15199999511241913,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.01998133771121502,
+          -0.1498069018125534,
+          0.7808000445365906
+        ],
+        "quaternion_wxyz": [
+          0.999995768070221,
+          -1.0510977688227285e-07,
+          -1.452781361876987e-07,
+          0.0029122582636773586
+        ]
+      },
+      "final_error_m": [
+        1.866228878498119e-05,
+        0.0001930981874465887,
+        4.453659052661152e-08
+      ],
+      "final_euler_xyz_deg": [
+        -1.2093124269883393e-05,
+        -1.6612500126434474e-05,
+        0.3337206835480311
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 10.210568847836056,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 10.210568847836056
+          },
+          "max_penetration_m": 0.00016317539848387241,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.00016317539848387241
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.2111625955613746,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2111625955613746
+          },
+          "max_penetration_m": 0.0,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        0.0,
+        -2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.019999999552965164,
+          -0.15199999511241913,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.020072301849722862,
+          -0.15137720108032227,
+          0.7819513082504272
+        ],
+        "quaternion_wxyz": [
+          0.9996181726455688,
+          -0.020862510427832603,
+          0.00011647192877717316,
+          0.018117433413863182
+        ]
+      },
+      "final_error_m": [
+        -7.230184972286183e-05,
+        -0.0013772010803222712,
+        0.0011513082504271965
+      ],
+      "final_euler_xyz_deg": [
+        -2.390207378198285,
+        0.05665437451257558,
+        2.075488690331999
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.03956468205889273,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 1.961849268482491,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.961849268482491
+          },
+          "max_penetration_m": 0.0005977768450975418,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0005977768450975418
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.3210313168759775,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.3210313168759775
+          },
+          "max_penetration_m": 1.5286506993561488e-07,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.5286506993561488e-07
+          }
+        }
+      }
+    },
+    {
+      "passed": true,
+      "initial_offset_mm": [
+        0.0,
+        0.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.019999999552965164,
+          -0.15000000596046448,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.01987871527671814,
+          -0.14978986978530884,
+          0.7807999849319458
+        ],
+        "quaternion_wxyz": [
+          0.9999963641166687,
+          -8.45806980009911e-08,
+          1.353109535529029e-08,
+          -0.002705169143155217
+        ]
+      },
+      "final_error_m": [
+        0.00012128472328186077,
+        0.00021013021469115656,
+        -1.5068054248779106e-08
+      ],
+      "final_euler_xyz_deg": [
+        -9.696392857912749e-06,
+        1.5243244683016202e-06,
+        -0.30998992046711443
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 231.9128705242331,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 231.9128705242331
+          },
+          "max_penetration_m": 0.0007646083831787109,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0007646083831787109
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.22881929340300214,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.22881929340300214
+          },
+          "max_penetration_m": 2.2348158879026414e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.2348158879026414e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        0.0,
+        0.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.019999999552965164,
+          -0.15000000596046448,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.020030032843351364,
+          -0.15059593319892883,
+          0.7812824845314026
+        ],
+        "quaternion_wxyz": [
+          0.9995916485786438,
+          0.021129850298166275,
+          0.018663791939616203,
+          -0.004677293356508017
+        ]
+      },
+      "final_error_m": [
+        -3.003284335136372e-05,
+        -0.0005959331989288386,
+        0.00048248453140253833
+      ],
+      "final_euler_xyz_deg": [
+        2.4127204373044298,
+        2.1496687900710203,
+        -0.4909201977774446
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 3079.886876981187,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 3079.886876981187
+          },
+          "max_penetration_m": 0.010791095905005932,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.010791095905005932
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 246.84854739949233,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 246.84854739949233
+          },
+          "max_penetration_m": 0.001803118735551834,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.001803118735551834
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        0.0,
+        0.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.019999999552965164,
+          -0.15000000596046448,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.021439526230096817,
+          -0.14968915283679962,
+          0.7807999849319458
+        ],
+        "quaternion_wxyz": [
+          0.9999960660934448,
+          -2.397343052962242e-07,
+          2.6869992097999784e-07,
+          -0.0028185739647597075
+        ]
+      },
+      "final_error_m": [
+        -0.0014395262300968166,
+        0.00031084716320037287,
+        -1.5068054248779106e-08
+      ],
+      "final_euler_xyz_deg": [
+        -2.7558203601801345e-05,
+        3.071318884606333e-05,
+        -0.322985200148321
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 3.555734125458888,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 3.555734125458888
+          },
+          "max_penetration_m": 0.0006226412951946259,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0006226412951946259
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.22998386035284185,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.22998386035284185
+          },
+          "max_penetration_m": 5.541370029504833e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 5.541370029504833e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        0.0,
+        2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.019999999552965164,
+          -0.14800000190734863,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          0.006744892802089453,
+          -0.14219263195991516,
+          0.7811864018440247
+        ],
+        "quaternion_wxyz": [
+          0.9872631430625916,
+          0.15690788626670837,
+          -0.015514016151428223,
+          -0.021231669932603836
+        ]
+      },
+      "final_error_m": [
+        0.026744892802089453,
+        0.007807368040084833,
+        0.00038640184402460864
+      ],
+      "final_euler_xyz_deg": [
+        18.09338786240817,
+        -1.3735112801548017,
+        -2.6826791417661355
+      ],
+      "board_on_bench": false,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 329.07443274914453,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 329.07443274914453
+          },
+          "max_penetration_m": 0.005430732853710651,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.005430732853710651
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.303392468960976,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.303392468960976
+          },
+          "max_penetration_m": 6.51925802230835e-09,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 6.51925802230835e-09
+          }
+        }
+      }
+    },
+    {
+      "passed": true,
+      "initial_offset_mm": [
+        0.0,
+        2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.019999999552965164,
+          -0.14800000190734863,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.020656388252973557,
+          -0.1502336710691452,
+          0.7808128595352173
+        ],
+        "quaternion_wxyz": [
+          0.9999911785125732,
+          -1.8126145278074546e-06,
+          -0.00031488938839174807,
+          -0.004198949318379164
+        ]
+      },
+      "final_error_m": [
+        -0.0006563882529735561,
+        -0.0002336710691452082,
+        1.2859535217235596e-05
+      ],
+      "final_euler_xyz_deg": [
+        -5.619501408262315e-05,
+        -0.03608421902039627,
+        -0.481165547715613
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 84.28825504043144,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 84.28825504043144
+          },
+          "max_penetration_m": 0.0005636202986352146,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0005636202986352146
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.20865578516281466,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.20865578516281466
+          },
+          "max_penetration_m": 2.0141818879437778e-07,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.0141818879437778e-07
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        0.0,
+        2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.019999999552965164,
+          -0.14800000190734863,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          0.43155401945114136,
+          0.36706605553627014,
+          0.7656036019325256
+        ],
+        "quaternion_wxyz": [
+          0.7452015280723572,
+          -0.018895694985985756,
+          0.021135400980710983,
+          0.6662364602088928
+        ]
+      },
+      "final_error_m": [
+        0.4515540194511414,
+        0.5170660555362702,
+        -0.015196398067474415
+      ],
+      "final_euler_xyz_deg": [
+        8.488485414245743e-06,
+        3.2491664606042003,
+        83.59567563458505
+      ],
+      "board_on_bench": false,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 2369.76275482521,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_table"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2369.76275482521,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 10.242610039574874
+          },
+          "max_penetration_m": 0.007817104458808899,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.007817104458808899,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 7.569417357444763e-05
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.4874805665585103,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_table"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 0.4874805665585103
+          },
+          "max_penetration_m": 0.0,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 0.0
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        2.0,
+        -2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017999999225139618,
+          -0.15199999511241913,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          0.10019031912088394,
+          -0.1910741925239563,
+          0.7828737497329712
+        ],
+        "quaternion_wxyz": [
+          0.04888169839978218,
+          -0.830708920955658,
+          0.5532593131065369,
+          0.03791455924510956
+        ]
+      },
+      "final_error_m": [
+        0.12019031912088395,
+        -0.041074192523956304,
+        0.002073749732971142
+      ],
+      "final_euler_xyz_deg": [
+        -177.73441370535713,
+        6.723635181619149,
+        -67.19481285064948
+      ],
+      "board_on_bench": false,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 2461.4289612624734,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_table"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2461.4289612624734,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 1.6583621382077414
+          },
+          "max_penetration_m": 0.008249890059232712,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.008249890059232712,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 0.0
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.3367603208324146,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.3367603208324146
+          },
+          "max_penetration_m": 0.0,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        2.0,
+        -2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017999999225139618,
+          -0.15199999511241913,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.017868224531412125,
+          -0.15041503310203552,
+          0.7814433574676514
+        ],
+        "quaternion_wxyz": [
+          0.9998973608016968,
+          5.3095980547368526e-05,
+          -0.013806730508804321,
+          -0.003844396909698844
+        ]
+      },
+      "final_error_m": [
+        0.0021317754685878758,
+        -0.000415033102035528,
+        0.0006433574676513176
+      ],
+      "final_euler_xyz_deg": [
+        0.012170719018293854,
+        -1.5821498345269545,
+        -0.44074653542898784
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 2.114944088123788,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.114944088123788
+          },
+          "max_penetration_m": 7.812120020389557e-05,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 7.812120020389557e-05
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.1714077457076404,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.1714077457076404
+          },
+          "max_penetration_m": 8.718099131499457e-09,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 8.718099131499457e-09
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        2.0,
+        -2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017999999225139618,
+          -0.15199999511241913,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.017676349729299545,
+          -0.1506136953830719,
+          0.7814486026763916
+        ],
+        "quaternion_wxyz": [
+          0.9999035596847534,
+          2.0816654796362855e-05,
+          -0.013806878589093685,
+          -0.0015412947395816445
+        ]
+      },
+      "final_error_m": [
+        0.002323650270700455,
+        -0.000613695383071905,
+        0.000648602676391552
+      ],
+      "final_euler_xyz_deg": [
+        0.00482558417979011,
+        -1.582196349674339,
+        -0.17670289446684895
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 16.785206429741326,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 16.785206429741326
+          },
+          "max_penetration_m": 0.0019367877393960953,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0019367877393960953
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.19716156359673218,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.19716156359673218
+          },
+          "max_penetration_m": 5.2131351679918225e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 5.2131351679918225e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        2.0,
+        0.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017999999225139618,
+          -0.15000000596046448,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.022538723424077034,
+          -0.15090329945087433,
+          0.781683623790741
+        ],
+        "quaternion_wxyz": [
+          0.9998705983161926,
+          -0.016020910814404488,
+          -2.4555800337111577e-05,
+          -0.0015279995277523994
+        ]
+      },
+      "final_error_m": [
+        -0.0025387234240770336,
+        -0.0009032994508743342,
+        0.0008836237907409172
+      ],
+      "final_euler_xyz_deg": [
+        -1.835933052720627,
+        -0.005618717070175196,
+        -0.17502834418922675
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 1344.9689926595765,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1344.9689926595765
+          },
+          "max_penetration_m": 0.007119264453649521,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.007119264453649521
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.2859592306067078,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2859592306067078
+          },
+          "max_penetration_m": 0.0,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        2.0,
+        0.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017999999225139618,
+          -0.15000000596046448,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          2.764249086380005,
+          1.749549150466919,
+          0.005603243596851826
+        ],
+        "quaternion_wxyz": [
+          -0.82757967710495,
+          -0.015900807455182076,
+          -0.023472120985388756,
+          0.5606318712234497
+        ]
+      },
+      "final_error_m": [
+        2.784249086380005,
+        1.8995491504669189,
+        -0.7751967564031482
+      ],
+      "final_euler_xyz_deg": [
+        -3.903551781544504e-06,
+        3.2492144902647544,
+        -68.23021593253236
+      ],
+      "board_on_bench": false,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 802.9399567985557,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "wrist_1_link"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_table"
+            ],
+            [
+              "scene-0_ground",
+              "scene-0_station0_lubancat4_board"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 802.9399567985557,
+            "scene-0_station0_lubancat4_board | wrist_1_link": 113.93234741614575,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 9.615007137469576,
+            "scene-0_ground | scene-0_station0_lubancat4_board": 21.527950236978896
+          },
+          "max_penetration_m": 0.0072451187297701836,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0072451187297701836,
+            "scene-0_station0_lubancat4_board | wrist_1_link": 0.0,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 0.00046877196291461587,
+            "scene-0_ground | scene-0_station0_lubancat4_board": 2.9575079679489136e-05
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.4888485349942798,
+          "contact_pairs": [
+            [
+              "scene-0_ground",
+              "scene-0_station0_lubancat4_board"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_ground | scene-0_station0_lubancat4_board": 0.4888485349942798
+          },
+          "max_penetration_m": 2.3283064365386963e-10,
+          "pair_max_penetration_m": {
+            "scene-0_ground | scene-0_station0_lubancat4_board": 2.3283064365386963e-10
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        2.0,
+        0.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017999999225139618,
+          -0.15000000596046448,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.0339675098657608,
+          -0.1915772557258606,
+          0.7873607873916626
+        ],
+        "quaternion_wxyz": [
+          0.925933837890625,
+          0.17245875298976898,
+          -0.056068308651447296,
+          0.3313019275665283
+        ]
+      },
+      "final_error_m": [
+        -0.013967509865760803,
+        -0.0415772557258606,
+        0.006560787391662548
+      ],
+      "final_euler_xyz_deg": [
+        16.808959922784872,
+        -12.597631444235606,
+        37.50609415196541
+      ],
+      "board_on_bench": false,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 712.2277246654493,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 712.2277246654493
+          },
+          "max_penetration_m": 0.007056200876832008,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.007056200876832008
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.331502112174769,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.331502112174769
+          },
+          "max_penetration_m": 3.719651431310922e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 3.719651431310922e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        2.0,
+        2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017999999225139618,
+          -0.14800000190734863,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          -0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.021234603598713875,
+          -0.15011490881443024,
+          0.7807999849319458
+        ],
+        "quaternion_wxyz": [
+          0.9999868869781494,
+          3.564407435874273e-08,
+          3.4968255846479224e-08,
+          -0.005136955063790083
+        ]
+      },
+      "final_error_m": [
+        -0.0012346035987138744,
+        -0.00011490881443024237,
+        -1.5068054248779106e-08
+      ],
+      "final_euler_xyz_deg": [
+        4.0638717074973635e-06,
+        4.027995690677692e-06,
+        -0.588654230548325
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 328.0229302036724,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 328.0229302036724
+          },
+          "max_penetration_m": 0.0070499274879693985,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0070499274879693985
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.2187137746554168,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2187137746554168
+          },
+          "max_penetration_m": 0.0,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+          }
+        }
+      }
+    },
+    {
+      "passed": true,
+      "initial_offset_mm": [
+        2.0,
+        2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017999999225139618,
+          -0.14800000190734863,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.01899324357509613,
+          -0.14995598793029785,
+          0.7808889150619507
+        ],
+        "quaternion_wxyz": [
+          0.9999879002571106,
+          -8.979236554296222e-06,
+          -0.002007098635658622,
+          0.0045091537758708
+        ]
+      },
+      "final_error_m": [
+        0.00100675642490387,
+        4.4012069702142886e-05,
+        8.891506195063403e-05
+      ],
+      "final_euler_xyz_deg": [
+        -0.002066038441938567,
+        -0.22998971966158185,
+        0.5167178577489374
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 2.53346671990665,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.53346671990665
+          },
+          "max_penetration_m": 0.0006509275990538299,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0006509275990538299
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.24755177323840347,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.24755177323840347
+          },
+          "max_penetration_m": 8.319381095134304e-08,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 8.319381095134304e-08
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        2.0,
+        2.0
+      ],
+      "initial_euler_xyz_deg": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017999999225139618,
+          -0.14800000190734863,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9996573328971863,
+          0.0,
+          0.0,
+          0.026176948100328445
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.009487013332545757,
+          -0.1445850431919098,
+          0.7845369577407837
+        ],
+        "quaternion_wxyz": [
+          0.9856874942779541,
+          0.10147055238485336,
+          -0.07013128697872162,
+          -0.11491502076387405
+        ]
+      },
+      "final_error_m": [
+        0.010512986667454243,
+        0.005414956808090204,
+        0.003736957740783642
+      ],
+      "final_euler_xyz_deg": [
+        12.567919429875262,
+        -6.5998233259603385,
+        -14.027013886469222
+      ],
+      "board_on_bench": false,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 355.6503034835523,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 355.6503034835523
+          },
+          "max_penetration_m": 0.0055345818400382996,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0055345818400382996
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.3150378290368128,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.3150378290368128
+          },
+          "max_penetration_m": 1.6778267308836803e-07,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.6778267308836803e-07
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -3,
+        -3
+      ],
+      "initial_euler_xyz_deg": [
+        2,
+        -2,
+        -3
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.023000000044703484,
+          -0.15299999713897705,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9993607997894287,
+          0.016986988484859467,
+          -0.017900550737977028,
+          -0.02586449310183525
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.02263190969824791,
+          -0.15038514137268066,
+          0.7816781997680664
+        ],
+        "quaternion_wxyz": [
+          0.9998535513877869,
+          -0.01622765138745308,
+          -8.790025458438322e-05,
+          -0.005454817786812782
+        ]
+      },
+      "final_error_m": [
+        -0.002631909698247909,
+        -0.0003851413726806696,
+        0.0008781997680663567
+      ],
+      "final_euler_xyz_deg": [
+        -1.85955073958121,
+        -0.020214664613507762,
+        -0.6248333618602027
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 3.162830815461392,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 3.162830815461392
+          },
+          "max_penetration_m": 0.0005136970430612564,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0005136970430612564
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.2088457935532886,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2088457935532886
+          },
+          "max_penetration_m": 0.0,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        -3,
+        3
+      ],
+      "initial_euler_xyz_deg": [
+        -2,
+        2,
+        3
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.023000000044703484,
+          -0.1469999998807907,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9993448853492737,
+          -0.017900550737977028,
+          0.016986988484859467,
+          0.026473456993699074
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.01721152849495411,
+          -0.15015703439712524,
+          0.7814772725105286
+        ],
+        "quaternion_wxyz": [
+          0.9998651742935181,
+          0.00011894610361196101,
+          -0.014132607728242874,
+          -0.008363272063434124
+        ]
+      },
+      "final_error_m": [
+        0.0027884715050458912,
+        -0.0001570343971252497,
+        0.0006772725105285149
+      ],
+      "final_euler_xyz_deg": [
+        0.02718336903667783,
+        -1.6193607060429647,
+        -0.9588514310450642
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 180.07860159989247,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 180.07860159989247
+          },
+          "max_penetration_m": 0.008304748684167862,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.008304748684167862
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.27358293367966174,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.27358293367966174
+          },
+          "max_penetration_m": 1.5893742499883956e-07,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.5893742499883956e-07
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        3,
+        -3
+      ],
+      "initial_euler_xyz_deg": [
+        -2,
+        -2,
+        3
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017000000923871994,
+          -0.15299999713897705,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9993607997894287,
+          -0.016986988484859467,
+          -0.017900550737977028,
+          0.02586449310183525
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.3561444878578186,
+          -0.4559926688671112,
+          0.7731492519378662
+        ],
+        "quaternion_wxyz": [
+          -0.06257504969835281,
+          0.4401150643825531,
+          -0.8952255249023438,
+          -0.030892131850123405
+        ]
+      },
+      "final_error_m": [
+        -0.3361444878578186,
+        -0.3059926688671112,
+        -0.007650748062133839
+      ],
+      "final_euler_xyz_deg": [
+        179.98666887304157,
+        8.00327781581288,
+        -127.6411817249734
+      ],
+      "board_on_bench": false,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 6.515540007967502e-06,
+      "rest_max_rotation_deg": 0.05595291023658669,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 249.0666123507476,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_stand"
+            ],
+            [
+              "base_link_inertia",
+              "scene-0_station0_lubancat4_board"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "upper_arm_link"
+            ],
+            [
+              "forearm_link",
+              "scene-0_station0_lubancat4_board"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "wrist_2_link"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_table"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 249.0666123507476,
+            "scene-0_station0_lubancat4_board | scene-0_station0_stand": 23.929498765843913,
+            "base_link_inertia | scene-0_station0_lubancat4_board": 0.9283480518085409,
+            "scene-0_station0_lubancat4_board | upper_arm_link": 10.839206736018173,
+            "forearm_link | scene-0_station0_lubancat4_board": 20.43542872560176,
+            "scene-0_station0_lubancat4_board | wrist_2_link": 3.0296720165441604,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 4.848562375158544
+          },
+          "max_penetration_m": 0.014117708429694176,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.014117708429694176,
+            "scene-0_station0_lubancat4_board | scene-0_station0_stand": 0.00199136883020401,
+            "base_link_inertia | scene-0_station0_lubancat4_board": 0.0,
+            "scene-0_station0_lubancat4_board | upper_arm_link": 0.0,
+            "forearm_link | scene-0_station0_lubancat4_board": 0.0,
+            "scene-0_station0_lubancat4_board | wrist_2_link": 0.0,
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 0.00019812420941889286
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.372004992484786,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_table"
+            ],
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_stand"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 0.372004992484786,
+            "scene-0_station0_lubancat4_board | scene-0_station0_stand": 0.18934357505921257
+          },
+          "max_penetration_m": 1.4845281839370728e-06,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_table": 1.4845281839370728e-06,
+            "scene-0_station0_lubancat4_board | scene-0_station0_stand": 1.4477409422397614e-06
+          }
+        }
+      }
+    },
+    {
+      "passed": false,
+      "initial_offset_mm": [
+        3,
+        3
+      ],
+      "initial_euler_xyz_deg": [
+        2,
+        2,
+        -3
+      ],
+      "initial_pose": {
+        "position_m": [
+          -0.017000000923871994,
+          -0.1469999998807907,
+          0.7947999835014343
+        ],
+        "quaternion_wxyz": [
+          0.9993448853492737,
+          0.017900550737977028,
+          0.016986988484859467,
+          -0.026473456993699074
+        ]
+      },
+      "final_pose": {
+        "position_m": [
+          -0.01808863878250122,
+          -0.14853428304195404,
+          0.7823238968849182
+        ],
+        "quaternion_wxyz": [
+          0.9995371699333191,
+          0.027483709156513214,
+          1.0493763511476573e-05,
+          -0.013043192215263844
+        ]
+      },
+      "final_error_m": [
+        0.0019113612174987797,
+        0.001465716958045954,
+        0.0015238968849181633
+      ],
+      "final_euler_xyz_deg": [
+        3.149514384279257,
+        0.04228018624785507,
+        -1.4940845966663943
+      ],
+      "board_on_bench": true,
+      "settle_seconds": 3.0,
+      "measured_rest_seconds": 1.0,
+      "rest_max_translation_m": 0.0,
+      "rest_max_rotation_deg": 0.0,
+      "phases": {
+        "free_drop_settle": {
+          "steps": 720,
+          "max_contact_force_n": 192.99917223122563,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 192.99917223122563
+          },
+          "max_penetration_m": 0.0016313851810991764,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0016313851810991764
+          }
+        },
+        "rest": {
+          "steps": 240,
+          "max_contact_force_n": 0.32292584701876115,
+          "contact_pairs": [
+            [
+              "scene-0_station0_lubancat4_board",
+              "scene-0_station0_rockchip_workbench"
+            ]
+          ],
+          "pair_max_force_n": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.32292584701876115
+          },
+          "max_penetration_m": 1.3961113154437044e-07,
+          "pair_max_penetration_m": {
+            "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.3961113154437044e-07
+          }
+        }
+      }
+    }
+  ],
+  "extraction": {
+    "passed": true,
+    "pad_size_m": [
+      0.014,
+      0.006,
+      0.01
+    ],
+    "grip_x_m": -0.02,
+    "bilateral_contact": true,
+    "actual_lift_m": 0.04499232769012451,
+    "released": true,
+    "pad_fixture_contacts": [],
+    "board_on_bench_after_release": true,
+    "initial_pose": {
+      "position_m": [
+        -0.02000000700354576,
+        -0.15000000596046448,
+        0.7808000445365906
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        1.0272272277234151e-07,
+        1.1539003708094242e-07,
+        1.782375704806327e-07
+      ]
+    },
+    "final_pose": {
+      "position_m": [
+        -0.02003910019993782,
+        -0.15001557767391205,
+        0.7807999849319458
+      ],
+      "quaternion_wxyz": [
+        0.9999997019767761,
+        6.613699099489168e-08,
+        -1.2257129533566058e-08,
+        -0.0008603207534179091
+      ]
+    },
+    "scope": "Actual local pad descent, close, 45 mm lift, replace and release through opposing notches; no UR7e reachability claim",
+    "phases": {
+      "setup": {
+        "steps": 120,
+        "max_contact_force_n": 0.2372298471494029,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2372298471494029
+        },
+        "max_penetration_m": 1.862645149230957e-08,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.862645149230957e-08
+        }
+      },
+      "enter_open_notches": {
+        "steps": 240,
+        "max_contact_force_n": 0.23559980028473096,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.23559980028473096
+        },
+        "max_penetration_m": 0.0,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+        }
+      },
+      "grasp_close": {
+        "steps": 168,
+        "max_contact_force_n": 45.69073796395475,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_0",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_1",
+            "scene-0_station0_lubancat4_board"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.2359249042375583,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 45.69073796395475,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 44.911731523412385
+        },
+        "max_penetration_m": 7.259634730871767e-05,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.4796071329546976e-07,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 7.259634730871767e-05,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 2.4680062438164896e-08
+        }
+      },
+      "extract": {
+        "steps": 372,
+        "max_contact_force_n": 58.19912964557673,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_0",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_1",
+            "scene-0_station0_lubancat4_board"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 58.19912964557673,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 57.083991862183105
+        },
+        "max_penetration_m": 0.00015855630044825375,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 2.5636634859438345e-07,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 0.00015855630044825375,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 1.1298918423108262e-07
+        }
+      },
+      "guided_replace": {
+        "steps": 312,
+        "max_contact_force_n": 59.243824568773235,
+        "contact_pairs": [
+          [
+            "scene-0_local_probe_nest_extract_0",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_1",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 59.243824568773235,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 54.520572556045735,
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.6696171073367618
+        },
+        "max_penetration_m": 0.00016667484305799007,
+        "pair_max_penetration_m": {
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 0.00016667484305799007,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 1.9101602788396121e-07,
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.0
+        }
+      },
+      "release": {
+        "steps": 624,
+        "max_contact_force_n": 35.76024824077435,
+        "contact_pairs": [
+          [
+            "scene-0_station0_lubancat4_board",
+            "scene-0_station0_rockchip_workbench"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_0",
+            "scene-0_station0_lubancat4_board"
+          ],
+          [
+            "scene-0_local_probe_nest_extract_1",
+            "scene-0_station0_lubancat4_board"
+          ]
+        ],
+        "pair_max_force_n": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 0.22382652549561394,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 35.76024824077435,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 31.794986258711347
+        },
+        "max_penetration_m": 0.0001667595497565344,
+        "pair_max_penetration_m": {
+          "scene-0_station0_lubancat4_board | scene-0_station0_rockchip_workbench": 1.8593024719848472e-07,
+          "scene-0_local_probe_nest_extract_0 | scene-0_station0_lubancat4_board": 0.0001667595497565344,
+          "scene-0_local_probe_nest_extract_1 | scene-0_station0_lubancat4_board": 1.368315416527821e-08
+        }
+      }
+    }
+  },
+  "passed": false
+}

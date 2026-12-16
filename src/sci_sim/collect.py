@@ -21,6 +21,10 @@ from .config import (
 
 def collect(task, root, repo_id, episodes=10, max_attempts=None, seed=0, split="train",
             config=None, render=False):
+    if task == "rockchip_flash":
+        raise NotImplementedError(
+            "rockchip_flash has no expert policy for automatic collection; use teleop instead"
+        )
     import gymnasium as gym
 
     from . import env as _env  # noqa: F401

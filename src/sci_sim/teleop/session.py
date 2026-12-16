@@ -20,6 +20,19 @@ def _copy_pose(pose: sapien.Pose) -> sapien.Pose:
     return sapien.Pose(np.asarray(pose.p).copy(), np.asarray(pose.q).copy())
 
 
+def _session_metadata(base, *, task: str, robot: str, seed: int) -> dict:
+    """Keep outcome configuration and the sampled layout with their seeds."""
+    return {
+        "task": task,
+        "robot": robot,
+        "seed": seed,
+        "layout_seed": base.layout_seed,
+        "config": base.lab_config.to_dict(),
+        "initial_layout": base.initial_layout,
+        "asset_metadata": base.station.asset_metadata,
+    }
+
+
 def run_xbox(
     env,
     *,
@@ -116,9 +129,7 @@ def run_xbox(
         collision_view.close()
         source.close()
         recorder.close({
-            "task": task,
-            "robot": robot,
-            "seed": seed,
+            **_session_metadata(base, task=task, robot=robot, seed=seed),
             "frame": frame,
             "collision_policy": collision_policy,
             "steps": steps,
@@ -128,9 +139,7 @@ def run_xbox(
         })
         print()
     return {
-        "task": task,
-        "robot": robot,
-        "seed": seed,
+        **_session_metadata(base, task=task, robot=robot, seed=seed),
         "steps": steps,
         "stop_reason": stop_reason,
         "waypoints": len(markers),

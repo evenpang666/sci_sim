@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "name": "LubanCat-4 guided test nest",
+  "revision": "task-tooling-v5-shallow",
+  "unit": "m",
+  "up": "+Z",
+  "origin": "Test platform centre at tabletop top; instrument anchor",
+  "basis": "Original tooling design assumptions; not vendor CAD or measured manufactured tooling",
+  "visual": "guided_test_nest.glb",
+  "source_blend": "guided_test_nest.blend",
+  "collision": "test_nest_collision.json",
+  "board_seated_center_m": [
+    0,
+    0,
+    0.0208
+  ],
+  "lead_in": {
+    "height_m": 0.006,
+    "pcb_y_throat_height_m": 0.02,
+    "rear_shell_x_throat_height_m": 0.0165,
+    "front_pcb_x_throat_height_m": 0.02,
+    "top_height_m": 0.026,
+    "purpose": "Shallow placement aid, without a guaranteed passive capture envelope",
+    "horizontal_relief_m": 0.006,
+    "angle_degrees": 45,
+    "nominal_pcb_edge_clearance_m": 0.00055
+  },
+  "grip_notches": {
+    "x_interval_m": [
+      -0.031,
+      -0.008
+    ],
+    "sides": [
+      "+Y",
+      "-Y"
+    ],
+    "width_m": 0.023,
+    "clear_down_to_m": 0.0095,
+    "grip_x_m": -0.02
+  },
+  "connector_opening": {
+    "edge": "+X",
+    "y_interval_m": [
+      -0.023,
+      0.0225
+    ]
+  },
+  "guide_friction_estimate": {
+    "static": 0.18,
+    "dynamic": 0.12,
+    "restitution": 0
+  },
+  "limitations": [
+    "Passive lead-in; no clamp, snap, magnet or pose correction",
+    "Placement envelope requires physical validation; no robot reachability claim",
+    "Protruding connector shells may hang on guides during large-offset drops; capture is not guaranteed"
+  ]
+}
