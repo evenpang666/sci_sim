@@ -205,8 +205,8 @@ def main():
         report["guide_glb"] = glb_metrics(ASSET_DIRECTORY / "guided_test_nest.glb")
         triangles = task_render_triangles(env.unwrapped.station)
         report["loaded_task_triangle_count"] = sum(triangles.values())
-        report["builder_sha256"] = hashlib.sha256(
-            Path("scripts/assets/build_lubancat4_test_nest.py").read_bytes()
+        report["source_blend_sha256"] = hashlib.sha256(
+            (ASSET_DIRECTORY / "guided_test_nest.blend").read_bytes()
         ).hexdigest()
         cases = [
             ([x, y], [0.0, 0.0, yaw])

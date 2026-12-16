@@ -6,10 +6,10 @@
 
 ## 交付入口
 
-- [Blender 5.3.0 源工程](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/lubancat4.blend)：保留部件、材质、UV、打包图片、碰撞和交互坐标。
-- [板卡 GLB](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/board.glb)、[供电插头](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/power_plug.glb)、[烧录插头](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/usb_plug.glb)：独立运行视觉、自包含资源。
-- [资产目录与重建方法](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/README.md)、[来源清单](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/sources.json)、[资产契约](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/asset_contract.json)。
-- [独立任务协议、运行与代理范围](ROCKCHIP_FLASH.md)、[原始验证证据](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/README.md)。
+- [Blender 5.3.0 源工程](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/lubancat4.blend)：保留部件、材质、UV、打包图片、碰撞和交互坐标。
+- [板卡 GLB](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/board.glb)、[供电插头](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/power_plug.glb)、[烧录插头](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/usb_plug.glb)：独立运行视觉、自包含资源。
+- [资产目录与编辑方法](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/README.md)、[来源清单](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/sources.json)、[资产契约](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/asset_contract.json)。
+- [独立任务协议、运行与代理范围](ROCKCHIP_FLASH.md)、[原始验证证据](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/validation/README.md)。
 
 ## 三种验证结论
 
@@ -45,8 +45,8 @@ GLB 明确保留 Z-up 数值坐标（`export_yup=False`），SAPIEN 加载变换
 
 后续还需实测质量/质心/惯性/摩擦，确认实装和各器件材质，验证实际机械臂与夹爪的抓取和插接空间。固件烧录、USB 枚举、首次配置、重启、最终启动、LED 与主机消息均为确定性仿真代理，不运行真实固件。
 
-## 预览
+## 预览输出
 
-![Blender 板卡三分之四视角](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/previews/hero.png)
-
-![SAPIEN 实际资源加载](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/previews/sapien_board.png)
+预渲染图片保存在维护者本地归档，不随运行资产提交。使用 `sci-sim render --task rockchip_flash --layout single --output outputs/rockchip_flash.png` 查看当前场景，
+或用 `scripts/validate_rockchip_runtime.py --render --output outputs/rockchip-runtime` 生成局部诊断图。
+历史验证 JSON 保留采集时的旧路径和哈希，不能将本次路径迁移理解为重新执行过接触或渲染。

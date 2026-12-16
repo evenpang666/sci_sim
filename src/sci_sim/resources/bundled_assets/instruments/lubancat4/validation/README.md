@@ -18,11 +18,11 @@
 | 分流 | 通过/失败设备结果 × 两个真实托盘的四组合全部符合预期。 | 先诊断初始放置，再测量实际支撑与区域事实；并未执行机器人搬运。 |
 | 独立状态与旧任务回归 | 16 组状态、7 组薄接入、四故障元数据往返、七环境重置/短时保持通过。 | [回归报告](regression_report.json)；旧 FPGA 100 步最大对象位移约 1.0003 mm，其余旧任务各 5 步。 |
 
-纯状态检查另存 [state_report.json](state_report.json)。最终报告按当前代码、资产契约和种子重新生成；契约中的验证状态属于元信息，碰撞与物理参数未因检查结果而放宽。构建脚本重建后会恢复待验证状态，必须重新获取相应证据。
+纯状态检查另存 [state_report.json](state_report.json)。最终报告按当前代码、资产契约和种子重新生成；契约中的验证状态属于元信息，碰撞与物理参数未因检查结果而放宽。重新编辑或导出后应将结论标为待验证，必须重新获取相应证据。
 
 本地构建并把 wheel 安装到隔离目录后，逐项检查运行资产及哈希闭包；安装副本中的 GLB、`.blend`、契约、来源清单和纹理与工作树一致。[打包报告](package_report.json)记录仓库外启动的 reset 冒烟检查。本次 LubanCat-4 路径没有官方 STEP、原始 ZIP 或 `.blend1`；wheel 仍包含既有离心机资源中的三份受 Git 跟踪 `.blend1`，未在本任务中删除。
 
-已人工查看 SAPIEN [板卡](../previews/sapien_board.png)、[主机画面](../previews/sapien_host.png)和[碰撞叠加](../previews/sapien_collision_overlay.png)。主机说明文字与独立升级键可读，线缆避开屏幕；这些初始画面没有注入成功结果。另有[纯碰撞](../previews/sapien_collision_proxy.png)、[全站](../previews/sapien_station.png)与[俯视](../previews/sapien_station_top.png)。Blender 正反面、侧面与细节图位于 `../previews/`。
+历史评审已查看 SAPIEN 板卡、主机、碰撞叠加与 Blender 多视角图。预渲染图片已移至维护者本地归档，不随运行资产提交；可以用下列验证命令的 `--render` 选项生成当前诊断图。这些初始画面不证明完整专家操作。
 
 运行环境、种子与 SHA-256 见 [summary.json](summary.json)。接触报告在运行时捕获契约、碰撞、GLB 与来源清单哈希；归档前再次检查一致。每 10 个物理步采样的位姿轨迹及按阶段接触力/穿透保留在 [contact_trajectories/](contact_trajectories/)。接触力是理想运动学驱动和求解器的诊断数值，未验证实物插拔力或安全载荷。
 
@@ -36,3 +36,5 @@ PYTHONPATH=src .venv/bin/python scripts/validate_rockchip_regression.py --output
 ```
 
 尚未完成：修订版精确外观确认、实物质量/惯性/摩擦测量、UR7e 实际夹爪与完整遥操作流程、专家策略及自动采集。烧录、识别、启动、重启、LED 与主机反馈均为明确的仿真代理。
+
+目录整理后本目录的原始 JSON 仍保留采集时的旧路径、脚本名与哈希，以维持历史证据原文；旧路径不构成安装和运行依赖。

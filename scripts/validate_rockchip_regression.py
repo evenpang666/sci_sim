@@ -249,7 +249,7 @@ def main():
     report["source_sha256"] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in (
         Path("src/sci_sim/rockchip_flash/state.py"), Path("src/sci_sim/rockchip_flash/runtime.py"),
         Path("src/sci_sim/env.py"), Path("src/sci_sim/teleop/session.py"),
-        bundled_asset_root() / "fixtures/lubancat4/asset_contract.json",
+        bundled_asset_root() / "instruments/lubancat4/asset_contract.json",
     )}
     report["status"] = "failed" if failures else "passed"
     report["failures"] = failures

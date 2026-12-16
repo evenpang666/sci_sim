@@ -1,6 +1,6 @@
 # LubanCat-4 本地评审资产
 
-本目录服务于独立的 `rockchip_flash` 任务。目标是野火标准 LubanCat-4、`EBF410116V1R2_20251107`，PCB 名义尺寸为 **85 × 56 × 1.6 mm**。模型以取得的官方 STEP 和 DXF 为依据，保留可编辑结构，并提供独立碰撞定义。
+本目录服务于独立的 `rockchip_flash` 任务。目标是野火标准 LubanCat-4、`EBF410116V1R2_20251107`，PCB 名义尺寸为 **85 × 56 × 1.6 mm**。模型以取得的官方 STEP 和 DXF 为依据，保留可编辑结构，并提供独立碰撞定义。RK3588 是板载 SoC 型号，本目录按具体板卡 LubanCat-4 命名。
 
 当前成果用于本地视觉、几何和接触评审。官方 STEP 沿用旧机械模板，底面 DXF 带旧版本丝印，小器件高度与材质有估计；因此**尚不具备精确 V1R2 最终验收资格**。视觉截图、局部接触和完整机器人执行分别取证。任务协议与运行入口见 [ROCKCHIP_FLASH.md](../../../../../../docs/ROCKCHIP_FLASH.md)。
 
@@ -24,7 +24,6 @@
 | `collision.json` | 板卡与两个插头的独立碰撞基本体；视觉 GLB 不承担碰撞网格职责。 |
 | `asset_contract.json` | 尺寸、坐标、物理估计、插口、MR、LED、插头、抓取区域与导出约定。 |
 | `sources.json` | 官方来源 URL、2026-12-16 取得记录、逐文件 SHA-256、许可状态及参考一致性矩阵。 |
-| `previews/` | 可选的多视角评审图；截图不代表已经完成接触或专家策略验证。 |
 | `validation/` | 独立状态、运行几何、局部实际接触、旧任务回归与打包证据；每项记录各自范围。 |
 
 STEP 缓存共有 29 个 CAD 部件。当前排除 index `20`、`24`、`25` 的选装 Wi-Fi 模块、插入的 microSD 和 SIM 卡，保留 **26 个 CAD 部件，含 PCB**；卡座和其余连接器按源装配保留。源名称与装配路径写入对象属性。
@@ -54,7 +53,7 @@ GLB 使用 **`export_yup=False`，保留局部 Z-up 数值坐标**。这是项�
 
 ## 官方来源与一致性
 
-原归档、解压 CAD、DXF、PDF、临时 Python 依赖和加工缓存位于忽略的 `.agents/references/lubancat4/`，不随仓库提交。使用者自行从官方取得源文件；构建脚本不下载 STEP。完整证据及哈希见 [sources.json](sources.json)。
+原归档、解压 CAD、DXF、PDF、临时 Python 依赖和加工缓存位于忽略的 `.agents/references/lubancat4/`，不随仓库提交。使用者自行从官方取得源文件；运行不下载 STEP。完整证据及哈希见 [sources.json](sources.json)。
 
 | 参考 | 已核实内容 | 用途与限制 |
 | --- | --- | --- |
@@ -68,51 +67,19 @@ GLB 使用 **`export_yup=False`，保留局部 Z-up 数值坐标**。这是项�
 
 丝印只取 `BG_SILKSCREEN` 与 `PG_SILKSCREEN`；`RD_SILKSCREEN` 为位号覆盖层，仅用于定位。源 `STANDARD/txt` 字体经 ezdxf 可用字体替代，厂商原字形未恢复。PIN 蒙版是显示参考，不是制造用铜层或钻孔文件：闭合焊盘与微小圆点填充，大圆保持透明中心或排除，四安装孔中心清空，避免把孔画成实心金属。
 
-## 从源资料重建
+## 编辑与导出
 
-以下命令在仓库根目录执行，使用已有 `.venv/bin/python`、`uv` 与 Blender 5.3.0。依赖装入忽略目录，不改运行环境。已验证 CAD 依赖为 `cadquery-ocp==8.0.1.1.0`、匹配的 `cadquery-ocp-proxy==8.0.1.1.0`、`vtk==9.6.2`；OCP 8 API 与旧版不同，不应随意换版。
+本目录保留板卡和测试座的 `.blend` 可编辑源工程、运行 GLB、独立碰撞、纹理和契约。
+一次性的 CAD 转网格、纹理生成、程序化建模及 Blender 预览脚本，以及预渲染 PNG，已移出版本化交付。
+这些内容在维护者本地忽略目录归档，不参与安装和运行，也不承诺从官方 CAD 一键重建。
 
-自行取得上述两个官方 ZIP，将小包保存为 `board_v1r2.zip`，从整包提取下列 STEP。Blender 路径为本次实际安装位置，可换为同版本的位置：
+可在 Blender 5.3.0 中编辑 `.blend` 后导出独立 GLB：米制、保留 Z-up 数值（`export_yup=False`）、
+嵌入纹理与 buffer；板卡与插头分别导出，碰撞保持独立。修改尺寸或交互位置时须同步更新契约，
+重新记录哈希并运行几何/接触检查。纹理已经打包，不依赖本地 CAD 缓存。
 
-```bash
-lubancat_cache=.agents/references/lubancat4
-lubancat_asset=src/sci_sim/resources/bundled_assets/fixtures/lubancat4
-lubancat_step="$lubancat_cache/official_v1r2/LubanCat4(EBF410116V1R2_20251107)/3D模型/LubanCat 4-PCB 3D 文件.STEP"
-lubancat_blender=/usr/local/blender/blender-5.3.0-linux-x64/blender
-mkdir -p "$lubancat_cache/python-deps" "$lubancat_cache/cad-deps" "$lubancat_cache/processed"
-
-printf '%s  %s\n' bb6a686954c02bfec711f0ddada7e73e8881f079f4000f668485b5b007460c13 "$lubancat_cache/board_v1r2.zip" | sha256sum --check
-printf '%s  %s\n' 8f14c9132006c7136013e8ffd373dd4a31ad18f30ddf61867e4e0b7a09e347fc "$lubancat_step" | sha256sum --check
-
-uv pip install --python .venv/bin/python --target "$lubancat_cache/python-deps" \
-  'ezdxf==1.4.5' 'matplotlib==3.11.2' 'Pillow==13.0.0' 'numpy==1.26.4'
-uv pip install --python .venv/bin/python --target "$lubancat_cache/cad-deps" --no-deps \
-  'cadquery-ocp==8.0.1.1.0' 'cadquery-ocp-proxy==8.0.1.1.0' 'vtk==9.6.2'
-
-PYTHONPATH="$lubancat_cache/python-deps" .venv/bin/python scripts/prepare_lubancat4_textures.py \
-  --archive "$lubancat_cache/board_v1r2.zip" \
-  --output-dir "$lubancat_cache/processed" --size 4096
-
-PYTHONPATH="$lubancat_cache/cad-deps:$lubancat_cache/python-deps" .venv/bin/python scripts/assets/tessellate_lubancat4.py \
-  --step "$lubancat_step" \
-  --output "$lubancat_cache/processed/official_meshes.json.gz" \
-  --deflection-mm 0.04
-
-PYTHONPATH="$lubancat_cache/python-deps" .venv/bin/python scripts/assets/prepare_lubancat4_contract.py \
-  --processed "$lubancat_cache/processed" \
-  --output "$lubancat_asset"
-
-"$lubancat_blender" --background --factory-startup --python scripts/assets/build_lubancat4.py -- \
-  --cache "$lubancat_cache/processed/official_meshes.json.gz" \
-  --features "$lubancat_cache/processed/dxf_features.json" \
-  --textures "$lubancat_asset/textures" \
-  --alignment "$lubancat_cache/processed/alignment.json" \
-  --output "$lubancat_asset" --render
-```
-
-整包 ZIP 的已核实 SHA-256 为 `49bbf5b6c08ffc79e2400e1a7a2b86e7c3b8fa625f3f2a7927ddad68153cb051`。解压层级可调整，但 `lubancat_step` 必须指向通过上述哈希校验的 STEP。纹理脚本另核对 ZIP 与两份 DXF 的固定哈希，防止静默混入其他修订版。
-
-流程依次产生：双面丝印/PIN 与 `dxf_features.json` → `official_meshes.json.gz` → `alignment.json`、4K 基色/ORM、资产契约和碰撞 → `.blend`、三份 GLB 与可选预览。去掉 `--render` 可跳过评审图。更换官方输入前先审查来源记录与脚本固定哈希，再重建。相同环境下已检查纹理重复生成哈希一致；跨字体环境与不同 Blender 版本不保证字节级一致。
+现存 `validation/` JSON 是原始历史证据，保留采集时的旧目录与构建脚本路径；这些路径不是运行依赖。
+本次迁移不改写历史结果、测量或哈希。当前检查可运行仓库中的 `validate_rockchip_*.py`，
+渲染输出写入调用者指定目录；详见任务说明和测试座报告。
 
 ## 许可与后续验收
 

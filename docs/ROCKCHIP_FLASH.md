@@ -14,9 +14,9 @@
 资料核查对象为标准 LubanCat-4，目标修订版 `EBF410116V1R2_20251107`。
 官方 V1R2 DXF 的 PCB 轮廓约为 85 × 56 mm。参考资料于 2026-12-16 下载；
 来源、下载内容、哈希与许可见
-[来源清单](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/sources.json)，
+[来源清单](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/sources.json)，
 模型坐标与物理近似见
-[资产契约](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/asset_contract.json)。
+[资产契约](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/asset_contract.json)。
 
 官方整包中存在 STEP 板卡模型，但 R1 与 R2 目录的 STEP 字节相同；
 较大整包的 V1R2 TOP/BOT DXF 也字节相同。不能仅凭解压目录名称宣称模型已逐器件匹配 V1R2。
@@ -26,7 +26,7 @@
 下载的 CAD、图纸与照片留在忽略的本地参考区，不能将“可下载”解释为允许纳入仓库发布。
 源文件和衍生资产各自记录许可状态；在未解决许可和修订版核对前，不能将官方 CAD 的发布状态写成已获许可。
 
-资产目录约定为 `src/sci_sim/resources/bundled_assets/fixtures/lubancat4/`：
+资产目录约定为 `src/sci_sim/resources/bundled_assets/instruments/lubancat4/`：
 
 - `.blend` 保留板卡、器件、附件、参考、碰撞和交互坐标的编辑结构。
 - 视觉 GLB 分别表达板卡和刚性插头，纹理与 buffer 自包含。
@@ -168,7 +168,7 @@ PYTHONPATH=src uv run --no-project --python .venv/bin/python python scripts/vali
 其余旧任务各保持 5 步，新任务也只做 5 步加载检查。
 这次回归未运行 SDL 手柄会话、渲染验收、实际插拔、抓取或完整专家流程。
 最终完整回归已按当前代码重新执行，报告归档于
-[regression_report.json](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/regression_report.json)。
+[regression_report.json](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/validation/regression_report.json)。
 开发期间发现的数组元数据序列化错误已修复；最终四种场景录制元数据均能往返。
 
 资源闭包、尺度与轴向、碰撞叠加、10 秒静置漂移

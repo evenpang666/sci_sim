@@ -22,7 +22,7 @@ from ..asset_runtime.primitives import actor, box, material
 from ..config import TABLE_TOP, asset_root
 from .state import RockchipFacts, RockchipFlashState
 
-ASSET_DIRECTORY = Path(__file__).resolve().parents[1] / "resources/bundled_assets/fixtures/lubancat4"
+ASSET_DIRECTORY = Path(__file__).resolve().parents[1] / "resources/bundled_assets/instruments/lubancat4"
 # Original prop dimensions, not manufacturer hardware dimensions.
 TRAY_SIZE = np.array([0.16, 0.12, 0.012])
 BENCH_SIZE = np.array([0.24, 0.20, 0.020])
@@ -290,7 +290,7 @@ def build_station(scene, s, initial):
     source_step = next((record for record in sources.get("sources", [])
                         if str(record.get("path", "")).lower().endswith((".step", ".stp"))), {})
     s.asset_metadata = {
-        "model": "LubanCat-4", "contract": "fixtures/lubancat4/asset_contract.json",
+        "model": "LubanCat-4", "contract": "instruments/lubancat4/asset_contract.json",
         "contract_sha256": hashlib.sha256(contract_path.read_bytes()).hexdigest(),
         "source_step_sha256": source_step.get("sha256"),
         "sources_manifest_sha256": hashlib.sha256(sources_path.read_bytes()).hexdigest(),

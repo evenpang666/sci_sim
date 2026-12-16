@@ -10,7 +10,6 @@
     "sha256": "0b0270c87958361e19f2d29e3246dd94c20c4be075de0d2bc0f341f9ba929459"
   },
   "license_status": "Original project tooling. No separate license grant is added here. The referenced board and presentation board retain the restrictions recorded in sources.json.",
-  "builder": "scripts/assets/build_lubancat4_test_nest.py",
   "files_sha256": {
     "guided_test_nest.blend": "f576917d7243793dc1630c359e03a22b292e3e176a3c87c0f69eb6da1c019e04",
     "guided_test_nest.glb": "67b24bdfd2b82761ee86747c0bddf7c0ba5e76916c2c1636034fa73fe8e9d712",
@@ -25,5 +24,10 @@
     "test_nest_collision/guide_rear_1.obj": "b354fe3d6373a11f7c076bf6a78ecc780c0000e5da65ede78d9e3076225b4db0",
     "test_nest_collision/guide_front_0.obj": "a39c2c4ae3d6e6cf17719ec41808615d0e7cd40f01c7f0f120455b493e0ddf2c",
     "test_nest_collision/guide_front_1.obj": "220c1e78a6748d04f39bd0609c6ebfee7a6370f0537b10cf26b4b5e2ceeb31a0"
+  },
+  "builder_archive": {
+    "original_path": "scripts/assets/build_lubancat4_test_nest.py",
+    "sha256": "f413ea02377b8eb10504bcf0d4efe3daa41d1889045cfe6d42a7d8f349efcbe4",
+    "availability": "Maintainer local archive; not required by runtime or validation. Editable source is guided_test_nest.blend."
   }
 }

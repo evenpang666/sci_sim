@@ -17,11 +17,11 @@
 | 碰撞 | 17 个盒体与 9 个独立凸件；线缆仍为视觉表现 |
 | 导向面摩擦 | 静摩擦 0.18、动摩擦 0.12、恢复系数 0，均为仿真估计 |
 
-尺寸均属原创夹具设计假设，尚未制造或实物测量。米制、+Z 向上、原点及坐标记录在 [test_nest.json](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest.json)。GLB 保留 Z-up 数值，运行加载不再旋转。
+尺寸均属原创夹具设计假设，尚未制造或实物测量。米制、+Z 向上、原点及坐标记录在 [test_nest.json](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/test_nest.json)。GLB 保留 Z-up 数值，运行加载不再旋转。
 
-- [可编辑夹具工程](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/guided_test_nest.blend)：视觉、独立碰撞和交互坐标分别成集合；保留倒角修改器。
-- [视觉 GLB](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/guided_test_nest.glb)、[碰撞定义](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_collision.json)、[原创来源与哈希](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/test_nest_sources.json)。
-- [新验证摘要](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/summary.json)：本次夹具的证据；原 validation 根目录报告保留为加导向槽前的历史基线。
+- [可编辑夹具工程](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/guided_test_nest.blend)：视觉、独立碰撞和交互坐标分别成集合；保留倒角修改器。
+- [视觉 GLB](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/guided_test_nest.glb)、[碰撞定义](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/test_nest_collision.json)、[原创来源与哈希](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/test_nest_sources.json)。
+- [新验证摘要](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/validation/guided_nest/summary.json)：本次夹具的证据；原 validation 根目录报告保留为加导向槽前的历史基线。
 
 夹具源文件不包含官方 CAD 网格。Blender 装板预览只在渲染时临时载入现有 board.glb，不会覆盖任一源工程；板卡本身的修订版与许可限制仍见原来源清单。紧固件仅在操作范围外作外观表现，没有细小螺钉碰撞。
 
@@ -33,24 +33,19 @@
 
 供电、USB 插头插入、释放保持 10 秒、再夹持与拔出均通过；插头保持阶段最大漂移约 **0.0688 / 0.0673 mm**。MR 与独立主机 Start 按压释放通过。新任务及旧任务回归通过。加载后的板卡、附件与任务场景共 **280,635 三角面**，不含机器人和桌子。
 
-探索性落板测试保留了失败证据：27 个 XY=−2/0/+2 mm、偏航=−3/0/+3° 的组合，加 4 个 XY=±3 mm、俯仰/横滚=±2° 的组合，从名义座面上方 14 mm 释放。31 例中仅 6 例满足原先严格的归中诊断，其余可能残留偏差、挂边、倾斜或离开测试座；[原始报告](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/validation/guided_nest/nest/nest_report.json) 的整体 passed=false 如实保留。它不能被解释为机器人放置成功率，也不构成 ±2 mm 捕获保证。当前用途是接近目标时提供浅导向和边界提示，仍应采用受控下放。
+探索性落板测试保留了失败证据：27 个 XY=−2/0/+2 mm、偏航=−3/0/+3° 的组合，加 4 个 XY=±3 mm、俯仰/横滚=±2° 的组合，从名义座面上方 14 mm 释放。31 例中仅 6 例满足原先严格的归中诊断，其余可能残留偏差、挂边、倾斜或离开测试座；[原始报告](../src/sci_sim/resources/bundled_assets/instruments/lubancat4/validation/guided_nest/nest/nest_report.json) 的整体 passed=false 如实保留。它不能被解释为机器人放置成功率，也不构成 ±2 mm 捕获保证。当前用途是接近目标时提供浅导向和边界提示，仍应采用受控下放。
 
 没有通过放宽生产任务条件或修改状态机来隐藏这些结果。真实烧录、首次配置、重启、启动和指示灯仍沿用明确的仿真代理范围；本轮未执行完整专家 demo。
 
-## 重建与复核
+## 编辑与复核
 
-从仓库根目录执行：
+编辑保留的 `guided_test_nest.blend`，按米制和 Z-up 约定分别导出视觉与碰撞；一次性构建代码和预览图已移出版本化交付。
+历史 JSON 保留原始路径及哈希，不因目录迁移重写。当前几何与接触检查从仓库根目录执行：
 
-    lubancat_asset=src/sci_sim/resources/bundled_assets/fixtures/lubancat4
-    lubancat_blender=/usr/local/blender/blender-5.3.0-linux-x64/blender
-    "$lubancat_blender" --background --factory-startup --python scripts/assets/build_lubancat4_test_nest.py -- --output "$lubancat_asset"
-    "$lubancat_blender" --background --factory-startup --python scripts/assets/render_lubancat4_test_nest.py -- --assets "$lubancat_asset" --output .agents/validation/guided-nest-blender
-    PYTHONPATH=src .venv/bin/python scripts/validate_rockchip_nest.py --output .agents/validation/guided-nest-review --render
-    PYTHONPATH=src .venv/bin/python scripts/validate_rockchip_runtime.py --output .agents/validation/guided-nest-runtime --render
-    PYTHONPATH=src .venv/bin/python scripts/validate_rockchip_contacts.py --output .agents/validation/guided-nest-contacts
+```bash
+PYTHONPATH=src .venv/bin/python scripts/validate_rockchip_nest.py --output outputs/guided-nest-review --render
+PYTHONPATH=src .venv/bin/python scripts/validate_rockchip_runtime.py --output outputs/guided-nest-runtime --render
+PYTHONPATH=src .venv/bin/python scripts/validate_rockchip_contacts.py --output outputs/guided-nest-contacts
+```
 
 探索性落板脚本保留严格诊断并会返回非零退出码；请分别查看 drops 和 extraction，不要把局部取板通过改写为全部捕获通过。
-
-![SAPIEN 装板与浅导向座](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/previews/guided_nest_seated.png)
-
-![SAPIEN 双侧缺口局部夹持验证](../src/sci_sim/resources/bundled_assets/fixtures/lubancat4/previews/guided_nest_grasp_access.png)
