@@ -416,12 +416,13 @@ def sequence(part, st):
 
 
 class Replay:
-    def __init__(self, report, trace):
+    def __init__(self, report, trace, *, width=W, height=VIEW_H):
         self.report, self.trace = report, trace
         self.env = make_line(
+            film_obstacles=report.get("obstacles", {}).get("profile", "none"),
             render_backend="cpu",
             render_mode="rgb_array",
-            human_render_camera_configs={"overview": {"width": W, "height": VIEW_H}},
+            human_render_camera_configs={"overview": {"width": width, "height": height}},
         )
         self.env.reset(seed=report["seed"], options={"stock_slot": report["stock_slot"]})
         self.base = self.env.unwrapped

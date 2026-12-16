@@ -44,7 +44,7 @@ class LabEnv(BaseEnv):
     SUPPORTED_ROBOTS = None  # the constructor validates our four registered embodiments
     task_name = "mix_transfer"
 
-    def __init__(self, *args, lab_config=None, **kwargs):
+    def __init__(self, *args, lab_config=None, film_obstacles="none", **kwargs):
         if lab_config is None or isinstance(lab_config, dict):
             options = dict(lab_config or {})
             if self.task_name == "spin_coating":
@@ -61,6 +61,12 @@ class LabEnv(BaseEnv):
         self.station_tasks = list(TASK_IDS) if self.lab_config.layout == "lab" else [self.task_name]
         self.origins = [np.array([i * STATION_SPACING, 0, 0]) for i in range(len(self.station_tasks))]
         self.film_line = self.lab_config.layout == "film_line"
+        self.film_obstacles = film_obstacles
+        self.disturbances = None
+        if film_obstacles != "none":
+            from .film_obstacles import PRESETS
+            if not self.film_line or film_obstacles not in PRESETS:
+                raise ValueError("Unknown preset or not a connected film line")
         if self.film_line:
             if self.task_name != "slide_cleaning":
                 raise ValueError("The continuous film line starts at slide_cleaning")
@@ -125,6 +131,10 @@ class LabEnv(BaseEnv):
         from .instrument_feedback import build_feedback
         for station in self.stations:
             build_feedback(self.scene, station)
+        if self.film_obstacles != "none":
+            from .film_obstacles import Disturbances
+            self.disturbances = Disturbances(self, self.film_obstacles)
+
     def _load_lighting(self, options):
         self.scene.set_ambient_light([.45, .45, .45])
         self.scene.add_directional_light([1, 1, -2], [2, 2, 2], shadow=True)
@@ -218,6 +228,8 @@ class LabEnv(BaseEnv):
             if not fits_pocket(relative):
                 raise ValueError("Clean glass does not fit the transfer pocket")
             self.station.objects["substrate"].set_pose(tray * relative)
+        if self.disturbances is not None:
+            self.disturbances.reset()
         self.initial_layout = {s.prefix: s.layout for s in self.stations}
 
     def begin_coating(self):
@@ -548,7 +560,10 @@ class LabEnv(BaseEnv):
 
     def _after_simulation_step(self):
         if self._edge_contacts is not None:
-            self._edge_contacts.sample(self.scene.get_contacts())
+            contacts = self.scene.get_contacts()
+            self._edge_contacts.sample(contacts)
+            if self.disturbances is not None:
+                self.disturbances.sample(contacts)
 
     def _before_simulation_step(self):
         from .resources.bundled_assets.instruments.vortex_mixer_genie_2.runtime import (

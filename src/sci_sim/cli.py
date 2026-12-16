@@ -6,6 +6,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from .config import ROBOTS, SPIN_MAX_STEPS, TASK_IDS, LabConfig
+from .film_obstacles import PRESETS
 
 
 def make_env(task, config):
@@ -21,8 +22,20 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     film = commands.add_parser("film", help="Validate cleaning through cooled film on glass")
     film.add_argument("--seed", type=int, default=42)
-    film.add_argument("--output", type=Path, default=Path("outputs/film"))
-    film.add_argument("--stride", type=int, default=10)
+    film.add_argument("--output", type=Path, help="Default: outputs/film, or isolated diagnostics")
+    film.add_argument(
+        "--obstacles", choices=tuple(PRESETS), nargs="?", const="combined", default="none",
+        help="Free-standing labware on the connected line (flag alone: combined, default: none)",
+    )
+    commands_io = film.add_mutually_exclusive_group()
+    commands_io.add_argument("--save-actions", action="store_true",
+                             help="Write commands.json after a successful run")
+    commands_io.add_argument("--replay-actions", type=Path, metavar="COMMANDS",
+                             help="Diagnostic: reissue saved PD commands, without replanning")
+    film.add_argument("--replay-from-coating", action="store_true",
+                      help="With --replay-actions, run the normal planner through wash first")
+    film.add_argument("--stride", type=int,
+                      help="Trace every N steps (10 normally, 1 for obstacle/action diagnostics)")
     film.add_argument("--no-trace", action="store_true")
     film.add_argument("--separate-scenes", action="store_true",
                       help="Use two independent benches and transfer the measured tray pose at reset")
@@ -86,8 +99,24 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "film":
         from .film import run_film
-        if not run_film(args.seed, args.output, args.stride, not args.no_trace, args.stock_slot,
-                        connected=not args.separate_scenes):
+        diagnostic = args.obstacles != "none" or args.replay_actions or args.save_actions
+        if args.separate_scenes and diagnostic:
+            parser.error("obstacles and recorded commands require the connected film line")
+        if args.replay_from_coating and args.replay_actions is None:
+            parser.error("--replay-from-coating requires --replay-actions")
+        out = Path("outputs/film")
+        if diagnostic:
+            mode = "replay" if args.replay_actions else "plan"
+            if args.replay_from_coating:
+                mode = "replay_coating"
+            out = Path("outputs/film_obstacles") / mode / args.obstacles
+        stride = args.stride if args.stride is not None else (1 if diagnostic else 10)
+        if stride < 1:
+            parser.error("--stride must be positive")
+        if not run_film(args.seed, args.output or out, stride, not args.no_trace, args.stock_slot,
+                        connected=not args.separate_scenes, obstacles=args.obstacles,
+                        save_actions=args.save_actions, replay_actions=args.replay_actions,
+                        replay_from_coating=args.replay_from_coating):
             raise SystemExit(1)
         return
     if args.command == "catalog":

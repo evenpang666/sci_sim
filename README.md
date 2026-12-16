@@ -4,6 +4,8 @@
 
 [钙钛矿薄膜制备仿真](docs/FILM_WORKFLOW.md)默认在相邻的两张实验台上连续运行。用 `python -m sci_sim film --seed 42 --stock-slot C2 --stride 1 --output outputs/recheck` 选择满盘中的一片。两对 UR7e 通过实体托盘转交同一片玻璃，完成清洗、烘箱进出、双臂上片、手动移液、旋涂、热台干燥与退火、成品盘冷却。见[真实夹爪指片、15 槽托盘和逐槽验证](docs/SUBSTRATE_HANDLING.md)。
 
+[可选器具干扰实验](docs/FILM_OBSTACLES.md)用自由放置的量筒和洗瓶检验通道受阻、接触和倾倒。运行 `python -m sci_sim film --obstacles` 启用四件器具，或用 `--obstacles wet` 单独测试湿膜转运。默认制膜和 `collect` 采集不放这些器具。见[本地实测记录](outputs/film_obstacles/README.md)。
+
 本地验收材料位于 `outputs/edge_film/`，不随 Git 分发。可直接打开[整线视频](outputs/edge_film/full_chain.mp4)、[八次夹持原速近景](outputs/edge_film/grip_closeups.mp4)、[三维模型与受力曲线](outputs/edge_film/inspect.html)或[打包复核材料](outputs/edge_film/glass_review.zip)。
 
 2026-12-12 更新的六个场景均已用双 UR7e 和 2F-85 夹爪从初始状态运行到成功终态，随机种子为 42。[动作设计与视频复现](docs/SCENE_DEMOS.md) 列出了每个场景的动作、检查项和渲染命令。
