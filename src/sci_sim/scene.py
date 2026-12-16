@@ -50,6 +50,10 @@ class Station:
     prefix: str
     fixtures: dict = field(default_factory=dict)
     objects: dict = field(default_factory=dict)
+    stock: dict = field(default_factory=dict)
+    stock_slot: str = "C2"
+    upstream: object = field(default=None, repr=False)
+    shared_output: bool = False
     furniture: list = field(default_factory=list)
     machine: object = None
     lid: object = None
@@ -153,7 +157,8 @@ class Station:
         if self.task == "spin_coating":
             root_pose = self.machine.get_links()[0].pose.sp
             hinge = self.chem["lid_hinge_root"]
-            rotation = sapien.Pose(q=[math.cos(angle / 2), -math.sin(angle / 2), 0, 0])
+            # PhysX has already aligned joint-frame +X with URDF axis -X.
+            rotation = sapien.Pose(q=[math.cos(angle / 2), math.sin(angle / 2), 0, 0])
             return root_pose * hinge * rotation * hinge.inv() * self.chem["handle_root"]
         if self.task == "thermal_cycler" and self.lever_joint is not None:
             return self.lever_handle_pose(self.lever_angle, lid_angle=angle)
@@ -283,8 +288,13 @@ class Station:
 
 
 def build_station(scene, task, origin, prefix, instruments="bundled",
-                  plate_alignment_mode="coarse") -> Station:
+                  plate_alignment_mode="coarse", upstream=None) -> Station:
     s = Station(task, np.asarray(origin), prefix)
+    if upstream is not None:
+        if (upstream.task, task) != ("slide_cleaning", "spin_coating"):
+            raise ValueError("A shared transfer tray requires adjacent wash and coating benches")
+        s.upstream = upstream
+        upstream.shared_output = True
     s.plate_alignment_mode = plate_alignment_mode
     s.furniture = build_table_and_stand(scene, origin, prefix)
     initial = sapien.Pose(s.world([0, 0, TABLE_TOP]))

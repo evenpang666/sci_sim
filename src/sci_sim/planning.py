@@ -10,12 +10,13 @@ import signal
 from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
+
+import mplib
 import numpy as np
 import sapien
-import mplib
 from scipy.spatial.transform import Rotation, Slerp
-from .collision import collision_object
 
+from .collision import collision_object
 from .env import array, xyz
 from .scene import CENTRIFUGE_OPEN_ANGLE
 
@@ -65,6 +66,33 @@ def nearest_equivalent_joint_value(value, reference, limits):
         return value
     turns = int(np.clip(round((reference - value) / period), first, last))
     return value + turns * period
+
+
+def straight_transit(planner, qpos, goals, dt):
+    """Test short joint-space connections before falling back to sampled planning.
+
+    Each segment includes the other three arms and both benches. Densify to
+    the same 0.012 rad bound used for the oven trajectory.
+    """
+    group = planner.move_group_joint_indices
+    start = qpos[group]
+    for candidate in goals:
+        goal = np.asarray(candidate)[group]
+        distance = np.max(np.abs(goal - start))
+        if distance < 1e-4:
+            continue
+        count = max(4, math.ceil(distance / .012))
+        path = np.linspace(start, goal, count + 1)
+        for q in path:
+            planner.planning_world.set_qpos_all(q)
+            if planner.planning_world.is_state_colliding():
+                break
+        else:
+            times, position, *_ = planner.TOPP(path, dt)
+            if len(times) > 1:
+                return {"status": "Success", "time": times, "position": position}
+    planner.robot.set_qpos(qpos, True)
+    return None
 
 
 def cartesian_path(planner, goal, qpos, dt):
@@ -135,9 +163,13 @@ class DualArmExpert:
         self.targets = []
         self.grippers = [self.OPEN, self.OPEN]
         self.payloads = [None, None]
+        self.carrying_glass = None
         self.carried_contents = [[], []]
         self.payload_contacts = [[], []]
         self.steps = 0
+        # Idle arms on a connected bench must hold a fixed reference, not
+        # integrate their own tracking error over thousands of control ticks.
+        self.stationary = self.base.hold_action() if self.base.film_line else {}
         mplib.set_global_seed(seed)
         for agent in self.agents:
             names = [j.name for j in agent.robot.get_active_joints()]
@@ -151,6 +183,8 @@ class DualArmExpert:
             active = i - self.base.active_index * 2
             if active in (0, 1):
                 result[key] = np.r_[self.targets[active], self.grippers[active]].astype(np.float32)
+            elif key in self.stationary:
+                result[key] = self.stationary[key]
             else:
                 names = [j.name for j in agent.robot.get_active_joints()]
                 ids = [names.index(n) for n in agent.arm_joint_names]
@@ -172,6 +206,10 @@ class DualArmExpert:
             raise EpisodeComplete()
         if self.base.task_state.failed:
             raise PlanningFailure(self.base.task_state.failure_reason)
+        if self.carrying_glass is not None:
+            facts = self.base.last_facts
+            if not facts.edge_grasp or facts.edge_arm != self.carrying_glass:
+                raise PlanningFailure(f"{self.operation}: glass_edge_contact_lost_at_{self.steps}")
         if bool(array(truncated).any()) and not self.base.task_state.success:
             raise PlanningFailure("time_limit")
         if bool(array(terminated).any()) and not self.base.task_state.success:
@@ -186,6 +224,16 @@ class DualArmExpert:
     def gripper(self, arm, closed):
         self.grippers[arm] = self.CLOSED if closed else self.OPEN
         self.hold(.65)
+
+    def ease_open(self, arm, opening, ticks=18):
+        """Unload the finger pads before retracting beside a close-fitting guide."""
+        robot = self.agents[arm].robot
+        names = [joint.name for joint in robot.get_active_joints()]
+        start = float(robot.get_qpos()[0, names.index("left_outer_knuckle_joint")])
+        for value in np.linspace(start, opening, ticks + 1)[1:]:
+            self.grippers[arm] = float(value)
+            self.step()
+        self.hold(.4)
 
     def planner(self, arm, touch=(), clearance=(), speed_scale=1.0):
         agent = self.agents[arm]
@@ -319,8 +367,9 @@ class DualArmExpert:
                         j = planner.user_joint_names.index('wrist_3_joint')
                         goals[:, j] = (goals[:, j]+np.pi) % (2*np.pi)-np.pi
                     # Keep the outward-facing UR shoulder/elbow branch through
-                    # lid arcs; inverted branches fold back through the mast.
-                    if 'elbow_joint' in planner.user_joint_names:
+                    # lid arcs. The coating bench needs alternate elbow branches
+                    # for the fixed oven shelf. Keep full collision checks for each.
+                    if 'elbow_joint' in planner.user_joint_names and self.base.task_name != 'spin_coating':
                         elbow = planner.user_joint_names.index('elbow_joint')
                         pan = planner.user_joint_names.index('shoulder_pan_joint')
                         lift = planner.user_joint_names.index('shoulder_lift_joint')
@@ -370,9 +419,13 @@ class DualArmExpert:
                         if not goals:
                             status = f'IK has no collision-free continuation: {rejected}'
                     goals = goals[:3]
-                result = (planner.plan_qpos(goals, qpos,
-                          time_step=self.base.control_timestep, planning_time=5.0)
-                          if status == 'Success' else {'status': status})
+                result = None
+                if status == "Success" and self.base.film_line:
+                    result = straight_transit(planner, qpos, goals, self.base.control_timestep)
+                if result is None:
+                    result = (planner.plan_qpos(goals, qpos,
+                              time_step=self.base.control_timestep, planning_time=5.0)
+                              if status == 'Success' else {'status': status})
                 if result['status'] != 'Success':
                     # A closest IK branch can be disconnected by the stand.
                     # Allow RRT to connect another collision-free IK solution.
@@ -497,6 +550,12 @@ class DualArmExpert:
         object_to_tcp = sp(obj.pose).inv() * sp(self.agents[arm].tcp.pose)
         target_pose = target if isinstance(target, sapien.Pose) else sapien.Pose(target)
         goal = target_pose * object_to_tcp
+        if self.base.task_name == "centrifuge":
+            # Both sockets are inclined. Put the jaws along the tangent of
+            # the rotor, leaving the downhill knuckle clear of the rim.
+            yaw = math.pi / 2 if name == "sample" else -math.pi / 2
+            target_pose = target_pose * sapien.Pose(q=[math.cos(yaw/2), 0, 0, math.sin(yaw/2)])
+            goal = target_pose * object_to_tcp
         clearance = .06 if name in ('plate', 'substrate') else .15
         centrifuge_axis = target_pose.to_transformation_matrix()[:3, 2]
         approach_vector = centrifuge_axis * .065 if self.base.task_name == 'centrifuge' else np.array([0, 0, clearance])
@@ -529,9 +588,6 @@ class DualArmExpert:
                 else s.machine.get_links()[0]
             )
         self.payload_contacts[arm] = [support]
-        # Keep the finger pads above the cycler's rim, release over the reaction
-        # block, then require the plate to settle into the measured target pose.
-        release = sapien.Pose(goal.p + [0, 0, .024], goal.q) if name == 'plate' else goal
         insertion_touch = (
             [obj, s.rotor]
             if self.base.task_name == 'centrifuge' and s.rotor is not None
@@ -540,7 +596,7 @@ class DualArmExpert:
         # Engage the tube tip with the measured well axis, then release it to
         # settle under gravity instead of forcing the full barrel to the bottom.
         release_pose = (
-            target_pose * sapien.Pose([0, 0, .006])
+            target_pose * sapien.Pose([0, 0, .002])
             if self.base.task_name == "centrifuge"
             # Precision sockets should receive the plate after the gripper is
             # open.  Releasing 24 mm above the nominal seat avoids transmitting
@@ -557,7 +613,7 @@ class DualArmExpert:
         self.move(
             arm,
             release_goal,
-            linear=self.base.task_name == "centrifuge",
+            linear=self.base.task_name in ("centrifuge", "mix_transfer", "thermal_cycler"),
             touch=[*insertion_touch, support],
         )
         if name == "plate" and self.base.station.plate_alignment_mode == "per_well":
@@ -587,7 +643,10 @@ class DualArmExpert:
                 groups = shape.get_collision_groups()
                 groups[2] |= 1 << 23
                 shape.set_collision_groups(groups)
-        self.gripper(arm, False)
+        if self.base.task_name == "centrifuge":
+            self.ease_open(arm, .46)
+        else:
+            self.gripper(arm, False)
         self.payloads[arm] = None
         self.payload_contacts[arm] = []
         if name == "plate" and self.base.station.plate_alignment_mode == "per_well":
@@ -880,7 +939,7 @@ class DualArmExpert:
             self.hold(.3)
             if not self.base.task_state.running:
                 raise PlanningFailure("start_button_or_interlock_failed")
-            self.move(arm, sapien.Pose(target.p + normal * .12, target.q), linear=True,
+            self.move(arm, sapien.Pose(target.p + normal * .03, target.q), linear=True,
                       touch=[s.buttons["start"]])
             self.hold(self.base.lab_config.run_seconds + .6)
             return
@@ -936,30 +995,47 @@ class DualArmExpert:
     def push_centrifuge_lid_closed(self, arm=1):
         s = self.base.station
         angle = s.lid_angle
-        first_frame = s.lid_push_pose(angle)
-        first_transform = first_frame.to_transformation_matrix()
-        normal = first_transform[:3, 0]
-        width_axis = first_transform[:3, 1]
-        tcp_z = -normal
-        tcp_x = np.cross(width_axis, tcp_z)
-        tcp_rotation = np.column_stack((tcp_x, width_axis, tcp_z))
-        tcp_quaternion = Rotation.from_matrix(tcp_rotation).as_quat()[[3, 0, 1, 2]]
+        # With the new 5430 fully open the rear face is beyond the
+        # arm's reach. Enter from the right end of the rim instead.
+        tilt = .30
+
+        def rim(theta):
+            return s.handle_pose(theta) * sapien.Pose(
+                [0, 0, -.005], [math.sin(tilt/2), -math.cos(tilt/2), 0, 0]
+            )
+
+        self.grippers[arm] = .15
+        self.hold(.5)
+        grasp = rim(angle)
+        self.move(arm, sapien.Pose(grasp.p + [.095, 0, .007], grasp.q))
+        self.move(arm, grasp, linear=True, touch=[s.lid])
         self.gripper(arm, True)
-        self.hold(.3)
-        self.move(arm, sapien.Pose(first_frame.p + normal * .12, tcp_quaternion))
-        self.move(arm, sapien.Pose(first_frame.p + normal * .014, tcp_quaternion),
+        if not self.base.is_held(s.lid):
+            raise PlanningFailure("centrifuge_rim_grasp_failed")
+        self.payloads[arm] = s.lid
+        self.payload_contacts[arm] = [s.machine.get_links()[0], *s.objects.values()]
+        for theta in np.linspace(angle, 1.52, 24)[1:]:
+            self.move(arm, rim(theta), linear=True)
+            if s.lid_angle > theta + .06 or theta > 1.15:
+                break
+        # Let gravity finish the stroke. Leave the sweep before pressing
+        # the top surface to engage the latch through actual pad contact.
+        self.gripper(arm, False)
+        self.payloads[arm] = None
+        self.payload_contacts[arm] = []
+        current = sp(self.agents[arm].tcp.pose)
+        self.move(arm, sapien.Pose(current.p + [.11, 0, .04], current.q),
                   linear=True, touch=[s.lid])
-        for theta in np.linspace(angle, s.lid_closed_angle, 30)[1:]:
-            surface = s.lid_push_pose(float(theta))
-            transform = surface.to_transformation_matrix()
-            normal = transform[:3, 0]
-            width_axis = transform[:3, 1]
-            tcp_z = -normal
-            tcp_x = np.cross(width_axis, tcp_z)
-            tcp_rotation = np.column_stack((tcp_x, width_axis, tcp_z))
-            tcp_quaternion = Rotation.from_matrix(tcp_rotation).as_quat()[[3, 0, 1, 2]]
-            self.move(arm, sapien.Pose(surface.p + normal * .014, tcp_quaternion),
-                      linear=True, touch=[s.lid])
+        self.hold(1.)
+        surface = s.lid_push_pose(s.lid_angle)
+        transform = surface.to_transformation_matrix()
+        normal, width_axis = transform[:3, 0], transform[:3, 1]
+        rotation = np.column_stack((np.cross(width_axis, -normal), width_axis, -normal))
+        tcp_quaternion = Rotation.from_matrix(rotation).as_quat()[[3, 0, 1, 2]]
+        self.gripper(arm, True)
+        self.move(arm, sapien.Pose(surface.p + normal * .12, tcp_quaternion))
+        self.move(arm, sapien.Pose(surface.p + normal * .010, tcp_quaternion),
+                  linear=True, touch=[s.lid])
         self.hold(.45)
         if not s.lid_locked or s.lid_angle < s.lid_closed_angle - 0.08:
             raise PlanningFailure(
@@ -969,6 +1045,7 @@ class DualArmExpert:
                   linear=True, touch=[s.lid])
 
     def run(self):
+        self.operation = "ready"
         task = self.base.task_name
         if task == "rockchip_flash":
             raise PlanningFailure(
@@ -980,26 +1057,29 @@ class DualArmExpert:
             from .fpga_test import run_fpga_test
             run_fpga_test(self)
         elif task == "spin_coating":
-            from .resources.bundled_assets.instruments.chemlab_runtime import run_spin_coating
+            from .chem_expert import run_spin_coating
             run_spin_coating(self)
         elif task == "slide_cleaning":
-            from .resources.bundled_assets.instruments.chemlab_runtime import run_slide_cleaning
+            from .wash_expert import run_slide_cleaning
             run_slide_cleaning(self)
         elif task == "mix_transfer":
             # Clear the target rack workspace before the left arm crosses the table.
             self.move(1, downward(s.world([.45, -.25, 1.20])))
+            self.operation = "pick_sample"
             self.pick("sample")
             obj = s.objects["sample"]
             relative = sp(obj.pose).inv() * sp(self.agents[0].tcp.pose)
             # A 3 mm compliant preload establishes real contact despite PD tracking error.
             mix_point = np.array(s.mixer_local if s.mixer_local is not None else [0, 0, .189])
             mixer = sapien.Pose(s.instrument_point(mix_point - [0, 0, .003])) * relative
+            self.operation = "contact_mixer"
             self.move(0, sapien.Pose(mixer.p + [0, 0, .12], mixer.q))
             self.payload_contacts[0] = [s.mixer.platform if s.mixer else s.machine]
             self.move(0, mixer, linear=True)
             self.hold(self.base.lab_config.mix_seconds + .25)
             if not self.base.task_state.has_mixed:
                 raise PlanningFailure("insufficient_mixer_contact_dwell")
+            self.operation = "transfer_sample"
             self.move(0, sapien.Pose(mixer.p + [0, 0, .15], mixer.q), linear=True)
             self.payload_contacts[0] = []
             self.place("sample", self.base.target_position("sample"))
@@ -1009,33 +1089,45 @@ class DualArmExpert:
                 self.move(1, downward(s.world([.45, -.05, 1.30])))
                 # C1000 unlocks through its physical lid lever. Keep the same
                 # arm on this compact instrument to avoid a cross-body handoff.
+                self.operation = "release_lever"
                 self.operate_lever(-0.94, arm=0)
+                self.operation = "raise_lid"
                 self.operate_lid(True, arm=0)
                 for name in s.objects:
+                    self.operation = "load_" + name
                     self.pick(name, arm=0)
                     self.place(name, self.base.target_position(name), arm=0)
+                self.operation = "lower_lid"
                 self.operate_lid(False, arm=0)
+                self.operation = "lock_lever"
                 self.operate_lever(0.0, arm=0)
+                self.operation = "tighten"
                 self.tighten_knob(arm=0)
                 self.move(0, downward(s.world([-.45, -.25, 1.20])))
                 # Keep the final press on the same left arm that operated the
                 # compact C1000. The right arm's approach crosses the stand.
+                self.operation = "start"
                 self.press_start(arm=0)
             else:
                 if task == "centrifuge":
                     # The panel and lid rim are on the instrument's right side.
                     # Keep those interactions on the right arm while the left
                     # arm handles the tubes from the left source rack.
+                    self.operation = "unlock"
                     self.press_open(arm=1)
+                    self.operation = "raise_lid"
                     self.operate_lid(True, arm=1)
                     # Clear the rotor approach corridor before the left arm
                     # carries a tube to the insertion waypoint.
                     self.move(1, downward(s.world([.55, -.25, 1.25])))
                     for name in s.objects:
+                        self.operation = "load_" + name
                         self.pick(name, arm=0)
                         self.place(name, self.base.target_pose(name), arm=0)
                     self.move(0, downward(s.world([-.60, -.12, 1.20])))
+                    self.operation = "lower_lid"
                     self.push_centrifuge_lid_closed(arm=1)
+                    self.operation = "start"
                     self.press_start(arm=1)
                 else:
                     self.move(0, downward(s.world([-.45, -.25, 1.20])))

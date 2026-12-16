@@ -14,7 +14,10 @@ from mani_skill.utils.structs.types import SimConfig
 
 from . import robots as _robots  # noqa: F401 - registration
 from .config import (
+    LINE_TRAY,
+    SPIN_MAX_STEPS,
     STATION_SPACING,
+    TABLE_SIZE,
     TABLE_TOP,
     TASK_IDS,
     LabConfig,
@@ -51,8 +54,12 @@ class LabEnv(BaseEnv):
     task_name = "mix_transfer"
 
     def __init__(self, *args, lab_config=None, **kwargs):
-        self.lab_config = (LabConfig(**lab_config) if isinstance(lab_config, dict)
-                           else lab_config or LabConfig())
+        if lab_config is None or isinstance(lab_config, dict):
+            options = dict(lab_config or {})
+            if self.task_name == "spin_coating":
+                options.setdefault("max_steps", SPIN_MAX_STEPS)
+            lab_config = LabConfig(**options)
+        self.lab_config = lab_config
         if kwargs.get("num_envs", 1) != 1:
             raise ValueError("v0 uses one CPU physics scene per process. Scale with separate workers.")
         if kwargs.get("sim_backend", "cpu") not in ("auto", "cpu", "physx_cpu"):
@@ -62,8 +69,19 @@ class LabEnv(BaseEnv):
             raise FileNotFoundError(f"Missing {path}; first run sci-sim prepare-assets")
         self.station_tasks = list(TASK_IDS) if self.lab_config.layout == "lab" else [self.task_name]
         self.origins = [np.array([i * STATION_SPACING, 0, 0]) for i in range(len(self.station_tasks))]
+        self.film_line = self.lab_config.layout == "film_line"
+        if self.film_line:
+            if self.task_name != "slide_cleaning":
+                raise ValueError("The continuous film line starts at slide_cleaning")
+            self.station_tasks = ["slide_cleaning", "spin_coating"]
+            self.origins = [np.array([-TABLE_SIZE[0], 0., 0.]), np.zeros(3)]
         self.active_index = self.station_tasks.index(self.task_name)
+        from .edge_tool import GLASS_TASKS, ensure_edge_tool
         uid = f"scisim_{self.lab_config.robot}_2f85"
+        if any(task in GLASS_TASKS for task in self.station_tasks):
+            ensure_edge_tool(self.lab_config.robot)
+        uids = tuple(uid + ("_edge" if t in GLASS_TASKS else "")
+                     for t in self.station_tasks for _ in range(2))
         self.task_state = _new_task_state(self.task_name, self.lab_config)
         kwargs.setdefault("obs_mode", "rgbd")
         kwargs.setdefault("control_mode", "pd_joint_pos")
@@ -80,7 +98,7 @@ class LabEnv(BaseEnv):
             configs = dict(kwargs.get(name) or {})
             configs.setdefault('shader_pack', 'default')
             kwargs[name] = configs
-        super().__init__(*args, robot_uids=tuple([uid] * (2 * len(self.station_tasks))), **kwargs)
+        super().__init__(*args, robot_uids=uids, **kwargs)
 
     @property
     def _default_sim_config(self):
@@ -101,13 +119,17 @@ class LabEnv(BaseEnv):
         lab_span = (len(self.station_tasks) - 1) * STATION_SPACING
         floor_length = max(8, math.ceil(lab_span + 4))
         floor_center = (lab_span / 2, 0) if self.lab_config.layout == 'lab' else (2, 0)
+        if self.film_line:
+            floor_center = (-TABLE_SIZE[0] / 2, 0)
         build_ground(self.scene, floor_width=12, floor_length=floor_length, xy_origin=floor_center,
                      texture_square_len=1)
-        self.stations = [build_station(
-            self.scene, task, origin, f"station{i}_", self.lab_config.instruments,
-            self.lab_config.plate_alignment_mode,
-        )
-                         for i, (task, origin) in enumerate(zip(self.station_tasks, self.origins))]
+        self.stations = []
+        for i, (task, origin) in enumerate(zip(self.station_tasks, self.origins, strict=True)):
+            upstream = self.stations[0] if i == 1 and self.film_line else None
+            self.stations.append(build_station(
+                self.scene, task, origin, f"station{i}_", self.lab_config.instruments,
+                self.lab_config.plate_alignment_mode, upstream=upstream,
+            ))
         self.station = self.stations[self.active_index]
         from .instrument_feedback import build_feedback
         for station in self.stations:
@@ -140,7 +162,7 @@ class LabEnv(BaseEnv):
         configs = []
         cfg = self.lab_config
         for i, origin in enumerate(self.origins):
-            prefix = f"station{i}_" if cfg.layout == "lab" else ""
+            prefix = f"station{i}_" if cfg.layout != "single" else ""
             for name, eye in (("frontcam", [0, -.48, 1.85]), ("sidecam", [1.15, -.05, 1.45])):
                 pose = sapien_utils.look_at(origin + eye, origin + [0, 0, 0.91])
                 configs.append(CameraConfig(prefix + name, pose, cfg.width, cfg.height,
@@ -156,7 +178,7 @@ class LabEnv(BaseEnv):
     @property
     def _default_human_render_camera_configs(self):
         n = len(self.origins)
-        target = [(n - 1) * STATION_SPACING / 2, -.05, .65]
+        target = [float(np.mean(self.origins, axis=0)[0]), -.05, .65]
         eye = [target[0] + 1.65, -2.55 - (n - 1) * .9, 2.65 + (n - 1) * .30]
         if n > 5:
             # Keep the added end station and its outer arm inside the overview.
@@ -166,26 +188,75 @@ class LabEnv(BaseEnv):
                             math.radians(65), .02, 20)
 
     def _initialize_episode(self, env_idx, options):
+        self._edge_contacts = None
+        if self.film_line:
+            self.active_index = 0
+            self.station = self.stations[0]
+            self.task_name = self.station.task
         self.task_state = _new_task_state(self.task_name, self.lab_config)
-        for agent in self.agent.agents:
-            agent.reset_home()
+        for i, agent in enumerate(self.agent.agents):
+            agent.reset_home(self.station_tasks[i // 2])
         # ManiSkill seeds this generator in reset(seed=...). Use a local seed in the manifest.
         self.layout_seed = int(self._episode_rng.randint(0, 2**31 - 1))
         rng = np.random.default_rng(self.layout_seed)
         for station in self.stations:
-            station.set_layout(sample_layout(rng, station.task, self.lab_config.randomize,
-                                             station.instrument_size))
+            if station.task == "slide_cleaning":
+                from .substrate_tray import DEFAULT_SLOT, SLOTS
+                selected = options.get("stock_slot", DEFAULT_SLOT)
+                if selected not in SLOTS:
+                    raise ValueError(f"Unknown stock slot {selected!r}")
+                # Assign one of the 15 dynamic actors as the workpiece at reset.
+                # The other 14 retain their own identities throughout execution.
+                station.stock_slot = selected
+                remaining = (key for key in SLOTS if key != selected)
+                station.stock = dict(zip(remaining, station.stock.values(), strict=True))
+            station_rng = np.random.default_rng(self.layout_seed) if self.film_line else rng
+            layout = sample_layout(station_rng, station.task, self.lab_config.randomize,
+                                   station.instrument_size)
+            if self.film_line:
+                shared_key = "target_rack" if station.shared_output else "source_rack"
+                layout[shared_key] = (np.asarray(LINE_TRAY) - station.origin).tolist()
+            station.set_layout(layout)
             if station.task == "rockchip_flash":
                 from .rockchip_flash.runtime import update_feedback as update_rockchip_feedback
-
                 update_rockchip_feedback(
                     station, _new_task_state(station.task, self.lab_config), reset=True
                 )
             else:
                 from .instrument_feedback import update_feedback
-
                 update_feedback(station, TaskState(station.task), reset=True)
+        handoff = options.get("clean_glass")
+        if handoff is not None:
+            from .film import Handoff
+            if self.task_name != "spin_coating" or not isinstance(handoff, Handoff):
+                raise ValueError("Expected a glass cassette at the coating station")
+            tray = self.station.fixtures["source_rack"].pose.sp
+            relative = sapien.Pose(handoff.position_m, handoff.quaternion_wxyz)
+            from .substrate_tray import fits_pocket
+            if not fits_pocket(relative):
+                raise ValueError("Clean glass does not fit the transfer pocket")
+            self.station.objects["substrate"].set_pose(tray * relative)
         self.initial_layout = {s.prefix: s.layout for s in self.stations}
+
+    def begin_coating(self):
+        """Change the pair of working arms without rebuilding or moving any actor."""
+        if not self.film_line or self.active_index != 0 or not self.task_state.success:
+            raise ValueError("A successful wash on the continuous line is required")
+        wash, coat = self.stations
+        glass = wash.objects["substrate"]
+        rack = wash.fixtures["target_rack"]
+        from .substrate_tray import in_pocket
+        if (glass is not coat.objects["substrate"] or rack is not coat.fixtures["source_rack"]
+                or not in_pocket(self, glass, rack) or not self.last_facts.grippers_clear):
+            raise ValueError("Transfer tray custody lost")
+        self.active_index = 1
+        self.station = coat
+        self.task_name = coat.task
+        self.task_state = TaskState(coat.task, self.lab_config.mix_seconds,
+                                    self.lab_config.run_seconds,
+                                    flash_required=self.lab_config.flash_seconds)
+        self.last_facts = self.measure_facts()
+        return self.get_obs()
 
     def _get_obs_extra(self, info):
         return {"tcp_poses": torch.cat([a.tcp.pose.raw_pose for a in self.active_agents], dim=-1)}
@@ -206,12 +277,12 @@ class LabEnv(BaseEnv):
         s = self.station
         if self.task_name == "spin_coating":
             if name == "pipette":
-                return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .08])
+                from .pipette_asset import PIPETTE_REST_HEIGHT
+                return s.world(np.asarray(s.layout["pipette"]) + [0, 0, PIPETTE_REST_HEIGHT])
             if name == "substrate":
-                from .resources.bundled_assets.labware.geometry import SUBSTRATE_RACK_SUBSTRATE_Z
-                return s.world(
-                    np.asarray(s.layout["target_rack"]) + [0, 0, SUBSTRATE_RACK_SUBSTRATE_Z]
-                )
+                return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .011])
+            if name == "anneal_plate":
+                return s.world(np.asarray(s.layout["anneal_plate"]) + [0, .056, .085])
             if name == "substrate_chuck":
                 return s.chem["links"]["chuck"].pose.sp * sapien.Pose([0, 0, .004])
         if self.task_name == "slide_cleaning":
@@ -221,14 +292,18 @@ class LabEnv(BaseEnv):
             if name == "cover_home":
                 from .resources.bundled_assets.instruments.chemlab_runtime import cover_home_pose
                 return cover_home_pose(s).p
-            if name == "slide_rack":
+            if name in ("slide_rack", "substrate"):
                 if self.task_state.has_cleaned:
-                    return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .01])
-                return s.basket.pose.sp * sapien.Pose([0, 0, .012])
+                    return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .011])
+                from .resources.bundled_assets.instruments.chemlab_runtime import (
+                    basket_substrate_pose,
+                )
+                return basket_substrate_pose(s)
             if name == "basket_bath":
-                return s.chem["links"]["tank"].pose.sp * sapien.Pose([0, 0, .1765])
+                from .resources.bundled_assets.instruments.chemlab_runtime import bath_basket_pose
+                return bath_basket_pose(s)
             if name == "basket_table":
-                return sapien.Pose(s.world(np.asarray(s.layout["target_rack"])))
+                return sapien.Pose(s.world(np.asarray(s.layout["basket_rest"]) + [0, 0, .0012]))
         if name in s.target_local:
             return s.instrument_point(s.target_local[name])
         if self.task_name == "mix_transfer":
@@ -361,14 +436,22 @@ class LabEnv(BaseEnv):
         left, right = self.active_agents
         left_entities = {link._bodies[0].entity for link in left.robot.get_links()}
         right_entities = {link._bodies[0].entity for link in right.robot.get_links()}
+        all_arms = {}
+        if self.film_line:
+            all_arms = {link._bodies[0].entity: i for i, agent in enumerate(self.agent.agents)
+                        for link in agent.robot.get_links()}
         collision = False
         # CPU PhysX returns all contacts in one query. Preserve the same pairwise
         # force criterion without re-reading every contact for every link pair.
         impulses = {}
-        for contact in self.scene.get_contacts():
+        contacts = self.scene.get_contacts()
+        for contact in contacts:
             a, b = (body.entity for body in contact.bodies)
             sign = 1
-            if a in right_entities and b in left_entities:
+            if all_arms and a in all_arms and b in all_arms and all_arms[a] != all_arms[b]:
+                if all_arms[a] > all_arms[b]:
+                    a, b, sign = b, a, -1
+            elif a in right_entities and b in left_entities:
                 a, b = b, a
                 sign = -1
             elif not (a in left_entities and b in right_entities):
@@ -380,6 +463,11 @@ class LabEnv(BaseEnv):
         facts = Facts(grasped=any(held), released=not any(held), stable=stable,
                       dropped=any(xyz(obj)[2] < TABLE_TOP - .04 for obj in objs),
                       robot_collision=collision)
+        if self.task_name in ("slide_cleaning", "spin_coating"):
+            from .edge_tool import measure_edges
+            from .substrate_tray import measure_stock
+            measure_edges(self, facts, contacts)
+            measure_stock(s.upstream or s, facts)
         if self.task_name == 'fpga_test':
             from .fpga_test import measure_fpga_facts
             measure_fpga_facts(self, facts)
@@ -475,6 +563,15 @@ class LabEnv(BaseEnv):
                                            for link in (a.finger1_link, a.finger2_link))
         return facts
 
+    def _before_control_step(self):
+        if self.task_name in ("slide_cleaning", "spin_coating"):
+            from .edge_tool import EdgeContacts
+            self._edge_contacts = EdgeContacts(self)
+
+    def _after_simulation_step(self):
+        if self._edge_contacts is not None:
+            self._edge_contacts.sample(self.scene.get_contacts())
+
     def _before_simulation_step(self):
         from .resources.bundled_assets.instruments.vortex_mixer_genie_2.runtime import (
             update_mechanism,
@@ -485,22 +582,17 @@ class LabEnv(BaseEnv):
                 update_mechanism(self.scene, station)
             if station.task in ("slide_cleaning", "spin_coating"):
                 from .resources.bundled_assets.instruments.chemlab_runtime import (
-                    sync_substrate_follow,
                     update_drying_oven,
                 )
                 from .resources.bundled_assets.instruments.chemlab_runtime import (
                     update_mechanism as update_chem_mechanism,
                 )
                 if station.task == "spin_coating":
-                    sync_substrate_follow(
-                        self, station,
-                        self.task_state if station is self.station else TaskState(station.task),
-                    )
                     update_chem_mechanism(
                         station,
                         self.task_state if station is self.station else TaskState(station.task),
                     )
-                update_drying_oven(env=self, station=station, dt=self.control_timestep)
+                update_drying_oven(env=self, station=station, dt=self.scene.px.timestep)
 
     def _after_control_step(self):
         for station in self.stations:
@@ -556,12 +648,14 @@ class LabEnv(BaseEnv):
                     station.lid_joint.set_drive_target(station.lid_closed_angle)
             facts.lid_locked = station.lid_locked
             facts.lid_unlocked = not station.lid_locked
+        self.last_facts = facts
         self.task_state.update(facts, self.control_timestep)
         if self.task_name == "rockchip_flash":
             from .rockchip_flash.runtime import update_feedback as update_rockchip_feedback
-
             update_rockchip_feedback(self.station, self.task_state, facts, self.control_timestep)
             return
+        if self.task_name == "spin_coating":
+            self.station.coating_visual.sync(self.task_state.film_phase)
         from .instrument_feedback import update_feedback
         update_feedback(self.station, self.task_state, facts, self.control_timestep)
         if self.task_name == 'fpga_test':
@@ -570,7 +664,8 @@ class LabEnv(BaseEnv):
 
     def evaluate(self):
         state = self.task_state
-        success = torch.tensor([state.success], device=self.device)
+        complete = state.success and not (self.film_line and self.active_index == 0)
+        success = torch.tensor([complete], device=self.device)
         failed = torch.tensor([state.failed], device=self.device)
         device_info = ({"board_result": state.board_result, "result_reason": state.result_reason,
                         "scenario": state.scenario}
@@ -615,7 +710,7 @@ class ElmasonicS60HCleaningEnv(LabEnv):
     task_name = "slide_cleaning"
 
 
-@register_env(TASK_IDS["spin_coating"], max_episode_steps=8000)
+@register_env(TASK_IDS["spin_coating"], max_episode_steps=SPIN_MAX_STEPS)
 class OssilaSpinCoatingEnv(LabEnv):
     task_name = "spin_coating"
 

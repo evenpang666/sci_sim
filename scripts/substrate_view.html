@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玻片取放与成膜 · Sci-Sim</title>
+<style>
+:root{--ink:#112d39;--a:#12665f;--muted:#54707c;--paper:#f8faf9;--line:#d5e0de;font-family:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;outline-offset:5px}
+header,footer,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{background:var(--ink);color:#eff9f6;padding:16px 4vw}
+header b{letter-spacing:.05em}header b span{color:#82e7cc;margin-right:1em}
+header small{color:#d0e7e5;font-variant-numeric:tabular-nums}main{width:min(1450px,94%);margin:0 auto;padding:2rem 0}
+.bar{align-items:flex-end;margin-bottom:1.2rem}h1{font-size:clamp(1.6rem,2.5vw,2.75rem);letter-spacing:-.04em;line-height:1.2;margin:0}
+nav{gap:4px;padding:4px;border-radius:12px;background:#e5edec}nav button{font-size:.97rem;font-weight:600;padding:.7em 1.6em;border-radius:9px}
+nav button[aria-pressed=true]{color:#fff;background:#166e65}
+nav button:hover:not([aria-pressed=true]){background:#d6e3df}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,25%);background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#view{isolation:isolate;position:relative;min-height:clamp(475px,65vh,880px);background:radial-gradient(ellipse at top,#fcfdfb,#e2eceb)}
+#canvas,#fallback{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}#canvas{cursor:grab;touch-action:none}#canvas:active{cursor:grabbing}
+#step,.tools,#hint{position:absolute;z-index:1}
+#step{top:22px;left:24px;font-size:14px;font-weight:600;color:#31565d;letter-spacing:.02em}
+#hint{left:24px;bottom:24px;color:#4e6871;font-size:13px}
+.tools{bottom:16px;right:18px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tools button{font-size:14px;padding:.56em .88em;border-radius:8px;border:1px solid #c8d8d5;background:#ffffffec}
+.tools button:hover{background:#e9f9f4}.tools button[aria-pressed=true]{background:#15665f;color:#fff;border-color:#15665f}
+.tools[hidden],button[hidden]{display:none}
+article{padding:clamp(22px,2.4vw,44px);display:flex;flex-direction:column;justify-content:center}
+article em{color:var(--a);font-style:normal;font-weight:700;font-size:.85rem;letter-spacing:.075em}
+h2{font-size:clamp(1.3rem,1.8vw,1.98rem);line-height:1.35;letter-spacing:-.03em;margin:.35em 0}
+p{line-height:1.85;color:#395461;font-size:.97rem}
+dl{margin:1em 0 1.5em}dl div{display:flex;justify-content:space-between;gap:6px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+dt,dd{font-size:.87rem}dt{color:var(--muted)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--a);text-underline-offset:.22rem}article a{font-weight:600;font-size:.93rem}
+footer{font-size:.83rem;line-height:1.75;margin:1.2rem 0 .5rem;color:var(--muted);align-items:baseline}
+footer>div{display:flex;flex-wrap:wrap;gap:18px}footer span{max-width:64%}
+summary{font-size:.8rem;cursor:pointer;color:var(--muted)}pre{white-space:pre-wrap;font-family:monospace;font-size:.75rem}
+@media(max-width:960px){.layout{grid-template-columns:1fr}#view{min-height:clamp(330px,52vh,610px)}.bar{align-items:flex-start;flex-direction:column}article{padding:1.6rem}dl{margin:0 0 1.2rem}footer{display:block}footer div{margin-top:10px}#hint{display:none}header small{font-size:12px}}
+@media(max-width:570px){main{padding-top:1.2rem}nav{width:100%}nav button{flex:1;font-size:.91rem;padding:.68em .3em}header{font-size:.85rem}header small{display:none}.tools{bottom:10px;right:10px;gap:4px}.tools button{font-size:12px}#step{top:12px;left:14px;font-size:12px}}
+.proof{margin:2.3em 0 1.6em;padding-top:1.2em;border-top:1px solid var(--line)}
+.proofbar{display:flex;align-items:center;gap:1em;flex-wrap:wrap;justify-content:space-between}
+#angle{font-size:.88rem;display:flex;align-items:center;gap:8px}#angle[hidden]{display:none}
+#angle select{font:inherit;background:white;border-radius:8px;border:1px solid #b7cfca;color:#12665f;padding:.5em;font-weight:600}
+.proof>p{margin:.6em 0 1.2em}.proof p,.proof small{color:var(--muted);font-size:.89rem}
+#moves{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}
+#moves button{font-size:clamp(.84rem,1.15vw,1rem);padding:.9em .7em;text-align:left;color:#21424f;background:#e7eeec;border-radius:8px;font-weight:600}
+#moves button:hover{background:#d5e8e6}#moves button[aria-pressed=true]{background:#15665f;color:white}
+#moves button span{display:inline-block;font-size:.85em;font-weight:500;opacity:.76;margin-right:.75em}
+.player{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;border-radius:14px;overflow:hidden;background:white;border:1px solid var(--line)}
+video{width:100%;aspect-ratio:16/9;background:#102831;display:block;align-self:stretch;height:100%}
+.chart{min-width:0;padding:clamp(15px,1.9vw,28px)}
+.chart h3{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;font-size:1.1rem;gap:.4em;margin:0 0 .3em}
+.chart p{font-size:.86em;margin:.3em 0 .65em;line-height:1.65}.chart small{font-size:.8rem}
+.curve label,#readout{display:flex;justify-content:space-between;gap:.5em;align-items:baseline;font-size:.86rem;font-variant-numeric:tabular-nums}
+.curve label{font-weight:600;margin:.8em 0 .4em}.curve label span{font-weight:400;font-size:.94em}
+.curve svg{display:block;background:#f2f6f4;width:100%;height:clamp(52px,4vw,75px)}
+#seek{width:100%;accent-color:#15665f;margin:9px 0;cursor:ew-resize}
+#readout{font-size:.8rem;color:var(--muted);margin-bottom:.6em}#note{line-height:1.65;display:block}#weak{padding:0;margin:.25em 0 .8em;font-size:.84rem;font-weight:600;color:var(--a);text-decoration:underline;text-underline-offset:.23em}
+@media(max-width:960px){.player{grid-template-columns:1fr}#moves{grid-template-columns:repeat(2,1fr)}.proof{margin:1.4em 0 1em}}
+@media(max-width:500px){#moves button{font-size:.78rem;padding:.95em .5em;letter-spacing:-.02em}#moves button span{margin-right:.39em}.proof>p{font-size:.8em}}
+
+</style>
+</head>
+<body>
+<header><b><span>SCI-SIM</span>钙钛矿制膜仿真</b><small>ManiSkill　 /　 UR7e × 4　 /　 2F-85</small></header>
+<main>
+<div class="bar"><h1>一片玻璃的取放与成膜</h1>
+<nav aria-label="选择轨迹快照">
+<button data-id="0">01　满盘</button><button data-id="1">02　夹取</button><button data-id="2">03　成品</button></nav></div>
+<div class="layout">
+<section id="view" aria-label="托盘和玻片的三维快照">
+<div id="step"></div>
+<canvas id="canvas" role="img" aria-label="可拖动旋转的玻片和夹爪模型"></canvas>
+<img hidden id="fallback" alt="玻片取放仿真截图">
+<span id="hint">拖动旋转　·　滚轮缩放</span>
+<div class="tools"><button id="isolate" aria-pressed="false">隐藏托盘</button>
+<button id="jaws" aria-pressed="false">隐藏指片</button>
+<button id="top">俯视</button><button id="reset">复位</button></div>
+</section>
+<article aria-live="polite"><em id="tag"></em><h2 id="title"></h2>
+<p id="info"></p><dl id="values"></dl><a href="full_chain.mp4">查看完整链路视频　↗</a></article>
+</div>
+<section hidden id="proof" class="proof" aria-labelledby="proofHeading">
+<div class="proofbar"><h2 id="proofHeading">八次搬运的双侧接触</h2>
+<label id="angle" hidden>画面
+<select id="scene"><option value="detail">原速跟拍</option><option value="line">整线视频</option></select>
+</label></div>
+<p>选择一段动作查看视频。拖动曲线下方的滑块可逐个物理子步检查受力，视频会定位到最接近的已录画面。</p>
+<div id="moves" role="group" aria-label="选择带载动作"></div>
+<div class="player">
+<video id="film" controls preload="none" playsinline muted aria-label="仿真记录中的玻片搬运"></video>
+<div class="chart">
+<h3>侧壁法向力 <small id="bounds"></small></h3>
+<p id="phase"></p>
+<div class="curve" style="color:#15665f"><label for="seek">负 X 侧 <span id="minusValue"></span></label>
+<svg viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true"><polyline id="minusLine" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><line id="minusPin" y1="0" y2="58" stroke="#152931" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="curve" style="color:#9a4e12"><label for="seek">正 X 侧 <span id="plusValue"></span></label>
+<svg viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true"><polyline id="plusLine" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><line id="plusPin" y1="0" y2="58" stroke="#152931" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+<input type="range" id="seek" min="0" value="0" step="1" aria-label="选择受力采样点">
+<div id="readout"><span id="elapsed"></span><span id="tick"></span></div>
+<button id="weak">定位到本次搬运的最小受力点</button>
+<small id="note">只统计夹紧确认到松爪指令前的区间。方向以玻片自身为准，两图纵轴相同。仿真力值未经真机标定。</small>
+</div>
+</div>
+</section>
+<footer><span>模型截取自同一次物理仿真。转接座与托盘为本项目适配件，指片采用 PASCAL 公开 CAD。隐藏部件只改变观察视图。</span>
+<div><a href="tray_and_fingers.zip">三维模型</a><a href="trace_audit.json">验收记录</a><a href="edges.csv">夹持力数据</a></div></footer>
+<details><summary>参考资料与许可</summary>
+<p><a href="https://pubs.rsc.org/en/content/articlehtml/2024/dd/d4dd00075g">PASCAL 论文</a>　<a href="https://github.com/fenning-research-group/PASCAL/blob/c4e8273edef5a81b116f31ac1637f1bedcf8220e/frgpascal/hardware/versions/sampletrays/storage_v4.yaml">存片盘配置</a>　<a href="https://github.com/fenning-research-group/PASCAL/blob/c4e8273edef5a81b116f31ac1637f1bedcf8220e/3DP/Grippers/v2%20Linear%20Shafts/20210630%201mm%20Finger.STL">指片模型</a></p><pre>{{LICENSE}}</pre></details>
+</main>
+<script>{{THREE}}</script>
+<script>
+"use strict";
+const raw={{DATA}};
+const $=s=>document.getElementById(s), rows=[
+  ["原片盘　/　"+raw.slot,"满载方形玻片","原片盘有 15 个独立槽位。字母和数字标识槽位，橙色三角标出 A1。槽壁两侧的开口给薄指片留出进入空间。",[["阵列","3 列 × 5 行"],["槽中心距","27.5 / 30.3 mm"],["玻片","25 × 25 × 2 mm"],["指片通道","11 mm"]]],
+  ["边缘夹持　/　"+raw.slot,"指片固定在夹爪上","两片薄指片贴住玻璃的相对侧壁。旋转模型可查看指片与转接座的连接。隐藏托盘和指片后，可以单独检查裸玻片。",[["指片外形","5 × 25 × 1 mm"],["外露长度","5 mm"],["邻片","14 片"],["玻片碰撞体","1 个"]]],
+  ["成品盘　/　C2","膜面朝上，夹爪已撤离","同一片玻璃经旋涂、热台处理与冷却，回到独立的成品盘。深色层标记退火完成，未标定真实膜色、厚度或均匀性。",[["输出位置","C2"],["中心误差",raw.error+" mm"],["基底厚度","2 mm"],["连续控制步",raw.steps.toLocaleString("en")]]]
+];
+let renderer,camera,scene,controls,loader,model,active=1,request=0,failed=false,centre;
+const parent=$("view"), all=[...document.querySelectorAll("nav button")];
+function fallback(){
+ failed=true; $("canvas").hidden=true;document.querySelector(".tools").hidden=true;
+ $("fallback").hidden=false; $("fallback").src="data:image/png;base64,"+raw.snapshots[active].fallback;
+ $("hint").textContent="当前浏览器未启用 WebGL，显示同一步的仿真截图";
+}
+function render(){if(renderer&&!failed) renderer.render(scene,camera);}
+function resize(){
+ if(failed)return;
+ const w=parent.clientWidth,h=parent.clientHeight;
+ renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+ controls.handleResize(); frame();
+}
+function frame(over=false){
+ if(!model||failed)return;
+ const small=$("isolate").getAttribute("aria-pressed")==="true";
+ const p=model.getObjectByName(active===2?"glass_C2_coated":"glass_"+raw.slot);
+ centre=new THREE.Vector3(); p.getWorldPosition(centre);
+ if(!small&&active!==1) centre.set(0,.009,0);
+ if(small&&active===1&&$("jaws").getAttribute("aria-pressed")!=="true") centre.y+=.016;
+ const d=(small?(active===1&&$("jaws").getAttribute("aria-pressed")!=="true" ? .12 : .070):active===1 ? .228 : .274)*Math.max(1,1.5/camera.aspect);
+ const pos=over?new THREE.Vector3(0,1,.001):active===1?new THREE.Vector3(.285,.289,1):new THREE.Vector3(.21,.97,.56);
+ camera.position.copy(centre).addScaledVector(pos.normalize(),d);
+ camera.up.set(0,over?0:1,over?-1:0);
+ controls.target.copy(centre);camera.lookAt(centre);controls.update();render();
+}
+function show(){
+ const a=$("isolate").getAttribute("aria-pressed")==="true";
+ const b=$("jaws").getAttribute("aria-pressed")==="true";
+ $("isolate").textContent=a?"显示托盘":"隐藏托盘";
+ $("jaws").textContent=b?"显示指片":"隐藏指片";
+ if(!model)return;
+ model.traverse(o=>{
+  if(o.name==="tray"||(/^glass_[A-E][1-3]$/.test(o.name)&&o.name!=="glass_"+raw.slot))o.visible=!a;
+  if(o.name==="pad_left"||o.name==="pad_right")o.visible=!b;
+ });
+ frame();
+}
+function select(n){
+ active=n;
+ const row=rows[n],data=raw.snapshots[n],id=++request;
+ all.forEach((btn,i)=>btn.setAttribute("aria-pressed",i===n));
+ for(let j=0;j<3;j++)$(["tag","title","info"][j]).textContent=row[j];
+ $("values").replaceChildren(...row[3].map(([k,v])=>{
+   const el=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
+   dt.textContent=k;dd.textContent=v;el.append(dt,dd);return el;
+ }));
+ $("step").textContent="轨迹快照　 /　 第 "+data.step.toLocaleString("en")+" 步";
+ $("jaws").hidden=n!==1;
+ $("isolate").setAttribute("aria-pressed",false);$("jaws").setAttribute("aria-pressed",false);
+ if(failed)return fallback();
+ const bytes=Uint8Array.from(atob(data.model),c=>c.charCodeAt(0));
+ loader.parse(bytes.buffer,"",obj=>{
+  if(id!==request)return;
+  if(model){scene.remove(model);model.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})}
+  model=obj.scene;
+  model.traverse(o=>{if(!o.isMesh)return;
+   if(o.material.transparent)o.material.depthWrite=false;
+   if(o.material.transparent&&o.material.opacity<.4){
+    o.material.color.setRGB(.28,.59,.68);
+    o.material.opacity=.43;
+   }});
+  scene.add(model);show();
+  document.body.dataset.model=n;
+ },fallback);
+}
+all.forEach((btn,i)=>btn.onclick=()=>select(i));
+for(const name of ["isolate","jaws"])$(name).onclick=()=>{
+ $(name).setAttribute("aria-pressed",$(name).getAttribute("aria-pressed")!=="true");show();
+};
+$("reset").onclick=()=>select(active);$("top").onclick=()=>frame(true);
+try{
+ renderer=new THREE.WebGLRenderer({canvas:$("canvas"),antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(2,window.devicePixelRatio));
+ renderer.outputEncoding=THREE.sRGBEncoding;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=.73;
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(36,1,.001,4);
+ camera.position.set(.05,.15,.25);
+ scene.add(new THREE.HemisphereLight(0xf6fffd,0x849aab,.75));
+ for(const [x,y,z,v] of [[2,5,3,.86],[-3,2,1,.40],[0,2,-2,.32]]){
+  const lamp=new THREE.DirectionalLight(0xffffff,v);lamp.position.set(x,y,z);scene.add(lamp)
+ }
+ controls=new THREE.TrackballControls(camera,$("canvas"));
+ controls.staticMoving=true;controls.rotateSpeed=2;controls.zoomSpeed=1.1;controls.noPan=true;
+ controls.minDistance=.038;controls.maxDistance=1.8; controls.addEventListener("change",render);
+ loader=new THREE.GLTFLoader();
+ window.addEventListener("resize",resize);resize();
+ function tick(){if(!failed){requestAnimationFrame(tick);controls.update()}}
+ tick();
+}catch(e){console.warn(e);fallback()}
+const link=new URLSearchParams(location.search).get("view");
+select(link==="stock"?0:link==="finished"?2:1);
+// The video is decimated in simulation time. Locate frames via the recorded step map.
+if(raw.review){
+ const {clips,detail}=raw.review, film=$("film"),seek=$("seek");
+ let mode,selected=0,steps,fps;
+ let clip, end, count, ratio, minima, prior=0;
+ function sample(i){
+  seek.value=i;
+  const step=clip.start+Math.floor(i/ratio);
+  const sub=i%ratio+1;
+  const x=400*i/(count-1);
+  for(const [j,key] of ["minus","plus"].entries()){
+   $(key+"Pin").setAttribute("x1",x);
+   $(key+"Pin").setAttribute("x2",x);
+   const val=(j?clip.right:clip.left)[i].toFixed(3);
+   $(key+"Value").textContent=val+" N　/　最低 "+minima[j]+" N";
+  }
+  $("elapsed").textContent="带载 "+((i+1)/clip.hz).toFixed(3)+" s";
+  $("tick").textContent="第 "+step+" 步 · "+sub+" / "+ratio;
+  seek.setAttribute("aria-valuetext",$("tick").textContent);
+ }
+ function position(frame){
+  const n=steps[Math.max(clip.first,Math.min(clip.last,frame))]-clip.start;
+  sample(n*ratio+ratio-1);
+ }
+ function choose(i,play){
+  film.pause();
+  selected=i;
+  clip=mode?{...clips[i],...detail.windows[i]}:clips[i];
+  count=clip.left.length;ratio=clip.hz/clip.pace;
+  Array.from($("moves").children).forEach((button,j)=>button.setAttribute("aria-pressed",i===j));
+  seek.max=count-1;
+  const cap=Math.ceil(10*Math.max(...clip.left,...clip.right))/10;
+  $("bounds").textContent="0 – "+cap.toFixed(1)+" N";
+  $("phase").textContent=(count/clip.hz).toFixed(2)+" 秒仿真时间　·　"+count.toLocaleString("en")+" 对采样　·　"+clip.hz+" Hz";
+  minima=[];
+  for(const [key,values] of [["minus",clip.left],["plus",clip.right]]){
+   minima.push(Math.min(...values).toFixed(3));
+   $(key+"Line").setAttribute("points",values.map((v,k)=>
+    (400*k/(count-1)).toFixed(2)+","+(58-58*v/cap).toFixed(2)).join(" "));
+  }
+  const minIndex=clip.left.reduce((best,v,j)=>
+   Math.min(v,clip.right[j])<Math.min(clip.left[best],clip.right[best])?j:best,0);
+  $("weak").onclick=()=>{seek.value=minIndex;seek.oninput()};
+  sample(0);
+  prior=mode?clip.inFrame/fps:Math.max(0,clip.first/fps-.65);
+  end=mode?clip.outFrame/fps:(clip.last+1)/fps+.55;
+  film.currentTime=prior;
+  if(play)film.play().catch(()=>{});
+ }
+ clips.forEach((c,i)=>{
+  const btn=document.createElement("button"),order=document.createElement("span");
+  order.textContent=String(i+1).padStart(2,"0");
+  btn.append(order,c.label);btn.onclick=()=>choose(i,true);$("moves").append(btn);
+ });
+ seek.oninput=()=>{
+  film.pause();
+  const i=+seek.value, step=clip.start+Math.floor(i/ratio);
+  let frame=clip.first;
+  while(frame<clip.last&&steps[frame]<step)frame++;
+  if(frame>clip.first&&steps[frame]-step>step-steps[frame-1])frame--;
+  film.currentTime=(frame+.25)/fps;
+  sample(i);
+ };
+ film.onplay=()=>{
+  if(film.currentTime<prior-.06||film.currentTime>=end-.025)film.currentTime=prior;
+  function sync(){
+   if(film.paused)return;
+   if(film.currentTime>=end){film.pause();sample(count-1);return;}
+   position(Math.floor(film.currentTime*fps));
+   requestAnimationFrame(sync);
+  }
+  requestAnimationFrame(sync);
+ };
+ film.onloadedmetadata=()=>{if(film.currentTime<prior)film.currentTime=prior};
+ $("proof").hidden=false;
+ function setSource(zoom){
+  mode=zoom;
+  const source=zoom?detail:raw.review;
+  steps=source.steps;fps=source.fps;
+  film.pause();film.preload="metadata";
+  film.src=zoom?"grip_closeups.mp4":"full_chain.mp4";
+  choose(selected,false);
+ }
+ $("angle").hidden=!detail;
+ $("scene").onchange=()=>setSource($("scene").value==="detail");
+ setSource(Boolean(detail));
+}
+</script>
+</body>
+</html>

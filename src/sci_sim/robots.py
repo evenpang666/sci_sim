@@ -1,7 +1,8 @@
 """Four robot embodiments sharing ManiSkill's Robotiq linkage and grasp detector."""
-import numpy as np
 import json
 from importlib.resources import files
+
+import numpy as np
 import sapien
 from mani_skill.agents.registration import register_agent
 from mani_skill.agents.robots.xarm6.xarm6_robotiq import XArm6Robotiq
@@ -40,21 +41,31 @@ class LabRobotiqArm(XArm6Robotiq):
             drive.set_limit_x(0, 0)
             drive.set_limit_y(0, 0)
             drive.set_limit_z(0, 0)
-        # Disable only within this robot's gripper. Pairwise collision between robots remains on:
-        # use a different bit for each arm, unlike the upstream single-arm hard-coded bit.
+        # Disable only within this robot's gripper. Pairwise collision between robots remains on.
+        # Preserve bits 20/21 for the first pair's plate/socket filters. Other arms use
+        # bits 6-19, avoiding release filters 22/23 and the 32-bit PhysX mask limit.
         index = int(self._agent_idx or 0)
+        bit_idx = 20 + index if index < 2 else 4 + index
+        if index >= 16:
+            raise ValueError(f"No reserved self-collision bit for robot index {index}")
         for name, link in self.robot.links_map.items():
             if name.startswith(("left_", "right_", "robotiq_")):
-                link.set_collision_group_bit(group=2, bit_idx=20 + index, bit=1)
+                link.set_collision_group_bit(group=2, bit_idx=bit_idx, bit=1)
                 # Shared release-filter bit: the precision plate can be
                 # separated from either arm after opening without sharing the
                 # socket-vs-gripper bits above.
-                link.set_collision_group_bit(group=2, bit_idx=22, bit=1)
+                if not getattr(self, "edge_tool", False):
+                    link.set_collision_group_bit(group=2, bit_idx=22, bit=1)
 
-    def reset_home(self):
+    def reset_home(self, station_task=None):
         qpos = np.zeros(len(self.robot.get_active_joints()), dtype=np.float32)
         indices = {j.name: i for i, j in enumerate(self.robot.get_active_joints())}
         home = MOUNT_HOMES[self.model][int(self._agent_idx or 0) % 2]
+        # The FD 56 occupies the usual left TCP home. Park on the stand
+        # side of the oven at (-.58, -.535, 1.14), solved by collision-aware IK.
+        if (station_task == "spin_coating" and self.model in ("ur7e", "ur5e")
+                and int(self._agent_idx or 0) % 2 == 0):
+            home = (-1.89061, -3.89816, 2.70352, -3.21313, 3.97649, .43803)
         for name, angle in zip(self.arm_joint_names, home):
             qpos[indices[name]] = angle
         self.reset(qpos)
@@ -69,6 +80,11 @@ def register_robots():
             "arm_joint_names": list(ARM_JOINTS[model]),
         })
         register_agent()(cls)
+        edge = type(f"Lab_{model}_edge", (cls,), {
+            "uid": uid + "_edge", "edge_tool": True,
+            "urdf_path": str(asset_root() / "robots" / model / "robot_pascal.urdf"),
+        })
+        register_agent()(edge)
 
 
 register_robots()

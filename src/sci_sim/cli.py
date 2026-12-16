@@ -5,7 +5,7 @@ from dataclasses import replace
 from importlib.resources import files
 from pathlib import Path
 
-from .config import ROBOTS, TASK_IDS, LabConfig
+from .config import ROBOTS, SPIN_MAX_STEPS, TASK_IDS, LabConfig
 
 
 def make_env(task, config):
@@ -19,6 +19,15 @@ def make_env(task, config):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Sci-Sim laboratory benchmark (Linux)")
     commands = parser.add_subparsers(dest="command", required=True)
+    film = commands.add_parser("film", help="Validate cleaning through cooled film on glass")
+    film.add_argument("--seed", type=int, default=42)
+    film.add_argument("--output", type=Path, default=Path("outputs/film"))
+    film.add_argument("--stride", type=int, default=10)
+    film.add_argument("--no-trace", action="store_true")
+    film.add_argument("--separate-scenes", action="store_true",
+                      help="Use two independent benches and transfer the measured tray pose at reset")
+    film.add_argument("--stock-slot", default="C2", type=str.upper,
+                      help="Select a bare glass from the full source tray (A1 through E3)")
     commands.add_parser("catalog", help="List tasks, robots, instruments and source URLs")
     assets = commands.add_parser("prepare-assets", help="Download and assemble official arm assets")
     assets.add_argument("--robots", nargs="+", choices=ROBOTS, default=list(ROBOTS))
@@ -94,6 +103,12 @@ def main(argv=None):
             file=sys.stderr,
         )
         return 2
+    if args.command == "film":
+        from .film import run_film
+        if not run_film(args.seed, args.output, args.stride, not args.no_trace, args.stock_slot,
+                        connected=not args.separate_scenes):
+            raise SystemExit(1)
+        return
     if args.command == "catalog":
         print(json.dumps({"tasks": TASK_IDS, "robots": ROBOTS,
                           "instruments": json.loads(files("sci_sim").joinpath("catalog.json").read_text())},
@@ -116,6 +131,7 @@ def main(argv=None):
             return 2
         return 0
     config = replace(LabConfig(), robot=args.robot, width=args.width, height=args.height,
+                     max_steps=SPIN_MAX_STEPS if getattr(args, "task", None) == "spin_coating" else LabConfig.max_steps,
                      randomize=not args.no_randomize, layout=getattr(args, "layout", "single"),
                      instruments=args.instruments,
                      plate_alignment_mode=args.plate_alignment_mode,

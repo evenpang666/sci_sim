@@ -1,6 +1,5 @@
 """Common laboratory consumable and fixture builders."""
 
-import numpy as np
 import sapien
 
 from ....asset_runtime.primitives import BLUE, ORANGE, box, cylinder, material
@@ -12,12 +11,10 @@ from .geometry import (
     PCR_PLATE_PROXY_Z,
     SUBSTRATE_RACK_SIZE,
     SUBSTRATE_RACK_SLOTS,
-    graduations,
     microtube,
     pcr_well_centers,
     square_frustum_proxy,
     tube_rack,
-    vessel,
 )
 
 
@@ -68,37 +65,10 @@ def draw_substrate_rack(builder):
 
 
 def draw_pipette_stand(builder):
-    """Build a low two-saddle cradle for the digital micropipette.
+    """Use the same open fork as the active coating station."""
+    from ....pipette_asset import pipette_stand
 
-    The stand keeps the barrel exposed for a parallel gripper.  It is
-    intentionally not a deep slot: the robot should approach from above and
-    pinch the cylindrical body without first colliding with a tall rack wall.
-    """
-    polymer = (0.74, 0.78, 0.78, 1.0)
-    edge = (0.34, 0.42, 0.44, 1.0)
-
-    # Broad, low base for stable placement on the tabletop.
-    box(builder, (0.085, 0.045, 0.004), (0, 0, 0.004), polymer, density=650)
-
-    # A shallow tray under the barrel prevents small dynamic settling errors
-    # from sending the tool through the two supports.  It remains below the
-    # barrel centreline, so the fingers still close on the exposed sides.
-    box(builder, (0.070, 0.035, 0.008), (0, 0, 0.018), polymer, density=650)
-
-    # Two separated pedestals leave the middle of the barrel unobstructed for
-    # the 2F-85 fingers.  Each pedestal has a pair of low side rails instead
-    # of a flat cap: the rails form a shallow V cradle, so the round barrel
-    # cannot roll off while the gripper still has a clear approach from above.
-    for x in (-0.050, 0.050):
-        box(builder, (0.007, 0.028, 0.012), (x, 0, 0.020), edge, density=650)
-        for y in (-0.024, 0.024):
-            box(builder, (0.007, 0.004, 0.010), (x, y, 0.034), polymer, density=650)
-
-    # Low end stops keep the rounded proxy centred along the barrel axis.
-    # They sit outside the middle pinch zone, so they do not become a wall
-    # between the parallel fingers and the exposed gun body.
-    for x in (-0.040, 0.040):
-        box(builder, (0.004, 0.035, 0.014), (x, 0, 0.034), edge, density=650)
+    pipette_stand(builder)
 
 
 def draw_tube(builder, color=BLUE):
@@ -163,5 +133,6 @@ def draw_plate_nest(builder):
 
 
 def draw_beaker(builder):
-    vessel(builder, 0.025, 0.070)
-    graduations(builder, 0.025, np.linspace(0.015, 0.060, 10), BLUE)
+    from ....beaker_asset import draw_beaker as draw_low_form_beaker
+
+    draw_low_form_beaker(builder)

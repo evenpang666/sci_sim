@@ -1,8 +1,24 @@
 """PhysX to FCL conversion with mesh scaling and unique obstacle names."""
 import numpy as np
-from sapien import physx
 from mplib import Pose
 from mplib.collision_detection import fcl
+from sapien import physx
+
+
+def disc_envelope(radius, height, pose, count=32):
+    """Circumscribe the full disc with boxes for box-vs-box SAT in FCL.
+
+    libccd can report a collision for a 1 mm blade over a thin cylinder
+    even when FCL distance returns a positive 1.35 mm. Each radial box
+    covers the diametric sector +/- pi/(2*count). The union has exact
+    axial thickness, zero under-coverage and at most 0.121% radial excess.
+    Only used in the planner. PhysX keeps the original cylinders.
+    """
+    width = 2 * radius * np.tan(np.pi / (2 * count))
+    for i in range(count):
+        half_angle = i * np.pi / (2 * count)
+        rotation = Pose(q=[np.cos(half_angle), 0, 0, np.sin(half_angle)])
+        yield fcl.CollisionObject(fcl.Box(side=[2 * radius, width, height])), pose * rotation
 
 
 def collision_object(component, name, box_margin=0.0):
@@ -20,8 +36,13 @@ def collision_object(component, name, box_margin=0.0):
             geometry.end_model()
         elif isinstance(shape, (physx.PhysxCollisionShapeCylinder, physx.PhysxCollisionShapeCapsule)):
             kind = fcl.Cylinder if isinstance(shape, physx.PhysxCollisionShapeCylinder) else fcl.Capsule
-            geometry = kind(radius=shape.radius, lz=shape.half_length * 2)
             pose *= Pose(q=[np.sqrt(.5), 0, np.sqrt(.5), 0])
+            if kind == fcl.Cylinder and component.entity.name in ("chuck", "heating_plate"):
+                for part, frame in disc_envelope(shape.radius, shape.half_length * 2, pose):
+                    shapes.append(part)
+                    poses.append(frame)
+                continue
+            geometry = kind(radius=shape.radius, lz=shape.half_length * 2)
         elif isinstance(shape, physx.PhysxCollisionShapeSphere):
             geometry = fcl.Sphere(radius=shape.radius)
         elif isinstance(shape, physx.PhysxCollisionShapePlane):

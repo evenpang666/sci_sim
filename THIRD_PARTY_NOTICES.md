@@ -14,3 +14,13 @@ Keep all LICENSE, NOTICE and attribution files in `assets/upstream/` when redist
 - Embedfire's official copyright page reserves the project's copyright. No explicit redistribution license for the downloaded board CAD or derived board meshes/silk artwork has been established. Original sources and intermediate caches remain in the ignored local reference directory. Local implementation and engineering review continue while this provenance gap is recorded; sharing or publishing the CAD-derived deliverables requires clarification of applicable rights. This is not a legal authorization finding, and bundling or generating a derivative supplies no new permission. The two USB-C-sized operating plugs are original procedural models; their geometry, estimated physical properties and independent collision proxies are documented separately in `asset_contract.json`. Their original status does not change the rights in the official board sources.
 
 Software dependencies keep their own licenses. This file does not grant rights beyond those licenses.
+
+## PASCAL substrate gripper insert
+
+The file `src/sci_sim/resources/bundled_assets/labware/pascal/20210630_1mm_Finger.STL`
+is an unmodified copy of the Fenning Research Group PASCAL project's
+[1 mm Finger](https://github.com/fenning-research-group/PASCAL/blob/c4e8273edef5a81b116f31ac1637f1bedcf8220e/3DP/Grippers/v2%20Linear%20Shafts/20210630%201mm%20Finger.STL)
+at revision `c4e8273edef5a81b116f31ac1637f1bedcf8220e`. Copyright (c) 2020 rishi.
+The MIT license text accompanies the STL in `pascal/LICENSE` and is copied beside
+the cached URDF insert. The mounting block, countersunk fasteners and tray meshes
+are local designs. See [the handling notes](docs/SUBSTRATE_HANDLING.md).

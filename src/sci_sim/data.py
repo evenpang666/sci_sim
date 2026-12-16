@@ -3,8 +3,9 @@
 This adapter targets lerobot==0.7.0 (Python 3.12). No Hub upload is performed.
 Every row stores obs[t], action[t], and the outcome of that action, not obs[t+1].
 """
-from pathlib import Path
 import json
+from pathlib import Path
+
 import numpy as np
 
 from .config import CAMERAS, INSTRUCTIONS
@@ -16,7 +17,12 @@ PHASES = ("approach", "grasp", "mix", "place", "open", "load", "close", "start",
           "programming_fpga", "start_fpga_test", "testing_fpga", "power_off",
           "place_board", "connect_usb", "hold_mr", "wait_maskrom", "release_mr",
           "host_flash", "flashing", "first_boot", "rebooting", "booting", "disconnect",
-          "sort_board", "failed")
+          "sort_board", "failed", "unlock", "remove_cover", "load_carrier", "load_bath",
+          "replace_cover", "start_cleaning", "return_basket", "retrieve_carrier", "open_lid",
+          "load_substrate", "aspirate_sample", "dispense_sample", "configure_program",
+          "close_lid", "start_spin", "spin", "reopen_lid", "retrieve_substrate",
+          "dry_substrate", "transfer_to_plate", "dry_film", "anneal_film", "cool_film",
+          "reopen_dryer", "unload_dryer")
 
 
 def numpy(value):
