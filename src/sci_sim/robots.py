@@ -62,6 +62,12 @@ class LabRobotiqArm(XArm6Robotiq):
         if (station_task == "spin_coating" and self.model in ("ur7e", "ur5e")
                 and int(self._agent_idx or 0) % 2 == 0):
             home = (-1.89061, -3.89816, 2.70352, -3.21313, 3.97649, .43803)
+        if (
+            station_task == "uv_station"
+            and self.model in ("ur7e", "ur5e")
+            and int(self._agent_idx or 0) % 2 == 0
+        ):
+            home = (1.362028, -0.306895, 1.863297, -3.331563, 0.806883, 0.291108)
         for name, angle in zip(self.arm_joint_names, home):
             qpos[indices[name]] = angle
         self.reset(qpos)

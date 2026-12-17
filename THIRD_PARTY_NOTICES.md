@@ -22,3 +22,14 @@ at revision `c4e8273edef5a81b116f31ac1637f1bedcf8220e`. Copyright (c) 2020 rishi
 The MIT license text accompanies the STL in `pascal/LICENSE` and is copied beside
 the cached URDF insert. The mounting block, countersunk fasteners and tray meshes
 are local designs. See [the handling notes](docs/SUBSTRATE_HANDLING.md).
+
+## Upright glass and UV/ozone models
+
+The circular carrier is an original procedural approximation based on two
+user-supplied photographs. The comb, tall beaker and UV enclosure were built
+locally using public product specifications and operating instructions.
+See [model references and assumptions](docs/RACK_UV.md) for Ossila E102,
+Borosil 1070024 and Novascan PSD-UV4. Source photographs, vendor brochures
+and manual pages are not distributed. No manufacturer CAD or additional
+licence to redistribute third-party materials is implied. The ChemLab basket,
+ultrasonic bath, oven and coater retain their original [asset notices](src/sci_sim/resources/bundled_assets/instruments/CHEMLAB_ASSETS.md).

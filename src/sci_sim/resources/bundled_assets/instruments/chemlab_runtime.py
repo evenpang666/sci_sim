@@ -101,6 +101,10 @@ def oven_sample_pose(station):
 
 
 def _oven_sample_loaded(env, station):
+    if station.rack_uv:
+        from ....rack_route import oven_loaded
+
+        return oven_loaded(env, station)
     sample = station.objects.get("substrate")
     if sample is None or env.is_held(sample):
         return False
@@ -129,6 +133,14 @@ def measure_drying_oven_facts(env, facts):
     facts.oven_sample_loaded = _oven_sample_loaded(env, s)
     facts.oven_grasp_at_shelf = bool(facts.substrate_held and _pose_near(
         s.objects["substrate"].pose.sp, oven_sample_pose(s), OVEN_SAMPLE_XY_TOL_M))
+    if s.rack_uv:
+        from ....rack_route import oven_seat, near
+
+        facts.oven_grasp_at_shelf = bool(
+            facts.rack_held
+            and facts.rack_aligned
+            and near(s.objects["slide_rack"], oven_seat(s), 0.008)
+        )
     facts.oven_door_contact = any(_touch_link(env, info["links"][name])
                                   for name in ("door_handle","door","door_liner"))
     facts.oven_power_on = state.powered
@@ -226,7 +238,29 @@ def articulation(scene, station, task, initial):
         station.button_names = ("button_power", "button_sweep", "button_degas", "button_start")
         station.button_frames["start"] = local_link_pose(station, "button_start")
         station.button_specifications["start"] = {"size_m": [0.026, 0.0085, 0.0024]}
-        station.basket = _basket(scene, station, folder, initial)
+        if station.rack_uv:
+            from ....wash_labware import build_bath_kit
+
+            build_bath_kit(scene, station, folder, initial)
+            station.asset_metadata["substrate_tooling"]["source"] = (
+                "15-slot vertical comb, E102 form factor"
+            )
+            parts = station.asset_metadata["manipulable_parts"]
+            parts["basket"]["visual"] = "ChemLab open stainless basket"
+            parts["carrier"] = {
+                "simulation_mass_kg": 0.049,
+                "slots": 13,
+                "source": "Round carrier approximated from laboratory photographs",
+            }
+            parts["beaker"] = {
+                "model": "Borosil 1070024",
+                "size_mm": [77, 140],
+                "initial_liquid": "DI water",
+                "assumed_ml": 300,
+                "loaded_mass_kg": 0.485,
+            }
+        else:
+            station.basket = _basket(scene, station, folder, initial)
         station.cover = _cover(scene, station, folder, initial)
         station.lid = station.cover
     return station
@@ -247,6 +281,10 @@ def build_drying_oven(scene, station, initial):
     # The imported single AABB for both side guides seals the whole chamber.
     # Split it into two side rails. The original URDF and visuals stay intact.
     parts = {b.name: b for b in builder.link_builders}
+    if station.rack_uv:
+        # One removable shelf is installed. No motion or resizing during a run.
+        parts["rack_3"].collision_records.clear()
+        parts["rack_3"].visual_records.clear()
     guides = parts["rack_ladders"]
     guides.collision_records.clear()
     for side in (-1, 1):
@@ -396,12 +434,23 @@ def build_task_station(scene, station, task, initial):
     station.task = task
     station._layout_reset = reset_station
     articulation(scene, station, task, initial)
-    if task == "spin_coating":
+    if station.rack_uv and task == "spin_coating":
+        from ....uv_ozone import build_uv
+
+        build_uv(scene, station, initial)
+    # A loaded carrier goes in the wash-side oven. The old, single-glass
+    # workflow has its oven on the coating bench instead.
+    oven_task = "slide_cleaning" if station.rack_uv else "spin_coating"
+    if task == oven_task:
         build_drying_oven(scene, station, initial)
         station.asset_metadata["auxiliary_instrument"] = station.drying_oven_metadata
 
     for name in ("source_rack", "target_rack"):
-        if name == "source_rack" and station.upstream is not None:
+        if station.rack_uv and name == "source_rack" and task == "slide_cleaning":
+            from ....wash_labware import draw_stock
+
+            station.fixtures[name] = actor(scene, station.prefix + name, draw_stock, initial)
+        elif name == "source_rack" and station.upstream is not None:
             station.fixtures[name] = station.upstream.fixtures["target_rack"]
         else:
             station.fixtures[name] = actor(scene, station.prefix + name, draw_tray, initial)
@@ -412,13 +461,24 @@ def build_task_station(scene, station, task, initial):
         station.objects["substrate"] = actor(
             scene, station.prefix + "substrate", draw_square_substrate, initial, dynamic=True
         )
-        station.objects["slide_rack"] = station.objects["substrate"]
+        if not station.rack_uv:
+            station.objects["slide_rack"] = station.objects["substrate"]
         station.stock = {
             slot: actor(scene, station.prefix + f"blank_{i:02d}", draw_glass, initial, dynamic=True)
             for i, slot in enumerate((k for k in SLOTS if k != DEFAULT_SLOT), 1)
         }
         station.objects["basket"] = station.basket
         station.objects["cover"] = station.cover
+        if station.rack_uv:
+            # Restrict speculative contacts to the millimetre scale of the
+            # thin gaps. No rest offsets or collision pair filters are changed.
+            for obj in [
+                station.fixtures["source_rack"],
+                *station.stock.values(),
+                *station.objects.values(),
+            ]:
+                for shape in obj._bodies[0].collision_shapes:
+                    shape.contact_offset = 0.0006
     else:
         if station.upstream is None:
             station.objects["substrate"] = actor(
@@ -521,7 +581,11 @@ def reset_station(station, layout):
         seen_objects.add(id(obj))
         obj.set_linear_velocity(np.zeros((1, 3)))
         obj.set_angular_velocity(np.zeros((1, 3)))
-    if station.task == "slide_cleaning":
+    if station.task == "slide_cleaning" and station.rack_uv:
+        from ....rack_route import reset_wash
+
+        reset_wash(station)
+    elif station.task == "slide_cleaning":
         station.objects["substrate"].set_pose(slot_pose(station.fixtures["source_rack"], station.stock_slot))
         for slot, blank in station.stock.items():
             blank.set_pose(slot_pose(station.fixtures["source_rack"], slot))
@@ -534,6 +598,9 @@ def reset_station(station, layout):
             station.objects["substrate"].set_pose(slot_pose(station.fixtures["source_rack"]))
         from ....pipette_mechanics import reset_hand_pipette
         reset_hand_pipette(station)
+        if station.rack_uv:
+            from ....uv_ozone import reset_uv
+            reset_uv(station)
     station.lid_locked = False
     station._cleaning_loaded = station._spin_config_taps = 0
 
@@ -698,7 +765,7 @@ def spin_facts(env, facts):
     facts.tip_immersed = facts.pipette_at_source
     facts.tip_over_slide = facts.tip_over_sample
     facts.substrate_at_input = in_pocket(env, plate, s.fixtures["source_rack"])
-    facts.substrate_target = in_pocket(env, plate, s.fixtures["target_rack"])
+    facts.substrate_target = in_pocket(env, plate, s.fixtures["target_rack"], s.output_slot)
     facts.on_anneal_plate = bool(env.close_to(plate, env.target_position("anneal_plate"),
                                              xy=.008, z=.002)
                                  and env.contact(plate, s.fixtures["anneal_plate"]))

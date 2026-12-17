@@ -170,20 +170,58 @@ class EdgeContacts:
             for arm, agent in enumerate(env.active_agents)
             for index, link in enumerate((agent.finger1_link, agent.finger2_link))
         }
-        self.robot = {
-            link._bodies[0].entity for agent in env.agent.agents for link in agent.robot.get_links()
+        self.robot_owner = {
+            link._bodies[0].entity: i
+            for i, agent in enumerate(env.agent.agents)
+            for link in agent.robot.get_links()
         }
+        self.robot = self.robot_owner.keys()
         source = self.station.upstream or self.station
         self.neighbours = {o._bodies[0].entity for o in source.stock.values()}
         self.seat = source.fixtures["source_rack"]._bodies[0].entity
         self.top = self.disturbed = False
         self.readings = []
+        self.external = {}
+        self.interarm = {}
+        # Log paired physical pad support on the two nested payloads.
+        self.containers = (
+            {self.station.objects[k]._bodies[0].entity: k for k in ("slide_rack", "di_beaker")}
+            if self.station.rack_uv and self.station.task == "slide_cleaning"
+            else {}
+        )
+        self.loads = {name: [] for name in self.containers.values()}
+        self.lid_sealed = True
+        self.uv_hood = (
+            self.station.chem["uv"]["links"]["hood"]._bodies[0].entity
+            if self.station.rack_uv and self.station.task == "spin_coating"
+            else None
+        )
 
     def sample(self, contacts):
         # Last axis: negative/positive local X edge. Preserve independent pad loads.
         loads = np.zeros((2, 2, 2))
+        if self.uv_hood is not None and abs(float(self.uv_hood.pose.q[1])) > 0.006:
+            self.lid_sealed = False
+        support = {name: np.zeros((2, 2)) for name in self.loads}
         for c in contacts:
             a, b = c.bodies
+            if self.station.rack_uv and a.entity in self.robot and b.entity in self.robot:
+                first, second = self.robot_owner[a.entity], self.robot_owner[b.entity]
+                if first != second:
+                    force = sum(abs(float(p.impulse @ p.normal)) for p in c.points) / self.dt
+                    if force > 0.001:
+                        key = f"{first}/{a.entity.name} - {second}/{b.entity.name}"
+                        self.interarm[key] = max(force, self.interarm.get(key, 0.0))
+            if self.station.rack_uv and (a.entity in self.robot) != (b.entity in self.robot):
+                robot, item = (
+                    (a.entity, b.entity) if a.entity in self.robot else (b.entity, a.entity)
+                )
+                force = sum(abs(float(p.impulse @ p.normal)) for p in c.points) / self.dt
+                if force > 0.001:
+                    pair = (robot, item)
+                    self.external[pair] = max(force, self.external.get(pair, 0.0))
+                    if item in self.containers and robot in self.pads:
+                        support[self.containers[item]][self.pads[robot]] += force
             if (a.entity in self.neighbours or b.entity in self.neighbours) and (
                 self.seat not in (a.entity, b.entity)
                 and any(np.linalg.norm(p.impulse) > 0.001 * self.dt for p in c.points)
@@ -207,6 +245,8 @@ class EdgeContacts:
                 sign = edge_side(local, normal, tip)
                 if sign:
                     loads[arm, finger, int(sign > 0)] += force
+        for name, forces in support.items():
+            self.loads[name].append(float(max(min(row) for row in forces)))
         self.readings.append(loads)
 
     def pairs(self, arm):

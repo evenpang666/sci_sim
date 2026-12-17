@@ -24,11 +24,17 @@ class Handoff:
 
     @classmethod
     def from_wash(cls, sample_id, state, facts, relative):
+        if facts.rack_route:
+            from .rack_evidence import verified_wash
+
+            treatment = verified_wash(state, facts)
+        else:
+            treatment = state.has_basket_returned
         if not (
             state.task == "slide_cleaning"
             and state.success
             and state.has_cleaned
-            and state.has_basket_returned
+            and treatment
             and facts.substrate_target
             and facts.released
             and facts.stable
@@ -72,12 +78,22 @@ def _play_commands(expert, program):
 
 
 def _run_stage(
-    task, seed, record, frames, stride, handoff=None, line=None, *, commands=None, playback=None
+    task,
+    seed,
+    record,
+    frames,
+    stride,
+    handoff=None,
+    line=None,
+    *,
+    commands=None,
+    playback=None,
+    rack_uv=True,
 ):
     import gymnasium as gym
 
     from . import env as _env  # noqa: F401 - register the environment
-    from .config import OVEN_RACK_TRAVEL, TASK_IDS
+    from .config import OVEN_RACK_TRAVEL, TASK_IDS, SPIN_MAX_STEPS, LabConfig
     from .planning import DualArmExpert, EpisodeComplete
     from .substrate_tray import DEFAULT_SLOT, PITCH_X, PITCH_Y, SIDE, SLOTS, THICKNESS
 
@@ -86,7 +102,13 @@ def _run_stage(
     env = (
         line
         if line is not None
-        else gym.make(TASK_IDS[task], obs_mode="state_dict", render_backend="none")
+        else gym.make(
+            TASK_IDS[task],
+            obs_mode="state_dict",
+            render_backend="none",
+            lab_config=LabConfig(rack_uv=rack_uv, max_steps=SPIN_MAX_STEPS),
+            max_episode_steps=SPIN_MAX_STEPS,
+        )
     )
     try:
         base = env.unwrapped
@@ -108,7 +130,7 @@ def _run_stage(
         record["initial_control_step"] = int(base.elapsed_steps.item())
         record["control_hz"] = base.control_freq
         record["physics_hz"] = round(1 / base.scene.px.timestep)
-        if task == "spin_coating":
+        if station.drying_oven is not None:
             record["oven_geometry"] = {
                 "scale": station.drying_oven_metadata["scale"],
                 "size_xyz_m": station.drying_oven_metadata["size_xyz_m"],
@@ -128,6 +150,19 @@ def _run_stage(
             "top_face_contact": False,
             "grips": {},
         }
+        if station.rack_uv:
+            from . import rack_evidence
+
+            rack_evidence.setup(station, record)
+            record["controllers"] = [
+                {
+                    "name": key,
+                    "body": agent.robot.name,
+                    "joints": [joint.name for joint in agent.robot.get_active_joints()],
+                    "action": [*agent.arm_joint_names, "gripper_target"],
+                }
+                for key, agent in base.agent.agents_dict.items()
+            ]
         record["input_position_m"] = glass.pose.sp.p.tolist()
         record["input_quaternion_wxyz"] = glass.pose.sp.q.tolist()
         peak_speed = 0.0
@@ -136,7 +171,7 @@ def _run_stage(
         following_steps = 0
         phase_key = None
 
-        def capture(_obs=None, action=None, *_, final=False):
+        def capture(_obs=None, action=None, *outcome, final=False):
             nonlocal peak_speed, max_follow, min_alignment, following_steps, phase_key
             f = base.last_facts if expert.steps else None
             if f and f.chuck_motion_valid:
@@ -197,7 +232,9 @@ def _run_stage(
                     entry["carry_steps"] += 1
                     entry["two_edge_substeps"] += sum(min(pair) > 0.02 for pair in pairs)
                     entry["two_edge_steps"] += int(f.edge_grasp and f.edge_arm == arm)
-            if task == "spin_coating" and f:
+            if station.rack_uv and f:
+                key += rack_evidence.capture(base, operation, expert.steps, record, readings)
+            if station.drying_oven is not None and f:
                 oven = station.drying_oven_state
                 readings["oven"] = {
                     "temperature_c": float(f.oven_temperature_c),
@@ -212,6 +249,7 @@ def _run_stage(
                     "complete": bool(f.oven_process_complete),
                     "failure": f.oven_failure_reason,
                 }
+            if f and task == "spin_coating":
                 readings["plunger_m"] = float(f.plunger_m)
                 key += (
                     f.oven_door_contact,
@@ -256,8 +294,18 @@ def _run_stage(
                 and (key != phase_key or final or expert.steps % stride == 0)
                 and (not frames or frames[-1]["step"] != expert.steps)
             ):
+                transition = {}
+                if station.rack_uv and outcome:
+                    reward, terminated, truncated, info = outcome
+                    transition["outcome"] = {
+                        "reward": float(reward.item()),
+                        "terminated": bool(terminated.item()),
+                        "truncated": bool(truncated.item()),
+                        "success": bool(info["success"].item()),
+                    }
                 frames.append(
                     {
+                        **transition,
                         "step": expert.steps,
                         "operation": operation,
                         "phase": state.film_phase,
@@ -296,8 +344,7 @@ def _run_stage(
             ("load_carrier", "retrieve_carrier")
             if task == "slide_cleaning"
             else (
-                "load_dryer",
-                "unload_dryer",
+                *(("load_uv",) if station.rack_uv else ("load_dryer", "unload_dryer")),
                 "handover",
                 "load_substrate",
                 "transfer_to_plate",
@@ -314,16 +361,22 @@ def _run_stage(
         if task == "slide_cleaning":
             return Handoff.from_wash(record["sample_id"], state, base.last_facts, relative)
         f = base.last_facts
+        if station.rack_uv:
+            pretreated = rack_evidence.verified_uv(state, f)
+        else:
+            pretreated = (
+                state.has_dryer_loaded
+                and state.oven_cycle_seen
+                and state.input_dry
+                and state.input_dwell >= station.drying_oven_state.required_s
+                and state.dryer_reopened
+                and state.has_dryer_unloaded
+                and not f.oven_failure_reason
+            )
         if not (
             state.success
             and not state.failed
-            and state.has_dryer_loaded
-            and state.oven_cycle_seen
-            and state.input_dry
-            and state.input_dwell >= station.drying_oven_state.required_s
-            and state.dryer_reopened
-            and state.has_dryer_unloaded
-            and not f.oven_failure_reason
+            and pretreated
             and state.has_spun
             and following_steps > 0
             and "vacuum" not in station.chem
@@ -347,7 +400,7 @@ def _run_stage(
             env.close()
 
 
-def make_line(*, render_backend="none", **kwargs):
+def make_line(*, render_backend="none", rack_uv=True, batch_size=1, **kwargs):
     """Create two neighbouring tables, four robots and one continuous physics scene."""
     import gymnasium as gym
 
@@ -358,8 +411,8 @@ def make_line(*, render_backend="none", **kwargs):
         TASK_IDS["slide_cleaning"],
         obs_mode="state_dict",
         render_backend=render_backend,
-        lab_config=LabConfig(layout="film_line", max_steps=SPIN_MAX_STEPS),
-        max_episode_steps=8000 + SPIN_MAX_STEPS,
+        lab_config=LabConfig(layout="film_line", rack_uv=rack_uv, max_steps=batch_size * SPIN_MAX_STEPS),
+        max_episode_steps=2 * batch_size * SPIN_MAX_STEPS,
         **kwargs,
     )
 
@@ -376,6 +429,7 @@ def run_film(
     obstacles: str = "none",
     replay_actions: Path | None = None,
     replay_from_coating: bool = False,
+    rack_uv: bool | None = None,
 ) -> bool:
     """Save failure diagnostics as well as positive results. Never skip a failed stage."""
     from .film_obstacles import PRESETS
@@ -431,11 +485,27 @@ def run_film(
             report["execution"] = "open_loop_after_wash"
     elif save_actions or obstacles != "none":
         report["execution"] = "original_planner"
+    if replay_actions is not None:
+        tape_route = tape.get("route", "legacy")
+        if tape_route not in ("rack_uv", "legacy"):
+            raise ValueError("Unknown command tape route")
+        if rack_uv is not None and rack_uv != (tape_route == "rack_uv"):
+            raise ValueError("Requested route differs from command tape")
+        rack_uv = tape_route == "rack_uv"
+    if rack_uv is None:
+        rack_uv = True
+    report["route"] = replay["route"] = "rack_uv" if rack_uv else "legacy"
+    if rack_uv:
+        report["material_model"] = (
+            "Vertical glass in free rack; 300 mL DI water as rigid payload; separate coupling bath. "
+            "Timed ultrasound, drying, interlocked UV/ozone, spin and thermal film proxies. "
+            "No gas, fluid, photochemistry or physical film quality prediction."
+        )
     actions = {}
     handoff = line = None
     try:
         if connected:
-            line = make_line(film_obstacles=obstacles)
+            line = make_line(rack_uv=rack_uv, film_obstacles=obstacles)
             monitor = line.unwrapped.disturbances
             if monitor is not None:
                 def announce(event, tick, item, body, arm):
@@ -467,6 +537,7 @@ def run_film(
                 line,
                 commands=actions.get(task),
                 playback=program.get(task),
+                rack_uv=rack_uv,
             )
             if handoff:
                 report["handoff"] = asdict(handoff)
@@ -508,6 +579,7 @@ def run_film(
                     {
                         "seed": seed,
                         "stock_slot": stock_slot,
+                        "route": report["route"],
                         "stages": actions,
                     },
                     allow_nan=False,

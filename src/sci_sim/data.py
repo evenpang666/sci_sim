@@ -8,19 +8,86 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import CAMERAS, INSTRUCTIONS
+from .config import CAMERAS, INSTRUCTIONS, LEGACY_INSTRUCTIONS
 
-PHASES = ("approach", "grasp", "mix", "place", "open", "load", "close", "start", "run", "complete", "tighten",
-          "load_beaker", "load_cleaner", "clean", "return_beaker", "remove_rack", "aspirate", "dispense", "return_pipette", "stop_spin", "reopen_spin", "open_flash",
-          "transfer_flash", "close_flash", "flash_start", "flash_run", "open_dryer", "load_dryer", "close_dryer",
-          "seat_fpga", "connect_power", "connect_jtag", "power_on", "configure_fpga",
-          "programming_fpga", "start_fpga_test", "testing_fpga", "power_off",
-          "unlock", "remove_cover", "load_carrier", "load_bath", "replace_cover",
-          "start_cleaning", "return_basket", "retrieve_carrier", "open_lid", "load_substrate",
-          "aspirate_sample", "dispense_sample", "configure_program", "close_lid",
-          "start_spin", "spin", "reopen_lid", "retrieve_substrate",
-          "dry_substrate", "transfer_to_plate", "dry_film", "anneal_film", "cool_film",
-          "reopen_dryer", "unload_dryer")
+PHASES = (
+    "approach",
+    "grasp",
+    "mix",
+    "place",
+    "open",
+    "load",
+    "close",
+    "start",
+    "run",
+    "complete",
+    "tighten",
+    "load_beaker",
+    "load_cleaner",
+    "clean",
+    "return_beaker",
+    "remove_rack",
+    "aspirate",
+    "dispense",
+    "return_pipette",
+    "stop_spin",
+    "reopen_spin",
+    "open_flash",
+    "transfer_flash",
+    "close_flash",
+    "flash_start",
+    "flash_run",
+    "open_dryer",
+    "load_dryer",
+    "close_dryer",
+    "seat_fpga",
+    "connect_power",
+    "connect_jtag",
+    "power_on",
+    "configure_fpga",
+    "programming_fpga",
+    "start_fpga_test",
+    "testing_fpga",
+    "power_off",
+    "unlock",
+    "remove_cover",
+    "load_carrier",
+    "load_bath",
+    "replace_cover",
+    "start_cleaning",
+    "return_basket",
+    "retrieve_carrier",
+    "open_lid",
+    "load_substrate",
+    "aspirate_sample",
+    "dispense_sample",
+    "configure_program",
+    "close_lid",
+    "start_spin",
+    "spin",
+    "reopen_lid",
+    "retrieve_substrate",
+    "dry_substrate",
+    "transfer_to_plate",
+    "dry_film",
+    "anneal_film",
+    "cool_film",
+    "reopen_dryer",
+    "unload_dryer",
+    "park_dryer",
+    "await_dry_glass",
+    "open_uv",
+    "load_uv",
+    "close_uv",
+    "uv_power_on",
+    "uv_time",
+    "uv_start",
+    "uv_expose",
+    "uv_wait",
+    "uv_power_off",
+    "reopen_uv",
+    "unload_uv",
+)
 
 
 def numpy(value):
@@ -98,12 +165,16 @@ class LeRobotRecorder:
             state.extend([numpy(proprio["qpos"])[0].ravel(), numpy(proprio["qvel"])[0].ravel()])
         frame = {
             "observation.state": np.concatenate(state).astype(np.float32),
-            "action": np.concatenate([numpy(action[k]).ravel() for k in self.keys]).astype(np.float32),
+            "action": np.concatenate([numpy(action[k]).ravel() for k in self.keys]).astype(
+                np.float32
+            ),
             "next.reward": numpy(reward).astype(np.float32).reshape(1),
             "next.done": np.array([bool(numpy(terminated).any() or numpy(truncated).any())]),
             "next.success": np.array([bool(numpy(info["success"]).any())]),
             "next.phase": np.array([PHASES.index(info["phase"])], dtype=np.int64),
-            "task": INSTRUCTIONS[self.env.task_name],
+            "task": (INSTRUCTIONS if self.env.station.rack_uv else LEGACY_INSTRUCTIONS)[
+                self.env.task_name
+            ],
         }
         for name in CAMERAS:
             sensor = observation["sensor_data"][name]

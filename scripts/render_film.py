@@ -16,10 +16,17 @@ import numpy as np
 from mani_skill.utils import sapien_utils
 from PIL import Image, ImageDraw, ImageFont
 
-from sci_sim.config import TASK_IDS
+from sci_sim.config import TASK_IDS, LabConfig
 from sci_sim.env import array
 from sci_sim.film_visual import capture_film
-from sci_sim.oven_replay import OVEN_CAPTIONS, OVEN_VIEWS, PIPETTE_CAPTIONS, PIPETTE_VIEWS
+from sci_sim.oven_replay import (
+    OVEN_CAPTIONS,
+    OVEN_VIEWS,
+    PIPETTE_CAPTIONS,
+    PIPETTE_VIEWS,
+    RACK_ACTIONS,
+    rack_view,
+)
 
 WIDTH, HEIGHT, TOP, SCENE_H = 960, 540, 62, 432
 FPS = 10
@@ -141,6 +148,8 @@ def compose(rgb, task, frame, *, inspection=False, handoff=False, passed=False, 
     action = (
         "冷却完成，玻片已放稳" if passed else ACTIONS.get(op, op.replace("_", " ").capitalize())
     )
+    if frame.get("rack_uv") and not passed:
+        action = RACK_ACTIONS.get(op, action)
     phase = SURFACES[frame["phase"]]
     if op in ("close_dryer", "dry_substrate") and frame.get("oven"):
         oven = frame["oven"]
@@ -216,7 +225,17 @@ def save_inspections(inspections, output):
 
 
 def render_stage(
-    task, frames, seed, writer, output, passed, *, connected=False, stock_slot="C2", obstacles="none"
+    task,
+    frames,
+    seed,
+    writer,
+    output,
+    passed,
+    *,
+    connected=False,
+    stock_slot="C2",
+    obstacles="none",
+    rack_uv=False,
 ):
     kwargs = {
         "render_backend": "cpu",
@@ -226,9 +245,11 @@ def render_stage(
     if connected:
         from sci_sim.film import make_line
 
-        env = make_line(film_obstacles=obstacles, **kwargs)
+        env = make_line(film_obstacles=obstacles, rack_uv=rack_uv, **kwargs)
     else:
-        env = gym.make(TASK_IDS[task], obs_mode="state_dict", **kwargs)
+        env = gym.make(
+            TASK_IDS[task], obs_mode="state_dict", lab_config=LabConfig(rack_uv=rack_uv), **kwargs
+        )
     try:
         env.reset(seed=seed, options={"stock_slot": stock_slot})
         base = env.unwrapped
@@ -239,7 +260,16 @@ def render_stage(
         for i, frame in enumerate(frames):
             if i % 25 == 0:
                 print(f"{task}: {i}/{len(frames)} sampled frames", flush=True)
+            if rack_uv:
+                frame = dict(frame, rack_uv=True)
             base.set_state_dict(frame["state"])
+            if rack_uv and task == "spin_coating":
+                uv = frame.get("uv", {})
+                station.chem["uv"]["lights"].sync(
+                    "uv_power" in uv.get("signals", ()),
+                    uv.get("minutes", 0),
+                    "uv_running" in uv.get("events", ()),
+                )
             if task == "spin_coating":
                 station.coating_visual.sync(frame["phase"])
             final = i == len(frames) - 1
@@ -248,6 +278,8 @@ def render_stage(
             eye, target, fov = VIEWS.get(op, VIEWS[task])
             if op == "retrieve_carrier" and connected:
                 eye, target, fov = [1.01, -0.64, 1.51], [0.614, -0.22, 0.915], 0.70
+            if rack_uv:
+                eye, target, fov = rack_view(task, op, (eye, target, fov))
             cam.set_local_pose(sapien_utils.look_at(station.world(eye), station.world(target)).sp)
             cam.set_fovy(fov)
             rgb = array(env.render())[0]
@@ -303,6 +335,7 @@ def render(trace, output, max_frames=200):
                 output,
                 trace.get("success") is True,
                 connected=trace.get("connected", False),
+                rack_uv=trace.get("route") == "rack_uv",
                 stock_slot=trace.get("stock_slot", "C2"),
                 obstacles=trace.get("obstacles", "none"),
             )

@@ -167,6 +167,7 @@ class DualArmExpert:
         self.carried_contents = [[], []]
         self.payload_contacts = [[], []]
         self.steps = 0
+        self.stop_on_success = True
         # Idle arms on a connected bench must hold a fixed reference, not
         # integrate their own tracking error over thousands of control ticks.
         self.stationary = self.base.hold_action() if self.base.film_line else {}
@@ -202,7 +203,7 @@ class DualArmExpert:
             self.record(before, action, reward, terminated, truncated, info)
         if self.render:
             self.base.render_human()
-        if self.base.task_state.success:
+        if self.base.task_state.success and self.stop_on_success:
             raise EpisodeComplete()
         if self.base.task_state.failed:
             raise PlanningFailure(self.base.task_state.failure_reason)
@@ -237,6 +238,9 @@ class DualArmExpert:
 
     def planner(self, arm, touch=(), clearance=(), speed_scale=1.0):
         agent = self.agents[arm]
+        batch = getattr(self.base.station, "batch", None)
+        if batch and (self.payloads[arm] is batch.rack or self.payloads[arm] is batch.beaker):
+            speed_scale *= batch.carry_scale
         planner = mplib.Planner(
             urdf=agent.urdf_path, srdf=str(Path(agent.urdf_path).with_suffix(".srdf")),
             move_group=agent.ee_link_name,
@@ -369,7 +373,11 @@ class DualArmExpert:
                     # Keep the outward-facing UR shoulder/elbow branch through
                     # lid arcs. The coating bench needs alternate elbow branches
                     # for the fixed oven shelf. Keep full collision checks for each.
-                    if 'elbow_joint' in planner.user_joint_names and self.base.task_name != 'spin_coating':
+                    if (
+                        "elbow_joint" in planner.user_joint_names
+                        and self.base.task_name != "spin_coating"
+                        and not (self.base.station.rack_uv and arm == 0)
+                    ):
                         elbow = planner.user_joint_names.index('elbow_joint')
                         pan = planner.user_joint_names.index('shoulder_pan_joint')
                         lift = planner.user_joint_names.index('shoulder_lift_joint')
@@ -378,7 +386,7 @@ class DualArmExpert:
                                          (goals[:, lift] > -2.8) & (goals[:, lift] < 1.5)]
                         if len(positive):
                             goals = positive
-                        else:
+                        elif not self.base.station.rack_uv:
                             status = 'IK has no stand-clear UR branch'
                     goals = sorted(goals, key=lambda q: np.linalg.norm(q-qpos))
                     if cartesian_after:
@@ -420,7 +428,7 @@ class DualArmExpert:
                             status = f'IK has no collision-free continuation: {rejected}'
                     goals = goals[:3]
                 result = None
-                if status == "Success" and self.base.film_line:
+                if status == "Success" and (self.base.film_line or self.base.station.rack_uv):
                     result = straight_transit(planner, qpos, goals, self.base.control_timestep)
                 if result is None:
                     result = (planner.plan_qpos(goals, qpos,

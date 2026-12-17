@@ -12,7 +12,7 @@ def require(condition, detail):
         raise ValueError(detail)
 
 
-def audit_oven(coat):
+def audit_oven(coat, *, loaded_rack=False):
     """Validate physical custody and oven telemetry independently of the success bit."""
     state = coat["state"]
     for flag in (
@@ -21,14 +21,15 @@ def audit_oven(coat):
         "input_dry",
         "dryer_reopened",
         "has_dryer_unloaded",
-        "has_substrate_loaded",
+        "extracted" if loaded_rack else "has_substrate_loaded",
     ):
         require(state.get(flag), f"oven: missing {flag}")
 
     geo = coat["oven_geometry"]
     require(geo["rack_travel_m"] == 0 and geo["scale"] > 0, "oven: expected fixed shelf")
     exposed = {"oven_door_open", "oven_rack_in"}
-    supported = {"oven_sample_loaded", "released", "stable", "face_up", "grippers_clear"}
+    supported = {"oven_sample_loaded", "released", "stable", "grippers_clear"}
+    supported.update({"slide_in_rack", "beaker_on_table"} if loaded_rack else {"face_up"})
     inside = supported | {"oven_door_closed", "oven_rack_in", "oven_ready", "oven_power_on"}
     events = iter(coat["events"])
     last_step = -1
@@ -46,6 +47,8 @@ def audit_oven(coat):
         return {**obs, "position_m": event["position_m"]}
 
     observe("open_dryer", {"oven_door_contact"})
+    if loaded_rack:
+        observe("load_dryer", exposed | {"rack_held", "oven_grasp_at_shelf", "slide_in_rack"})
     loaded = observe("close_dryer", exposed | supported)
     observe("close_dryer", {"oven_door_contact", "oven_sample_loaded"})
     start = observe("dry_substrate", inside | {"oven_running"})
@@ -72,13 +75,26 @@ def audit_oven(coat):
     observe("reopen_dryer", {"oven_door_contact", "oven_process_complete"})
     before = observe("unload_dryer", exposed | supported | {"oven_process_complete"})
     pickup = observe(
-        "open_lid", exposed | {"substrate_held", "oven_grasp_at_shelf", "oven_process_complete"}
+        "unload_dryer" if loaded_rack else "open_lid",
+        exposed
+        | {
+            "rack_held" if loaded_rack else "substrate_held",
+            "oven_grasp_at_shelf",
+            "oven_process_complete",
+        },
     )
     require(not pickup["supported"] and not pickup["heating_enabled"], "oven: invalid pickup")
     site = [
         x + d * geo["scale"]
         for x, d in zip(coat["layout_m"]["drying_oven"], (-0.030, -0.175, 0.195), strict=True)
     ]
+    if loaded_rack:
+        # Shelf is fixed. Disc rests on the shelf and the glass bottom is
+        # 2.8 mm above it, in the second groove from the open side.
+        site = [
+            x + d
+            for x, d in zip(coat["layout_m"]["drying_oven"], (-0.055, -0.1198, 0.1713), strict=True)
+        ]
     for observation in (loaded, start, finish, before):
         pos = observation["position_m"]
         require(
@@ -88,10 +104,187 @@ def audit_oven(coat):
             "oven: glass outside fixed shelf site",
         )
     require(math.dist(before["position_m"], pickup["position_m"]) < 0.008, "oven: detached pickup")
+    if loaded_rack:
+        observe(
+            "park_dryer",
+            {"rack_on_table", "slide_in_rack", "oven_door_open", "oven_process_complete"},
+        )
+        observe("retrieve_carrier", {"oven_door_contact", "rack_on_table", "oven_door_closed"})
+        return
     observe(
         "aspirate_sample",
         {"substrate_on_chuck", "released", "stable", "lid_open", "rotor_stopped", "face_up"},
     )
+
+
+def ordered_witnesses(stage, checks):
+    """Require measured events in order. Phases change on the confirming tick."""
+    events = iter(stage["events"])
+    result = {}
+    last = -1
+    for label, phase, facts, absent in checks:
+        match = next(
+            (
+                e
+                for e in events
+                if e["phase"] == phase
+                and set(facts.split()) <= set(e["facts"])
+                and not set(absent.split()).intersection(e["facts"])
+            ),
+            None,
+        )
+        require(match and match["step"] > last, f"{label}: missing contact or wrong order")
+        result[label] = match
+        last = match["step"]
+    return result
+
+
+def audit_indirect_wash(wash):
+    carrier = wash["carrier"]
+    require(
+        carrier["liquid"] == "deionized water"
+        and carrier["beaker"] == "Borosil 1070024"
+        and carrier["assumed_fill_ml"] == 300
+        and 0 <= carrier["max_cup_tilt_deg"] <= 10,
+        "invalid wash vessel",
+    )
+    require(
+        all(
+            wash["state"][key]
+            for key in (
+                "has_rack_loaded",
+                "has_beaker_loaded",
+                "cup_lift",
+                "bath_loaded",
+                "cup_withdrawn",
+                "rack_removed",
+                "ready_to_dry",
+                "shelf_pinched",
+                "extracted",
+            )
+        ),
+        "incomplete wash custody",
+    )
+    wet = "slide_in_rack rack_in_beaker water_ready "
+    bath = wet + "cover_open basket_in_bath beaker_in_cleaner "
+    observed = ordered_witnesses(
+        wash,
+        (
+            ("pick", "load_carrier", "substrate_at_input edge_grasp", ""),
+            ("rack", "load_beaker", "slide_in_rack rack_on_table released stable", ""),
+            ("raise", "load_beaker", "slide_in_rack rack_held", "rack_on_table"),
+            ("cup", "load_cleaner", wet + "beaker_on_table released stable", ""),
+            ("lift", "load_cleaner", wet + "cup_held", "beaker_on_table beaker_in_cleaner"),
+            ("tank", "start_cleaning", bath + "released stable", ""),
+            ("start", "clean", bath + "button_contact released stable", ""),
+            ("stop", "return_beaker", bath + "released", ""),
+            ("withdraw", "return_beaker", wet + "cup_held", "beaker_in_cleaner beaker_on_table"),
+            ("return", "remove_rack", wet + "beaker_on_table stable released", "beaker_in_cleaner"),
+            (
+                "separate",
+                "remove_rack",
+                "slide_in_rack beaker_on_table rack_held",
+                "rack_in_beaker",
+            ),
+            (
+                "rest",
+                "open_dryer",
+                "slide_in_rack rack_at_handover beaker_on_table released stable",
+                "",
+            ),
+            (
+                "dry",
+                "retrieve_carrier",
+                "oven_door_closed oven_process_complete slide_in_rack rack_on_table",
+                "",
+            ),
+            (
+                "extract",
+                "retrieve_carrier",
+                "oven_door_closed edge_grasp rack_on_table",
+                "rack_aligned",
+            ),
+        ),
+    )
+    elapsed = (observed["stop"]["step"] - observed["start"]["step"]) / wash["control_hz"]
+    require(elapsed + 1e-7 >= wash["state"]["run_required"] > 0, "early cup removal")
+    for event in wash["events"]:
+        if observed["cup"]["step"] <= event["step"] <= observed["return"]["step"]:
+            require(set(wet.split()) <= set(event["facts"]), "rack left beaker in transit")
+        if observed["rack"]["step"] <= event["step"] <= observed["dry"]["step"]:
+            require("rack_aligned" in event["facts"], "glass left rack in transit")
+
+
+def audit_uv(coat):
+    st = coat["state"]
+    require(
+        st["incoming_dry"]
+        and st["uv_unloaded"]
+        and st["uv_switched_off"]
+        and st["uv_complete"]
+        and not st["uv_running"],
+        "incomplete UV treatment",
+    )
+    seated = "uv_seated released stable face_up grippers_clear "
+    sealed = seated + "uv_closed uv_interlock "
+    active = sealed + "uv_power "
+    obs = ordered_witnesses(
+        coat,
+        (
+            ("open", "open_uv", "uv_lid_contact", "uv_power"),
+            ("access", "load_uv", "uv_open", "uv_power"),
+            ("grasp", "load_uv", "edge_grasp uv_open", "uv_power"),
+            ("place", "close_uv", seated + "uv_open", "uv_power"),
+            ("lid", "close_uv", "uv_lid_contact uv_seated", "uv_power"),
+            ("close", "uv_power_on", sealed, "uv_power"),
+            ("on", "uv_time", active + "uv_master_contact", ""),
+            ("time", "uv_start", active + "uv_time_pressed", "uv_start_pressed"),
+            ("start", "uv_expose", active + "uv_start_pressed", "uv_time_pressed"),
+            ("end", "uv_wait", active, ""),
+            ("wait", "uv_power_off", active, ""),
+            ("off", "reopen_uv", sealed + "uv_master_contact", "uv_power"),
+            ("reopen", "reopen_uv", "uv_lid_contact uv_seated", "uv_power"),
+            ("access_again", "unload_uv", seated + "uv_open", "uv_power"),
+            ("pinch", "unload_uv", "uv_seated uv_open edge_grasp", "uv_power"),
+            ("lift", "open_lid", "uv_open edge_grasp", "uv_power uv_seated"),
+            (
+                "chuck",
+                "aspirate_sample",
+                "uv_closed substrate_on_chuck lid_open rotor_stopped face_up",
+                "uv_power",
+            ),
+        ),
+    )
+    scale = coat["uv_time_scale_s_per_min"]
+    require(
+        scale == 1 and obs["time"]["uv"]["minutes"] == st["uv_minutes"] == 15, "incorrect UV preset"
+    )
+    require(
+        obs["time"]["uv"]["time_mm"] > 0.7
+        and obs["start"]["uv"]["start_mm"] > 0.7
+        and obs["on"]["uv"]["rocker_rad"] > 0.09
+        and obs["off"]["uv"]["rocker_rad"] < -0.09
+        and obs["access"]["uv"]["hood_rad"] > 1.29
+        and obs["access_again"]["uv"]["hood_rad"] > 1.29,
+        "unmeasured UV controls",
+    )
+    for start, finish, key, duration, value in (
+        ("start", "end", "elapsed_s", st["uv_minutes"], st["uv_elapsed"]),
+        ("end", "wait", "wait_s", 5, st["uv_dark_s"]),
+    ):
+        dt = (obs[finish]["step"] - obs[start]["step"]) / coat["control_hz"]
+        require(
+            dt >= duration * scale
+            and math.isclose(dt, obs[finish]["uv"][key])
+            and math.isclose(dt, value),
+            "short UV exposure or dark wait",
+        )
+    for event in coat["events"]:
+        if obs["start"]["step"] <= event["step"] <= obs["wait"]["step"]:
+            require(
+                set(active.split()) <= set(event["facts"]) and event["uv"]["hood_rad"] < 0.012,
+                "UV lid or support interrupted",
+            )
 
 
 def audit_pipette(coat):
@@ -125,6 +318,7 @@ def audit_pipette(coat):
 def audit_handling(report):
     """Reject a visually plausible result without opposing contacts or tray custody."""
     wash, coat = report["stages"]
+    nested = report.get("route") == "rack_uv"
     slots = [r + c for r in "ABCDE" for c in "123"]
     selected = report["stock_slot"]
     require(selected in slots, "input index")
@@ -152,8 +346,7 @@ def audit_handling(report):
         (
             coat,
             {
-                "load_dryer": 0,
-                "unload_dryer": 0,
+                **({"load_uv": 0} if nested else {"load_dryer": 0, "unload_dryer": 0}),
                 "handover": 0,
                 "load_substrate": 1,
                 "transfer_to_plate": 1,
@@ -169,7 +362,8 @@ def audit_handling(report):
             "expected one unmodified square",
         )
         require(not h["top_face_contact"], "finger on upper surface")
-        require(h["tray_slots"] == slots and h["pitch_xy_mm"] == [30.3, 27.5], "tray geometry")
+        pitch = [0, 5.5] if nested and stage is wash else [30.3, 27.5]
+        require(h["tray_slots"] == slots and h["pitch_xy_mm"] == pitch, "tray geometry")
         require(
             h["input_slot"] == (selected if stage is wash else "C2") and h["output_slot"] == "C2",
             "slot selection",
@@ -232,12 +426,10 @@ def audit_handling(report):
             "invalid tray or top contact",
         )
     row, col = "ABCDE".index(selected[0]) - 2, int(selected[1]) - 2
-    raw = [
-        d + x
-        for d, x in zip(
-            wash["layout_m"]["source_rack"], (0.0303 * row, 0.0275 * col, 0.011), strict=True
-        )
-    ]
+    offset = (0.0303 * row, 0.0275 * col, 0.011)
+    if nested:
+        offset = (0, (slots.index(selected) - 7) * 0.0055 + 0.001, 0.0155)
+    raw = [d + x for d, x in zip(wash["layout_m"]["source_rack"], offset, strict=True)]
     require(math.dist(raw, wash["input_position_m"]) < 0.0001, "incorrect initial glass")
     require(
         math.dist(raw, wash["handling"]["grips"]["load_carrier"]["start_m"]) < 0.001,
@@ -249,19 +441,29 @@ def audit_handling(report):
     def site(stage, name, delta=(0.0, 0.0, 0.011)):
         return [x + d for x, d in zip(stage["layout_m"][name], delta, strict=True)]
 
-    scale = coat["oven_geometry"]["scale"]
-    oven = site(coat, "drying_oven", (-0.03 * scale, -0.175 * scale, 0.195 * scale))
     transfer = site(coat, "source_rack")
     handover = site(coat, "handover")
     chuck = site(coat, "instrument", (0.0, 0.023, 0.096))
     plate = site(coat, "anneal_plate", (0.0, 0.056, 0.085))
-    basket = site(wash, "basket_rest", (0.060, 0.0, 0.0412))
+    if nested:
+        seat = (0, -0.0218, 0.0153)
+        basket = site(wash, "dip_start", seat)
+        pickup = site(wash, "dip_start" if connected else "dry_pickup", seat)
+        chamber = site(coat, "ozone", (0, 0.031, 0.204))
+        treatment = ((coat, "load_uv", transfer, chamber), (coat, "handover", chamber, handover))
+    else:
+        scale = coat["oven_geometry"]["scale"]
+        oven = site(coat, "drying_oven", (-0.03 * scale, -0.175 * scale, 0.195 * scale))
+        basket = pickup = site(wash, "basket_rest", (0.060, 0.0, 0.0412))
+        treatment = (
+            (coat, "load_dryer", transfer, oven),
+            (coat, "unload_dryer", oven, transfer),
+            (coat, "handover", transfer, handover),
+        )
     for stage, op, a, b in (
         (wash, "load_carrier", raw, basket),
-        (wash, "retrieve_carrier", basket, site(wash, "target_rack")),
-        (coat, "load_dryer", transfer, oven),
-        (coat, "unload_dryer", oven, transfer),
-        (coat, "handover", transfer, handover),
+        (wash, "retrieve_carrier", pickup, site(wash, "target_rack")),
+        *treatment,
         (coat, "load_substrate", handover, chuck),
         (coat, "transfer_to_plate", chuck, plate),
         (coat, "retrieve_substrate", plate, site(coat, "target_rack")),
@@ -269,9 +471,64 @@ def audit_handling(report):
         g = stage["handling"]["grips"][op]
         for role, target in (("start_m", a), ("end_m", b)):
             # The removable basket itself can land several mm off its parking mark.
-            tol = 0.012 if target is basket else 0.002
+            tol = 0.012 if target is basket or target is pickup else 0.002
             require(math.dist(g[role], target) < tol, f"{op}: incorrect {role}")
     return total
+
+
+def audit_robot_contacts(stage, *, disturbed=False):
+    """A successful task alone does not exclude grazing a neighbouring part."""
+    expected = {
+        "substrate": "load_carrier retrieve_carrier load_uv handover load_substrate transfer_to_plate retrieve_substrate",
+        "dip_carrier": "load_beaker remove_rack stage_rack load_dryer unload_dryer return_dry_rack present_dry_rack",
+        "di_beaker_500": "load_cleaner return_beaker",
+        "button_start": "start_cleaning start_spin",
+        "door_handle": "open_dryer close_dryer reopen_dryer park_dryer",
+        "uv_hood": "open_uv close_uv reopen_uv park_uv",
+        "uv_master": "uv_power_on uv_power_off",
+        "uv_time": "uv_time",
+        "uv_start": "uv_start",
+        "lid_handle": "raise_lid lower_lid reopen_lid",
+        "pipette": (
+            "grasp_pipette withdraw_pipette approach_precursor press_first_stop_in_air "
+            "immerse_pressed_tip release_plunger_in_liquid position_over_glass "
+            "dispense_first_stop dispense_blowout clear_dispense_area return_pipette"
+        ),
+        "pipette_plunger": (
+            "press_first_stop_in_air immerse_pressed_tip release_plunger_in_liquid "
+            "dispense_first_stop dispense_blowout"
+        ),
+    }
+    required = (
+        "load_carrier load_beaker load_cleaner start_cleaning return_beaker remove_rack stage_rack "
+        "open_dryer load_dryer close_dryer reopen_dryer unload_dryer park_dryer return_dry_rack "
+        "present_dry_rack retrieve_carrier"
+        if stage["task"] == "slide_cleaning"
+        else "open_uv load_uv close_uv uv_power_on uv_time uv_start uv_power_off reopen_uv handover "
+        "park_uv raise_lid load_substrate grasp_pipette dispense_blowout return_pipette "
+        "lower_lid start_spin reopen_lid transfer_to_plate retrieve_substrate"
+    )
+    require(stage.get("interarm_contacts") == {}, "missing arm audit or inter-arm collision")
+    contacts = stage.get("robot_contacts", {})
+    observed = set()
+    for op, items in contacts.items():
+        for key, m in items.items():
+            part = key.removeprefix("scene-0_").removeprefix("station0_").removeprefix("station1_")
+            if disturbed and part.startswith("loose_"):
+                continue
+            require(op in expected.get(part, "").split(), f"{op}: incidental contact with {key}")
+            pads = {"right_inner_finger_pad", "left_inner_finger_pad"}
+            if part == "uv_master":
+                pads.add("right_inner_finger")
+            require(m["links"] and m["links"].keys() <= pads, f"{op}: unexpected link hit {key}")
+            require(
+                1 <= m["first"] <= m["last"] <= stage["steps"]
+                and 0 < m["ticks"] <= m["last"] - m["first"] + 1
+                and 0 < m["peak_n"] == max(m["links"].values()) < math.inf,
+                f"{op}: contact metadata",
+            )
+            observed.add(op)
+    require(set(required.split()) <= observed, f"{stage['task']}: missing robot contacts")
 
 
 def audit(report):
@@ -293,7 +550,9 @@ def audit(report):
             {"released", "stable", "substrate_target", "grippers_clear"} <= set(last["facts"]),
             "glass not resting on tray",
         )
-    require(wash["state"]["has_cleaned"] and wash["state"]["has_basket_returned"], "wash")
+    nested = report.get("route") == "rack_uv"
+    returned = "has_beaker_returned" if nested else "has_basket_returned"
+    require(wash["state"]["has_cleaned"] and wash["state"][returned], "wash")
     for stage, rack, end in ((wash, "target_rack", "output"), (coat, "source_rack", "input")):
         local = [
             x - y for x, y in zip(stage[end + "_position_m"], stage["layout_m"][rack], strict=True)
@@ -302,7 +561,12 @@ def audit(report):
         q = stage[end + "_quaternion_wxyz"]
         require(math.dist(q, transfer["quaternion_wxyz"]) < 1e-6, "orientation changed")
     state = coat["state"]
-    audit_oven(coat)
+    if nested:
+        for st in (wash, coat):
+            audit_robot_contacts(st, disturbed=bool(report.get("obstacles")))
+        audit_indirect_wash(wash)
+        audit_uv(coat)
+    audit_oven(wash if nested else coat, loaded_rack=nested)
     audit_pipette(coat)
     require(state["has_spin_reopened"], "coater lid")
     require(
@@ -325,7 +589,20 @@ def audit(report):
     for stage, milestones in (
         (
             wash,
-            (("clean", {"cover_closed", "rack_in_basket", "basket_in_bath", "button_contact"}),),
+            (
+                (
+                    "clean",
+                    {
+                        "cover_open",
+                        "basket_in_bath",
+                        "water_ready",
+                        "beaker_in_cleaner",
+                        "button_contact",
+                    }
+                    if nested
+                    else {"cover_closed", "rack_in_basket", "basket_in_bath", "button_contact"},
+                ),
+            ),
         ),
         (
             coat,
@@ -356,7 +633,17 @@ def audit(report):
         "edge_physics_samples": edge_steps * (wash["physics_hz"] // wash["control_hz"]),
         "wash_steps": wash["steps"],
         "coat_steps": coat["steps"],
-        "oven_dwell_s": round(state["input_dwell"], 3),
+        "oven_dwell_s": round((wash["state"] if nested else state)["input_dwell"], 3),
+        **(
+            {
+                "max_cup_tilt_deg": wash["carrier"]["max_cup_tilt_deg"],
+                "uv_preset_min": state["uv_minutes"],
+                "uv_elapsed_s": round(state["uv_elapsed"], 3),
+                "uv_wait_s": round(state["uv_dark_s"], 3),
+            }
+            if nested
+            else {}
+        ),
         "output_xy_mm": round(coat["output_xy_error_mm"], 4),
         "following_steps": coat["following_steps"],
         "film": films[-1],

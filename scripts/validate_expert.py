@@ -74,9 +74,17 @@ def main():
         if not snapshots or snapshots[-1]['step'] != expert.steps:
             snapshot()
         with args.output.with_suffix('.pkl').open('wb') as f:
-            pickle.dump({'task': args.task, 'seed': args.seed, 'frames': snapshots,
-                         'control_hz': base.control_freq, 'success': result['task_state']['success']
-                         and 'error' not in result}, f)
+            pickle.dump(
+                {
+                    "task": args.task,
+                    "seed": args.seed,
+                    "frames": snapshots,
+                    "rack_uv": base.station.rack_uv,
+                    "control_hz": base.control_freq,
+                    "success": result["task_state"]["success"] and "error" not in result,
+                },
+                f,
+            )
         args.output.write_text(json.dumps(result, indent=2))
         print(json.dumps(result), flush=True)
         env.close()

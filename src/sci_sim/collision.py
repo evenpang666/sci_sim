@@ -37,7 +37,10 @@ def collision_object(component, name, box_margin=0.0):
         elif isinstance(shape, (physx.PhysxCollisionShapeCylinder, physx.PhysxCollisionShapeCapsule)):
             kind = fcl.Cylinder if isinstance(shape, physx.PhysxCollisionShapeCylinder) else fcl.Capsule
             pose *= Pose(q=[np.sqrt(.5), 0, np.sqrt(.5), 0])
-            if kind == fcl.Cylinder and component.entity.name in ("chuck", "heating_plate"):
+            if kind == fcl.Cylinder and (
+                component.entity.name in ("chuck", "heating_plate")
+                or component.entity.name.endswith(("_di_beaker_500", "_dip_carrier"))
+            ):
                 for part, frame in disc_envelope(shape.radius, shape.half_length * 2, pose):
                     shapes.append(part)
                     poses.append(frame)

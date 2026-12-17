@@ -21,6 +21,28 @@ class Facts:
     released: bool = False
     stable: bool = False
     knob_tightened: bool = False
+    rack_route: bool = False
+    uv_angle: float = 0.0
+    uv_open: bool = False
+    uv_closed: bool = False
+    uv_lid_contact: bool = False
+    uv_interlock: bool = False
+    uv_switch_angle: float = 0.0
+    uv_master_contact: bool = False
+    uv_power: bool = False
+    uv_time_m: float = 0.0
+    uv_time_pressed: bool = False
+    uv_start_m: float = 0.0
+    uv_start_pressed: bool = False
+    uv_seated: bool = False
+    batch_loaded: bool = True
+    rack_aligned: bool = False
+    slide_in_rack: bool = False
+    rack_held: bool = False
+    rack_on_shelf: bool = False
+    rack_at_handover: bool = False
+    cup_held: bool = False
+    cup_tilt_deg: float = 0.0
     rack_in_beaker: bool = False
     beaker_in_cleaner: bool = False
     beaker_on_table: bool = False
@@ -141,6 +163,38 @@ class TaskState:
     failed: bool = False
     failure_reason: str = ""
     phase: str = "approach"
+    start_grasp: bool = False
+    dip_lift: bool = False
+    cup_lift: bool = False
+    bath_loaded: bool = False
+    cup_withdrawn: bool = False
+    rack_removed: bool = False
+    ready_to_dry: bool = False
+    shelf_pinched: bool = False
+    extracted: bool = False
+    incoming_dry: bool = False
+    uv_open_touch: bool = False
+    uv_opened: bool = False
+    uv_input_grasp: bool = False
+    uv_loaded: bool = False
+    uv_close_touch: bool = False
+    uv_sealed: bool = False
+    uv_power_touch: bool = False
+    uv_armed: bool = False
+    uv_minutes: int = 0
+    last_uv_time: bool = False
+    last_uv_start: bool = False
+    uv_running: bool = False
+    uv_elapsed: float = 0.0
+    uv_complete: bool = False
+    uv_dark_s: float = 0.0
+    uv_standby: bool = False
+    uv_off_touch: bool = False
+    uv_switched_off: bool = False
+    uv_reopen_touch: bool = False
+    uv_reopened: bool = False
+    uv_exit_grasp: bool = False
+    uv_unloaded: bool = False
     has_rack_loaded: bool = False
     has_beaker_loaded: bool = False
     has_cleaned: bool = False
@@ -212,7 +266,7 @@ class TaskState:
         self._advance(facts, dt)
         # Terminal states must not leave motors or running indicators latched.
         if self.failed or self.success:
-            self.running = self.flash_running = self.configuring = False
+            self.uv_running = self.running = self.flash_running = self.configuring = False
         if self.failed and self.task == 'fpga_test':
             self.powered = self.configured = False
 
@@ -234,6 +288,10 @@ class TaskState:
             self.has_mixed |= self.mix_dwell >= self.mix_required
             self.phase = "place" if self.has_mixed else "mix" if facts.grasped else "grasp"
             complete = self.has_mixed and facts.placed and facts.released and facts.stable
+        elif self.task == "slide_cleaning" and facts.rack_route:
+            from .rack_route import advance_wash
+
+            complete = advance_wash(self, facts, dt)
         elif self.task == "slide_cleaning":
             # The detached cover must be parked before loading. A start
             # contact held from an earlier step is not a new button press.
@@ -370,37 +428,62 @@ class TaskState:
     def _update_film(self, f: Facts, dt: float) -> bool:
         """Ordered single-dose route with accelerated process timers (simulation seconds)."""
         resting = f.released and f.stable and f.face_up
-        # Track contact separately on each traverse of the passive door.
-        if f.oven_door_contact:
-            if self.input_dry:
-                self.door_reopen_touch = True
-            elif self.has_dryer_loaded:
-                self.door_close_touch = True
-            else:
-                self.door_open_touch = True
-        accessible = self.door_open_touch and f.oven_door_open and f.oven_rack_in
-        supported = f.oven_sample_loaded and resting and f.grippers_clear
-        enclosed = f.oven_door_closed and f.oven_rack_in and supported
-        if not self.has_dryer_unloaded:
-            self.has_dryer_opened |= accessible
-            self.has_dryer_loaded |= accessible and supported
-            if f.oven_failure_reason and self.oven_cycle_seen:
-                self.failed, self.failure_reason = True, f.oven_failure_reason
+        if f.rack_route:
+            from .uv_ozone import advance_uv
+
+            if not advance_uv(self, f, dt):
                 return False
-            if self.has_dryer_loaded and self.door_close_touch and enclosed and f.oven_running and f.oven_power_on:
-                self.oven_cycle_seen = True
-            if self.oven_cycle_seen and not self.input_dry:
-                if not enclosed or not f.oven_power_on or not (f.oven_running or f.oven_process_complete):
-                    self.failed, self.failure_reason = True, "oven_cycle_interrupted"
+        else:
+            # Track contact separately on each traverse of the passive door.
+            if f.oven_door_contact:
+                if self.input_dry:
+                    self.door_reopen_touch = True
+                elif self.has_dryer_loaded:
+                    self.door_close_touch = True
+                else:
+                    self.door_open_touch = True
+            accessible = self.door_open_touch and f.oven_door_open and f.oven_rack_in
+            supported = f.oven_sample_loaded and resting and f.grippers_clear
+            enclosed = f.oven_door_closed and f.oven_rack_in and supported
+            if not self.has_dryer_unloaded:
+                self.has_dryer_opened |= accessible
+                self.has_dryer_loaded |= accessible and supported
+                if f.oven_failure_reason and self.oven_cycle_seen:
+                    self.failed, self.failure_reason = True, f.oven_failure_reason
                     return False
-                self.input_dwell = f.oven_dwell
-                self.input_dry = f.oven_process_complete and not f.oven_running
-            self.dryer_reopened |= self.input_dry and self.door_reopen_touch and accessible and supported
-            self.has_dryer_unloaded |= (self.dryer_reopened and accessible and f.substrate_held
-                                         and f.oven_grasp_at_shelf and f.oven_process_complete and not f.released)
+                if (
+                    self.has_dryer_loaded
+                    and self.door_close_touch
+                    and enclosed
+                    and f.oven_running
+                    and f.oven_power_on
+                ):
+                    self.oven_cycle_seen = True
+                if self.oven_cycle_seen and not self.input_dry:
+                    if (
+                        not enclosed
+                        or not f.oven_power_on
+                        or not (f.oven_running or f.oven_process_complete)
+                    ):
+                        self.failed, self.failure_reason = True, "oven_cycle_interrupted"
+                        return False
+                    self.input_dwell = f.oven_dwell
+                    self.input_dry = f.oven_process_complete and not f.oven_running
+                self.dryer_reopened |= (
+                    self.input_dry and self.door_reopen_touch and accessible and supported
+                )
+                self.has_dryer_unloaded |= (
+                    self.dryer_reopened
+                    and accessible
+                    and f.substrate_held
+                    and f.oven_grasp_at_shelf
+                    and f.oven_process_complete
+                    and not f.released
+                )
         self.has_opened |= f.lid_open
         seated = resting and f.substrate_on_chuck and f.rotor_stopped
-        self.has_substrate_loaded |= self.has_dryer_unloaded and f.lid_open and seated
+        prepared = self.uv_unloaded if f.rack_route else self.has_dryer_unloaded
+        self.has_substrate_loaded |= prepared and f.lid_open and seated
         self.has_loaded = self.has_substrate_loaded
         self.powered = bool(f.power_on)
         ready = self.has_loaded and seated and f.lid_open
@@ -516,6 +599,7 @@ class TaskState:
             "return_pipette" if self.has_dispensed else
             "dispense_sample" if self.has_aspirated else
             "aspirate_sample" if self.has_substrate_loaded else
+            ("load_substrate" if f.lid_open else "open_lid") if f.rack_route else
             "open_dryer" if not self.has_dryer_opened else
             "load_dryer" if not self.has_dryer_loaded else
             "close_dryer" if not self.oven_cycle_seen else

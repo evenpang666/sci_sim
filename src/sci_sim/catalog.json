@@ -54,7 +54,7 @@
     "source": "MBZUAI ChemLab-Assets, asset CHEM-012",
     "license": "CC BY-NC 4.0",
     "representation": "Source URDF visual and collision geometry with door and two valve joints; fixed-base kinematics; no vacuum pump or drying process model",
-    "selection": "Reference asset only. The spin_coating task uses the FD 56."
+    "selection": "Reference only. The film line uses the FD 56."
   },
   "binder_fd056": {
     "manufacturer": "BINDER",
@@ -69,9 +69,9 @@
     "dimension_basis": "ChemLab-Assets geometry manifest, source revision 3b67020dcccb22e60be3235f32b39d03da5959ab",
     "source": "MBZUAI ChemLab-Assets, asset CHEM-011",
     "license": "CC BY-NC 4.0",
-    "representation": "ChemLab passive hinged door, fixed wire shelves and split side-rail collision geometry",
+    "representation": "ChemLab passive door, split side rails, fixed lower shelf for the 180 mm post. Legacy model keeps both shelves.",
     "process_model": "Preset constant temperature. Opening the door suspends heat. External loaded dwell timer, no moisture or airflow solver.",
-    "selection": "Required glass drying and retrieval before chuck loading in spin_coating"
+    "selection": "Whole loaded carrier in slide_cleaning, individual glass in legacy spin_coating"
   },
   "ur7e": {
     "manufacturer": "Universal Robots",
@@ -198,7 +198,7 @@
     "size_xyz_m": [0.331, 0.2465, 0.25],
     "source": "ChemLab-Assets@3b67020dcccb22e60be3235f32b39d03da5959ab/assets/expansion_batch03/t4_measure/elma_elmasonics60h",
     "selection": "slide_cleaning task",
-    "representation": "Source URDF/GLB with collision proxies; detachable cover, removable basket with passive seat, one bare 25 mm glass selected from a full 3 x 5 tray",
+    "representation": "ChemLab tank and removable cover parked beside it, mesh basket supporting the open beaker. Direct basket loading in legacy mode.",
     "process_model": "Timed cleaning demonstration proxy; no acoustic field, cavitation, fluid or cleaning-efficiency solver",
     "license": "CC BY-NC 4.0"
   },
@@ -210,8 +210,58 @@
     "source": "ChemLab-Assets@3b67020dcccb22e60be3235f32b39d03da5959ab/assets/expansion_batch04/t5_automation/ossila_spincoater",
     "selection": "spin_coating task",
     "representation": "Source URDF/GLB with contact-operated panel, hinged lid and driven chuck. One 25 mm glass box is gripped on opposite edges by passive thin blades",
-    "process_model": "Robot handoff from fixed FD 56 shelf, passive recessed holder, dual-arm piston pipetting, selected program and physical Start contact. Contact heating on IKA RCT digital and tray cooling are timed proxies.",
+    "process_model": "Dry slide from PSD-UV4 (legacy FD 56), passive recessed holder, dual-arm piston pipetting and physical Start contact. Timed hotplate and tray cooling.",
     "license": "CC BY-NC 4.0"
+  },
+  "novascan_psd_uv4": {
+    "manufacturer": "Novascan",
+    "model": "PSD-UV4",
+    "size_xyz_m": [
+      0.3937,
+      0.3048,
+      0.2667
+    ],
+    "source": "https://www.novascan.com/uv-ozone-cleaners/",
+    "operation_reference": "https://microfluidics.cnsi.ucsb.edu/wiki/lib/exe/fetch.php?media=tools%3Anovascanozonecleaner%3Anovascan_uv-ozone_cleaner_user_guide.pdf#page=11",
+    "selection": "Rack/UV line and single spin_coating task",
+    "representation": "Procedural hinged hood, fixed preset sample stage, 4 inch grid, rear rocker, Time and Start/Stop keys. Mechanics and local coordinates estimated.",
+    "process_model": "Timed interlock, no UV or gas solver. No automatic lid, powered stage or purge."
+  },
+  "borosil_1070024": {
+    "manufacturer": "Borosil",
+    "model": "1070024 tall form beaker with spout",
+    "size_xyz_m": [
+      0.077,
+      0.077,
+      0.14
+    ],
+    "source": "https://www.borosil.com/site/assets/files/2618/labglassware_catalogue_2021.pdf#page=36",
+    "selection": "Indirect ultrasound wash in slide_cleaning",
+    "representation": "500 mL open beaker. Estimated empty mass 185 g, preset 300 mL DI water as rigid mass and static surface."
+  },
+  "round_slide_carrier": {
+    "manufacturer": null,
+    "model": "Photo-based dip carrier",
+    "size_xyz_m": [
+      0.064,
+      0.064,
+      0.18
+    ],
+    "source": "User photographs, see docs/RACK_UV.md",
+    "selection": "Rack/UV slide_cleaning",
+    "representation": "Local procedural body. Thirteen upright slots and offset post. All dimensions and masses estimated. One occupied groove."
+  },
+  "upright_comb": {
+    "manufacturer": "Ossila",
+    "model": "E102 form factor",
+    "size_xyz_m": [
+      0.032,
+      0.086,
+      0.02
+    ],
+    "source": "https://www.ossila.com/products/substrate-rack",
+    "selection": "Initial vertical stock in rack/UV slide_cleaning",
+    "representation": "15 independent slides in a procedural comb. Internal spacing and tooth profile estimated."
   },
   "fpga_test_fixture": {
     "manufacturer": null,

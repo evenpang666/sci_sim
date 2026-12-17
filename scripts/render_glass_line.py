@@ -419,6 +419,7 @@ class Replay:
     def __init__(self, report, trace, *, width=W, height=VIEW_H):
         self.report, self.trace = report, trace
         self.env = make_line(
+            rack_uv=report.get("route") == "rack_uv",
             film_obstacles=report.get("obstacles", {}).get("profile", "none"),
             render_backend="cpu",
             render_mode="rgb_array",
@@ -437,6 +438,13 @@ class Replay:
         if self.last != (stage, i):
             self.base.set_state_dict(frame["state"])
             self.coat.coating_visual.sync(frame["phase"] if frame["phase"] in FILM else "bare")
+            if self.coat.rack_uv:
+                obs = frame.get("uv", {})
+                self.coat.chem["uv"]["lights"].sync(
+                    "uv_power" in obs.get("signals", ()),
+                    obs.get("minutes", 0),
+                    "uv_running" in obs.get("events", ()),
+                )
             self.last = (stage, i)
         return frame
 
@@ -749,7 +757,7 @@ def stills(replay, out):
 
 
 def export_models(replay, out):
-    """Capture the actual SAPIEN tray, finger pads and glass at three recorded instants."""
+    """Export recorded workpieces and local procedural fixtures, excluding third-party instruments."""
     import zipfile
 
     import sapien
@@ -790,7 +798,14 @@ def export_models(replay, out):
     def build(name, stage, step):
         replay.restore(stage, step)
         tray = coat.fixtures["target_rack"] if stage else wash.fixtures["source_rack"]
-        origin = tray.pose.sp.inv()
+        reference = tray
+        if name == "loaded_rack":
+            reference = wash.objects["slide_rack"]
+        elif name == "in_di_water":
+            reference = wash.objects["di_beaker"]
+        elif name.startswith("psd_"):
+            reference = coat.chem["uv"]["links"]["base"]
+        origin = reference.pose.sp.inv()
         scene = trimesh.Scene()
         scene.metadata.update(
             source="Sci-Sim", control_step=step + stage * replay.origin, units="metres"
@@ -831,9 +846,17 @@ def export_models(replay, out):
             if not j:
                 raise ValueError(f"No geometry exported for {label}")
 
-        add("tray", tray)
-        add("glass_C2_coated" if stage else "glass_" + slot, glass)
-        if not stage:
+        if reference is tray:
+            add("tray", tray)
+        elif name.startswith("psd_"):
+            for label, link in coat.chem["uv"]["links"].items():
+                add("psd_" + label, link)
+        else:
+            add("disk_and_post", wash.objects["slide_rack"])
+            if name == "in_di_water":
+                add("borosil_500_di", wash.objects["di_beaker"])
+        add("glass_C2_coated" if name == "finished" else "glass_" + slot, glass)
+        if not stage and reference is tray:
             for key, other in wash.stock.items():
                 add("glass_" + key, other)
         if name == "lift":
@@ -853,23 +876,55 @@ def export_models(replay, out):
         dst.write_bytes(data)
         reread = trimesh.load_scene(dst)
         np.testing.assert_allclose(reread.extents, scene.extents, atol=2e-6)
-        np.testing.assert_allclose(reread.extents[[0, 2]], [0.1651, 0.099], atol=2e-5)
+        if name == "loaded_rack":
+            np.testing.assert_allclose(reread.extents, [0.064, 0.180, 0.064], atol=0.00025)
+        elif name == "stock" and wash.rack_uv:
+            np.testing.assert_allclose(reread.extents[[0, 2]], [0.032, 0.086], atol=2e-5)
+        elif name == "finished" or not wash.rack_uv:
+            np.testing.assert_allclose(reread.extents[[0, 2]], [0.1651, 0.099], atol=2e-5)
+        if not np.isfinite(reread.bounds).all():
+            raise ValueError("nonfinite GLB geometry")
         return dst
 
     outputs = [build("stock", 0, 0), build("lift", 0, first + 8), build("finished", 1, finish)]
+    if wash.rack_uv:
+
+        def event(i, phase):
+            return next(e["step"] for e in report["stages"][i]["events"] if e["phase"] == phase)
+
+        outputs.extend(
+            (
+                build("loaded_rack", 0, event(0, "load_beaker")),
+                build("in_di_water", 0, event(0, "load_cleaner")),
+                build("psd_open", 1, event(1, "close_uv")),
+                build("psd_running", 1, event(1, "uv_expose") + 65),
+            )
+        )
     with zipfile.ZipFile(
-        out / "tray_and_fingers.zip", "w", compression=zipfile.ZIP_DEFLATED
+        out / ("rack_uv_models.zip" if wash.rack_uv else "tray_and_fingers.zip"),
+        "w",
+        compression=zipfile.ZIP_DEFLATED,
     ) as archive:
         for dst in outputs:
             archive.write(dst, dst.name)
         archive.write(license_path, "PASCAL_LICENSE.txt")
+        if wash.rack_uv:
+            archive.writestr(
+                "MODELS.txt",
+                "Local procedural approximations in metres, glTF Y up. Each is a recorded pose.\n"
+                "loaded_rack.glb: one glass in a vertical groove, offset lift post.\n"
+                "in_di_water.glb: the same rack inside a 500 mL beaker, 300 mL simulated DI water.\n"
+                "psd_open.glb and psd_running.glb: Novascan PSD-UV4 reference, open and closed.\n"
+                "Dimensions outside public specifications are estimates. No vendor CAD or source photo included.\n"
+                "The UR7e, oven, bath and coater are excluded. See docs/RACK_UV.md.\n",
+            )
         archive.writestr(
             "README.txt",
             f"Sci-Sim | 25 x 25 x 2 mm glass, recorded slot {slot}.\n"
-            "Three inspection views in metres. Y is up. Use a glTF 2.0 viewer.\n"
+            "Inspection views in metres. Y is up. Use a glTF 2.0 viewer.\n"
             "stock.glb: all 15 independent substrates. lift.glb: the moving gripper inserts and sample.\n"
             "finished.glb: cooled sample in the output tray. Film appearance signifies process state.\n"
-            "PASCAL 1 mm Finger STL, MIT, see enclosed license. Reference tray pitches: storage_v4.\n"
+            "PASCAL 1 mm Finger STL, MIT, see enclosed license. Output tray pitch based on storage_v4.\n"
             "https://github.com/fenning-research-group/PASCAL/tree/c4e8273edef5a81b116f31ac1637f1bedcf8220e\n"
             "The passive adapter and tray geometry are custom to this simulation.\n",
         )
@@ -880,9 +935,7 @@ def main():
     p.add_argument("folder", type=Path)
     action = p.add_mutually_exclusive_group()
     action.add_argument("--part", choices=PARTS)
-    action.add_argument(
-        "--transfers", action="store_true", help="Eight tracked 1x edge-handling views"
-    )
+    action.add_argument("--transfers", action="store_true", help="Tracked 1x edge-handling views")
     p.add_argument("--preview", action="store_true")
     p.add_argument("--stills", action="store_true")
     p.add_argument("--models", action="store_true")
@@ -891,6 +944,38 @@ def main():
     out = args.output or args.folder
     out.mkdir(exist_ok=True, parents=True)
     report = json.loads((args.folder / "report.json").read_text())
+    if report.get("route") == "rack_uv" and not args.models:
+        from render_rack_uv import (
+            Run,
+            carrying_shots,
+            movie as rack_movie,
+            review,
+            stills as rack_stills,
+            storyboard,
+        )
+
+        run = Run(args.folder, 280, 128) if args.preview and not args.stills else Run(args.folder)
+        try:
+            inspect(report, run.trace)
+            if args.stills:
+                rack_stills(run, out)
+                return
+            shots = carrying_shots(report) if args.transfers else storyboard(report)
+            if args.part:
+                groups = {
+                    "wash": range(1, 5),
+                    "oven": range(5, 7),
+                    "load": range(7, 10),
+                    "coat": range(10, 13),
+                }
+                shots = [shot for shot in shots if shot[0] in groups[args.part]]
+            if args.preview:
+                review(run, out, shots)
+            else:
+                rack_movie(run, out, shots, stem="grip_closeups" if args.transfers else args.part)
+        finally:
+            run.close()
+        return
     with (args.folder / "trace.pkl").open("rb") as stream:
         trace = pickle.load(stream)
     if not inspect(report, trace)["same_scene"]:
@@ -900,7 +985,16 @@ def main():
         if args.models:
             export_models(replay, out)
         if args.stills:
-            stills(replay, out)
+            if report.get("route") == "rack_uv":
+                from render_rack_uv import Run, stills as rack_stills
+
+                run = Run(args.folder)
+                try:
+                    rack_stills(run, out)
+                finally:
+                    run.close()
+            else:
+                stills(replay, out)
         if args.stills or args.models:
             return
         if args.transfers:

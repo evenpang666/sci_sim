@@ -49,6 +49,9 @@ def start_bath(expert):
 
 def run_slide_cleaning(expert):
     s = expert.base.station
+    if s.rack_uv:
+        from .rack_expert import run_wash
+        return run_wash(expert)
     table = [s.furniture[0]]
     rim = [s.chem["links"][key] for key in ("rim", "tank")]
     basket_rest = expert.base.target_position("basket_table")

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-SPIN_MAX_STEPS = 11000  # Two contact-driven door cycles and bimanual pipetting.
-# Compact FD 56 model facing the operator. Both wire shelves remain fixed.
+SPIN_MAX_STEPS = 11000  # Per glass bench, including manual door and tool handling.
+# Compact FD 56. All installed shelves are fixed during the run.
 OVEN_SCALE = 0.8
 OVEN_SIZE_M = tuple(d * OVEN_SCALE for d in (0.560324, 0.565404, 0.625602))
 OVEN_RACK_TRAVEL = 0.0
@@ -22,7 +22,7 @@ TASK_IDS = {
     "spin_coating": "SciSim-SpinCoating-v0",
     "fpga_test": "SciSim-FPGATest-v0",
 }
-INSTRUCTIONS = {
+LEGACY_INSTRUCTIONS = {
     "fpga_test": "Seat the FPGA carrier in the test socket, insert the power and JTAG plugs while powered off, switch on, configure the FPGA, run the functional test, then switch off after PASS.",
     "spin_coating": "Dry the incoming glass in the FD 56, take it from the fixed oven shelf, load the Ossila chuck, use the plunger to aspirate precursor from the beaker, dispense it on the glass and return the pipette. Use the selected program, close the lid, press Start and wait for the chuck to stop. Transfer the coated glass to the thermal stage, then cool it on the output tray.",
     "mix_transfer": "Pick the sample tube, vortex mix it, then place it in the destination rack.",
@@ -30,6 +30,20 @@ INSTRUCTIONS = {
     "centrifuge": "Open the centrifuge, load sample and balance tubes into opposite slots, close and start.",
     "slide_cleaning": "Remove and park the Elmasonic cover, load the 25 mm square glass onto the raised seat in the basket, lower the basket into the bath, replace the cover, and start the timed cleaning demonstration. After it finishes, remove the cover, return the basket, and place the glass on the output tray.",
 }
+RACK_UV_INSTRUCTIONS = {
+    "slide_cleaning": (
+        "Insert an upright glass in the round carrier. Dip the loaded carrier in deionized water, "
+        "lower the whole beaker into the ultrasound bath and press Start. Return the beaker, "
+        "lift the rack out, dry the loaded rack on the lower shelf, remove it, then extract "
+        "the dry slide by its edges and place it face up in the transfer tray."
+    ),
+    "spin_coating": (
+        "Open the PSD-UV4, seat the dry glass, close the hood and operate the rear power rocker, "
+        "Time and Start. After exposure and the closed wait, switch off and retrieve the glass. "
+        "Load the Ossila chuck, pipette a dose with the manual plunger, spin, heat and cool on the tray."
+    ),
+}
+INSTRUCTIONS = {**LEGACY_INSTRUCTIONS, **RACK_UV_INSTRUCTIONS}
 ROBOTS = ("ur7e", "ur5e", "franka", "xarm6")
 CAMERAS = ("frontcam", "sidecam", "left_wristcam", "right_wristcam")
 TABLE_TOP = 0.76
@@ -134,6 +148,8 @@ class LabConfig:
     # masks benchmark terminal signals so a user can inspect a failed contact
     # without having to reset the entire scene.
     interactive: bool = False
+    # True selects the revised vertical rack and UV/ozone workflow.
+    rack_uv: bool = True
 
     def __post_init__(self):
         if self.robot not in ROBOTS:
