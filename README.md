@@ -2,11 +2,13 @@
 
 面向实验室具身操作的 ManiSkill 工程原型：七张实验桌、每桌独立柜式双臂架台、随包内置的仪器与耗材模型、每桌四路 RGB-D 和基于 MPlib 的示范采集。包含混匀转移、热循环仪、离心机、Elmasonic S60H 超声清洗、Ossila 旋涂、FPGA 测试和独立 LubanCat-4 烧录七个操作流程。LubanCat-4 当前支持查看、渲染与遥操作；完整专家和自动采集尚未实现。清洗、旋涂以及烧录/启动反馈包含明确标注的流程代理。
 
-[钙钛矿薄膜制备仿真](docs/FILM_WORKFLOW.md)默认在相邻的两张实验台上连续运行。用 `python -m sci_sim film --seed 42 --stock-slot C2 --stride 1 --output outputs/recheck` 选择满盘中的一片。两对 UR7e 通过实体托盘转交同一片玻璃，完成清洗、烘箱进出、双臂上片、手动移液、旋涂、热台干燥与退火、成品盘冷却。见[真实夹爪指片、15 槽托盘和逐槽验证](docs/SUBSTRATE_HANDLING.md)。
+[钙钛矿薄膜制备](docs/RACK_UV.md)在两张相邻实验台上连续运行。四台 UR7e 从 15 片竖放玻片中选取一片，装入圆架。整架浸入去离子水，整杯进入超声槽。清洗后先取回整杯，再提出整架入烘箱。出箱后夹取单片，完成紫外臭氧处理，随后上片、滴液、旋涂、干燥、退火和冷却。用 `python -m sci_sim film --seed 42 --stock-slot C2 --stride 1 --save-actions --output outputs/recheck` 保存动作和逐帧证据。
 
-[可选器具干扰实验](docs/FILM_OBSTACLES.md)用自由放置的量筒和洗瓶检验通道受阻、接触和倾倒。运行 `python -m sci_sim film --obstacles` 启用四件器具，或用 `--obstacles wet` 单独测试湿膜转运。默认制膜和 `collect` 采集不放这些器具。见[本地实测记录](outputs/film_obstacles/README.md)。
+[多片共架制膜](docs/BATCH_FILM.md)保留同一组自由玻片，一次整杯超声、一次整架烘干，随后从最外侧依次取片，分别进行紫外臭氧处理、移液、旋涂、退火与冷却。使用 `python -m sci_sim film-batch --stock-slots B3 C1 C2 C3 D1 --carry-scale 0.38 --output outputs/five`。上述命令运行相邻槽方案。隔槽方案在相同命令上追加 `--grooves 2 4 6 8 10 --insert-tilt 12` 并选择新的输出目录。可查看[隔槽整线](outputs/film_batch_5/spaced_chain.mp4)、[相邻槽整线](outputs/film_batch_5/full_chain.mp4)、[取片顺序对照](outputs/film_batch_5/order_review.mp4)、[邻片碰撞与取放近景](outputs/film_batch_5/collision_review.mp4)和[三维间隙复核](outputs/film_batch_5/review.html)。
 
-本地验收材料位于 `outputs/edge_film/`，不随 Git 分发。可直接打开[整线视频](outputs/edge_film/full_chain.mp4)、[八次夹持原速近景](outputs/edge_film/grip_closeups.mp4)、[三维模型与受力曲线](outputs/edge_film/inspect.html)或[打包复核材料](outputs/edge_film/glass_review.zip)。
+[可选器具干扰实验](docs/FILM_OBSTACLES.md)保留为独立对照。使用 `--obstacles` 或 `--obstacles wet` 指定额外器具。默认制膜和数据采集均无这些器具。原有干扰实验报告对应旧布局，使用 `--legacy` 可重现原模型。
+
+本地验收材料见[整线视频](outputs/rack_uv_film/full_chain.mp4)、[关键动作](outputs/rack_uv_film/highlights.jpg)和[复核说明](outputs/rack_uv_film/README.md)。这些输出单独存放。前一版平放进片的材料保留在 `outputs/edge_film/`。
 
 2026-12-12 更新的六个场景均已用双 UR7e 和 2F-85 夹爪从初始状态运行到成功终态，随机种子为 42。[动作设计与视频复现](docs/SCENE_DEMOS.md) 列出了每个场景的动作、检查项和渲染命令。
 
@@ -27,8 +29,8 @@
 | 混匀并转移离心管 | `SciSim-MixTransfer-v0` | Vortex-Genie 2；夹持试管接触混匀头 2 秒，再放入目标架并释放 |
 | 操作热循环仪 | `SciSim-ThermalCycler-v0` | Bio-Rad C1000；开盖、放 PCR 板、关盖、旋紧旋钮、接触屏幕启动按钮、完成抽象计时 |
 | 操作离心机 | `SciSim-Centrifuge-v0` | Eppendorf 5430；开盖、放样品管和配平管到对置孔位、关盖、启动 |
-| Ossila 旋涂演示 | `SciSim-SpinCoating-v0` | 将已清洗的玻片装入 FD 56 干燥，出箱上片、取液、滴液、按键旋涂，湿膜在独立热台干燥和退火，随后在输出托盘冷却 |
-| Elmasonic S60H 清洗演示 | `SciSim-SlideCleaning-v0` | 拿下并停放可拆盖，装载方形玻片和独立篮筐，放回盖子后启动定时清洗代理；结束后取回玻片并稳定放在托盘上 |
+| UV 臭氧与旋涂 | `SciSim-SpinCoating-v0` | 以已干燥玻片为输入，操作 Novascan PSD-UV4 的盖、后开关和面板。处理后取片，放入 Ossila 托座，手动移液、旋涂、热台干燥退火和回盘冷却 |
+| 整杯清洗与整架烘干 | `SciSim-SlideCleaning-v0` | 立片入架，整架入 DI 水，整杯放入 Elmasonic S60H 网篮，按键清洗。先取杯再取架，带片进出 FD 56，单片转平后送入交接盘 |
 
 默认 **UR7e + Robotiq 2F-85**，可切换 `ur5e`、`franka`（Panda）、`xarm6`；四种机械臂均装配同一 2F-85。UR7e 使用 Universal Robots 官方 `config/ur7e`，官方该配置复用 UR5e 外观网格，不是把 UR5e 类改名。
 
@@ -152,6 +154,8 @@ LubanCat-4 使用真实资料派生的板卡视觉、独立碰撞和原创浅槽
 
 ## 数据契约
 
+下列 RGB-D 契约适用于单桌双臂 `collect`。连续四臂的关节与命令导出使用 [film_transitions.py](scripts/film_transitions.py)，其数据范围和复核方法见[整线说明](docs/RACK_UV.md)。
+
 - `observation.state`：左右臂各自全部关节的 qpos、qvel，包含夹爪被动关节；名称在 feature schema 中。
 - `action`：左臂关节目标 + 左夹爪目标 + 右臂关节目标 + 右夹爪目标，单位 rad。UR/xArm 是 14 维，Franka 是 16 维。不是末端 delta pose。
 - `observation.images.*`：四路 uint8 RGB，LeRobot 原生 lossless image features。
@@ -170,20 +174,20 @@ LeRobot 加载器将存储的 uint16 深度转换为 float32 张量，数值仍�
 
 PCR 板采用本地 AtomBridge 模型的 114 × 76 mm 外廓，夹爪直接夹持短边；这是可操作的缩放模型，并非标准 SBS 尺寸。微量管已改为 44 mm 长、10.8 mm 管身直径的程序化锥底薄壁结构，管盖固定；六孔架缩为 112 × 72 mm，采用上下导向孔。100/250/600 mL 烧杯按 DURAN 常见外廓建模，增加薄壁、卷口、导流嘴与刻度。玻片清洗架具有排水开口、定位梳槽及 25 × 75 × 1 mm 玻片。尺寸来源、机器人夹持适配和验证方法见 [耗材资产说明](docs/LABWARE_ASSETS.md)。
 
-当前清洗任务使用 ChemLab Elmasonic S60H 模型。左臂移开槽盖，右臂从 15 槽盘夹住一片 25 × 25 × 2 mm 方形玻片的相对侧边，放入清洗篮，再将篮筐放入槽内。左臂盖好槽盖并按下启动键。计时结束后依次移开槽盖、取回篮筐、夹出玻片并送入交接盘。上文中的长载玻片架属于旧耗材资产。
+整线的圆形清洗架按两张实物照片建模。玻片、圆架、500 mL 烧杯、网篮各自参与接触求解。左侧工位的 FD 56 只安装下层固定搁架，机械臂开关箱门并整架搬运。右侧工位的 PSD-UV4 使用手动铰链盖，平台预调后固定。详见[模型尺度、操作顺序与证据](docs/RACK_UV.md)。上文中的长载玻片架属于旧耗材资产。
 
 混匀是接触时长任务，不求解流体；热循环为抽象计时，不模拟温控；离心机为加载与互锁任务，按 5430 模型提供的孔位姿态将等质量管装入对置孔位，不模拟高速离心动力学或分离过程。未实现耗材开盖/拧盖和真实实验程序设置。制膜任务通过固定托盘在相邻机械臂之间分步交接，其他工位不包含跨桌运输。
 
 当前完整任务验证限于默认 UR7e 和记录中的随机种子；其他机械臂已验证场景构造与初始保持，尚未验证这些完整操作策略。正式发布 benchmark 数据集前，需要在目标 Linux GPU 上扩大随机种子覆盖、统计全部尝试的成功率，并校准任务代理与实物的差异。
 
-清洗代理只记录装载、盖合、启动、计时和取回状态，不模拟流体、声场或去污效果；透明水面和实验结果不作为物理验证。ChemLab 原始 URDF 与模型来源、许可和本地适配记录见 `src/sci_sim/resources/bundled_assets/instruments/CHEMLAB_ASSETS.md`。
+超声清洗的验收依据包括浸没深度、烧杯与网篮承托、按键接触、计时和整杯取回。水量和水面为静态近似，声场、去污效果、热湿传递、紫外辐照和臭氧浓度均未求解。ChemLab 来源和本地适配见 `src/sci_sim/resources/bundled_assets/instruments/CHEMLAB_ASSETS.md`。
 
 ```bash
 pytest -m 'not integration'
 SCI_SIM_INTEGRATION=1 pytest -m integration
 ```
 
-旋涂工位使用 80% 比例的 FD 56、Ossila 无真空托座和 IKA 加热板。FD 56 与旋涂仪均靠夹爪操作门盖。机械臂必须实际按压手动移液器的柱塞，按压、浸没和回弹的顺序决定能否记入一份液体。初始条件包括已开启的设备、选定的程序、已装吸头和预热的热台。加热时间与膜层外观是流程代理。详见[仪器与仿真边界](docs/FILM_WORKFLOW.md)及[烧杯几何](docs/BEAKER.md)。
+旋涂工位保留 Ossila 无真空托座、手动移液器和 IKA 加热板。吸头已装好，旋涂程序预选，热台已预热。移液器柱塞由另一台机械臂按压，顺序与接触均参与验收。玻片上的薄膜表示流程状态，未预测膜厚和器件性能。详见[工艺边界](docs/RACK_UV.md)及[前驱液烧杯](docs/BEAKER.md)。
 
 ## 来源
 

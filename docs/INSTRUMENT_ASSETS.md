@@ -1,5 +1,7 @@
 # 仪器资产与动态反馈
 
+> 当前薄膜线依次使用 Elmasonic S60H、BINDER FD 56、Novascan PSD-UV4、Ossila L2001A3 和 IKA RCT digital。见[当前型号和操作范围](RACK_UV.md)。本页保留旧版仪器的建模记录。
+
 2026-11-20 更新。六个任务、八台主/辅仪器统一接入外观和运行反馈，包括 `bundled` 默认模式（兼容旧名 `atombridge`）及 `procedural` 预览模式。所有尺寸保持米制。原有抓取点、插入槽、关节行程与接触按钮保留。
 
 ## 型号和建模范围

@@ -7,7 +7,11 @@ The scene uses the MBZUAI ChemLab-Assets Ossila Spin Coater Standard V3 model pi
 
 The [Ossila manual](https://www.ossila.com/pages/spin-coater-user-manual) describes a vacuum-free design. The simulated motor drives the holder only. Four shallow edges locate the 25 mm square glass. No constraint couples the slide to the rotor. The control loop measures contact, translation and rotation. The robot grasps the lid handle and presses Start for the operator-selected program. The menu is not a complete instrument emulator.
 
-The FD 56 has a passive door and a fixed lower wire shelf. A 0.8 scale applies to this oven only. The robot takes the dry glass out, closes the empty oven, transfers the glass via a bench tray and seats it on the stopped holder. A separate IKA RCT digital plate provides a preheated contact surface.
+The default [continuous workflow](RACK_UV.md) dries the complete rack in the upstream FD 56 oven. The coating station receives the dry glass face up. In single-station mode, a clean, dry glass on that tray is an initial condition.
+
+The robot opens the hinged Novascan PSD-UV4 hood, transfers the slide to the pre-adjusted stage and closes the hood. The rear rocker and both front buttons require physical contact. Exposure and the subsequent closed wait use a compressed clock. The robot switches off, reopens the chamber and transfers the treated slide via a second tray to the stopped Ossila holder. The model does not compute gas concentrations or UV dose. A separate IKA RCT digital plate provides a preheated contact surface for drying the wet film and annealing.
+
+The archived `film --legacy` route places a single bare slide in the FD 56 on the coating bench and omits the UV/ozone step.
 
 ## Substrate and fixtures
 
@@ -19,7 +23,7 @@ The source references retained for the substrate adaptation are:
 - Ossila Standard Version 3 manual: `https://downloads.ossila.com/manuals/spin-coater.pdf`
 - The local geometry manifest's chuck reference and 25 × 25 mm substrate entry remain the dimensional source for the instrument model.
 
-See the [workflow and limitations](FILM_WORKFLOW.md) for prerequisites, physical checks and how to interpret failed runs.
+See the [workflow and limitations](RACK_UV.md) for prerequisites, physical checks and how to interpret failed runs.
 
 ## Run
 

@@ -28,6 +28,14 @@ def _tip_pose(expert, target, rotation=None):
     return world_tool * root.inv() * expert.agents[0].tcp.pose.sp
 
 
+# Pass in front of the closed PSD-UV4 and reach the fork on the
+# negative wrist-2 branch. Check all interpolated configurations live.
+_TO_FORK = [
+    [1.944627, -0.985468, 2.429762, -5.320532, -0.945718, 3.023645],
+    [2.226426, -0.778290, 1.903837, -3.243837, -0.975817, 0.827391],
+]
+
+
 def _take(expert):
     s = expert.base.station
     body, cap = s.objects["pipette"], s.chem["pipette_button"]
@@ -38,7 +46,20 @@ def _take(expert):
     center = body.pose.sp.p + [0, 0, PIPETTE_GRASP_OFFSET - 0.003]
     # Approach from the open side of the fork, pinching across the handle.
     q = np.roll(Rotation.from_matrix([[0, 0, 1], [0, -1, 0], [1, 0, 0]]).as_quat(), 1)
-    expert.move(0, sapien.Pose(center - [0.073, 0, 0], q))
+    if s.rack_uv:
+        from .oven_expert import checked_transit
+
+        checked_transit(expert, _TO_FORK)
+        if s.batch:
+            # The fork is passive. Its last return can displace the tool
+            # by a millimetre. Re-approach its measured centre in free space.
+            pre = center - [0.073, 0, 0]
+            if np.linalg.norm(expert.agents[0].tcp.pose.sp.p - pre) > 0.0006:
+                expert.move(0, sapien.Pose(pre, q), linear=True, speed_scale=0.4)
+        if np.linalg.norm(expert.agents[0].tcp.pose.sp.p - (center - [0.073, 0, 0])) > 0.001:
+            raise PlanningFailure("pipette_fork_approach")
+    else:
+        expert.move(0, sapien.Pose(center - [0.073, 0, 0], q))
     expert.move(0, sapien.Pose(center, q), linear=True, touch=[body])
     expert.gripper(0, True)
     if not expert.base.is_held(body):
@@ -205,7 +226,14 @@ def _return_to_fork(expert):
     expert.gripper(0, False)
     if not expert.base.last_facts.pipette_returned:
         raise PlanningFailure("pipette_not_supported_by_fork")
-    expert.move(0, downward(s.world([-0.37, -0.31, 1.12])))
+    if s.rack_uv:
+        from .oven_expert import checked_transit
+
+        checked_transit(
+            expert, [_TO_FORK[0], [1.361519, -0.894178, 2.476316, -5.752066, -0.792859, 2.900024]]
+        )
+    else:
+        expert.move(0, downward(s.world([-0.37, -0.31, 1.12])))
 
 
 def transfer_liquid(expert):

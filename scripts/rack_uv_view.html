@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钙钛矿薄膜制备 · Sci-Sim</title>
+<style>
+:root{--ink:#102d3d;--deep:#0e2736;--ocean:#116962;--paper:#f6f8f8;--line:#cfdddf;--dim:#4b6774;--mint:#88edcb;--accent:#da7336;font:15px/1.6 "Inter","Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body,h1,h2,h3,p,dl,dd{margin:0}button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{opacity:.47;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #38b38a;outline-offset:2px}
+header,.row,nav,.tools,.legend,.tabs{display:flex;align-items:center;gap:1rem}
+header{justify-content:space-between;padding:0 4%;height:64px;background:var(--deep);color:#f0faf9}
+header .lab{font-size:18px;font-weight:700;letter-spacing:.04em}
+header .lab i{display:inline-block;width:15px;height:15px;background:var(--mint);transform:rotate(45deg);margin-right:12px}
+header .stamp{font-size:13px;color:#c8dcde}
+nav{height:100%;gap:28px}nav button{height:100%;border-bottom:3px solid transparent;font-weight:500;line-height:1.15;padding:4px 3px 0;color:#c9dcde}
+nav button[aria-pressed=true]{color:var(--mint);border-bottom-color:var(--mint)}
+main,footer{max-width:1600px;width:92%;margin:auto}
+h1{font-size:clamp(23px,2.2vw,34px);letter-spacing:-.02em;font-weight:650}
+h2{font-size:22px;line-height:1.45;margin-bottom:14px}
+p{line-height:1.85}.muted,footer,dt{color:var(--dim)}
+.titles{justify-content:space-between;flex-wrap:wrap;margin:25px 0 20px;gap:4px 20px}
+.titles p{font-size:14px;color:var(--dim)}
+.panel{border:1px solid var(--line);background:#fff;border-radius:10px;overflow:hidden}
+.models{display:grid;grid-template-columns:minmax(166px,18%) minmax(0,1fr) minmax(264px,25%)}
+.list{display:flex;flex-direction:column;gap:1px;padding:12px}
+.list button{display:flex;align-items:center;width:100%;padding:13px 13px;gap:13px;flex:auto;text-align:left;border-radius:6px;font-size:15px;line-height:1.5}
+.list button:hover,.tools button:hover{background:#ecf2f3}
+.list button[aria-pressed=true]{background:#deefea;color:#075b52;font-weight:700}
+.list button span{font:500 13px ui-monospace,monospace;color:var(--dim)}
+.list button[aria-pressed=true] span{color:#0e7565}
+.viewport{isolation:isolate;position:relative;min-height:clamp(475px,59vh,690px);background:radial-gradient(ellipse at 50% 35%,#fff,#e0e9eb);border-inline:1px solid var(--line);overflow:hidden}
+.viewport:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#7897a00c 1px,transparent 1px),linear-gradient(90deg,#7897a00c 1px,transparent 1px);background-size:34px 34px}
+#object,#fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#object{cursor:grab;touch-action:none}#object:active{cursor:grabbing}
+.tools{position:absolute;top:14px;right:14px;gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:#fff}
+.tools button{font-size:13px;padding:7px 12px}.tools button:not(:first-child){border-left:1px solid var(--line)}
+#hint,#meas{position:absolute;bottom:14px;left:16px;pointer-events:none;font-size:12px;color:#496672}
+.details{padding:clamp(18px,2.1vw,36px);display:flex;flex-direction:column}
+.eyebrow{font-size:13px;font-weight:600;color:var(--ocean);letter-spacing:.04em;margin-bottom:9px}
+.details p{color:#334f5c;font-size:14px}
+dl{margin:20px 0 12px;font-size:14px}
+dl div{display:flex;justify-content:space-between;border-bottom:1px solid #e0e8ea;padding:9px 0;gap:7px}dd{font-weight:550;text-align:right}
+#meas{position:static;margin-top:auto;padding-top:8px}
+.openclip{margin-top:12px;padding:8px 0;text-align:left;color:var(--ocean);font-size:14px;font-weight:650}
+.refs{display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:14px;padding:17px 0}
+a{color:var(--ocean);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#093748}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(238px,24%);align-items:stretch}
+.videoarea{background:#0c2131;align-self:start}video{display:block;width:100%;aspect-ratio:16/9}
+.chapters{overflow:auto;max-height:calc(92vw * .76 * 9 / 16)}
+.chapters button{padding:9px 11px;flex-shrink:0}
+.watchline{margin:0 0 14px;display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:14px}
+select{padding:7px 15px;border-radius:6px;border:1px solid var(--line);background:white;font-size:14px}
+.chart{margin-top:16px;padding:20px 24px 8px}
+.chart .row{justify-content:space-between;flex-wrap:wrap;gap:12px}
+.legend{font-size:13px;gap:14px}.legend span:before{content:"";display:inline-block;width:17px;border-top:3px solid var(--ocean);vertical-align:middle;margin-right:7px}
+.legend span:nth-child(2):before{border-color:var(--accent)}
+#curve{width:100%;height:172px;cursor:crosshair;display:block}
+#cue{font-size:14px;color:#315563}
+#telemetry{display:grid;grid-template-columns:1.03fr 1.25fr 1.13fr 1.16fr 1.2fr;margin:13px 0 0;padding:12px 0}
+#telemetry div{padding:1px clamp(10px,1.5vw,22px);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:1px}
+#telemetry div:first-child{border:0}#telemetry small{font-size:12px;color:var(--dim)}
+#telemetry strong{color:var(--ocean);font-size:15px;line-height:1.45}
+#telemetry .frame div{padding:0;border:0;display:flex;flex-direction:row;justify-content:start;align-items:center;gap:7px}
+.frame button{font-size:15px;line-height:24px;width:24px;font-weight:600;color:var(--ocean);background:#e9f4f0;border-radius:5px;padding:0}
+.frame button:hover{background:#cce5dd}
+.frame output{min-width:57px;text-align:center;font-weight:650;color:var(--ink)}
+@media(max-width:960px){#telemetry{grid-template-columns:repeat(2,1fr);gap:11px 0}#telemetry .frame{grid-column:span 2;flex-direction:row;justify-content:space-between;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}#telemetry div:nth-child(even){border:0}}
+@media(max-width:480px){#telemetry strong{font-size:14px}.frame button{width:28px;line-height:28px}#telemetry .frame small:first-child{font-size:11px}}
+footer{border-top:1px solid var(--line);margin-top:4px;padding:15px 0 32px;font-size:13px;line-height:1.8}
+footer details{margin-top:7px}summary{cursor:pointer}pre{white-space:pre-wrap;font-size:12px}
+@media(min-width:1740px){.chapters{max-height:685px}}
+@media(max-width:1020px){.models{grid-template-columns:180px 1fr}.details{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.details dl{grid-column:2;grid-row:1/5;margin:0}.details #meas{grid-column:1}.viewport{border-right:none}.chapters button{font-size:14px;padding:8px}.viewport{min-height:431px}}
+@media(max-width:720px){:root{font-size:14px}header{height:auto;flex-wrap:wrap;padding-top:12px;gap:5px}header nav{order:3;width:100%;height:48px;gap:20px}header .stamp{font-size:12px}
+.titles{margin:17px 0 12px}.models,.watch{display:flex;flex-direction:column}.details{display:flex}.details dl{margin-top:10px}
+.viewport{order:-1;min-height:375px;border-inline:none}.list{flex-direction:row;overflow:auto;padding:10px}.list button{width:max-content;font-size:14px;white-space:nowrap;padding:9px;flex:0 0 auto;gap:6px}.list button span{font-size:11px}
+#hint{bottom:6px;left:10px}.tools{top:8px;right:8px}.refs{gap:9px 18px}
+.chapters{max-height:none;overflow-y:hidden;align-items:center}.titles p{font-size:13px;line-height:1.55;text-wrap:balance}.watchline{flex-wrap:wrap;gap:9px}.chart{padding:14px 10px 5px}.chart .row{gap:7px}.legend{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="lab"><i></i>Sci-Sim</div>
+<nav aria-label="核对方式"><button id="modelsTab">三维模型</button><button id="movieTab">整线回放</button><button id="forceTab">夹片与受力</button></nav>
+<div class="stamp" id="stamp"></div>
+</header>
+<main>
+<div class="row titles"><h1>钙钛矿薄膜制备</h1><p id="summary"></p></div>
+<section class="models panel" id="models">
+<div id="options" class="list" aria-label="选择模型"></div>
+<div class="viewport" id="viewport">
+<canvas id="object" aria-label="可旋转的实测场景模型"></canvas><img id="fallback" hidden alt="相应工序的仿真画面">
+<div class="tools" id="tools"><button id="normal">复位</button><button id="top">俯视</button><button id="glass">单看玻片</button></div>
+<span id="hint">拖动旋转 · 滚轮缩放</span>
+</div>
+<div class="details">
+<div id="eyebrow" class="eyebrow"></div><h2 id="title"></h2>
+<p id="desc"></p><dl id="vals"></dl>
+<div id="meas"></div><button id="jump" class="openclip">查看这一步的回放　→</button>
+</div>
+</section>
+<section id="player" hidden>
+<div class="watchline"><span id="cue"></span>
+<select id="version" aria-label="播放版本"><option value="full_chain">全流程 · 分段变速</option><option value="realtime">全流程 · 仿真原速</option></select>
+</div>
+<div class="watch panel">
+<div class="videoarea"><video id="film" controls playsinline preload="metadata" aria-label="仿真轨迹录像"></video></div>
+<div class="list chapters" id="chapters" aria-label="工序导航"></div>
+</div>
+<div id="telemetry" class="panel" aria-label="当前控制帧的接触记录" hidden>
+<div class="frame"><small>仿真控制步</small>
+<div><button id="prevFrame" aria-label="前一视频帧" title="前一视频帧">‹</button><output id="tick"></output><button id="nextFrame" aria-label="后一视频帧" title="后一视频帧">›</button></div>
+<small id="simTime"></small></div>
+<div><small id="k0"></small><strong id="v0"></strong><small id="d0"></small></div>
+<div><small id="k1"></small><strong id="v1"></strong><small id="d1"></small></div>
+<div><small id="k2"></small><strong id="v2"></strong><small id="d2"></small></div>
+<div><small id="k3"></small><strong id="v3"></strong><small id="d3"></small></div>
+</div>
+<div class="chart panel" id="forces" hidden>
+<div class="row"><b>两侧指片法向力</b><div class="legend"><span>负 X 侧</span><span>正 X 侧</span></div><span id="forceNow"></span></div>
+<canvas id="curve" aria-label="单次夹持的两侧受力曲线，可点击定位"></canvas>
+<p id="stats" class="muted"></p>
+</div>
+</section>
+<div class="refs"><a href="highlights.jpg">18 个关键动作</a><a href="models/rack_uv_models.zip">下载三维模型</a><a href="report.json">工序记录</a><a href="audit.json">逐帧复核</a><a href="edges.csv">双侧夹持力</a><a href="custody.csv" id="dataLink">支撑与仪器读数</a><a href="README.md">复现实验</a></div>
+</main>
+<footer>同一块玻片经历整杯清洗、整架烘干、紫外臭氧处理和旋涂。时间为仿真时钟。水面和膜层外观表示过程状态，未计算去污率、臭氧浓度、结晶或膜厚。模型尺寸含估计值。
+<details><summary>模型来源和离线查看器许可</summary><p>圆架参考实验室照片，烧杯参考 Borosil 1070024，紫外臭氧仪参考 Novascan PSD-UV4。交互模型只包含本地建模的部件和授权指片。机械臂和 ChemLab 仪器可在工序录像中查看。</p><pre>{{LICENSE}}</pre></details>
+</footer>
+<script>{{THREE}}</script>
+<script>
+"use strict";
+const raw={{DATA}}, $=s=>document.getElementById(s), num=n=>n.toLocaleString("zh-CN"), two=n=>String(n).padStart(2,"0"),
+time=s=>two(Math.floor(s/60))+":"+two(Math.floor(s%60));
+const rows=[
+["立式料架","原片 · "+raw.slot,"15 片竖放的玻片","按顺序沿一排梳槽存放。机械臂选择其中一片，沿竖直方向提出，其他玻片仍留在原槽。",[["参考外形","Ossila E102"],["玻片","25 × 25 × 2 mm"],["槽距估计","5.5 mm"]]],
+["薄指片夹取","装架前","只夹住两条侧边","两片薄指片装在夹爪上。指片随手臂移动，玻璃表面没有额外的夹耳或托板。",[["夹具","2F-85"],["指片参考","PASCAL"],["指片厚度","1 mm"]]],
+["带片圆架","实物照片参考","竖放在圆形玻片架上","平行长槽承托玻片下沿，偏心提杆给玻片留出空间。机械臂夹住提杆，整架进出烧杯和烘箱。",[["底盘直径估计","64 mm"],["提杆顶高估计","180 mm"],["本轮装片","1 片 / 13 道槽"]]],
+["整架入杯","间接超声清洗","烧杯容纳整个圆架","烧杯里预装去离子水。清洗机里的网篮托住整只烧杯。计时结束后先把烧杯提回台面，再从杯口提出玻片架。",[["参考烧杯","Borosil 1070024"],["标称容量","500 mL"],["DI 水假设","300 mL"],["最大倾角",raw.tilt+"°"]]],
+["开盖装片","紫外臭氧仪","干燥的玻片平放在台面","整架烘干并移出烘箱后，机械臂取一片转平。上盖靠夹爪带动，玻片放在预先调好并锁定的样品台上。",[["型号","Novascan PSD-UV4"],["灯栅","4 英寸"],["上盖","手动铰链"]]],
+["闭盖处理","紫外臭氧仪","闭盖后通电并按键","操作机背电源、TIME 和 START/STOP。结束后保持盖合，等候计时完成，关闭电源再取出玻片。",[["预设","15 分钟档"],["曝光",raw.exposure+" 仿真秒"],["闭盖等待",raw.hold+" 仿真秒"]]],
+["带膜玻片","输出盘 · C2","退火冷却后的玻片","深色区域表示玻璃上的模拟钙钛矿薄膜。只有经过单剂量滴液、跟转、热台干燥、退火和回盘冷却才能到达该状态。",[["膜面","朝上"],["放置偏差",raw.error+" mm"],["玻璃厚度","2 mm"]]]
+];
+$("stamp").textContent="样品 "+raw.slot+"　/　种子 "+raw.seed;
+$("summary").textContent="双台四臂  ·  "+num(raw.steps)+" 步  ·  控制 20 Hz  ·  接触 240 Hz";
+const press=(node,v)=>node.setAttribute("aria-pressed",String(v));
+function buttons(node,labels,handle,labels2){
+ node.replaceChildren(...labels.map((text,i)=>{
+ const b=document.createElement("button"),n=document.createElement("span");
+ n.textContent=labels2?labels2[i]:two(i+1);b.append(n,document.createTextNode(text));
+ b.onclick=()=>handle(i);return b
+ }));
+}
+let active=2, renderer, scene, camera, controls, loader, model, failed=false,token=0,isolate=false;
+const box=$("viewport"),render=()=>{if(renderer&&!failed)renderer.render(scene,camera)};
+function fallback(){
+ failed=true;$("object").hidden=true;$("tools").hidden=true;
+ $("fallback").src="data:image/png;base64,"+raw.snapshots[active].fallback;
+ $("fallback").hidden=false;$("hint").textContent="未启用 WebGL，显示相应工序的仿真画面";
+}
+function centre(top=false){
+ if(!model||failed)return;
+ const glass=model.getObjectByName(active===6?"glass_C2_coated":"glass_"+raw.slot);
+ if(!glass){fallback();return}
+ model.children.forEach(o=>o.visible=true);
+ model.traverse(o=>{if(o.isMesh){let x=o;while(x&&x!==glass)x=x.parent;o.visible=!isolate||x===glass}});
+ $("glass").textContent=isolate?"显示全景":"单看玻片";
+ const bounds=new THREE.Box3().setFromObject(isolate?glass:model),c=bounds.getCenter(new THREE.Vector3());
+ const size=bounds.getSize(new THREE.Vector3());
+ const pose=top?[0,1,.0001]:isolate?(active<4?[.44,.26,1]:[.32,.9,1]):
+      [[.9,.8,.34],[.67,.55,1],[.53,.58,1],[.53,.69,1],[.7,.53,1],[.57,.51,1],[.27,1,.9]][active];
+ const extent=Math.max(size.y,Math.hypot(size.x,size.z)/camera.aspect);
+ const d=isolate ? .075 : Math.max(size.length()*1.25,extent*1.91);
+ camera.position.copy(c).addScaledVector(new THREE.Vector3(...pose).normalize(),d);
+ camera.up.set(0,top?0:1,top?-1:0);camera.lookAt(c);controls.target.copy(c);
+ controls.minDistance=.031;controls.maxDistance=3.5;controls.update();render();
+}
+function fit(){
+ if(failed||!renderer||!box.clientWidth)return;
+ const w=box.clientWidth,h=box.clientHeight;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();controls.handleResize();centre();
+}
+function show(i){
+ active=i;isolate=false;
+ const [label,k,t,desc,values]=rows[i], snap=raw.snapshots[i], id=++token;
+ [...$("options").children].forEach((b,j)=>press(b,j===i));
+ $("eyebrow").textContent=k;$("title").textContent=t;$("desc").textContent=desc;
+ $("vals").replaceChildren(...values.map(([a,b])=>{
+ const l=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
+ dt.textContent=a;dd.textContent=b;l.append(dt,dd);return l}));
+ $("meas").textContent="记录帧　"+num(snap.step)+"　/　"+time(snap.step/20);
+ if(failed)return fallback();
+ loader.parse(Uint8Array.from(atob(snap.model),c=>c.charCodeAt(0)).buffer,"",item=>{
+   if(id!==token)return;
+   if(model){scene.remove(model);model.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})}
+   model=item.scene;
+   model.traverse(o=>{
+    if(!o.isMesh)return;
+    const m=o.material;
+    if(m.transparent){m.depthWrite=false;
+      for(let p=o;p;p=p.parent)if(p.name.startsWith("glass_")){m.opacity=.53;m.color.setRGB(.21,.60,.71);break}
+    }});
+   scene.add(model);centre();document.body.dataset.model=snap.key;
+ },fallback);
+}
+buttons($("options"),rows.map(r=>r[0]),show);
+$("normal").onclick=()=>{isolate=false;centre()};$("top").onclick=()=>centre(true);
+$("glass").onclick=()=>{isolate=!isolate;centre()};
+try{
+ renderer=new THREE.WebGLRenderer({canvas:$("object"),antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+ renderer.outputEncoding=THREE.sRGBEncoding;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,1,.001,7);camera.position.set(.1,.1,.27);
+ scene.add(new THREE.HemisphereLight(0xf8ffff,0x99a6b1,.84));
+ for(const [x,y,z,v] of [[2,5,3,.94],[-3,2,1,.42],[0,2,-2,.29]]){
+   const l=new THREE.DirectionalLight(0xffffff,v);l.position.set(x,y,z);scene.add(l);
+ }
+ controls=new THREE.TrackballControls(camera,$("object"));controls.staticMoving=true;
+ controls.rotateSpeed=1.8;controls.zoomSpeed=1.17;controls.noPan=true;controls.addEventListener("change",render);
+ loader=new THREE.GLTFLoader();fit();
+ function animate(){if(!failed){requestAnimationFrame(animate);if(!$("models").hidden)controls.update()}}
+ animate();
+}catch(e){fallback()}
+
+const film=$("film"), clips=raw.review?.clips, detail=raw.review?.detail;
+const clipReady=Boolean(detail),timeline=Boolean(raw.links.full_chain);
+$("forceTab").disabled=!clipReady;$("movieTab").disabled=!timeline;
+$("version").disabled=!raw.links.realtime;$("jump").hidden=!timeline;
+let mode="models", chapters=[], last=-1, track=[],  clock=0, chartRange=null;
+const find=(table,t)=>Math.max(0,table.findLastIndex(r=>r.video_s<=t+.0001));
+function drawChart(i,t){
+ if(!detail||mode!=="force")return;
+ const clip=clips[i],data=$("curve"),w=data.clientWidth,h=data.clientHeight;
+ if(w<40)return;
+ const ctx=data.getContext("2d"),scale=Math.min(2,devicePixelRatio),left=44,right=w-12,base=h-25;
+ data.width=w*scale;data.height=h*scale;ctx.scale(scale,scale);
+ const limit=Math.ceil(10*Math.max(...clip.left,...clip.right))/10;
+ const n=clip.left.length,range=(clip.stop-clip.start+1)/clip.pace;
+ const x=k=>left+k/(n-1)*(right-left),y=v=>base-(base-17)*v/limit;
+ const elapsed=t-detail.windows[i].first/detail.fps;
+ chartRange={left,right,start:detail.windows[i].first/detail.fps,range};
+ ctx.font='12px system-ui';ctx.textAlign="right";ctx.fillStyle="#4b6774";
+ for(let r=0;r<=4;r++){
+  const v=r*limit/4;
+  ctx.fillText(v.toFixed(2),left-8,y(v)+4);
+  ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.strokeStyle="#d7e1e3";ctx.lineWidth=1;ctx.stroke();
+ }
+ for(let k=0;k<=4;k++){
+   ctx.textAlign=k===0?"left":k===4?"right":"center";
+   ctx.fillText((k*range/4).toFixed(1)+" s",x((n-1)*k/4),h-6)
+ }
+ for(const [a,c] of [[clip.left,"#116962"],[clip.right,"#da7336"]]){
+   ctx.beginPath();ctx.strokeStyle=c;ctx.setLineDash(a===clip.right?[5,3]:[]);ctx.lineWidth=1.48;
+   a.forEach((v,k)=>k?ctx.lineTo(x(k),y(v)):ctx.moveTo(x(k),y(v)));ctx.stroke()
+ }
+ ctx.setLineDash([]);
+ const k=Math.round(elapsed*clip.hz);
+ if(k>=0&&k<n){
+   ctx.beginPath();ctx.moveTo(x(k),10);ctx.lineTo(x(k),base);ctx.strokeStyle="#143c53";ctx.lineWidth=1.4;ctx.stroke();
+   $("forceNow").textContent=clip.left[k].toFixed(3)+" N　/　"+clip.right[k].toFixed(3)+" N";
+ }else{$("forceNow").textContent=k<0?"夹持前":"夹持结束"}
+ $("stats").textContent="双侧最小值 "+Math.min(...clip.left,...clip.right).toFixed(3)+" N　·　"+num(n)+" 个物理子步　·　点击曲线可定位";
+}
+$("curve").onclick=e=>{
+ if(!chartRange)return;
+ const {left,right,start,range}=chartRange;
+ film.currentTime=start+Math.max(0,Math.min(1,(e.offsetX-left)/(right-left)))*range;
+ film.pause();update()
+};
+const sensors=raw.sensors, filmNames={bare:"裸玻片",dosed:"液滴在片",wet:"湿膜",dry:"干膜",annealed:"已退火"};
+$("dataLink").hidden=!sensors;
+function field(i,k,v,d){
+ $("k"+i).textContent=k;$("v"+i).textContent=v;$("d"+i).textContent=d;
+}
+function telemetry(s,t) {
+ if(!sensors)return;
+ // Use the actual source frame. No interpolation across an edit or handoff.
+ const tick=clock, idx=tick+s.stage;
+ const row=sensors.rows[idx];
+ if(!row)return;
+ const [z,a,material,phase,arm]=row, name=x=>sensors.labels[x], local=tick-(s.stage?raw.wash_steps:0);
+ $("tick").textContent=num(tick);$("simTime").textContent=(tick/20).toFixed(2)+" 仿真秒";
+ $("prevFrame").disabled=t<.05;$("nextFrame").disabled=film.duration-t<.051;
+ const held=arm!==null?" · 夹持中":"";
+ field(0,"玻片 · 距台面",z.toFixed(1)+" mm", "片面倾角 "+a.toFixed(1)+"°"+held);
+ if(!local){
+    field(1,"场景",s.stage?"承接上游玻片":"原片架就绪",s.stage?"同一交接位置":"初始快照");
+    field(2,"信号","等待采样","控制步之后更新");
+    field(3,"膜层",filmNames[name(material)]||"—","仿真状态");return;
+ }
+ if(!s.stage) {
+    const [rack,cup,inRack,angle,immersed,door,dwell]=row.slice(5);
+    field(1,"圆架支撑",name(rack),inRack?"玻片在槽内承托":"未检出槽内承托");
+    field(2,"烧杯支撑",name(cup),"杯身倾角 "+angle.toFixed(2)+"°");
+    if(["open_dryer","load_dryer","close_dryer","dry_substrate","reopen_dryer","unload_dryer","park_dryer","retrieve_carrier","complete"].includes(name(phase))){
+      field(3,"烘箱","门角 "+Math.abs(door).toFixed(1)+"°","保温计时 "+dwell.toFixed(2)+" s");
+    }else{
+      field(3,"去离子水",immersed?"满足浸没条件":"未满足浸没条件","杯内预装 300 mL");
+    }
+ } else {
+    const [angle,locked,power,seated,expose,wait,plunger]=row.slice(5);
+    if(["approach","open_uv","load_uv","close_uv","uv_power_on","uv_time","uv_start","uv_expose","uv_wait","uv_power_off","reopen_uv","unload_uv"].includes(name(phase))){
+      field(1,"臭氧仪上盖",locked?"已闭合联锁":"联锁未闭合","盖角 "+Math.abs(angle).toFixed(1)+"°");
+      field(2,"机背电源",power?"已通电":"已断电",seated?"玻片在样品台上":"未检出样品支撑");
+      field(3,"曝光与闭盖等待","曝光 "+expose.toFixed(2)+" s","等待 "+wait.toFixed(2)+" s");
+    } else {
+      field(1,"臭氧处理",expose>=raw.exposure&&wait>=raw.hold?"已完成":"待确认",power?"已通电":"已断电");
+      field(2,"移液器","行程 "+Math.abs(plunger).toFixed(2)+" mm","活塞位置");
+      field(3,"膜层",filmNames[name(material)]||"—",name(phase)==="complete"?"已在输出盘冷却":"仿真状态");
+    }
+ }
+}
+function nextFrame(delta) {
+ if(!Number.isFinite(film.duration))return;
+ film.pause();
+ const i=Math.floor(film.currentTime*20+.0001);
+ seek(Math.max(0,Math.min(Math.round(film.duration*20)-1,i+delta))/20,false);
+}
+$("prevFrame").onclick=()=>nextFrame(-1);$("nextFrame").onclick=()=>nextFrame(1);
+function update(mediaTime){
+ if(mode==="models"||!chapters.length)return;
+ const t=typeof mediaTime==="number"?mediaTime:film.currentTime,i=find(chapters,t);
+ if(i!==last){
+   const group=$("chapters");
+   Array.from(group.children).forEach((b,j)=>press(b,i===j));
+   const b=group.children[i],r=b.getBoundingClientRect(),g=group.getBoundingClientRect();
+   if(matchMedia("(max-width:720px)").matches){
+     group.scrollTop=0;
+     group.scrollLeft+=r.left-g.left-(g.width-r.width)/2;
+   }else if(r.top<g.top||r.bottom>g.bottom){
+     group.scrollTop+=r.top-g.top-(g.height-r.height)/2;
+   }
+   last=i;
+ }
+ if(mode==="force"){
+   const sample=detail.steps[Math.min(detail.steps.length-1,Math.floor(t*detail.fps))];
+   $("cue").textContent=clips[i].label+"　·　仿真原速　·　第 "+num(sample)+" 步";
+   drawChart(i,t);
+ }else{
+   const s=track[find(track,t)];
+   $("cue").textContent=s.caption;
+   if(!Number.isFinite(film.duration))return;
+   const f=Math.min(Math.round(film.duration*20)-1,Math.floor(t*20+.0001));
+   const steps=Math.max(0,f-Math.round(s.video_s*20));
+   clock=s.step+(s.stage?raw.wash_steps:0)+steps*s.speed;
+   telemetry(s,t);
+ }
+}
+function seek(t,play){
+ film.currentTime=t;
+ if(play)film.play().catch(()=>{});
+ update();
+}
+function stamp(table,tick){
+ const i=Math.max(0,table.findLastIndex(s=>s.step+(s.stage?raw.wash_steps:0)<=tick));
+ const s=table[i];
+ return s.video_s+Math.floor((tick-s.step-(s.stage?raw.wash_steps:0))/s.speed)/20;
+}
+function switchTab(tab,target=0,autoplay=false){
+ film.pause();last=-1;mode=tab;
+ for(const kind of ["models","movie","force"])press($(kind+"Tab"),kind===mode);
+ $("models").hidden=mode!=="models";$("player").hidden=mode==="models";
+ $("telemetry").hidden=mode!=="movie"||!sensors;
+ $("forces").hidden=mode!=="force";$("version").hidden=mode==="force";
+ if(mode==="models"){fit();return}
+ let source;
+ if(mode==="movie"){
+   source=$("version").value;track=raw.links[source];
+   chapters=track.filter((s,i,a)=>i===0||s.chapter!==a[i-1].chapter);
+   target=stamp(track,target);
+ }else{
+   source="grip_closeups";chapters=clips.map((clip,i)=>({chapter:clip.label,video_s:detail.windows[i].inFrame/detail.fps}));
+ }
+ buttons($("chapters"),chapters.map(s=>s.chapter),i=>seek(chapters[i].video_s,true),chapters.map(s=>time(s.video_s)));
+ $("cue").textContent=chapters[0].chapter;
+ film.onerror=()=>{$("cue").textContent="请将录像和本页放在同一个目录后再打开"};
+ film.onloadedmetadata=()=>seek(Math.min(film.duration-1/20,Math.max(0,target)),autoplay);
+ film.src=source+".mp4";film.load()
+}
+film.onseeked=film.onended=()=>update();
+film.ontimeupdate=()=>{if(film.paused||!film.requestVideoFrameCallback)update()};
+film.onplay=()=>{
+ function loop(_now,meta){if(film.paused||film.ended||mode==="models")return;update(meta?.mediaTime);if(film.requestVideoFrameCallback)film.requestVideoFrameCallback(loop);else requestAnimationFrame(loop)}
+ loop()
+};
+$("modelsTab").onclick=()=>switchTab("models");
+$("movieTab").onclick=()=>switchTab("movie");
+$("forceTab").onclick=()=>switchTab("force");
+$("jump").onclick=()=>switchTab("movie",Math.max(0,raw.snapshots[active].step-22),true);
+$("version").onchange=()=>switchTab("movie",Math.round(clock),!film.paused);
+window.addEventListener("resize",()=>{last=-1;fit();update()});
+const query=new URLSearchParams(location.search),pick=raw.snapshots.findIndex(s=>s.key===query.get("view"));
+show(pick<0?2:pick);
+if(query.get("speed")==="1"&&raw.links.realtime)$("version").value="realtime";
+const seekStep=Math.max(0,Math.min(raw.steps,parseInt(query.get("step"),10)||0));
+switchTab(query.get("view")==="movie"&&timeline?"movie":query.get("view")==="force"&&clipReady?"force":"models",seekStep);
+</script>
+</body>
+</html>

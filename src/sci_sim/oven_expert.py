@@ -151,7 +151,11 @@ def open_oven(expert):
     expert.operation = "reopen_dryer" if f.oven_process_complete else "open_dryer"
     expert.grippers[0] = 0.48
     expert.hold(0.35)
-    checked_transit(expert, [_CLOSED_APPROACH], connect=not expert.base.film_line)
+    checked_transit(
+        expert,
+        [_CLOSED_APPROACH],
+        connect=not (expert.base.film_line or expert.base.station.rack_uv),
+    )
     _swing(expert, True)
     checked_transit(expert, _RETURN)
     if not expert.base.last_facts.oven_door_open:
@@ -165,7 +169,9 @@ def close_oven(expert):
     expert.operation = "close_dryer" if f.oven_sample_loaded else "park_dryer"
     expert.grippers[0] = 0.44
     expert.hold(0.35)
-    checked_transit(expert, [_RETURN[-1]], connect=not expert.base.film_line)
+    checked_transit(
+        expert, [_RETURN[-1]], connect=not (expert.base.film_line or expert.base.station.rack_uv)
+    )
     checked_transit(expert, [*reversed(_RETURN[:-1]), _OPEN_APPROACH])
     _swing(expert, False)
     if not expert.base.last_facts.oven_door_closed:

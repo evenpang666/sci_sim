@@ -34,6 +34,91 @@ def viewer_library():
     return script
 
 
+def rack_index(folder, stem, report):
+    """Map sampled frames to the physical control clock, including the handoff."""
+    path = folder / (stem + ".json")
+    if not path.exists() or not (folder / (stem + ".mp4")).exists():
+        return None
+    index = json.loads(path.read_text())
+    count = 0
+    previous_end = [0, 0]
+    for shot in index["shots"]:
+        stage = shot["stage"]
+        start = shot["step"]
+        stop = shot["last"] + 1
+        if not 0 <= start < stop <= report["stages"][stage]["steps"] + 1:
+            raise ValueError("Shot outside recorded stage")
+        offset = report["stages"][stage]["initial_control_step"]
+        if (stem != "grip_closeups" and start != previous_end[stage]) or (
+            round(shot["video_s"] * index["fps"]) != count
+        ):
+            raise ValueError("Discontinuous movie")
+        previous_end[stage] = stop
+        shot["first_frame"] = count
+        shot["control_steps"] = list(range(start + offset, stop + offset, shot["speed"]))
+        count += len(shot["control_steps"])
+    if count != index["frames"] or (
+        stem != "grip_closeups"
+        and any(
+            stop != st["steps"] + 1 for stop, st in zip(previous_end, report["stages"], strict=True)
+        )
+    ):
+        raise ValueError("Video length disagrees with recorded stages")
+    return index
+
+
+def rack_snapshots(folder, report, read):
+    """Compile local assets and chapter links. Frame arithmetic follows the capture JSON."""
+    wash, coat = report["stages"]
+
+    def event(stage, phase):
+        return stage["initial_control_step"] + next(
+            e["step"] for e in stage["events"] if e["phase"] == phase
+        )
+
+    asset_dir = "models/" if (folder / "models/stock.glb").is_file() else ""
+    frames = [
+        ("stock", 0, "01_stock"),
+        ("lift", wash["handling"]["grips"]["load_carrier"]["first_step"] + 8, "01_stock"),
+        ("loaded_rack", event(wash, "load_beaker"), "02_rack"),
+        ("in_di_water", event(wash, "load_cleaner"), "03_di_water"),
+        ("psd_open", event(coat, "close_uv"), "11_uv_stage"),
+        ("psd_running", event(coat, "uv_expose") + 65, "13_uv_lamp"),
+        ("finished", wash["steps"] + coat["steps"], "18_film"),
+    ]
+    shots = [
+        {
+            "key": key,
+            "step": tick,
+            "model": read(asset_dir + key + ".glb"),
+            "fallback": read("stills/" + image + ".png"),
+        }
+        for key, tick, image in frames
+    ]
+    from rack_signals import read_signals
+
+    data = {
+        "snapshots": shots,
+        "seed": report["seed"],
+        "links": {},
+        "sensors": read_signals(folder, report),
+    }
+    for stem in ("full_chain", "realtime"):
+        info = rack_index(folder, stem, report)
+        if info:
+            data["links"][stem] = [
+                {k: shot[k] for k in ("chapter", "caption", "video_s", "speed", "step", "stage")}
+                for shot in info["shots"]
+            ]
+    data["wash_steps"] = wash["steps"]
+    data["steps"] = wash["steps"] + coat["steps"]
+    data["exposure"] = round(coat["state"]["uv_elapsed"])
+    data["hold"] = round(coat["state"]["uv_dark_s"])
+    data["tilt"] = round(wash["carrier"]["max_cup_tilt_deg"], 2)
+    data["error"] = round(coat["output_xy_error_mm"], 3)
+    return data
+
+
 def transfer_review(folder, report):
     """Pair each substep load series with its exact clip in the rendered movie."""
     import csv
@@ -44,7 +129,8 @@ def transfer_review(folder, report):
     movie = folder / "full_chain.json"
     if not (data.exists() and movie.exists() and (folder / "full_chain.mp4").exists()):
         return None
-    index = json.loads(movie.read_text())
+    nested = report.get("route") == "rack_uv"
+    index = rack_index(folder, "full_chain", report) if nested else json.loads(movie.read_text())
     steps = list(chain.from_iterable(shot["control_steps"] for shot in index["shots"]))
     if (
         len(steps) != index["frames"]
@@ -63,6 +149,16 @@ def transfer_review(folder, report):
         "transfer_to_plate": "旋涂仪 → 热台",
         "retrieve_substrate": "热台 → 成品盘",
     }
+    if nested:
+        labels = {
+            "load_carrier": "竖槽 → 圆架",
+            "retrieve_carrier": "干架 → 交接盘",
+            "load_uv": "交接盘 → 臭氧仪",
+            "handover": "臭氧仪 → 交接位",
+            "load_substrate": "交接位 → 旋涂仪",
+            "transfer_to_plate": "旋涂仪 → 热台",
+            "retrieve_substrate": "热台 → 成品盘",
+        }
     clips = []
     with data.open(newline="") as f:
         records = csv.DictReader(f)
@@ -93,7 +189,12 @@ def transfer_review(folder, report):
                 ):
                     raise ValueError(f"Grip evidence does not match the report for {op}")
                 # The adjacent steps frame approach/release. The recorded grip is inclusive.
-                first, last = steps.index(start), steps.index(stop)
+                if nested:
+                    from bisect import bisect_left, bisect_right
+
+                    first, last = bisect_left(steps, start), bisect_right(steps, stop) - 1
+                else:
+                    first, last = steps.index(start), steps.index(stop)
                 clips.append(
                     {
                         "label": labels[op],
@@ -112,7 +213,11 @@ def transfer_review(folder, report):
     review = {"fps": index["fps"], "clips": clips, "steps": steps}
     closeups = folder / "grip_closeups.json"
     if closeups.exists() and (folder / "grip_closeups.mp4").exists():
-        index = json.loads(closeups.read_text())
+        index = (
+            rack_index(folder, "grip_closeups", report)
+            if nested
+            else json.loads(closeups.read_text())
+        )
         refs = []
         windows = []
         for clip, shot in zip(clips, index["shots"], strict=True):
@@ -154,18 +259,25 @@ def make_page(folder: Path, report: dict):
     def snapshot(key, step):
         return {"model": read(key + ".glb"), "fallback": read(key + ".png"), "step": step}
 
-    payload = {
-        "slot": report["stock_slot"],
-        "review": transfer_review(folder, report),
-        "steps": wash["steps"] + coat["steps"],
-        "error": round(coat["output_xy_error_mm"], 3),
-        "snapshots": [
-            snapshot("stock", 0),
-            snapshot("lift", first + 8),
-            snapshot("finished", wash["steps"] + coat["steps"]),
-        ],
-    }
-    template = Path(__file__).with_name("substrate_view.html").read_text(encoding="utf-8")
+    payload = {"slot": report["stock_slot"], "review": transfer_review(folder, report)}
+    if report.get("route") == "rack_uv":
+        from check_film import audit
+
+        audit(report)
+        payload.update(rack_snapshots(folder, report, read))
+        source = "rack_uv_view.html"
+    else:
+        payload.update(
+            steps=wash["steps"] + coat["steps"],
+            error=round(coat["output_xy_error_mm"], 3),
+            snapshots=[
+                snapshot("stock", 0),
+                snapshot("lift", first + 8),
+                snapshot("finished", wash["steps"] + coat["steps"]),
+            ],
+        )
+        source = "substrate_view.html"
+    template = Path(__file__).with_name(source).read_text(encoding="utf-8")
     license_text = (bundled_asset_root() / "labware/pascal/LICENSE").read_text()
     # The same MIT terms apply to the two different sets of authors.
     license_text = license_text.replace(

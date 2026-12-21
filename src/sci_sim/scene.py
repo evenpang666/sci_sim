@@ -52,8 +52,11 @@ class Station:
     objects: dict = field(default_factory=dict)
     stock: dict = field(default_factory=dict)
     stock_slot: str = "C2"
+    batch: object = field(default=None, repr=False)
+    output_slot: str = "C2"
     upstream: object = field(default=None, repr=False)
     shared_output: bool = False
+    rack_uv: bool = False
     furniture: list = field(default_factory=list)
     machine: object = None
     lid: object = None
@@ -287,9 +290,18 @@ class Station:
             obj.set_angular_velocity(np.zeros((1, 3)))
 
 
-def build_station(scene, task, origin, prefix, instruments="bundled",
-                  plate_alignment_mode="coarse", upstream=None) -> Station:
+def build_station(
+    scene,
+    task,
+    origin,
+    prefix,
+    instruments="bundled",
+    plate_alignment_mode="coarse",
+    upstream=None,
+    rack_uv=False,
+) -> Station:
     s = Station(task, np.asarray(origin), prefix)
+    s.rack_uv = rack_uv and task in ("slide_cleaning", "spin_coating")
     if upstream is not None:
         if (upstream.task, task) != ("slide_cleaning", "spin_coating"):
             raise ValueError("A shared transfer tray requires adjacent wash and coating benches")

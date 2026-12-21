@@ -202,11 +202,14 @@ def draw_glass(builder):
             if i:
                 dims[:2] = dims[1::-1]
                 centre[:2] = centre[1::-1]
-            box(builder, dims, centre, (0.115, 0.41, 0.45, 0.86), collision=False)
+            # Builders retain references to half_size until build(). Freeze
+            # the cut edge before reusing the list for the thin bevel below.
+            # The inset edge remains visible behind a translucent bath.
+            box(builder, tuple(dims), centre, (0.21, 0.47, 0.45, 0.57), collision=False)
             # A narrow polished bevel around the upper perimeter.
             dims[2] = 0.000025
             centre[2] = THICKNESS - dims[2]
-            box(builder, dims, centre, (0.73, 0.92, 0.95, 0.83), collision=False)
+            box(builder, dims, centre, (0.68, 0.93, 0.95, 1.0), collision=False)
 
 
 def fits_pocket(relative, slot=DEFAULT_SLOT):
@@ -222,6 +225,20 @@ def fits_pocket(relative, slot=DEFAULT_SLOT):
 
 
 def in_pocket(env, glass, rack, slot=DEFAULT_SLOT):
+    source = env.station.upstream or env.station
+    if (
+        source.rack_uv
+        and source.task == "slide_cleaning"
+        and rack is source.fixtures["source_rack"]
+    ):
+        from .wash_labware import stock_pose
+
+        delta = stock_pose(rack, slot).inv() * glass.pose.sp
+        return (
+            np.linalg.norm(delta.p) < 0.0005
+            and abs(delta.q[0]) > 0.999
+            and env.contact(glass, rack, threshold=0.005)
+        )
     return fits_pocket(rack.pose.sp.inv() * glass.pose.sp, slot) and env.contact(
         glass, rack, threshold=0.005
     )

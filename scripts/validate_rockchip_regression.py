@@ -121,6 +121,17 @@ def check_static(output):
     assert len(new) == len(set(new))
     checks.append("legacy_phase_indices_preserved_and_phase_names_unique")
 
+    # The merged schema keeps the published rack/UV indices. Rockchip's
+    # unreleased extension follows it; old PR snapshots need their own schema.
+    rack_uv = phases(subprocess.check_output([
+        "git", "show", "39d8664:src/sci_sim/data.py"
+    ], text=True))
+    rockchip = phases(subprocess.check_output([
+        "git", "show", "ce19a20:src/sci_sim/data.py"
+    ], text=True))[len(old):]
+    assert new == rack_uv + rockchip
+    checks.append("rack_uv_phase_indices_preserved_and_rockchip_extension_appended")
+
     import gymnasium as gym
 
     from sci_sim import env
@@ -192,10 +203,25 @@ def check_scene(task, steps, seed):
         assert not base.task_state.failed, result
         assert drift and max(drift.values()) < 0.025, result
         if task == "rockchip_flash":
+            assert isinstance(base.task_state, RockchipFlashState)
+            assert base.task_state.scenario == config.rockchip_scenario
             assert info["scenario"] == "success"
             assert info["board_result"] == "pending"
             assert "result_reason" in info
             result["device_result_in_info"] = True
+            reset_scenarios = []
+            from dataclasses import replace
+
+            for scenario in ("success", "not_recognized", "flash_failure", "boot_failure"):
+                base.lab_config = replace(config, rockchip_scenario=scenario)
+                _, reset_info = scene.reset(seed=seed)
+                assert isinstance(base.task_state, RockchipFlashState)
+                assert base.task_state.scenario == scenario
+                assert reset_info["scenario"] == scenario
+                scene.step(base.hold_action())
+                assert not base.task_state.failed
+                reset_scenarios.append(scenario)
+            result["reset_scenarios"] = reset_scenarios
         result["status"] = "passed"
         return result
     finally:

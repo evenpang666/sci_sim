@@ -109,7 +109,17 @@ class Disturbances:
         self.history = []
         for key, actor in self.actors.items():
             spec = self.specs[key]
-            if key == "feed" and self.profile != "parked":
+            if self.wash.rack_uv:
+                # Follow the relocated oven and cleaner. Keep the parked
+                # controls away from both the oven and the parked bath lid.
+                sites = (
+                    {"feed": (-0.8, 0.298), "panel": (-1.32, 0.258)}
+                    if self.profile == "parked"
+                    else {"door": (-1.784, -0.170), "panel": (-1.177, -0.309)}
+                )
+                if key in sites:
+                    spec = (spec[0], *sites[key], spec[3])
+            elif key == "feed" and self.profile != "parked":
                 spec = feed_position(self.wash)
             p = pose(spec)
             actor.set_pose(p)

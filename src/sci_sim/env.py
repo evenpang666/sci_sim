@@ -56,7 +56,7 @@ class LabEnv(BaseEnv):
     def __init__(self, *args, lab_config=None, film_obstacles="none", **kwargs):
         if lab_config is None or isinstance(lab_config, dict):
             options = dict(lab_config or {})
-            if self.task_name == "spin_coating":
+            if self.task_name in ("slide_cleaning", "spin_coating"):
                 options.setdefault("max_steps", SPIN_MAX_STEPS)
             lab_config = LabConfig(**options)
         self.lab_config = lab_config
@@ -132,10 +132,18 @@ class LabEnv(BaseEnv):
         self.stations = []
         for i, (task, origin) in enumerate(zip(self.station_tasks, self.origins, strict=True)):
             upstream = self.stations[0] if i == 1 and self.film_line else None
-            self.stations.append(build_station(
-                self.scene, task, origin, f"station{i}_", self.lab_config.instruments,
-                self.lab_config.plate_alignment_mode, upstream=upstream,
-            ))
+            self.stations.append(
+                build_station(
+                    self.scene,
+                    task,
+                    origin,
+                    f"station{i}_",
+                    self.lab_config.instruments,
+                    self.lab_config.plate_alignment_mode,
+                    upstream=upstream,
+                    rack_uv=self.lab_config.rack_uv,
+                )
+            )
         self.station = self.stations[self.active_index]
         from .instrument_feedback import build_feedback
         for station in self.stations:
@@ -145,8 +153,6 @@ class LabEnv(BaseEnv):
                 build_rockchip_feedback(self.scene, station)
             else:
                 build_feedback(self.scene, station)
-
-            build_feedback(self.scene, station)
         if self.film_obstacles != "none":
             from .film_obstacles import Disturbances
             self.disturbances = Disturbances(self, self.film_obstacles)
@@ -202,12 +208,27 @@ class LabEnv(BaseEnv):
     def _initialize_episode(self, env_idx, options):
         self._edge_contacts = None
         if self.film_line:
+            if self.stations[0].batch:
+                self.stations[0].batch.restore_inventory()
             self.active_index = 0
             self.station = self.stations[0]
             self.task_name = self.station.task
         self.task_state = _new_task_state(self.task_name, self.lab_config)
+        if self.station.rack_uv and self.task_name == "spin_coating":
+            # Separate, explicitly dry input fixture for stand-alone coating.
+            self.task_state.incoming_dry = True
         for i, agent in enumerate(self.agent.agents):
-            agent.reset_home(self.station_tasks[i // 2])
+            task = self.station_tasks[i // 2]
+            if self.lab_config.rack_uv:
+                # Fold away from the oven. Leave the seam clear for the wash arm.
+                task = (
+                    "spin_coating"
+                    if task == "slide_cleaning"
+                    else "uv_station"
+                    if task == "spin_coating"
+                    else task
+                )
+            agent.reset_home(task)
         # ManiSkill seeds this generator in reset(seed=...). Use a local seed in the manifest.
         self.layout_seed = int(self._episode_rng.randint(0, 2**31 - 1))
         rng = np.random.default_rng(self.layout_seed)
@@ -228,6 +249,10 @@ class LabEnv(BaseEnv):
             if self.film_line:
                 shared_key = "target_rack" if station.shared_output else "source_rack"
                 layout[shared_key] = (np.asarray(LINE_TRAY) - station.origin).tolist()
+            if station.rack_uv:
+                from .rack_route import configure_layout
+
+                configure_layout(station, layout)
             station.set_layout(layout)
             if station.task == "rockchip_flash":
                 from .rockchip_flash.runtime import update_feedback as update_rockchip_feedback
@@ -263,12 +288,21 @@ class LabEnv(BaseEnv):
         if (glass is not coat.objects["substrate"] or rack is not coat.fixtures["source_rack"]
                 or not in_pocket(self, glass, rack) or not self.last_facts.grippers_clear):
             raise ValueError("Transfer tray custody lost")
+        dry = (
+            self.task_state.input_dry
+            and self.task_state.has_cleaned
+            and self.task_state.has_dryer_unloaded
+            and self.task_state.extracted
+        )
+        if wash.rack_uv and not dry:
+            raise ValueError("Unverified drying or rack extraction")
         self.active_index = 1
         self.station = coat
         self.task_name = coat.task
         self.task_state = TaskState(coat.task, self.lab_config.mix_seconds,
                                     self.lab_config.run_seconds,
                                     flash_required=self.lab_config.flash_seconds)
+        self.task_state.incoming_dry = bool(wash.rack_uv and dry)
         self.last_facts = self.measure_facts()
         return self.get_obs()
 
@@ -276,11 +310,23 @@ class LabEnv(BaseEnv):
         return {"tcp_poses": torch.cat([a.tcp.pose.raw_pose for a in self.active_agents], dim=-1)}
 
     def contact(self, a, b, threshold=.02):
+        pairs = getattr(self, "_measured_pairs", None)
+        if pairs is not None and (a._bodies[0].entity, b._bodies[0].entity) not in pairs:
+            return False
         force = self.scene.get_pairwise_contact_forces(a, b)
         return bool((torch.linalg.norm(force, dim=-1) > threshold).any().item())
 
     def is_held(self, obj):
-        return any(bool(a.is_grasping(obj, min_force=.02).item()) for a in self.active_agents)
+        pairs = getattr(self, "_measured_pairs", None)
+        for a in self.active_agents:
+            if pairs is not None and any(
+                (pad._bodies[0].entity, obj._bodies[0].entity) not in pairs
+                for pad in (a.finger1_link, a.finger2_link)
+            ):
+                continue
+            if a.is_grasping(obj, min_force=0.02).item():
+                return True
+        return False
 
     def close_to(self, obj, target, xy=.010, z=.010):
         delta = xyz(obj) - target
@@ -294,9 +340,17 @@ class LabEnv(BaseEnv):
                 from .pipette_asset import PIPETTE_REST_HEIGHT
                 return s.world(np.asarray(s.layout["pipette"]) + [0, 0, PIPETTE_REST_HEIGHT])
             if name == "substrate":
+                if s.batch:
+                    from .substrate_tray import slot_pose
+
+                    return slot_pose(s.fixtures["target_rack"], s.output_slot).p
                 return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .011])
             if name == "anneal_plate":
                 return s.world(np.asarray(s.layout["anneal_plate"]) + [0, .056, .085])
+            if s.rack_uv and name == "uv_stage":
+                from .uv_ozone import uv_stage
+
+                return uv_stage(s).p
             if name == "substrate_chuck":
                 return s.chem["links"]["chuck"].pose.sp * sapien.Pose([0, 0, .004])
         if self.task_name == "slide_cleaning":
@@ -306,6 +360,28 @@ class LabEnv(BaseEnv):
             if name == "cover_home":
                 from .resources.bundled_assets.instruments.chemlab_runtime import cover_home_pose
                 return cover_home_pose(s).p
+            if s.rack_uv:
+                from .rack_route import place, oven_seat
+                from .wash_labware import BASKET_Z, FLOOR
+
+                if name == "substrate":
+                    if self.task_state.has_dryer_unloaded:
+                        return place(s, "target_rack", 0.011).p
+                    return self.target_pose(name).p
+                if name == "slide_rack":
+                    if self.task_state.has_dryer_unloaded:
+                        return place(s, "dip_start" if s.shared_output else "dry_pickup").p
+                    if self.task_state.has_cleaned:
+                        return oven_seat(s).p
+                    return s.objects["di_beaker"].pose.sp.p + [0, 0, FLOOR]
+                if name == "di_beaker":
+                    if self.task_state.has_cleaned:
+                        return place(s, "cup_rest").p
+                    return s.basket.pose.sp.p
+                if name == "basket_bath":
+                    return place(s, "instrument", BASKET_Z)
+                if name == "basket_table":
+                    raise ValueError("The mesh basket stays in the bath on the rack/UV route")
             if name in ("slide_rack", "substrate"):
                 if self.task_state.has_cleaned:
                     return s.world(np.asarray(s.layout["target_rack"]) + [0, 0, .011])
@@ -329,6 +405,17 @@ class LabEnv(BaseEnv):
 
     def target_pose(self, name):
         s = self.station
+        if (
+            s.rack_uv
+            and self.task_name == "slide_cleaning"
+            and name == "substrate"
+            and not self.task_state.has_dryer_unloaded
+        ):
+            from .wash_labware import carrier_glass
+
+            if s.batch:
+                return carrier_glass(s.objects["slide_rack"], s.batch.work_y)
+            return carrier_glass(s.objects["slide_rack"])
         if name in s.target_pose_local:
             return s.machine.get_links()[0].pose.sp * s.target_pose_local[name]
         return sapien.Pose(self.target_position(name))
@@ -437,6 +524,21 @@ class LabEnv(BaseEnv):
         }
 
     def measure_facts(self):
+        # Broad phase only. Existing force, direction and grasp tests are still
+        # required for every pair actually present in this PhysX sample.
+        contacts = self.scene.get_contacts()
+        if self.station.rack_uv:
+            pairs = set()
+            for contact in contacts:
+                a, b = (body.entity for body in contact.bodies)
+                pairs.update(((a, b), (b, a)))
+            self._measured_pairs = pairs
+        try:
+            return self._facts_from_contacts(contacts)
+        finally:
+            self._measured_pairs = None
+
+    def _facts_from_contacts(self, contacts):
         if self.task_name == "rockchip_flash":
             from .rockchip_flash.runtime import measure_facts as measure_rockchip_facts
 
@@ -458,7 +560,6 @@ class LabEnv(BaseEnv):
         # CPU PhysX returns all contacts in one query. Preserve the same pairwise
         # force criterion without re-reading every contact for every link pair.
         impulses = {}
-        contacts = self.scene.get_contacts()
         for contact in contacts:
             a, b = (body.entity for body in contact.bodies)
             sign = 1
@@ -481,7 +582,12 @@ class LabEnv(BaseEnv):
             from .edge_tool import measure_edges
             from .substrate_tray import measure_stock
             measure_edges(self, facts, contacts)
-            measure_stock(s.upstream or s, facts)
+            if s.rack_uv:
+                from .wash_labware import check_stock
+
+                check_stock(s.upstream or s, facts)
+            else:
+                measure_stock(s.upstream or s, facts)
         if self.task_name == 'fpga_test':
             from .fpga_test import measure_fpga_facts
             measure_fpga_facts(self, facts)
@@ -491,13 +597,23 @@ class LabEnv(BaseEnv):
                 spin_facts,
             )
             spin_facts(self, facts)
+            if s.rack_uv:
+                from .uv_ozone import measure_uv
+
+                measure_uv(self, facts)
             measure_drying_oven_facts(self, facts)
         elif self.task_name == "slide_cleaning":
             from .resources.bundled_assets.instruments.chemlab_runtime import (
                 cleaning_facts,
                 measure_drying_oven_facts,
             )
-            cleaning_facts(self, facts)
+
+            if s.rack_uv:
+                from .rack_route import measure_wash
+
+                measure_wash(self, facts)
+            else:
+                cleaning_facts(self, facts)
             measure_drying_oven_facts(self, facts)
         elif self.task_name == "mix_transfer":
             sample = s.objects["sample"]
@@ -581,15 +697,22 @@ class LabEnv(BaseEnv):
         if self.task_name in ("slide_cleaning", "spin_coating"):
             from .edge_tool import EdgeContacts
             self._edge_contacts = EdgeContacts(self)
+            if self.station.batch:
+                self.station.batch.prepare_drives()
 
     def _after_simulation_step(self):
         if self._edge_contacts is not None:
             contacts = self.scene.get_contacts()
-            self._edge_contacts.sample(contacts)
+            edge_contacts = contacts
+            if self.station.batch:
+                edge_contacts = self.station.batch.physics(contacts, self._edge_contacts)
+            self._edge_contacts.sample(edge_contacts)
             if self.disturbances is not None:
                 self.disturbances.sample(contacts)
 
     def _before_simulation_step(self):
+        if self.station.batch:
+            self.station.batch.drive_substep()
         from .resources.bundled_assets.instruments.vortex_mixer_genie_2.runtime import (
             update_mechanism,
         )
@@ -667,12 +790,18 @@ class LabEnv(BaseEnv):
             facts.lid_unlocked = not station.lid_locked
         self.last_facts = facts
         self.task_state.update(facts, self.control_timestep)
+        if station.batch:
+            station.batch.control(facts, self.task_state, self._edge_contacts)
         if self.task_name == "rockchip_flash":
             from .rockchip_flash.runtime import update_feedback as update_rockchip_feedback
             update_rockchip_feedback(self.station, self.task_state, facts, self.control_timestep)
             return
         if self.task_name == "spin_coating":
             self.station.coating_visual.sync(self.task_state.film_phase)
+            if self.station.rack_uv:
+                self.station.chem["uv"]["lights"].sync(
+                    facts.uv_power, self.task_state.uv_minutes, self.task_state.uv_running
+                )
         from .instrument_feedback import update_feedback
         update_feedback(self.station, self.task_state, facts, self.control_timestep)
         if self.task_name == 'fpga_test':
@@ -682,6 +811,8 @@ class LabEnv(BaseEnv):
     def evaluate(self):
         state = self.task_state
         complete = state.success and not (self.film_line and self.active_index == 0)
+        if self.station.batch:
+            complete = complete and self.station.batch.is_last
         success = torch.tensor([complete], device=self.device)
         failed = torch.tensor([state.failed], device=self.device)
         device_info = ({"board_result": state.board_result, "result_reason": state.result_reason,
@@ -722,7 +853,7 @@ class CentrifugeEnv(LabEnv):
     task_name = "centrifuge"
 
 
-@register_env(TASK_IDS["slide_cleaning"], max_episode_steps=8000)
+@register_env(TASK_IDS["slide_cleaning"], max_episode_steps=SPIN_MAX_STEPS)
 class ElmasonicS60HCleaningEnv(LabEnv):
     task_name = "slide_cleaning"
 

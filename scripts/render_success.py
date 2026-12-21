@@ -14,7 +14,14 @@ from PIL import Image, ImageDraw, ImageFont
 from sci_sim.config import TASK_IDS
 from sci_sim.env import array
 from sci_sim.instrument_feedback import update_feedback
-from sci_sim.oven_replay import OVEN_CAPTIONS, OVEN_VIEWS, PIPETTE_CAPTIONS, PIPETTE_VIEWS
+from sci_sim.oven_replay import (
+    OVEN_CAPTIONS,
+    OVEN_VIEWS,
+    PIPETTE_CAPTIONS,
+    PIPETTE_VIEWS,
+    RACK_ACTIONS,
+    rack_view,
+)
 from sci_sim.task_state import Facts, TaskState
 
 TITLES = {
@@ -56,7 +63,8 @@ ACTIONS = {
     "return_basket": "取回篮筐",
     "retrieve_carrier": "将玻片放到输出托盘",
     "load_substrate": "放置方形基片",
-    **OVEN_CAPTIONS, **PIPETTE_CAPTIONS,
+    **OVEN_CAPTIONS,
+    **PIPETTE_CAPTIONS,
     "aspirate_sample": "手动按压柱塞并取液",
     "dispense_sample": "在玻片上方模拟滴液",
     "transfer_to_plate": "移至热台",
@@ -105,7 +113,8 @@ VIEWS = {
         "retrieve_carrier": ([1.02, -0.48, 1.44], [0.38, -0.22, 0.88], 0.59),
     },
     "spin_coating": {
-        **OVEN_VIEWS, **PIPETTE_VIEWS,
+        **OVEN_VIEWS,
+        **PIPETTE_VIEWS,
         "default": ([1.03, -0.53, 1.36], [0.51, -0.15, 0.94], 0.55),
         "load_substrate": ([0.564, 0.353, 1.615], [0.304, -0.077, 0.945], 0.63),
         "aspirate_sample": ([0.68, -0.48, 1.25], [0.26, -0.31, 0.89], 0.52),
@@ -133,7 +142,16 @@ def caption(canvas, task, frame, last, speed):
     title, model = TITLES[task]
     state, step = frame["task_state"], frame["step"]
     complete = state["success"]
-    action = ACTIONS[frame["operation"] or "ready"]
+    op = frame["operation"] or "ready"
+    if frame.get("rack_uv"):
+        title, model = (
+            ("整杯清洗与烘干", "S60H / FD 56")
+            if task == "slide_cleaning"
+            else ("臭氧处理与旋涂", "PSD-UV4 / Ossila")
+        )
+        action = RACK_ACTIONS.get(op, ACTIONS.get(op, op))
+    else:
+        action = ACTIONS[op]
     if state["running"]:
         action = "运行计时" if task != "fpga_test" else "功能测试中"
     if complete:
@@ -180,6 +198,7 @@ def render(trace, output, preview):
     dest = output / (task + ".mp4")
     env = gym.make(
         TASK_IDS[task],
+        lab_config={"rack_uv": trace.get("rack_uv", False)},
         obs_mode="state_dict",
         render_mode="rgb_array",
         human_render_camera_configs={"overview": {"width": 1280, "height": 720}},
@@ -203,10 +222,18 @@ def render(trace, output, preview):
             if preview and i not in sample:
                 continue
             frame = frames[index]
+            if trace.get("rack_uv"):
+                frame = dict(frame, rack_uv=True)
             base.set_state_dict(frame["state"])
             state = TaskState(**frame["task_state"])
             if task == "spin_coating":
                 base.station.coating_visual.sync(state.film_phase)
+                if trace.get("rack_uv"):
+                    base.station.chem["uv"]["lights"].sync(
+                        state.uv_armed and not state.uv_switched_off,
+                        state.uv_minutes,
+                        state.uv_running,
+                    )
             if base.station.appearance.screen is not None:
                 update_feedback(base.station, state, Facts())
             views = VIEWS[task]
@@ -215,6 +242,8 @@ def render(trace, output, preview):
                 if index < min(90, last // 10)
                 else views.get(frame["operation"], views["default"])
             )
+            if trace.get("rack_uv"):
+                eye, target, fov = rack_view(task, frame["operation"], (eye, target, fov))
             if task == "centrifuge" and frame["operation"] in ("load_sample", "load_balance"):
                 obj = base.station.objects[frame["operation"][5:]].pose.sp
                 if obj.p[0] > -0.09 and obj.p[1] > -0.22 and obj.p[2] < 1.18:

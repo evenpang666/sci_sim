@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玻片批处理与邻片检查 · Sci-Sim</title>
+<style>
+:root{color-scheme:light;--ink:#142d3d;--sub:#456170;--navy:#102031;--line:#cfdfe2;--teal:#006960;--mint:#65f2d5;--bg:#f4f7f7;--red:#aa3d26;font:16px/1.62 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{border-top:5px solid #08887e;background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1280px,94vw);margin:auto}header>.wrap{padding:32px 0 27px}.brand,.rec{font-size:13px;font-weight:650;color:var(--teal);letter-spacing:.07em}.rec{float:right;color:var(--sub);letter-spacing:0}
+h1{font-size:clamp(27px,3.6vw,46px);letter-spacing:-1.4px;line-height:1.24;margin:10px 0 12px}h2{font-size:25px;letter-spacing:-.5px;margin:0}p{margin:4px 0;color:var(--sub)}header p{max-width:75ch}button,select{border:1px solid var(--line);background:white;color:var(--ink);padding:8px 14px;font:inherit;font-size:14px;border-radius:7px;cursor:pointer}button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true],button.picked{background:var(--teal);border-color:var(--teal);color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ee912a;outline-offset:2px}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:28px 0}.stat{background:white;padding:15px 20px}.stat b{display:block;font-size:27px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}.stat span{font-size:14px;color:var(--sub)}
+section{margin:34px 0 48px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.space{flex:1}.videos,.inspect{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(260px,1fr);background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}video{width:100%;aspect-ratio:16/9;display:block;background:var(--navy)}.nav{position:relative;min-height:0}.scroll{position:absolute;inset:10px 6px;overflow:auto;scrollbar-width:thin}.scroll button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:6px;padding:10px 12px;line-height:1.52}.scroll button:hover{background:#eaf5f3;color:#096b64}.scroll button b{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;opacity:.84}.tip{font-size:14px;margin:13px 0 0}
+.inspect{grid-template-columns:minmax(0,2.45fr) minmax(310px,1fr)}.view{position:relative;background:var(--navy);padding:12px 12px 16px;color:#e9f2fa}.view p{color:#adbbcb;font-size:13px;margin:0 7px}.canvas{width:100%;height:clamp(340px,38vw,465px);display:block;touch-action:none;cursor:grab}.canvas:active{cursor:grabbing}.toggles{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}.toggles button{background:#22394b;border-color:#425564;color:white}.toggles button:hover{border-color:var(--mint)}.choices{padding:20px 22px;overflow:hidden}.choices select{width:100%;font-size:15px}.metric{margin:14px 0;line-height:1.5}.metric b{font-size:34px;color:var(--teal);display:block;font-variant-numeric:tabular-nums}.warning{color:var(--red);font-weight:650}.legend{font-size:13px;font-weight:500;display:flex;flex-wrap:wrap;gap:12px;margin:4px 10px}.legend span::before{display:inline-block;content:'';width:9px;height:9px;border-radius:1px;margin-right:6px;background:var(--color)}input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0}#dt,#when{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}#track{width:100%;height:72px;display:block}#dist{font-size:15px;min-height:50px}#witness{font-size:13px}.rows{overflow:auto;border-radius:9px;border:1px solid var(--line);background:white;margin-top:14px}table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums;font-size:15px}th,td{text-align:left;padding:12px 20px;border-bottom:1px solid #e0e9eb}th{background:#e3eeee;font-size:14px}tr:last-of-type td{border-bottom:0}a{color:var(--teal);text-underline-offset:4px}footer{padding:25px 0 55px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}.small{font-size:14px}
+@media(max-width:880px){.videos,.inspect{grid-template-columns:1fr}.nav{min-height:188px}.numbers{grid-template-columns:repeat(2,1fr)}.toolbar h2{flex-basis:100%}.toolbar .space{display:none}.stat{padding:12px}.stat b{font-size:23px}.stat span{font-size:13px}.rec{display:none}h2{font-size:22px}.choices{padding:16px}button{font-size:13px;padding:7px 10px}section{margin:20px 0 33px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="rec" id="spec"></span><div class="brand">SCI-SIM　 /　钙钛矿薄膜制备仿真</div>
+<h1>整架清洗和烘干，逐片处理和成膜</h1>
+<p id="lead"></p></div></header>
+<main class="wrap">
+<div id="numbers" class="numbers"></div>
+<section>
+<div class="toolbar" id="controls"><h2>整线记录</h2><span class="space"></span></div>
+<div class="videos"><video playsinline controls preload="metadata" id="movie" aria-label="多片玻片批处理视频"></video><nav class="nav"><div class="scroll" id="chapters"></div></nav></div>
+<p class="tip" id="basis"></p>
+<p class="tip">整线回放标明加速倍率，仿真已缩短工艺时间。邻片检查同时显示实测画面和碰撞体投影。<a id="access" hidden>查看两种排布下先取中间片的结果</a></p>
+</section>
+<section id="inspect">
+<div class="toolbar"><h2>检查指垫与邻片的间隙</h2><span class="space"></span><span class="small">以圆架为坐标系　 /　每个物理步 4.17 ms</span></div>
+<div class="inspect">
+<div class="view">
+<div class="legend"><span style="--color:#ffc475">目标片</span><span style="--color:#63efd5">同架玻片</span><span style="--color:#a4caff">指垫</span><span style="--color:#ff907d">发生接触</span><span style="--color:#fff">最近点</span></div>
+<canvas id="scene" class="canvas" aria-label="玻片与指垫的三维碰撞几何，可拖动旋转"></canvas>
+<div class="toggles"><button id="iso">斜视</button><button id="side">沿槽看</button><button id="top">俯视</button><button id="zoom">放大最近点</button><button id="pad">隐藏指垫</button></div>
+</div>
+<div class="choices">
+<select name="case" aria-label="选择取放动作或对照实验" id="which"></select>
+<div class="metric"><span id="kind"></span><b id="reading"></b><p id="finding" class="small"></p></div>
+<div id="when"></div>
+<canvas id="track" aria-label="所选时段的三维最短间隙曲线"></canvas>
+<input type="range" min="0" step="1" value="0" id="time" aria-label="物理步">
+<div class="toolbar"><button id="prev" aria-label="前一物理步">−1 步</button><button id="critical">关键时刻</button><button id="next" aria-label="后一物理步">+1 步</button><span class="space"></span><span id="dt"></span></div>
+<div id="dist"></div><p id="witness"></p><button id="goto" hidden style="margin-top:12px">在视频中查看此步</button></div></div>
+<p class="tip">拖动左图旋转视角，或用滑块逐步查看。白线连接三维空间的最近点。点击“在视频中查看此步”，可定位到这个物理步所在的 20 Hz 控制帧。图中只画实测位姿下的玻片与指垫碰撞体，支持面网格每格 5 mm。投影重合不一定有接触，接触记录以物理求解器为准。</p>
+</section>
+<section id="spacing" hidden>
+<div class="toolbar"><h2>槽位间隔与取放余量</h2><span class="space"></span><span class="small" id="scenario"></span></div>
+<p>只将两只指垫的记录轨迹沿圆架横向移向下一槽，查看指垫和架上邻片的最小三维间隙。玻片和圆架均保持各自的原始轨迹。</p>
+<div class="toolbar" id="offsets" role="group" aria-label="选择指垫向下一槽偏移的距离" style="margin-top:15px"></div>
+<div class="rows"><table><thead><tr><th>批次</th><th>圆架槽号</th><th>装架腕角</th><th>带载关节上限</th><th>装架最小间隙</th><th>出架最小间隙</th></tr></thead><tbody id="gaps"></tbody></table></div>
+<p class="tip">比较槽位时请保持片数、装架腕角和带载关节上限一致。0 mm 取自实际仿真，其余选项只复算几何。间隙为零表示碰撞体接触或重叠。计算不含夹取修正、插槽限制及受力变化，不能用作实机误差限。</p>
+</section>
+<section><h2 id="tableTitle">每片玻璃的去向</h2><div class="rows"><table><thead><tr><th>储片位</th><th>圆架槽号</th><th>入臭氧仪</th><th>开始旋涂</th><th>成膜</th><th>成品位</th><th>最终中心偏差</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="tip">表内时间为同一条仿真时间轴上的分和秒。中心偏差以各自的成品槽为基准。所有薄膜外观均为工艺状态示意。</p></section>
+<footer>四台 UR7e 使用已知位姿和接触信息。间隙统计覆盖取放过程中的指垫碰撞体，整机额外检查接触力。单次模拟不能推断实物容差、膜层质量或批量成功率。<br>视频和本页可在同一文件夹内离线查看。<a href="clearances.csv">下载间隙记录</a>　<a href="summary.json" id="summaryLink">查看批次结果</a></footer>
+</main>
+<script>
+"use strict";
+const data=/*__PAYLOAD__*/null;
+const $=id=>document.getElementById(id),mm=v=>v.toFixed(3)+" mm",tm=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t)%60).padStart(2,"0");
+if(data.accessImage){$("access").hidden=false;$("access").href=data.accessImage}
+function showRun(url){
+ const wide=url==="spaced_chain.mp4", s=wide?data.spacedSummary:data.summary;
+ const name=wide?"隔槽整线":data.spacedSummary?"相邻槽整线":"整线主试验";
+ const slots=s.pieces.map(q=>q.groove).join("、");
+ $("numbers").replaceChildren();$("table").replaceChildren();
+ $("tableTitle").textContent=name+" · 每片玻璃的去向";
+ $("basis").textContent="页首读数和样品表对应"+name+"，圆架第 "+slots+" 槽。"+(data.spacedSummary?"切换两部整线视频可查看各自的测量结果。":"");
+ $("summaryLink").href=wide?"spaced_summary.json":"summary.json";
+ $("summaryLink").textContent="查看"+name+"结果";
+$("spec").textContent="种子 "+s.seed+"　 /　"+s.steps.toLocaleString()+" 个控制步　 /　"+s.ticks.toLocaleString()+" 个物理步";
+$("lead").textContent=name+"使用第 "+slots+" 槽。同一个圆架装入 "+s.n+" 片玻片，整杯超声清洗后取架烘干。机械臂从外侧逐片夹起，依次完成紫外臭氧处理、移液、旋涂、退火和冷却。";
+[["朝上归位的模拟薄膜",s.n+" / "+s.n],["装架时指垫与邻片最小间隙",mm(s.minima.insert_pad_rack.mm)],["出架时指垫与邻片最小间隙",mm(s.minima.pick_pad_rack.mm)],["整架处理期间最小片间距",mm(s.minima.treat_glass_rack.mm)]].forEach(([title,v])=>{
+ const cell=document.createElement("div");cell.className="stat";let label=document.createElement("span"),num=document.createElement("b");label.textContent=title;num.textContent=v;cell.append(label,num);$("numbers").append(cell)
+});
+s.pieces.forEach(a=>{
+ const tr=document.createElement("tr");
+ for(const v of [a.stock,a.groove,tm(a.events.uv_loaded/20),tm(a.events.running/20),tm(a.annealed_at/20),a.output,mm(a.output_error_mm)]){
+ const c=document.createElement("td");c.textContent=v;tr.append(c)}
+ $("table").append(tr);
+});
+}
+if(data.spacing){
+ const {offsets_mm:offsets,rows}=data.spacing;
+ function updateOffset(j){
+  $("scenario").textContent=j?"离线几何试算　 /　偏移 "+offsets[j].toFixed(2)+" mm":"已记录轨迹　 /　未施加偏移";
+  for(const [k,b] of Array.from($("offsets").children).entries())b.setAttribute("aria-pressed",String(k===j));
+  $("gaps").replaceChildren();
+  for(const r of rows){
+   const tr=document.createElement("tr");
+   for(const v of [r.grooves.length+" 片",r.grooves.join("、"),r.wrist+"°",Math.round(r.scale*100)+"%"]){
+    const td=document.createElement("td");td.textContent=v;tr.append(td);
+   }
+   for(const stage of ["insert","pick"]){
+    const pts=r.points.filter(x=>x.stage===stage);
+    const p=pts.reduce((a,b)=>a.mm[j]<=b.mm[j]?a:b);
+    const td=document.createElement("td");
+    const n=document.createElement("strong");n.textContent=mm(p.mm[j]);
+    if(p.mm[j]===0)n.className="warning";
+    td.append(n,"　"+p.stock);tr.append(td)
+   }
+   $("gaps").append(tr);
+  }
+ }
+ offsets.forEach((v,k)=>{
+  const b=document.createElement("button");b.textContent=k?("+"+v.toFixed(2)+" mm"):"0 mm　原轨迹";
+  b.onclick=()=>updateOffset(k);$("offsets").append(b)
+ });
+ $("spacing").hidden=false;updateOffset(0);
+}
+const video=$("movie");let film=0,chapter=-1;
+function chooseFilm(i){
+ film=i;chapter=-1;showRun(data.clips[i].url);
+ if(data.clips[i].poster)video.poster=data.clips[i].poster;else video.removeAttribute("poster");
+ video.src=data.clips[i].url;
+ Array.from($("controls").querySelectorAll("button")).forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ $("chapters").replaceChildren();
+ data.clips[i].chapters.forEach(([label,t])=>{
+ const b=document.createElement("button"),v=document.createElement("b");
+ const slow=["order_review.mp4","spacing_review.mp4","pick_compare.mp4"].includes(data.clips[i].url);
+ v.textContent=tm(t)+(slow?"."+String(Math.round(t*100)%100).padStart(2,"0"):"");b.append(v,label);b.onclick=()=>{video.currentTime=t;activeChapter();video.play().catch(()=>{})};$("chapters").append(b)
+ });activeChapter()
+}
+function activeChapter(){
+ let j=0;data.clips[film].chapters.forEach((p,k)=>{if(video.currentTime+.002>=p[1])j=k});
+ if(j===chapter)return;chapter=j;
+ const nav=$("chapters"); Array.from(nav.children).forEach((b,k)=>b.classList.toggle("picked",j===k));
+ const item=nav.children[j]; if(item.offsetTop<nav.scrollTop || item.offsetTop+item.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=item.offsetTop-55
+}
+data.clips.forEach((v,i)=>{const b=document.createElement("button");b.textContent=v.label;b.onclick=()=>chooseFilm(i);$("controls").append(b)});
+chooseFilm(0);
+for(const name of ["timeupdate","loadedmetadata","seeking","seeked"])video.addEventListener(name,activeChapter);
+let q,vertices,lines,az,el,magnify=false,grip=true,drag;
+const canvas=$("scene"),selector=$("which"),slider=$("time");
+const unpack=str=>new Float32Array(Uint8Array.from(atob(str),c=>c.charCodeAt(0)).buffer);
+data.cases.forEach((a,i)=>selector.add(new Option(a.label,String(i))));
+function load(){
+ q=data.cases[+selector.value];vertices=unpack(q.vertices);lines=unpack(q.witness);
+ slider.max=q.gaps.length-1;slider.value=q.event;
+ $("kind").textContent=q.eventN?"单条接触记录峰值":q.shared?"该动作最小片间距":"本次指垫与邻片的最小间隙";
+ $("reading").style.color=q.eventN?"var(--red)":"var(--teal)";
+ $("reading").textContent=q.eventN?(q.eventN*1000).toFixed(2)+" mN":mm(q.minMm);
+ $("finding").textContent=q.eventN?(q.shared?"相邻玻片发生接触":"指垫碰到 "+q.touched.join("、"))+"，该次试验停止。":"所选动作未触发邻片接触。";
+ if(q.plannedStop){
+  $("kind").textContent="拦停前的指垫最小间隙";
+  $("reading").style.color="#93530c";
+  $("finding").textContent="预测右指垫会碰到 C1，未执行最后一段下降。实际未接触。"
+ }
+ $("pad").hidden=q.shared;grip=true;$("pad").textContent="隐藏指垫";magnify=false;$("zoom").textContent="放大最近点";
+ az=-.52;el=.35;draw()
+}
+function surface(node){
+ let w=node.clientWidth,h=node.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ node.width=Math.round(w*dpr);node.height=Math.round(h*dpr);const ctx=node.getContext('2d');ctx.scale(dpr,dpr);return [ctx,w,h]
+}
+function draw(){
+ const k=+slider.value,active=q.eventN&&q.event===k, tick=q.offset+k;
+ const [g,w,h]=surface(canvas),m=q.names.length,impact=lines.slice(k*6,k*6+6);
+ const target=magnify?[0,1,2].map(i=>(impact[i]+impact[i+3])/2):[0,-14,16];
+ const factor=Math.min(w/63,h/53)*(magnify?4.6:1);
+ const proj=(x,y,z)=>{
+  x-=target[0];y-=target[1];z-=target[2];
+  const a=-Math.sin(az)*x+Math.cos(az)*y,b=Math.cos(az)*x+Math.sin(az)*y;
+  return [w/2+factor*a,h/2-factor*(Math.cos(el)*z-Math.sin(el)*b),Math.cos(el)*b+Math.sin(el)*z];
+ };
+ function shape(ps,stroke,fill='',width=1,close=true){
+  g.beginPath();ps.forEach(([x,y],i)=>{i?g.lineTo(x,y):g.moveTo(x,y)});if(close)g.closePath();
+  if(fill){g.fillStyle=fill;g.fill()}
+  g.strokeStyle=stroke;g.lineWidth=width;g.stroke()
+ }
+ for(let a=-20;a<=20;a+=5){
+  shape([proj(a,-34,2.8),proj(a,6,2.8)],"#274054",'',.7,false);
+  shape([proj(-20,a-14,2.8),proj(20,a-14,2.8)],"#274054",'',.7,false);
+ }
+ const faces=[],labels=[];
+ q.names.forEach((name,i)=>{
+  const pad=name.startsWith("pad");if(pad&&!grip)return;
+  const points=[];
+  for(let j=0;j<8;j++){let u=((k*m+i)*8+j)*3;points.push(proj(vertices[u],vertices[u+1],vertices[u+2]))}
+  let col=pad?"#a4caff":name===q.focus?"#ffc475":"#63efd5";
+  if(active&&q.eventObjects.includes(name))col="#ff907d";
+  for(const idx of [[0,2,3,1],[4,5,7,6],[0,1,5,4],[2,6,7,3],[0,4,6,2],[1,3,7,5]]){
+   let ps=idx.map(j=>points[j]);faces.push({z:ps.reduce((sum,p)=>sum+p[2],0)/4,ps,col,pad})
+  }
+  if(!pad){let u=points.reduce((r,t)=>[r[0]+t[0]/8,r[1]+t[1]/8],[0,0]);labels.push([name,u,col])}
+ });
+ faces.sort((a,b)=>a.z-b.z);
+ for(const a of faces)shape(a.ps,a.col+(a.pad?"62":"a5"),a.col+(a.pad?"14":"18"),a.pad?.85:1.1);
+ if(!magnify && el<1.2){
+  g.font="bold 12px system-ui";g.textAlign="center";g.lineWidth=3;
+  for(const [name,[x,y],col] of labels){
+   g.strokeStyle="#122738";g.strokeText(name,x,y);g.fillStyle=col;g.fillText(name,x,y)
+  }
+ }
+ const a=proj(...impact.slice(0,3)),b=proj(...impact.slice(3,6));
+ shape([a,b],"#ffffff","",2.6,false);
+ for(const [x,y] of [a,b]){g.beginPath();g.arc(x,y,4,0,Math.PI*2);g.fillStyle='white';g.fill();g.strokeStyle='#315266';g.lineWidth=1;g.stroke()}
+ $("when").textContent="物理步 "+tick.toLocaleString()+"   /   控制步 "+Math.ceil(tick/12).toLocaleString();
+ const step=Math.ceil(tick/12),shot=q.movie;
+ $("goto").hidden=!shot||step<shot.first||step>shot.last;
+ $("dt").textContent=((k-q.event)*1000/240).toFixed(1)+" ms";
+ const score=q.gaps[k];
+ $("dist").textContent="当前三维间隙 "+(score>0&&score<.001?"< 0.001 mm":mm(score));
+ const [first,second]=q.paired[k],part=first.startsWith("pad")?({"back":"指垫背部","blade":"薄指尖","neck":"指垫连接部"})[first.split('_')[1]]:first;
+ $("witness").textContent=part+" ↔ "+second+"　 /　 "+(q.focus?"目标 "+q.focus:"整架");
+ const [ctx,width,height]=surface($("track"));let limit=Math.max(1,Math.max(...q.gaps));
+ let px=i=>2+i*(width-4)/(q.gaps.length-1),py=value=>height-4-(height-11)*value/limit;
+ ctx.fillStyle="#ecf4f4";ctx.fillRect(0,0,width,height);
+ ctx.beginPath();q.gaps.forEach((v,j)=>ctx.lineTo(px(j),py(v)));ctx.strokeStyle="#008b7a";ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle=q.eventN?"#b2422c":"#c17532";ctx.fillRect(px(q.event)-.65,0,1.3,height);
+ ctx.fillStyle="#0c3246";ctx.beginPath();ctx.arc(px(k),py(score),4,0,Math.PI*2);ctx.fill()
+}
+$("goto").onclick=()=>{
+ const shot=q.movie, i=data.clips.findIndex(v=>v.url===(shot?.url||"collision_review.mp4"));
+ if(i<0||!shot)return;
+ const step=Math.ceil((q.offset+Number(slider.value))/12);
+ if(step<shot.first||step>shot.last)return;
+ video.pause();
+ if(film!==i)chooseFilm(i);
+ video.currentTime=(shot.frame+(step-shot.first)*(shot.stride||1)+.5)/20;
+ activeChapter();video.scrollIntoView({block:"center"});video.focus({preventScroll:true})
+};
+selector.onchange=load;slider.oninput=draw;
+$("prev").onclick=()=>{slider.stepDown();draw()};$("next").onclick=()=>{slider.stepUp();draw()};
+$("critical").onclick=()=>{slider.value=q.event;draw()};
+$("iso").onclick=()=>{az=-.52;el=.35;draw()};$("side").onclick=()=>{az=0;el=0;draw()};$("top").onclick=()=>{az=-Math.PI/2;el=Math.PI/2;draw()};
+$("zoom").onclick=()=>{magnify=!magnify;$("zoom").textContent=magnify?"显示全景":"放大最近点";draw()};
+$("pad").onclick=()=>{grip=!grip;$("pad").textContent=grip?"隐藏指垫":"显示指垫";draw()};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,az,el]};
+canvas.onpointermove=e=>{if(!drag)return;az=drag[2]-(e.clientX-drag[0])*.009;el=Math.max(-1.53,Math.min(1.57,drag[3]+(e.clientY-drag[1])*.01));draw()};
+canvas.onpointerup=canvas.onpointercancel=()=>{drag=null};window.addEventListener('resize',draw);load();
+</script>
+</body></html>

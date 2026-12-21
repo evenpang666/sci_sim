@@ -22,8 +22,8 @@ robot:
 instruments:
   default: bundled
   models: [vortex_mixer_genie_2, thermal_cycler_biorad_c1000, centrifuge_eppendorf_5430]
-  slide_cleaning: ChemLab_Elmasonic_S60H_with_timed_cleaning_proxy
-  spin_coating: ChemLab_Ossila_Spin_Coater_with_timed_spin_proxy
+  slide_cleaning: Elmasonic_S60H_indirect_beaker_then_Binder_FD56_loaded_rack
+  spin_coating: Novascan_PSD_UV4_then_Ossila_L2001A3_then_IKA_RCT
   fpga_test: procedural_carrier_fixture_with_power_and_jtag_plugs
   fpga_configuration_seconds: 1.0
   fpga_functional_test: timed_proxy_followed_by_power_off
@@ -31,6 +31,14 @@ instruments:
   rockchip_process: Debian_update_img_emmc_flash_and_first_boot_proxies
   rockchip_fault_scenarios: [success, not_recognized, flash_failure, boot_failure]
   rockchip_expert_and_collection: not_implemented
+film:
+  default_route: rack_uv
+  selected_upright_glass_mm: [25, 25, 2]
+  stock: {slots: 15, default: C2}
+  carrier: {diameter_mm: 64, grooves: 13, working_groove: 2, post_top_mm: 180}
+  beaker: {model: Borosil_1070024, capacity_ml: 500, liquid: deionized_water, initial_ml: 300}
+  uv: {preset_minutes: 15, closed_wait_minutes: 5, simulated_seconds_per_minute: 1}
+  optional_obstacles: none
 tasks:
   - SciSim-MixTransfer-v0
   - SciSim-ThermalCycler-v0
@@ -48,6 +56,7 @@ collection:
   control_hz: 20
   simulation_hz: 240
   horizon_steps: 8000
+  glass_task_horizon_steps: 11000
   planner: MPlib_RRTConnect_and_screw
   scheduling: sequential_dual_arm
   fixture_xy_jitter_m: 0.018

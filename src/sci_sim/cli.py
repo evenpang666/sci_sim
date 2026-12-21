@@ -37,10 +37,32 @@ def main(argv=None):
     film.add_argument("--stride", type=int,
                       help="Trace every N steps (10 normally, 1 for obstacle/action diagnostics)")
     film.add_argument("--no-trace", action="store_true")
+    film.add_argument(
+        "--legacy", action="store_true", help="Reproduce the pre-rack single-glass workflow"
+    )
     film.add_argument("--separate-scenes", action="store_true",
                       help="Use two independent benches and transfer the measured tray pose at reset")
-    film.add_argument("--stock-slot", default="C2", type=str.upper,
-                      help="Select a bare glass from the full source tray (A1 through E3)")
+    film.add_argument(
+        "--stock-slot",
+        default="C2",
+        type=str.upper,
+        help="Select one upright glass from the loaded comb (A1 through E3)",
+    )
+    batch = commands.add_parser("film-batch", help="One physical wash and dry, then coat each glass")
+    batch.add_argument("--seed", type=int, default=42)
+    batch.add_argument("--stock-slots", nargs="+", default=["C1", "C2", "C3"], type=str.upper)
+    batch.add_argument("--grooves", nargs="+", type=int, help="Increasing channel numbers 1 through 13, counted from the front. Physical access is checked while planning")
+    batch.add_argument("--output-slots", nargs="+", type=str.upper)
+    batch.add_argument("--output", type=Path, required=True, help="A new result directory")
+    batch.add_argument("--replay-actions", type=Path)
+    probes = batch.add_mutually_exclusive_group()
+    probes.add_argument("--probe-gap", action="store_true", help="Diagnostic only, fill between occupied grooves last")
+    probes.add_argument("--probe-middle", action="store_true", help="Diagnostic only, attempt buried glass first")
+    batch.add_argument("--carry-scale", type=float, default=0.6,
+                       help="Velocity and acceleration limit factor for the shared rack and cup")
+    batch.add_argument("--insert-tilt", type=float, default=6, help="Wrist pitch in degrees for stock-to-rack transfers (0 to 15)")
+    batch.add_argument("--soft-seat", action="store_true", help="Smaller landing gap and slower release")
+    batch.add_argument("--stepped", action="store_true", help="Diagnostic: hold targets for 12 ticks")
     commands.add_parser("catalog", help="List tasks, robots, instruments and source URLs")
     assets = commands.add_parser("prepare-assets", help="Download and assemble official arm assets")
     assets.add_argument("--robots", nargs="+", choices=ROBOTS, default=list(ROBOTS))
@@ -116,6 +138,20 @@ def main(argv=None):
             file=sys.stderr,
         )
         return 2
+    if args.command == "film-batch":
+        from .film_batch import recipe, run_batch
+
+        try:
+            samples = recipe(args.stock_slots, args.grooves, args.output_slots)
+            ok = run_batch(samples, args.seed, args.output, replay=args.replay_actions,
+                           middle_probe=args.probe_middle, gap_probe=args.probe_gap,
+                           smooth=not args.stepped, insertion_tilt=args.insert_tilt,
+                           carry_scale=args.carry_scale, soft_seat=args.soft_seat)
+        except (FileExistsError, ValueError) as err:
+            parser.error(str(err))
+        if not ok:
+            raise SystemExit(1)
+        return
     if args.command == "film":
         from .film import run_film
         diagnostic = args.obstacles != "none" or args.replay_actions or args.save_actions
@@ -132,10 +168,19 @@ def main(argv=None):
         stride = args.stride if args.stride is not None else (1 if diagnostic else 10)
         if stride < 1:
             parser.error("--stride must be positive")
-        if not run_film(args.seed, args.output or out, stride, not args.no_trace, args.stock_slot,
-                        connected=not args.separate_scenes, obstacles=args.obstacles,
-                        save_actions=args.save_actions, replay_actions=args.replay_actions,
-                        replay_from_coating=args.replay_from_coating):
+        if not run_film(
+            args.seed,
+            args.output or out,
+            stride,
+            not args.no_trace,
+            args.stock_slot,
+            connected=not args.separate_scenes,
+            obstacles=args.obstacles,
+            rack_uv=False if args.legacy else None,
+            save_actions=args.save_actions,
+            replay_actions=args.replay_actions,
+            replay_from_coating=args.replay_from_coating,
+        ):
             raise SystemExit(1)
         return
     if args.command == "catalog":
@@ -159,13 +204,22 @@ def main(argv=None):
             print(str(error), file=sys.stderr)
             return 2
         return 0
-    config = replace(LabConfig(), robot=args.robot, width=args.width, height=args.height,
-                     max_steps=SPIN_MAX_STEPS if getattr(args, "task", None) == "spin_coating" else LabConfig.max_steps,
-                     randomize=not args.no_randomize, layout=getattr(args, "layout", "single"),
-                     instruments=args.instruments,
-                     plate_alignment_mode=args.plate_alignment_mode,
-                     rockchip_scenario=args.rockchip_scenario,
-                     interactive=args.command in ("teleop", "xbox"))
+    config = replace(
+        LabConfig(),
+        robot=args.robot,
+        width=args.width,
+        height=args.height,
+        max_steps=SPIN_MAX_STEPS
+        if getattr(args, "task", None) in ("slide_cleaning", "spin_coating")
+        else LabConfig.max_steps,
+        rack_uv=True,
+        randomize=not args.no_randomize,
+        layout=getattr(args, "layout", "single"),
+        instruments=args.instruments,
+        plate_alignment_mode=args.plate_alignment_mode,
+        rockchip_scenario=args.rockchip_scenario,
+        interactive=args.command in ("teleop", "xbox"),
+    )
     if args.command == "collect":
         if sys.version_info < (3, 12):  # noqa: UP036 - package still supports Python 3.10
             parser.error("LeRobot 0.7.0 requires Python 3.12; use the documented Linux environment")
