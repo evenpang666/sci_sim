@@ -67,9 +67,10 @@ class EEFController:
     ):
         if frame not in ("station", "world", "base"):
             raise ValueError("frame must be station, world, or base")
-        if active_arm not in (0, 1):
-            raise ValueError("active_arm must be 0 or 1")
         self.env = env.unwrapped if hasattr(env, "unwrapped") else env
+        self.arm_count = len(self.env.agent.agents)
+        if not 0 <= active_arm < self.arm_count:
+            raise ValueError("active_arm must index an arm in the scene")
         self.frame = frame
         self.active_arm = active_arm
         self.normal_translation_speed = float(normal_translation_speed)
@@ -77,7 +78,7 @@ class EEFController:
         self.normal_gripper_speed = float(normal_gripper_speed)
         self.precision_scale = float(precision_scale)
         self.state = ControlState.PAUSED
-        self.gripper_values = [0.0, 0.0]
+        self.gripper_values = [0.0] * self.arm_count
         self.target_joints: dict[int, np.ndarray] = {}
         self._planners: dict[int, mplib.Planner] = {}
         self._arm_indices: dict[int, list[int]] = {}
@@ -95,6 +96,8 @@ class EEFController:
         both buttons holds the current value, so the amount of opening is
         controlled by how long LB/RB is held rather than by a binary jump.
         """
+        if command.state == ControlState.PAUSED:
+            return
         direction = int(command.close_gripper) - int(command.open_gripper)
         if direction == 0:
             return
@@ -107,11 +110,21 @@ class EEFController:
 
     @property
     def global_arm_index(self) -> int:
-        return self.env.active_index * 2 + self.active_arm
+        return self.active_arm
+
+    @property
+    def station_index(self) -> int:
+        return self.active_arm // 2
+
+    @property
+    def arm_label(self) -> str:
+        task = self.env.station_tasks[self.station_index]
+        side = "left" if self.active_arm % 2 == 0 else "right"
+        return f"{self.active_arm + 1}/{self.arm_count} {task}/{side}"
 
     @property
     def agent(self):
-        return self.env.active_agents[self.active_arm]
+        return self.env.agent.agents[self.active_arm]
 
     @property
     def active_robot(self):
@@ -129,7 +142,7 @@ class EEFController:
         if self.frame == "world":
             return sapien.Pose()
         if self.frame == "station":
-            return sapien.Pose(self.env.origins[self.env.active_index], [1, 0, 0, 0])
+            return sapien.Pose(self.env.origins[self.station_index], [1, 0, 0, 0])
         return _pose(self.active_robot.pose)
 
     def _actual_world_pose(self) -> sapien.Pose:
@@ -141,7 +154,7 @@ class EEFController:
     def _make_planner(self, arm_index: int) -> mplib.Planner:
         if arm_index in self._planners:
             return self._planners[arm_index]
-        agent = self.env.active_agents[arm_index]
+        agent = self.env.agent.agents[arm_index]
         names = [joint.name for joint in agent.robot.get_active_joints()]
         planner = mplib.Planner(
             urdf=agent.urdf_path,
@@ -156,9 +169,11 @@ class EEFController:
         return planner
 
     def set_active_arm(self, arm_index: int) -> None:
-        if arm_index not in (0, 1) or arm_index == self.active_arm:
+        if not 0 <= arm_index < self.arm_count or arm_index == self.active_arm:
             return
         self.active_arm = arm_index
+        indices = self._arm_indices[arm_index]
+        self.target_joints[arm_index] = array(self.active_robot.get_qpos())[0, indices].copy()
         self._target_frame_pose = self._actual_frame_pose()
         self._target_dirty = False
         self.last_ik_status = "arm_switched"
@@ -214,7 +229,7 @@ class EEFController:
             self.last_ik_status = "held"
             return
         arm_index = self.active_arm
-        agent = self.env.active_agents[arm_index]
+        agent = self.agent
         planner = self._make_planner(arm_index)
         qpos = array(agent.robot.get_qpos())[0].astype(np.float64)
         qpos = np.clip(qpos, planner.joint_limits[:, 0], planner.joint_limits[:, 1])
@@ -265,20 +280,12 @@ class EEFController:
 
     def action(self) -> dict[str, np.ndarray]:
         result = {}
-        active_global = self.global_arm_index
-        for index, (key, agent) in enumerate(self.env.agent.agents_dict.items()):
-            if index == active_global:
-                joints = self.target_joints[index]
-                gripper = self.gripper_values[self.active_arm]
-            else:
-                names = [joint.name for joint in agent.robot.get_active_joints()]
-                indices = [names.index(name) for name in agent.arm_joint_names]
-                joints = array(agent.robot.get_qpos())[0, indices]
-                # Preserve the previous command for the other arm on the
-                # active station; distant lab arms are held open as before.
-                local = index - self.env.active_index * 2
-                gripper = self.gripper_values[local] if local in (0, 1) else 0.0
-            result[key] = np.r_[joints, gripper].astype(np.float32)
+        for index, key in enumerate(self.env.agent.agents_dict):
+            # Every arm retains its own PD target and gripper opening while
+            # another station is inspected. Selecting an arm rebases its EEF.
+            result[key] = np.r_[
+                self.target_joints[index], self.gripper_values[index]
+            ].astype(np.float32)
         return result
 
     def status(self, collision_warning: bool = False) -> ControllerStatus:
@@ -300,6 +307,10 @@ class EEFController:
         return {
             "state": status.state.value,
             "active_arm": status.active_arm,
+            "arm_count": self.arm_count,
+            "arm_label": self.arm_label,
+            "station_index": self.station_index,
+            "station_task": self.env.station_tasks[self.station_index],
             "frame": status.frame,
             "ik_status": status.ik_status,
             "target_pose": _pose_dict(status.target_pose),

@@ -133,9 +133,10 @@ uv pip install --python .venv/bin/python -e '.[sim,planning,teleop]'
 sci-sim xbox --probe
 sci-sim xbox --task thermal_cycler --robot ur7e --arm left \
   --collision-policy report --record outputs/teleop/thermal_42
+sci-sim xbox --task film --robot ur7e --seed 42 --no-randomize
 ```
 
-默认从暂停开始，A 键循环切换暂停、普通控制和 0.1 倍速度的精细控制。完整按键、死区、碰撞记录和已知限制见 [Xbox 遥操作说明](docs/XBOX_TELEOP.md)。
+默认从暂停开始，A 键循环切换暂停、普通控制和 0.1 倍速度的精细控制。film 场景包含清洗与旋涂两站共四只手臂，X/Y 分别循环选择上一只/下一只；RS 或 C 切换碰撞体积显示。完整按键、死区、碰撞记录和已知限制见 [Xbox 遥操作说明](docs/XBOX_TELEOP.md)。
 
 每次尝试按种子重新采样器械、试管架和烧杯的 XY 位置（±18 mm），耗材随其支架放置，拒绝重叠和越界布局。v0 不随机化姿态、仪器类型、材料或物体质量。训练/验证/测试使用不同种子区间；不同数据集仍需自行避免重复使用同一 split 和种子序列。
 

@@ -30,6 +30,10 @@ def _session_metadata(base, *, task: str, robot: str, seed: int) -> dict:
         "config": base.lab_config.to_dict(),
         "initial_layout": base.initial_layout,
         "asset_metadata": base.station.asset_metadata,
+        "stations": [
+            {"task": station.task, "asset_metadata": station.asset_metadata}
+            for station in base.stations
+        ],
     }
 
 
@@ -50,12 +54,12 @@ def run_xbox(
         raise ValueError("collision_policy must be report, stop, or ignore")
     base = env.unwrapped
     source = XboxInput(device_index)
-    mapper = InputMapper()
-    controller = EEFController(env, frame=frame, active_arm=arm)
+    controller = EEFController(env, frame=frame, active_arm=base.active_index * 2 + arm)
+    mapper = InputMapper(arm_count=controller.arm_count, active_arm=controller.active_arm)
     collisions = CollisionTracker()
     recorder = TeleopRecorder(record)
     collision_view = CollisionVolumeView(base.scene)
-    markers: list[sapien.Pose] = []
+    markers: dict[int, list[sapien.Pose]] = {i: [] for i in range(controller.arm_count)}
     started = time.monotonic()
     last_tick = started
     last_status = started
@@ -64,12 +68,17 @@ def run_xbox(
     viewer = None
     try:
         viewer = base.render_human()
+        # Start with both film benches in view instead of the default viewer
+        # camera aimed at the world origin. Users can still orbit freely.
+        if base.film_line and viewer is not None:
+            viewer.set_camera_pose(base._human_render_cameras["overview"].camera.global_pose[0].sp)
         print(
             "Xbox teleop ready: A=paused/normal/precision, "
-            "X/Y=select arm, RS or C=cycle views, "
+            "X=previous arm, Y=next arm, RS or C=cycle views, "
             "Esc or Back+Start=pause. Close the viewer to exit.",
             flush=True,
         )
+        print(f"Selected arm: {controller.arm_label}", flush=True)
         while viewer is None or not viewer.closed:
             tick_start = time.monotonic()
             dt = float(np.clip(tick_start - last_tick, 1e-4, 0.1))
@@ -88,14 +97,18 @@ def run_xbox(
                     flush=True,
                 )
 
+            if command.active_arm != controller.active_arm:
+                controller.set_active_arm(command.active_arm)
+                print(f"\nSelected arm: {controller.arm_label}", flush=True)
+            arm_markers = markers[controller.active_arm]
             if command.mark:
                 marker = controller.target_frame_pose()
-                markers.append(_copy_pose(marker))
+                arm_markers.append(_copy_pose(marker))
                 recorder.add_waypoint(controller, base)
-                print(f"\nwaypoint {len(markers)} saved", flush=True)
-            if command.rewind and markers:
-                controller.set_target_frame_pose(markers[-1])
-                print(f"\nreturning to waypoint {len(markers)}", flush=True)
+                print(f"\nwaypoint {len(arm_markers)} saved for {controller.arm_label}", flush=True)
+            if command.rewind and arm_markers:
+                controller.set_target_frame_pose(arm_markers[-1])
+                print(f"\nreturning to waypoint {len(arm_markers)}", flush=True)
 
             controller.update(command, dt)
             _, _, _, _, _ = env.step(controller.action())
@@ -142,6 +155,6 @@ def run_xbox(
         **_session_metadata(base, task=task, robot=robot, seed=seed),
         "steps": steps,
         "stop_reason": stop_reason,
-        "waypoints": len(markers),
+        "waypoints": sum(len(items) for items in markers.values()),
         "task_state": base.task_state.to_dict(),
     }
