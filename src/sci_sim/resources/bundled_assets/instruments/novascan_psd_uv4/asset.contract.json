@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "asset_type_id": "instrument.novascan_psd_uv4",
+  "asset_version": "1.1.0",
+  "name_zh": "PSD-UV4 参照手动紫外臭氧仪",
+  "coverage": "articulated_rigid_body_proxy",
+  "implementation": {
+    "assembly": "sci_sim.uv_ozone",
+    "finish_and_handle": "sci_sim.uv_finish"
+  },
+  "source": {
+    "geometry": "Original procedural approximation; not manufacturer CAD",
+    "references": [
+      {
+        "url": "https://static1.squarespace.com/static/65a1800ad64a904bbb6b3c20/t/6745f9750fbad74fd26a4cc5/1732639095135/Novascan%2BPSD_PSDP_Series_Brochure%2Band%2BOptions%2BList%2B2024_2.pdf",
+        "page": 3,
+        "supports": "PSD-UV4 nominal footprint 12L x 15.5W x 10.5H inches; 4 x 4 inch grid; system weight 41 lb. The table groups several variants."
+      }
+    ],
+    "redistribution": "Reference documents and manufacturer CAD are not bundled; no additional licence is asserted"
+  },
+  "reference": {
+    "size_xyz_m": [
+      0.3937,
+      0.3048,
+      0.2667
+    ],
+    "grid_xy_m": [
+      0.1016,
+      0.1016
+    ],
+    "size_status": "Catalogue system envelope, not a dimensioned drawing for the local handles, switches or hinge"
+  },
+  "assumptions": {
+    "hinge_local_m": [
+      0,
+      0.139,
+      0.109
+    ],
+    "handle_grip_local_m": [
+      0,
+      -0.261,
+      0.076
+    ],
+    "handle_tube_radius_m": 0.008,
+    "stage_surface_local_m": [
+      0,
+      0.031,
+      0.204
+    ],
+    "open_angle_rad": 1.46,
+    "hood_mass_kg": 1.9,
+    "key_travel_m": 0.0016,
+    "rocker_half_throw_rad": 0.185,
+    "status": "All local positions, part masses, clearances, strokes, damping and friction are simulation estimates"
+  },
+  "collision": {
+    "handle": "Capsules follow the same bent centreline as the visible tube; spherical caps conservatively extend past its flat ends",
+    "hood": "Compound hollow box walls; lamp envelope is a protective box proxy",
+    "stage": "Pre-adjusted, fixed shelf; no vacuum or motorised transport"
+  },
+  "limitations": [
+    "Manufacturer nominal envelope does not validate each local feature",
+    "No UV intensity, ozone, purge flow or thermal field",
+    "No physical calibration of switch force, hinge friction or lid mass",
+    "A fixed root is used; base mass is not a measured whole-system mass"
+  ]
+}

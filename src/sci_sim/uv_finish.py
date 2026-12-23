@@ -1,12 +1,13 @@
 """Fixed chassis, engraved keycaps, bent handle and live panel light for PSD-UV4.
 
-These parts are visual meshes only. The hinge, bar contacts, switch and key
-strokes are defined by the rigid bodies in uv_ozone.
+The handle shares its centreline with compound capsule contacts. The hinge,
+switch and key strokes are defined by the rigid bodies in uv_ozone.
 """
 
 from __future__ import annotations
 
 import math
+from itertools import pairwise
 
 import numpy as np
 import sapien
@@ -91,32 +92,53 @@ def key_print(b, k, q):
     )
 
 
+def handle_centerline():
+    """Shared visual/collision centreline in the hood link frame (metres)."""
+    t = np.linspace(0, math.pi / 2, 20)
+    left = np.c_[-0.083 - 0.020 * np.cos(t), -0.241 - 0.020 * np.sin(t)]
+    xy = np.vstack([[-0.103, -0.217], left, left[::-1] * [-1, 1], [0.103, -0.217]])
+    return np.c_[xy, np.full(len(xy), 0.076)]
+
+
 def bent_handle(b, color):
-    # Two quarter bends with a straight central run. No extra gripping tab.
-    path = asset_root() / "generated" / "psd-uv4-bent-v1.obj"
+    # Two quarter bends and the central run, with contact geometry following
+    # the same tube instead of spanning empty space outside the bends.
+    centers = handle_centerline()
+    for start, end in pairwise(centers):
+        direction = end - start
+        angle = math.atan2(direction[1], direction[0])
+        b.add_capsule_collision(
+            pose=sapien.Pose((start + end) / 2, [math.cos(angle / 2), 0, 0, math.sin(angle / 2)]),
+            radius=0.008,
+            half_length=float(np.linalg.norm(direction)) / 2,
+        )
+    path = asset_root() / "generated" / "psd-uv4-bent-v2.obj"
     if not path.exists():
-        t = np.linspace(0, math.pi / 2, 20)
-        left = np.c_[-0.083 - 0.020 * np.cos(t), -0.241 - 0.020 * np.sin(t)]
-        centers = np.vstack([[-0.103, -0.217], left, left[::-1] * [-1, 1], [0.103, -0.217]])
         vertices = []
         faces = []
         n = 32
         for i, p in enumerate(centers):
             tangent = centers[min(i + 1, len(centers) - 1)] - centers[max(0, i - 1)]
-            x, y = tangent / np.linalg.norm(tangent)
+            x, y = (tangent / np.linalg.norm(tangent))[:2]
             for j in range(n):
                 a = 2 * math.pi * j / n
                 vertices.append(
                     [
                         p[0] - 0.008 * y * math.cos(a),
                         p[1] + 0.008 * x * math.cos(a),
-                        0.076 + 0.008 * math.sin(a),
+                        p[2] + 0.008 * math.sin(a),
                     ]
                 )
                 if i > 0:
                     lo = (i - 1) * n + j
                     hi = (i - 1) * n + (j + 1) % n
                     faces.extend([(lo, hi, hi + n), (lo, hi + n, lo + n)])
+        # Close the two tube ends. This is a visual repair; the capsules above
+        # provide rounded, conservative end caps for contact.
+        for offset, reverse in ((0, True), ((len(centers) - 1) * n, False)):
+            for i in range(1, n - 1):
+                triangle = (offset, offset + i, offset + i + 1)
+                faces.append(triangle[::-1] if reverse else triangle)
         _save(path, trimesh.Trimesh(vertices, faces, process=False))
     b.add_visual_from_file(str(path), material=material(color))
 

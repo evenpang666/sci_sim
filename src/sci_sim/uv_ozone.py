@@ -89,7 +89,6 @@ def _chamber(b):
     for side in (-1, 1):
         box(b, (0.0045, 0.108, 0.073), (0.1765 * side, -0.108, 0.073), (0.20, 0.225, 0.28, 1))
         box(b, (0.1715, 0.0025, 0.072), (0, -0.108 + side * 0.1055, 0.073), STEEL)
-        _bar(b, (side * 0.103, -0.2385, 0.076), 0.007, 0.0225, AL, "y", visible=False)
         _bar(b, (side * 0.103, -0.219, 0.076), 0.011, 0.003, DARK, "y")
         for sign in (-1, 1):
             _bar(
@@ -103,7 +102,6 @@ def _chamber(b):
             )
         box(b, (0.0004, 0.096, 0.063), (0.1719 * side, -0.108, 0.071), AL, collision=False)
         _bar(b, (side * 0.110, -0.004, 0.037), 0.006, 0.010, STEEL, "y", False)
-    _bar(b, HANDLE, 0.008, 0.109, AL, visible=False)
     bent_handle(b, AL)
     # 4" grid in its 5" reflector, including two ceramic sockets and return bends.
     box(b, (0.0635, 0.0635, 0.003), (0, -0.108, 0.1415), AL)
@@ -131,6 +129,8 @@ def _chamber(b):
 
 
 def build_uv(scene, s, initial):
+    from .bundled_assets import load_asset_contract
+
     builder = scene.create_articulation_builder()
     root = builder.create_link_builder()
     root.set_name(s.prefix + "uv_base")
@@ -198,6 +198,7 @@ def build_uv(scene, s, initial):
     s.chem["uv"] = {"instrument": unit, "links": links, "indices": index}
     s.chem["uv"]["lights"] = PanelLights(s)
     s.asset_metadata["auxiliary_instrument"] = {
+        **load_asset_contract("instruments/novascan_psd_uv4"),
         "model": "Novascan PSD-UV4",
         "size_xyz_m": list(SIZE),
         "specifications": "https://www.novascan.com/uv-ozone-cleaners/",
