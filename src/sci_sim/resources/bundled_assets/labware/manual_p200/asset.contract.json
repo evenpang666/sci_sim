@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "asset_type_id": "labware.manual_p200",
+  "asset_version": "1.0.0",
+  "name_zh": "P200 参照手动移液器与预装吸头",
+  "coverage": "articulated_rigid_body_proxy",
+  "implementation": {
+    "visual_and_collision": "sci_sim.pipette_asset",
+    "articulation": "sci_sim.pipette_mechanics",
+    "selected_by": "film, film-batch and spin_coating; including legacy film"
+  },
+  "source": {
+    "geometry": "Original procedural approximation; not manufacturer CAD",
+    "references": [
+      {
+        "url": "https://www.gilson.com/pub/media/docs/PIPETMAN_CLASSIC_Specifications_LT801627_A.pdf",
+        "page": 2,
+        "supports": "PIPETMAN Classic P200 F123601: nominal bare length 253 mm and mass 108 g"
+      },
+      {
+        "url": "https://www.gilson.com/pub/media/docs/PIPETMAN_Classic_User_Guide_LT801120-H.pdf",
+        "supports": "Manual first-stop aspiration and second-stop blow-out sequence"
+      }
+    ],
+    "redistribution": "No reference documents or manufacturer CAD are bundled; no additional licence is asserted"
+  },
+  "geometry": {
+    "units": "m",
+    "tip_local_m": [
+      0,
+      0,
+      -0.169
+    ],
+    "button_released_local_m": [
+      0,
+      0,
+      0.127
+    ],
+    "installed_tip_to_button_m": 0.296,
+    "installed_tip_to_button_status": "Simulation dimension; nominal bare-pipette length is not the installed-tool length",
+    "tip_fitted": true,
+    "grasp_offset_m": 0.052,
+    "rest_height_m": 0.194
+  },
+  "dynamics": {
+    "mass_status": "Derived from compound collision proxies and estimated part densities; not a measured mass or calibrated inertia",
+    "reference_bare_mass_kg": 0.108,
+    "plunger_travel_m": 0.009,
+    "spring_stiffness_n_m": 340,
+    "damping": 2,
+    "force_limit_n": 4,
+    "plunger_status": "Travel, force and damping are engineering estimates"
+  },
+  "limitations": [
+    "Fixed illustrative volume readout; no volume calibration",
+    "Tip is fitted to the body; no ejection or tip exchange",
+    "No fluid, air leakage or residual-volume model",
+    "Stand, grasp region and weight distribution are local simulation assumptions"
+  ],
+  "alternative_asset": "labware/digital_micropipette is an unused visual-only candidate, not this runtime model"
+}

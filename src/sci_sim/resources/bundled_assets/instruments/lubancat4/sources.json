@@ -1,0 +1,787 @@
+{
+  "schema_version": 1,
+  "asset": "LubanCat-4",
+  "manufacturer": "Embedfire / 野火电子",
+  "target_hardware_revision": "EBF410116V1R2_20251107",
+  "recorded_date": "2026-12-16",
+  "source_policy": {
+    "provenance": "Official manufacturer download and documentation URLs. Original archives retained in the ignored local cache.",
+    "license_status": "unresolved",
+    "redistribution_permission": false,
+    "license_evidence": "The official copyright page says 野火电子保留本项目的所有版权. No explicit license permitting redistribution of CAD or derived silk artwork was found in the retrieved archives or documentation. The hardware specification also says some source material is not open-source.",
+    "restriction": "Do not describe the downloaded CAD or derived textures as open-source. Review permission before sharing or publishing those files.",
+    "copyright_url": "https://doc.embedfire.com/linux/rk3588/quick_start/zh/latest/LICENSE.html"
+  },
+  "sources": [
+    {
+      "path": "board_v1r2.zip",
+      "url": "https://mall-ebf.oss-cn-shenzhen.aliyuncs.com/product/sync/DEMO_BOARD/LubanCat4/Datasheet/鲁班猫4_V1R2_20251107.zip",
+      "size_bytes": 2798752,
+      "sha256": "bb6a686954c02bfec711f0ddada7e73e8881f079f4000f668485b5b007460c13",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/board_v1r2.zip",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "board_all.zip",
+      "url": "https://mall-ebf.oss-cn-shenzhen.aliyuncs.com/download/Linux产品线/鲁班猫_瑞芯微系列/2-硬件资料/开发板型号/LubanCat4/LubanCat4.zip",
+      "size_bytes": 118209272,
+      "sha256": "49bbf5b6c08ffc79e2400e1a7a2b86e7c3b8fa625f3f2a7927ddad68153cb051",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/board_all.zip",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "hardware_page.html",
+      "url": "https://doc.embedfire.com/lubancat-rk/hardware/ebf_lubancat_rk_hardware/zh/latest/board/ebf_lubancat_rk.html",
+      "size_bytes": 42914,
+      "sha256": "d49bfb615f879065831e2aca7961cc8f6accae60b8a650c373c1fe20a776de8f",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/hardware_page.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "flash_guide.html",
+      "url": "https://doc.embedfire.com/linux/rk3588/quick_start/zh/latest/quick_start/flash1_img/flash1_img.html",
+      "size_bytes": 40568,
+      "sha256": "808bc1e367908317034c43f69faa863c37cc6310cbc6c5208ceb09bac03444d2",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/flash_guide.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "startup_guide.html",
+      "url": "https://doc.embedfire.com/linux/rk3588/quick_start/zh/latest/quick_start/board_startup/board_startup.html",
+      "size_bytes": 54751,
+      "sha256": "c7342dc9696d7f0681704b83c50f482de310d6bb1ee10553a7f3e3f3bcf7fc22",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/startup_guide.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "copyright.html",
+      "url": "https://doc.embedfire.com/linux/rk3588/quick_start/zh/latest/LICENSE.html",
+      "size_bytes": 18195,
+      "sha256": "482538f40709aa7ffcb69e4c2e65d7c060f2cbeb5ea81ee1c9ce8682645b9c55",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/copyright.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "spec_v1.2.2.pdf",
+      "url": "https://mall-ebf.oss-cn-shenzhen.aliyuncs.com/download/Linux产品线/鲁班猫_瑞芯微系列/2-硬件资料/开发板型号/LubanCat4/[野火]鲁班猫4开发板硬件规格书_V1.2.2.pdf",
+      "size_bytes": 5879990,
+      "sha256": "207badc8e061c0685153a7a40ffc10365f36f6973f7403c33a23034031c551e6",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/spec_v1.2.2.pdf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "v1r2_change.pdf",
+      "url": "https://mall-ebf.oss-cn-shenzhen.aliyuncs.com/download/Linux产品线/鲁班猫_瑞芯微系列/2-硬件资料/开发板型号/LubanCat4/[野火]鲁班猫4(EBF410116V1R2_20251107)硬件变更通知_20260428.pdf",
+      "size_bytes": 695454,
+      "sha256": "fb4374ba4ef560513633aac4ca490aa71e5ec7e16177f7a22743c6c14e86ccb7",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/v1r2_change.pdf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "product_download.html",
+      "url": "https://doc.embedfire.com/products/link/zh/latest/doc/product_download.html",
+      "size_bytes": 19860,
+      "sha256": "c6cda4ef0c713465ed0b57fdd3d0f08bbe07a43081ba6afaa3af6e163f5187f6",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/product_download.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "baidu_cloud.html",
+      "url": "https://doc.embedfire.com/linux/rk3588/quick_start/zh/latest/quick_start/baidu_cloud/baidu_cloud.html",
+      "size_bytes": 28607,
+      "sha256": "d50a67a4a6be08a31809f7bc228166584fb996fc2582a8d0603ed1badd287bf6",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/baidu_cloud.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "product_link_index.html",
+      "url": "https://doc.embedfire.com/products/link/zh/latest/index.html",
+      "size_bytes": 45176,
+      "sha256": "8d5f8d6651ac185a75c7af26ac7def5ec8a653b8d22db0e87ef15edca4c36d6f",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/product_link_index.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "quick_start_index.html",
+      "url": "https://doc.embedfire.com/linux/rk3588/quick_start/zh/latest/index.html",
+      "size_bytes": 26673,
+      "sha256": "c9ba8ebfa79f05081c857776aabadeb895b13de0067e507ed4ce8eb27612b82b",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/quick_start_index.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "hardware_index.html",
+      "url": "https://doc.embedfire.com/lubancat-rk/hardware/ebf_lubancat_rk_hardware/zh/latest/index.html",
+      "size_bytes": 9667,
+      "sha256": "bf833e6ae723a04847fd05f350e72932cf48c4ecb010c363af5430957cd56d0f",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/hardware_index.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "baidu_share.html",
+      "url": "https://pan.baidu.com/s/19t8AZV9SYTdjn2uObBiSGA?pwd=hslu",
+      "size_bytes": 15239,
+      "sha256": "64a5e7ed2504061ef2bfe83b9a4768fdcfca892b242144d8dde00d7a4fb31c2d",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/baidu_share.html",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "board_v1r2/EBF410116V1R2_20251107/EBF410116V1R2_位号文件_20251107.pdf",
+      "source_archive": "board_v1r2.zip",
+      "size_bytes": 876254,
+      "sha256": "58096298fee7c6ff1d7afbcdf32a79a017bf75645427b2d21fa3075a367afcc7",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/board_v1r2/EBF410116V1R2_20251107/EBF410116V1R2_位号文件_20251107.pdf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "board_v1r2/EBF410116V1R2_20251107/EBF410116V1R2_SCH_20251107.pdf",
+      "source_archive": "board_v1r2.zip",
+      "size_bytes": 991790,
+      "sha256": "ad0832b41e571cbef00ad4e4768b0072b0299d685b886a655eefe53ed3c212c8",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/board_v1r2/EBF410116V1R2_20251107/EBF410116V1R2_SCH_20251107.pdf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "board_v1r2/EBF410116V1R2_20251107/LubanCat4_DXF_TOP.dxf",
+      "source_archive": "board_v1r2.zip",
+      "size_bytes": 1821641,
+      "sha256": "9b310727df6d6bd1775b8d8dc1ab9d1ba6bcb88eaa9e444350dff1fa87ee7e5b",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/board_v1r2/EBF410116V1R2_20251107/LubanCat4_DXF_TOP.dxf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "board_v1r2/EBF410116V1R2_20251107/LubanCat4_DXF_BOT.dxf",
+      "source_archive": "board_v1r2.zip",
+      "size_bytes": 1547319,
+      "sha256": "00af448e5e590da168fa8cd23deb464ea90b1e17074e0cc6e5622271ca00f948",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/board_v1r2/EBF410116V1R2_20251107/LubanCat4_DXF_BOT.dxf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "board_v1r2/EBF410116V1R2_20251107/EBF410116V1R2_器件值_20251107.pdf",
+      "source_archive": "board_v1r2.zip",
+      "size_bytes": 833025,
+      "sha256": "67c093f91fcd47d846c7b5cfa1b8cabb4979aa240a7dbd66b8f6f2b482d8fdba",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/board_v1r2/EBF410116V1R2_20251107/EBF410116V1R2_器件值_20251107.pdf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "official_v1r2/LubanCat4(EBF410116V1R2_20251107)/DXF结构图/LubanCat4_EBF410116V1R2_DXF_20251107_BOT.dxf",
+      "source_archive": "board_all.zip",
+      "size_bytes": 1905404,
+      "sha256": "2f79035587979cff906b04abf922b2c6d8765941676353aad86f02f954614e51",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/official_v1r2/LubanCat4(EBF410116V1R2_20251107)/DXF结构图/LubanCat4_EBF410116V1R2_DXF_20251107_BOT.dxf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "official_v1r2/LubanCat4(EBF410116V1R2_20251107)/DXF结构图/LubanCat4_EBF410116V1R2_DXF_20251107_TOP.dxf",
+      "source_archive": "board_all.zip",
+      "size_bytes": 1905404,
+      "sha256": "2f79035587979cff906b04abf922b2c6d8765941676353aad86f02f954614e51",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/official_v1r2/LubanCat4(EBF410116V1R2_20251107)/DXF结构图/LubanCat4_EBF410116V1R2_DXF_20251107_TOP.dxf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "official_v1r2/LubanCat4(EBF410116V1R2_20251107)/3D模型/LubanCat 4-2D图纸.pdf",
+      "source_archive": "board_all.zip",
+      "size_bytes": 240914,
+      "sha256": "88f2c5e96a45a1e52f4f9e86a68caaeb296daea5224181ea4e438b24bf5f4b78",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/official_v1r2/LubanCat4(EBF410116V1R2_20251107)/3D模型/LubanCat 4-2D图纸.pdf",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "official_v1r2/LubanCat4(EBF410116V1R2_20251107)/3D模型/LubanCat 4-PCB 3D 文件.STEP",
+      "source_archive": "board_all.zip",
+      "size_bytes": 38017477,
+      "sha256": "8f14c9132006c7136013e8ffd373dd4a31ad18f30ddf61867e4e0b7a09e347fc",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/official_v1r2/LubanCat4(EBF410116V1R2_20251107)/3D模型/LubanCat 4-PCB 3D 文件.STEP",
+      "redistribution_license": "not established"
+    },
+    {
+      "path": "official_v1r2/LubanCat4(EBF410116V1R2_20251107)/尺寸图/LubanCat4_EBF410116V1R2_尺寸图_20251107.pdf",
+      "source_archive": "board_all.zip",
+      "size_bytes": 683580,
+      "sha256": "171a3c24d4ff42b798b41a0b8ab1c6dbec42019876a24a74991fb8ab1d8cecca",
+      "retrieved_date": "2026-12-16",
+      "local_cache": ".agents/references/lubancat4/official_v1r2/LubanCat4(EBF410116V1R2_20251107)/尺寸图/LubanCat4_EBF410116V1R2_尺寸图_20251107.pdf",
+      "redistribution_license": "not established"
+    }
+  ],
+  "version_cautions": [
+    "R1 and R2 version directories contain identical STEP bytes. Visual key placement must be crosschecked against exact V1R2 assembly/DXF; do not claim per-component revision fidelity from archive folder alone.",
+    "Small V1R2 sync archive DXFs differ from the larger download archive. Large archive V1R2 TOP/BOT DXFs are byte-identical; small archive TOP/BOT are separate layers; inspect before relying on side labels.",
+    "Archive folder names V1R2_20251107, but its independent BOT DXF contains EBF410116V1R1 and 20241026. Exact V1R2 silk fidelity is unverified. The larger archive's V1R2 TOP and BOT files are byte-identical and are not used here.",
+    "The official STEP contains optional population including SIM/miniPCIe/Wi-Fi hardware. Installed parts must be selected using V1R2 placement documents and current board photographs; archive location does not prove population."
+  ],
+  "dimensions": {
+    "nominal_board_xy_mm": [
+      85,
+      56
+    ],
+    "measured_outline_xy_mm": [
+      85.000084,
+      55.999888
+    ],
+    "basis": "BG_OUTLINE in small official DXF, crosschecked with official V1R2 dimension drawing.",
+    "dxf_declared_units": "unitless; interpreted as millimetres from dimension drawing",
+    "board_frame": "XY lower-left origin, +X toward the two USB-C receptacles, +Y toward the upper long edge; no Z datum inferred by the texture script",
+    "mounting_holes": [
+      {
+        "handle": "2B00",
+        "center_mm": [
+          23.50008,
+          3.50012,
+          0
+        ],
+        "radius_mm": 1.299997,
+        "interpretation": "mounting hole; nominal diameter 2.6 mm"
+      },
+      {
+        "handle": "2AFC",
+        "center_mm": [
+          23.50008,
+          52.500022,
+          0
+        ],
+        "radius_mm": 1.299997,
+        "interpretation": "mounting hole; nominal diameter 2.6 mm"
+      },
+      {
+        "handle": "2AFE",
+        "center_mm": [
+          81.499964,
+          3.50012,
+          0
+        ],
+        "radius_mm": 1.299997,
+        "interpretation": "mounting hole; nominal diameter 2.6 mm"
+      },
+      {
+        "handle": "2AFA",
+        "center_mm": [
+          81.499964,
+          52.500022,
+          0
+        ],
+        "radius_mm": 1.299997,
+        "interpretation": "mounting hole; nominal diameter 2.6 mm"
+      }
+    ]
+  },
+  "derived_silkscreen": {
+    "generator": "scripts/prepare_lubancat4_textures.py",
+    "input_archive_sha256": "bb6a686954c02bfec711f0ddada7e73e8881f079f4000f668485b5b007460c13",
+    "output_directory": ".agents/references/lubancat4/processed",
+    "feature_manifest": "dxf_features.json",
+    "texture_outputs": {
+      "TOP": {
+        "file": "top_silk.png",
+        "sha256": "7d2045a42bf20321aac1b87baf6b7979291604fa1ed60ffc4b218d49c11d72ac",
+        "size_px": [
+          4096,
+          4096
+        ],
+        "mode": "RGBA",
+        "foreground_rgb": [
+          255,
+          255,
+          255
+        ],
+        "nonzero_alpha_pixels": 1240602,
+        "alpha_bbox_pixels": [
+          0,
+          0,
+          4096,
+          4062
+        ],
+        "layers": [
+          "BG_SILKSCREEN_TOP",
+          "PG_SILKSCREEN_TOP"
+        ],
+        "rendered_entity_count": 813,
+        "excluded": [
+          "RD reference-designator layers",
+          "PIN layers",
+          "BG_OUTLINE"
+        ],
+        "layer_caution": "BG and PG are the source drawing's board/package silk layers. RD is an assembly reference-designator overlay and is excluded from the visual texture."
+      },
+      "BOT": {
+        "file": "bottom_silk.png",
+        "sha256": "248afbb2a316e48233f338e28b8d13b81226ef38535cce41c2c2b97cf0848bc2",
+        "size_px": [
+          4096,
+          4096
+        ],
+        "mode": "RGBA",
+        "foreground_rgb": [
+          255,
+          255,
+          255
+        ],
+        "nonzero_alpha_pixels": 1421935,
+        "alpha_bbox_pixels": [
+          25,
+          27,
+          4071,
+          4012
+        ],
+        "layers": [
+          "BG_SILKSCREEN_BOTTOM",
+          "PG_SILKSCREEN_BOTTOM"
+        ],
+        "rendered_entity_count": 1003,
+        "excluded": [
+          "RD reference-designator layers",
+          "PIN layers",
+          "BG_OUTLINE"
+        ],
+        "layer_caution": "BG and PG are the source drawing's board/package silk layers. RD is an assembly reference-designator overlay and is excluded from the visual texture."
+      }
+    },
+    "uv_mapping": {
+      "source": "Official DXF XY in mm, board-frame lower-left origin",
+      "board_nominal_mm": [
+        85,
+        56
+      ],
+      "uv": "u=x/85; v=y/56",
+      "pixel": "column=u*size; row=(1-v)*size",
+      "bottom_transform": "identity; source coordinates retained without mirror or rotation",
+      "bottom_readability": "TEXT generation flags retained by the DXF renderer. Validate from the physical underside before final UV assignment.",
+      "frame_conversion": "For a centered board, subtract (42.5, 28) mm then multiply by 0.001 to metres; no Z datum is inferred here."
+    },
+    "layer_policy": "BG_SILKSCREEN + PG_SILKSCREEN only. RD reference-designator overlay and PIN layers are excluded from visual textures; all TEXT remains available in dxf_features.json for alignment.",
+    "font_caution": "DXF STANDARD/txt style uses ezdxf font fallback; exact manufacturer typeface has not been recovered.",
+    "geometry_caution": "Main component boxes are reviewed unions of 2D package drawing primitives including stroke widths. They are alignment evidence, not physical collision envelopes. Socket Z and button face height require STEP or measurements.",
+    "provenance_license": "Derived from the official DXF; redistribution permission is unresolved.",
+    "complete_pg_evidence": {
+      "policy": "All PG primitives retained without size/closure filtering; open contours are common for real small package drawings.",
+      "counts": {
+        "TOP": {
+          "package_graphics": 749,
+          "small_package_graphics": 652
+        },
+        "BOT": {
+          "package_graphics": 887,
+          "small_package_graphics": 838
+        }
+      },
+      "reference_matching": "Nearest RD insertion to each graphic center, with up to 3 candidates/distances; heuristic only, not installed-population evidence."
+    }
+  },
+  "interaction_xy_evidence": {
+    "maskrom": {
+      "reference": "SW1",
+      "source_handles": [
+        "1EBB",
+        "1EC2"
+      ],
+      "package_center_xy_mm": [
+        73.914,
+        20.32
+      ],
+      "package_bounds": {
+        "min_mm": [
+          72.338997,
+          18.244998,
+          0
+        ],
+        "max_mm": [
+          75.489003,
+          22.395002,
+          0
+        ]
+      },
+      "z_mm": null,
+      "confidence": "XY symmetry center of official package graphics; press face height and normal require STEP or measurement."
+    },
+    "recovery": {
+      "reference": "SW2",
+      "source_handles": [
+        "1E92",
+        "1E99"
+      ],
+      "package_center_xy_mm": [
+        73.914,
+        26.543
+      ],
+      "package_bounds": {
+        "min_mm": [
+          72.338997,
+          24.467998,
+          0
+        ],
+        "max_mm": [
+          75.489003,
+          28.618002,
+          0
+        ]
+      },
+      "z_mm": null,
+      "confidence": "XY symmetry center of official package graphics; press face height and normal require STEP or measurement."
+    },
+    "on_off": {
+      "reference": "SW3",
+      "source_handles": [
+        "1E69",
+        "1E70"
+      ],
+      "package_center_xy_mm": [
+        73.914,
+        32.766
+      ],
+      "package_bounds": {
+        "min_mm": [
+          72.338997,
+          30.690998,
+          0
+        ],
+        "max_mm": [
+          75.489003,
+          34.841002,
+          0
+        ]
+      },
+      "z_mm": null,
+      "confidence": "XY symmetry center of official package graphics; press face height and normal require STEP or measurement."
+    },
+    "power_usb_c": {
+      "source_handles": [
+        "1A86"
+      ],
+      "mouth_graphic_center_xy_mm": [
+        85.944989,
+        11.4290855
+      ],
+      "mouth_graphic_bounds": {
+        "min_mm": [
+          85.8205415,
+          6.92818,
+          0
+        ],
+        "max_mm": [
+          86.0694365,
+          15.929991,
+          0
+        ]
+      },
+      "outward_axis_xy": [
+        1,
+        0
+      ],
+      "z_mm": null,
+      "confidence": "Centerline of rightmost shell end in package silkscreen; a 2D alignment reference, not a measured physical socket pose."
+    },
+    "otg_usb_c": {
+      "source_handles": [
+        "25E7"
+      ],
+      "mouth_graphic_center_xy_mm": [
+        85.944989,
+        40.39997
+      ],
+      "mouth_graphic_bounds": {
+        "min_mm": [
+          85.819983,
+          35.929976,
+          0
+        ],
+        "max_mm": [
+          86.069995,
+          44.869964,
+          0
+        ]
+      },
+      "outward_axis_xy": [
+        1,
+        0
+      ],
+      "z_mm": null,
+      "confidence": "Centerline of rightmost shell end in package silkscreen; a 2D alignment reference, not a measured physical socket pose."
+    }
+  },
+  "workflow_evidence": {
+    "maskrom_sequence": "All power disconnected; OTG Type-C to PC + RKDevTool open; hold MASKROM; insert dedicated Type-C power; release when host reports MASKROM; select update.img then upgrade for Debian/Ubuntu20. No timed 3-second rule or manual Reset.",
+    "led_feedback": "Spec Rev1.2.2 section 4.5.14 p35: PWR red constant after power; SYS green double pulse heartbeat when normal boot; programmable GPIO4_B5.",
+    "boot_feedback": "Official startup guide says first Linux startup configures machine and automatically reboots after one or two minutes. Timing in simulation must be proxy.",
+    "task_feedback": "Flash/boot timing and host/LED feedback are explicitly simulation proxies, not hardware tests."
+  },
+  "derived_pin_masks": {
+    "generator": "scripts/prepare_lubancat4_textures.py",
+    "input_archive_sha256": "bb6a686954c02bfec711f0ddada7e73e8881f079f4000f668485b5b007460c13",
+    "output_directory": ".agents/references/lubancat4/processed",
+    "texture_outputs": {
+      "TOP": {
+        "file": "top_pin.png",
+        "sha256": "234256be04188eb1306c8ab6c8be3cf52374e20368a183db58b11958060bfef9",
+        "size_px": [
+          4096,
+          4096
+        ],
+        "mode": "RGBA",
+        "foreground_rgb": [
+          255,
+          255,
+          255
+        ],
+        "nonzero_alpha_pixels": 2559644,
+        "layers": [
+          "PIN_TOP"
+        ],
+        "source_entity_count": 2889,
+        "policy_counts": {
+          "closed_pad_polygons_filled": 905,
+          "larger_circle_boundaries_only": 100,
+          "large_mechanical_circles_excluded": 14,
+          "small_circular_pads_filled": 1866,
+          "mounting_holes_excluded": 4
+        },
+        "coordinate_mapping": "same u=x/85; v=y/56 mapping as silk masks; no extra bottom mirror",
+        "caution": "Mechanical PIN-layer display mask, not copper Gerber or drill artwork. Small circles <=0.2 mm radius and closed polygons filled; larger circles <1 mm retain only the source boundary (one pixel), >=1 mm mechanical circles excluded. Hole interiors remain transparent without inventing their inner diameters. Unpopulated pads are possible."
+      },
+      "BOT": {
+        "file": "bottom_pin.png",
+        "sha256": "a484de4347d173cac8cb62231231c38b5e2135e2b01c545357f48c66591d671d",
+        "size_px": [
+          4096,
+          4096
+        ],
+        "mode": "RGBA",
+        "foreground_rgb": [
+          255,
+          255,
+          255
+        ],
+        "nonzero_alpha_pixels": 2265830,
+        "layers": [
+          "PIN_BOTTOM"
+        ],
+        "source_entity_count": 1693,
+        "policy_counts": {
+          "closed_pad_polygons_filled": 1579,
+          "larger_circle_boundaries_only": 96,
+          "large_mechanical_circles_excluded": 14,
+          "mounting_holes_excluded": 4
+        },
+        "coordinate_mapping": "same u=x/85; v=y/56 mapping as silk masks; no extra bottom mirror",
+        "caution": "Mechanical PIN-layer display mask, not copper Gerber or drill artwork. Small circles <=0.2 mm radius and closed polygons filled; larger circles <1 mm retain only the source boundary (one pixel), >=1 mm mechanical circles excluded. Hole interiors remain transparent without inventing their inner diameters. Unpopulated pads are possible."
+      }
+    },
+    "coordinate_mapping": "u=x/85; v=y/56; bottom coordinates unchanged",
+    "purpose": "Display mask from official PIN footprints for solder/pad alignment. Not fabrication copper or drill artwork.",
+    "provenance_license": "Derived from official DXF; redistribution permission remains unresolved."
+  },
+  "reference_consistency": {
+    "checked_date": "2026-12-16",
+    "status": "Provisional local review asset; exact V1R2 per-component fidelity not established",
+    "large_dxf_audit": {
+      "files": [
+        {
+          "path": ".agents/references/lubancat4/official_v1r2/LubanCat4(EBF410116V1R2_20251107)/DXF结构图/LubanCat4_EBF410116V1R2_DXF_20251107_BOT.dxf",
+          "sha256": "2f79035587979cff906b04abf922b2c6d8765941676353aad86f02f954614e51",
+          "entity_count": 4030,
+          "layers": {
+            "PIN_SOLDERMASK_TOP": 2898,
+            "PG_SILKSCREEN_TOP": 744,
+            "RD_SILKSCREEN_TOP": 325,
+            "BG_SILKSCREEN_TOP": 61,
+            "RKI_ALL": 1,
+            "BG_OUTLINE": 1
+          },
+          "revision_texts": []
+        },
+        {
+          "path": ".agents/references/lubancat4/official_v1r2/LubanCat4(EBF410116V1R2_20251107)/DXF结构图/LubanCat4_EBF410116V1R2_DXF_20251107_TOP.dxf",
+          "sha256": "2f79035587979cff906b04abf922b2c6d8765941676353aad86f02f954614e51",
+          "entity_count": 4030,
+          "layers": {
+            "PIN_SOLDERMASK_TOP": 2898,
+            "PG_SILKSCREEN_TOP": 744,
+            "RD_SILKSCREEN_TOP": 325,
+            "BG_SILKSCREEN_TOP": 61,
+            "RKI_ALL": 1,
+            "BG_OUTLINE": 1
+          },
+          "revision_texts": []
+        }
+      ],
+      "conclusion": "Both filenames contain top-side-only geometry: no BOTTOM layers and no EBF/2025/2024/2023 text matches in modelspace or block definitions. Identical hashes alone were insufficient to reject them; layer inspection establishes no independent underside is available from this pair.",
+      "usable_scope": "Alternative official top-side silk/package/solder-mask reference, not an independent top/bottom pair.",
+      "pin_layer_difference": "Large archive uses PIN_SOLDERMASK_TOP, not PIN_TOP. Its apertures have different extents; they must not be interpreted as physical drill or copper diameters.",
+      "comparison_with_selected_small_top": {
+        "larger_only_reference_labels": [
+          "C100",
+          "C109",
+          "C110",
+          "C111",
+          "C112",
+          "C113",
+          "C428",
+          "C453",
+          "C465",
+          "C468",
+          "C470",
+          "C520",
+          "C66",
+          "C67",
+          "C68",
+          "C70",
+          "D32",
+          "D49",
+          "D50",
+          "D51",
+          "D52",
+          "D53",
+          "L15",
+          "Q16",
+          "R11",
+          "R274",
+          "R33",
+          "R34",
+          "R36",
+          "R6",
+          "U20"
+        ],
+        "small_only_reference_labels": [
+          "C11",
+          "C35",
+          "C36",
+          "C37",
+          "C388",
+          "C390",
+          "C47",
+          "C48",
+          "C49",
+          "C50",
+          "C513",
+          "C77",
+          "C8",
+          "C9",
+          "D13",
+          "D14",
+          "L1",
+          "L20",
+          "R22",
+          "R24",
+          "R25",
+          "R3",
+          "R4",
+          "R45",
+          "SS5",
+          "SS6",
+          "U2"
+        ],
+        "caution": "These are text-reference-set differences, not a measured component-population delta. Text insertion alignment and drawing styles differ.",
+        "critical_contact_geometry": {
+          "power_usb_c_mouth_centerline_xy_mm": [
+            85.944989,
+            11.4290855
+          ],
+          "otg_usb_c_mouth_centerline_xy_mm": [
+            85.944989,
+            40.39997
+          ],
+          "result": "Both mouth line center coordinates match exactly in raw polyline vertices. Whole-primitive bbox comparison is invalid for OTG because the larger drawing joins its mouth edge with an additional lower leg.",
+          "maskrom_contours": "Both left and right package contour bounds match exactly.",
+          "recovery_left_contour": "Bounds match exactly.",
+          "on_off_left_contour": "Large drawing shifts this contour +0.039675 mm along Y; exact package population/pose not asserted.",
+          "board_outline": "BG_OUTLINE vertices and bulges match the selected small drawing."
+        }
+      }
+    },
+    "v1r2_change_notice": {
+      "source": "v1r2_change.pdf",
+      "source_sha256": "fb4374ba4ef560513633aac4ca490aa71e5ec7e16177f7a22743c6c14e86ccb7",
+      "declared_pcb_revision": "EBF410116V1R2 20251107",
+      "previous_software_compatible_revision": "EBF410116V1R1 20250311",
+      "changes": [
+        {
+          "item": 1,
+          "description": "VCC_5V0 and VCC5V0_USB power current-limit circuitry changed; VCC_5V0 directly supplies USB power after revision."
+        },
+        {
+          "item": 2,
+          "description": "Input overvoltage protection added, documented cutoff 5.95 V."
+        },
+        {
+          "item": 3,
+          "description": "VCC_3V3_S0 current-limiting electronic switch replaced by PMOS switch."
+        },
+        {
+          "item": 4,
+          "description": "Ethernet L18 changed to 4.7 uH; two 10 uF capacitors added to 1V05_PHY."
+        },
+        {
+          "item": 5,
+          "description": "3.3 V/5 V interface ESD parts changed to D2315-3R3 and D2315-5R0B, mainly buttons and MIPI CSI interfaces."
+        },
+        {
+          "item": 6,
+          "description": "RTC alarm timed-start circuitry added."
+        },
+        {
+          "item": 7,
+          "description": "Two 470 ohm audio-channel pull-down resistors added to GND."
+        }
+      ],
+      "mechanical_inference": "The notice describes circuit and small-component changes and does not document relocation/replacement of board outline, mounting holes, USB-C shells, switches or other large mechanical connectors. Therefore no specific missing major mechanical part can be asserted from this notice. The reused 20230612 STEP cannot establish updated passive/ESD/protection/RTC component population or exact package markings.",
+      "inference_limit": "This absence in the notice is not proof that every major mechanical detail is unchanged; final revision acceptance still needs exact board photographs or revised CAD."
+    },
+    "matrix": [
+      {
+        "reference": "Official STEP in V1R2 folder",
+        "evidence": "SHA matches R1 STEP; PCB root name LubanCat 4-PCB-20230612; 29 CAD parts, 26 retained after optional indices 20/24/25 excluded.",
+        "supports": "Editable major mechanical envelopes and source assembly placement.",
+        "unresolved": "Exact V1R2 population, package markings and small-component changes."
+      },
+      {
+        "reference": "Small sync archive independent TOP/BOT DXF",
+        "evidence": "Different file hashes and independent side layers; bottom literal EBF410116V1R1/20241026.",
+        "supports": "Selected two-sided XY drawing and reproducible source-derived silk/PIN masks.",
+        "unresolved": "Bottom exact V1R2 fidelity; top has differences from alternate official top."
+      },
+      {
+        "reference": "Large archive TOP/BOT DXF filenames",
+        "evidence": "Same hash; after inspection both contain only top-side layers; no revision/date text.",
+        "supports": "Alternative top drawing and crosschecks of contact centerlines and unchanged board outline.",
+        "unresolved": "No independent underside and no in-file revision declaration; cannot replace entire pair."
+      },
+      {
+        "reference": "V1R2 placement and value PDFs in small archive",
+        "evidence": "Text explicitly EBF410116V1R2 and 20251107.",
+        "supports": "Revision-specific reference designators and circuit placement comparison.",
+        "unresolved": "Not mechanical 3D models or calibrated photos; current source mesh not fully rebuilt from these sheets."
+      },
+      {
+        "reference": "V1R2 change notice",
+        "evidence": "Seven documented electrical/small-component changes; software compatibility with V1R1 20250311.",
+        "supports": "Known scope of declared circuit changes.",
+        "unresolved": "No complete revised 3D assembly or exact current silkscreen."
+      }
+    ]
+  }
+}

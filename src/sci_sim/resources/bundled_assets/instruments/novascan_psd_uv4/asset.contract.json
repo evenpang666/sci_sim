@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "asset_type_id": "instrument.novascan_psd_uv4",
+  "asset_version": "2.1.0",
+  "name_zh": "Novascan PSD-UV4 Blender 重建交互模型",
+  "coverage": "articulated_rigid_body_proxy",
+  "implementation": {
+    "assembly": "sci_sim.resources.bundled_assets.instruments.novascan_psd_uv4.runtime",
+    "task_adapter": "sci_sim.uv_ozone",
+    "runtime_urdf": "model.sim.urdf",
+    "geometry": "model.blend / meshes/*.glb",
+    "interaction": "interaction.json"
+  },
+  "source": {
+    "geometry": "Locally authored Blender reconstruction; GLB visuals and URDF compound collisions, not manufacturer CAD",
+    "references": [
+      {
+        "url": "https://static1.squarespace.com/static/65a1800ad64a904bbb6b3c20/t/6745f9750fbad74fd26a4cc5/1732639095135/Novascan%2BPSD_PSDP_Series_Brochure%2Band%2BOptions%2BList%2B2024_2.pdf",
+        "page": 3,
+        "supports": "PSD-UV4 nominal footprint 12L x 15.5W x 10.5H inches; 4 x 4 inch grid; system weight 41 lb. The table groups several variants."
+      }
+    ],
+    "redistribution": "Reference documents and manufacturer CAD are not bundled; no additional licence is asserted"
+  },
+  "reference": {
+    "size_xyz_m": [
+      0.3937,
+      0.3048,
+      0.2667
+    ],
+    "grid_xy_m": [
+      0.1016,
+      0.1016
+    ],
+    "size_status": "Catalogue system envelope, not a dimensioned drawing for the local handles, switches or hinge"
+  },
+  "assumptions": {
+    "hinge_local_m": [
+      0,
+      0.14,
+      0.118
+    ],
+    "handle_grip_local_m": [
+      0,
+      -0.279,
+      0.023
+    ],
+    "handle_tube_radius_m": 0.0085,
+    "stage_surface_local_m": [
+      0,
+      0.02,
+      0.1615
+    ],
+    "open_angle_rad": 1.7453292519943295,
+    "hood_mass_kg": 2.4,
+    "key_travel_m": 0.0012,
+    "rocker_half_throw_rad": 0.18,
+    "status": "All local positions, part masses, clearances, strokes, damping and friction are simulation estimates"
+  },
+  "collision": {
+    "handle": "Short cylinders follow the visible bent tube centreline; 8.5 mm radius",
+    "hood": "Compound hollow box walls; lamp envelope is a protective box proxy",
+    "stage": "Separate fixed stage link; 230 x 194 mm plate at Z=161.5 mm"
+  },
+  "limitations": [
+    "Manufacturer nominal envelope does not validate each local feature",
+    "No UV intensity, ozone, purge flow or thermal field",
+    "No physical calibration of switch force, hinge friction or lid mass",
+    "A fixed root is used; base mass is not a measured whole-system mass"
+  ],
+  "reconstruction": {
+    "asset_version": "2.1.0",
+    "source": "model.blend",
+    "visual": "model.glb",
+    "kinematics": "model.urdf",
+    "metadata": "geometry_manifest.json",
+    "sources": "sources.json",
+    "scope": "Default PSD-UV4 for rack_uv spin_coating and film_line. Runtime joint signs/order preserve legacy recording conventions; interaction coordinates now describe the Blender geometry.",
+    "runtime_selected": true,
+    "runtime_kinematics": "model.sim.urdf"
+  }
+}

@@ -28,12 +28,16 @@ class CollisionEvent:
 
 
 def _name(body) -> str:
+    # PhysX articulation link names include the owning robot. Entity names
+    # alone repeat across arms and would merge unrelated contact pairs.
+    if getattr(body, "name", None):
+        return str(body.name)
     entity = getattr(body, "entity", body)
     return str(getattr(entity, "name", repr(entity)))
 
 
 class CollisionTracker:
-    """Emit an event when an active robot enters a new contact pair."""
+    """Emit an event when any scene robot enters a new contact pair."""
 
     def __init__(self, severe_force: float = 2.0):
         self.severe_force = float(severe_force)
@@ -42,7 +46,7 @@ class CollisionTracker:
     def update(self, env) -> list[CollisionEvent]:
         robot_entities = {
             link._bodies[0].entity
-            for agent in env.active_agents
+            for agent in env.agent.agents
             for link in agent.robot.get_links()
         }
         current: set[tuple[str, str]] = set()
@@ -94,7 +98,7 @@ def compact_status(controller, collision_events: list[CollisionEvent], env) -> s
         f"{event.body_a}<->{event.body_b}:{event.severity}" for event in collision_events
     ) if collision_events else "collision=none"
     return (
-        f"arm={status.active_arm} state={status.state.value} frame={status.frame} "
+        f"arm={controller.arm_label} state={status.state.value} frame={status.frame} "
         f"ik={status.ik_status} err={status.target_position_error_m:.4f}m "
         f"phase={state.phase} task_failed={state.failed} {collision}"
     )

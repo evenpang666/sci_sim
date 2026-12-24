@@ -1,16 +1,18 @@
 """Single-channel manual micropipette, disposable tip and open bench stand.
 
-Original geometry, following a Gilson PIPETMAN P200 (nominal 253 mm, 108 g)
+Original geometry, following a Gilson PIPETMAN Classic P200 (nominal 253 mm, 108 g)
 and a D200 tip (51 mm). The insertion depth, envelopes and weight distribution
 are estimates. The fork is a custom passive acrylic support. See:
 
-https://www.gilson.com/pub/media/docs/PIPETMAN_SPECIFICATIONS_LT801628-B.pdf#page=3
+https://www.gilson.com/pub/media/docs/PIPETMAN_CLASSIC_Specifications_LT801627_A.pdf#page=2
 https://gb.gilson.com/pub/media/docs/Product_Guide_2024.pdf#page=18
 https://www.starlabgroup.com/Documents/eng/154759.pdf#page=7
 
 The tool frame lies on the flat underside of the blue handle collar. The tip
 points down -Z, the counter faces -Y. The fork opens toward -Y. The button
 frame lies at the plunger's top face. Geometry alone cannot transfer a dose.
+The active asset contract is labware/manual_p200/asset.contract.json;
+digital_micropipette/model.glb is an unused alternative, not this geometry.
 """
 
 from __future__ import annotations

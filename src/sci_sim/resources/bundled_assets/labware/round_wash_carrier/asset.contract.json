@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "asset_type_id": "labware.round_wash_carrier",
+  "asset_version": "1.0.0",
+  "name_zh": "照片参照圆形清洗架",
+  "coverage": "dynamic_compound_rigid_body",
+  "implementation": "sci_sim.wash_labware",
+  "source": {
+    "geometry": "Original procedural approximation from two user-supplied photographs",
+    "dimensional_status": "No dimensioned drawing, measured part or identified commercial model; photographs are not distributed"
+  },
+  "assumed_geometry_m": {
+    "diameter": 0.064,
+    "height": 0.0115,
+    "base": 0.0028,
+    "handle_top": 0.18,
+    "handle_y": 0.026,
+    "groove_width": 0.0028,
+    "groove_pitch": 0.0038,
+    "grooves": 13
+  },
+  "dynamics": {
+    "mass_kg": 0.049,
+    "mass_and_inertia_status": "Engineering estimates for an unspecified printed polymer; not measured",
+    "thermal_compatibility": "Material, chemical resistance and oven temperature rating are not established"
+  },
+  "fit_policy": "Keep the physical envelope and collision geometry. Reject batch selections without positive nominal glass clearance; do not enlarge a slot or relax success checks.",
+  "limitations": [
+    "13 geometric channels does not mean 13 usable 25 mm glass positions",
+    "First channel has a 23.10 mm straight collision opening and is incompatible with 25 mm glass",
+    "Remaining compatible channels still require gripper, neighbour and trajectory clearance checks",
+    "Nominal fit does not establish manufacturing tolerance or full-load performance"
+  ],
+  "stock_comb": {
+    "reference_url": "https://www.ossila.com/products/substrate-rack",
+    "reference": "Ossila E102: 15 substrates, external 86 x 32 x 20 mm; accepts substrates up to 3.3 mm thick",
+    "implementation": "sci_sim.wash_labware.draw_stock",
+    "simulation_size_m": [
+      0.032,
+      0.086,
+      0.02
+    ],
+    "assumed_pitch_m": 0.0055,
+    "assumed_slot_width_m": 0.0033,
+    "assumed_floor_m": 0.003,
+    "status": "External envelope and capacity follow the product listing. Pitch, slot width and floor are simulation assumptions; maximum accepted substrate thickness is not a measured slot width."
+  }
+}

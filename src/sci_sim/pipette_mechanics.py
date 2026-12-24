@@ -13,6 +13,8 @@ HOLDER_Q = [math.sqrt(0.5), 0, 0, -math.sqrt(0.5)]
 
 
 def build_hand_pipette(scene, station, initial):
+    from .bundled_assets import load_asset_contract
+
     builder = scene.create_articulation_builder()
     body = builder.create_link_builder()
     body.set_name(station.prefix + "pipette")
@@ -37,6 +39,10 @@ def build_hand_pipette(scene, station, initial):
     station.chem["pipette_tool"] = tool
     station.chem["pipette_button"] = tool.get_links()[1]
     station.objects["pipette"] = tool.get_links()[0]
+    station.asset_metadata["hand_pipette"] = {
+        **load_asset_contract("labware/manual_p200"),
+        "loaded_mass_kg": float(sum(link.mass.item() for link in tool.get_links())),
+    }
 
 
 def reset_hand_pipette(station):

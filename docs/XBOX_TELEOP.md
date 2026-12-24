@@ -26,6 +26,16 @@ uv pip install --python .venv/bin/python -e '.[sim,planning,teleop]'
   --record outputs/teleop/thermal_42
 ```
 
+打开连续 film 场景时，`--task film` 会加载清洗台和旋涂台以及全部四只手臂：
+
+```bash
+.venv/bin/python -m sci_sim xbox --task film --robot ur7e --seed 42 --no-randomize
+```
+
+X 切换到上一只手臂，Y 切换到下一只手臂，按住后不会重复切换。循环顺序为清洗台左臂、清洗台右臂、旋涂台左臂、旋涂台右臂。终端会显示当前选择；每只手臂有独立的夹爪开度和标记点。控制坐标系默认为当前手臂所在工位的局部坐标。
+
+也可以用 `--layout film_line`（等价于 `--task film`）启动。`--arm left/right` 选择初始清洗台手臂，之后用 X/Y 切换。切换手臂只改变手动控制对象；任务状态仍属于当前流程阶段，不会因为选中旋涂台手臂就跳过清洗和交接。这个入口用于场景与碰撞检查，不自动执行 film 专家流程。
+
 默认启动在暂停状态。A 键按边沿循环切换：
 
 ```text
@@ -46,7 +56,7 @@ uv pip install --python .venv/bin/python -e '.[sim,planning,teleop]'
 | LT / RT | EEF 下降 / 上升 |
 | Right Stick X/Y | Yaw / Pitch |
 | D-pad Left / Right | Roll |
-| X / Y | 选择左臂 / 右臂 |
+| X / Y | 选择上一只 / 下一只手臂；两臂场景在左右臂间切换，film 场景按四臂顺序循环 |
 | LB / RB | 按住后让当前夹爪逐步闭合 / 张开，松开后保持当前位置 |
 | A | 暂停、普通、精细状态循环 |
 | B | 回到上一个标记点 |
@@ -65,6 +75,8 @@ RS 或 C 按键按以下顺序循环：
 场景资产使用半透明橙色，运动中的 link 会跟随真实物理姿态更新。该切换不改变物理
 碰撞、任务状态或 EEF 控制目标。Guide 键不使用。关闭 SAPIEN viewer 或按 Ctrl-C
 结束会话。
+
+film 模式的碰撞层覆盖两张实验台及全部四只手臂，碰撞报告也包含四臂接触。只查看时可以保持暂停并按 RS/C 切换显示。这里的暂停保持机械臂指令，物理仿真仍继续运行。
 
 ## 记录和碰撞策略
 

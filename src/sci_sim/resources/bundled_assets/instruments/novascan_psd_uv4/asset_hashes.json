@@ -1,0 +1,27 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "README.md": "1841b0610a3f12ae047f60902204c5ff9825ce50daa47fdf2a785db1f59f130c",
+    "asset.contract.json": "b9f05ac67b374692c4003c090a1daa9852615695de1089a402553980844eda81",
+    "collision_proxies.json": "8eff962569b7d53a7aa5ecb6bd53ce6095fc22e2fd5777fe5c4edbf47ffd618a",
+    "collisions/electronics_profile.obj": "ca79980b69891be3e508a4b65303379771d86e48ae354768aa61ed71264ab01b",
+    "collisions/hood_side_left.obj": "d7be591c1739239465213dc0569b3eb68df86d0b423d437a8a54415962c28268",
+    "collisions/hood_side_right.obj": "f74966145d70eb459b02615ca487b2b26e12e4c6e2965696e0da0b09fea422c5",
+    "geometry_manifest.json": "24aeb41223a513ae3672b145b3e8ffba622712a7f8e96d5421eab3f11dc27ec5",
+    "interaction.json": "b794703f4b6be8e8abf219b61df6f83601fa1808cded8afccb16d437be17f97e",
+    "meshes/base.glb": "2de66784f65740d6e7d8f945c90403965751145af6b400bb432b872f1d78628a",
+    "meshes/hood.glb": "c039875db67df8d8e675672c5b972c14ffd5ae68888f8e0489109860cf60f686",
+    "meshes/power_rocker.glb": "d71b4f52bb8f7c628e468df6b55378bd97dba86636a11dc1177a669fb0571579",
+    "meshes/stage.glb": "9bd6b99c4f4d129af91547a4408d184dfbedea6648b4d876615109dc74c2691e",
+    "meshes/start_stop.glb": "3658cf195b837f98ee19c09bfec957969e757798220ace15ff28b4098e078a57",
+    "meshes/timer.glb": "d097651b41cb5a5559723b86c0ae2489f0b8a3dc62424bff7b95b356811c6fa8",
+    "model.blend": "e397e436c7f56dd3ac629e4822b57903e1c4f8213b6e58db43ba960fbd615af9",
+    "model.glb": "b3af41e83a019be8217e72876627d6767645fdc9cb7dc2c57903e1b7ff24c6db",
+    "model.sim.urdf": "b7c19eeb5030a3bc557e186d30b803f43da2143171271f2b72eadf1dd475205a",
+    "model.urdf": "76eb976b39f986342fb4a8b3eca099d79d1dca7cf2f7057491bd67dcbf1674a8",
+    "sources.json": "71c52ff192d776e60cd20ce0d2c60d882dc06f6f9dd73d462854137796510a5a",
+    "textures/front_panel.png": "d689f9a6c4b9c8832009f6eb3e87830125d56e160d13ed294c09381289a038af",
+    "textures/rear_reference_label.png": "7d641ecd1be91bd4db23885cd08760459e2b86486d8d45ccc9a3354abac59f24",
+    "textures/uv_caution.png": "4a2a754869658d464e0ec6197cdb71dfdcf1501ce596b4b31eaa3bfeddca96d2"
+  }
+}

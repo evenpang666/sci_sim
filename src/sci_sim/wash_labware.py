@@ -45,6 +45,31 @@ STEEL = (0.5, 0.54, 0.59, 1)
 VERTICAL_Q = [math.sqrt(0.5), math.sqrt(0.5), 0.0, 0.0]
 
 
+def groove_fit(number, *, side=SIDE, thickness=THICKNESS):
+    """Static, axis-aligned fit of a glass in the loaded collision opening.
+
+    Numbering is one-based from the front. The collision end caps leave a
+    straight opening; the extra rounded visual ends are not usable clearance.
+    Positive clearance says nothing about gripper access or insertion paths.
+    """
+    if not isinstance(number, (int, np.integer)) or not 1 <= number <= len(CHANNELS):
+        raise ValueError(f"Groove must be an integer from 1 to {len(CHANNELS)}")
+    y = CHANNELS[number - 1]
+    length = 2 * math.sqrt((RADIUS - 0.0030) ** 2 - y * y)
+    clearance = ((length - side) / 2, (GROOVE - thickness) / 2)
+    return {
+        "groove": int(number),
+        "straight_opening_m": length,
+        "side_clearance_m": list(clearance),
+        "fits": min(clearance) > 0,
+    }
+
+
+def usable_grooves():
+    """Grooves with positive nominal glass clearance, without path guarantees."""
+    return tuple(n for n in range(1, len(CHANNELS) + 1) if groove_fit(n)["fits"])
+
+
 def upright(y, floor):
     """Glass material face points towards -Y, its centre plane is at y."""
     return sapien.Pose([0, y + THICKNESS / 2, floor + SIDE / 2], VERTICAL_Q)
@@ -249,6 +274,14 @@ def draw_cup(b):
 
 
 def build_bath_kit(scene, s, folder, initial):
+    from .bundled_assets import load_asset_contract
+
+    s.asset_metadata["wash_carrier"] = {
+        **load_asset_contract("labware/round_wash_carrier"),
+        "groove_fit": [groove_fit(i) for i in range(1, len(CHANNELS) + 1)],
+        "usable_grooves": list(usable_grooves()),
+    }
+
     def basket(b):
         b.add_visual_from_file(str(folder / "task_parts" / "basket.glb"))
         b.add_box_collision(half_size=(0.129, 0.059, 0.0006), pose=sapien.Pose([0, 0, -0.0006]))

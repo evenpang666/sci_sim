@@ -8,10 +8,10 @@ from pathlib import Path
 
 
 def _json_default(value):
-    if hasattr(value, "item"):
-        return value.item()
     if hasattr(value, "tolist"):
         return value.tolist()
+    if hasattr(value, "item"):
+        return value.item()
     raise TypeError(f"cannot serialize {type(value)!r}")
 
 

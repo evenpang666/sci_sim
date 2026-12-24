@@ -1,6 +1,6 @@
 # Sci-Sim：双臂实验室 ManiSkill benchmark
 
-面向实验室具身操作的 ManiSkill 工程原型：六张实验桌、每桌独立柜式双臂架台、随包内置的仪器与耗材模型、四路 RGB-D 和基于 MPlib 的示范采集。包含混匀转移、热循环仪、离心机、Elmasonic S60H 超声清洗、Ossila 旋涂和 FPGA 测试六个操作流程；清洗与旋涂操作周期为明确标注的状态代理。
+面向实验室具身操作的 ManiSkill 工程原型：七张实验桌、每桌独立柜式双臂架台、随包内置的仪器与耗材模型、每桌四路 RGB-D 和基于 MPlib 的示范采集。包含混匀转移、热循环仪、离心机、Elmasonic S60H 超声清洗、Ossila 旋涂、FPGA 测试和独立 LubanCat-4 烧录七个操作流程。LubanCat-4 当前支持查看、渲染与遥操作；完整专家和自动采集尚未实现。清洗、旋涂以及烧录/启动反馈包含明确标注的流程代理。
 
 [钙钛矿薄膜制备](docs/RACK_UV.md)在两张相邻实验台上连续运行。四台 UR7e 从 15 片竖放玻片中选取一片，装入圆架。整架浸入去离子水，整杯进入超声槽。清洗后先取回整杯，再提出整架入烘箱。出箱后夹取单片，完成紫外臭氧处理，随后上片、滴液、旋涂、干燥、退火和冷却。用 `python -m sci_sim film --seed 42 --stock-slot C2 --stride 1 --save-actions --output outputs/recheck` 保存动作和逐帧证据。
 
@@ -24,6 +24,7 @@
 
 | 任务 | 环境 ID | 仪器与成功条件 |
 |---|---|---|
+| LubanCat-4 烧录 | `SciSim-RockchipFlash-v0` | 浅槽测试座辅助放板、连接 OTG、按 MR 接电源、MASKROM 识别后释放 MR、主机升级、等待首次配置与自动重启、断线并按结果分流；识别与烧录/启动为代理 |
 | FPGA 芯片载板测试 | `SciSim-FPGATest-v0` | 放置载板、插电源与 JTAG 接头、上电、配置、运行测试，PASS 后关电；接触判定和通电互锁 |
 | 混匀并转移离心管 | `SciSim-MixTransfer-v0` | Vortex-Genie 2；夹持试管接触混匀头 2 秒，再放入目标架并释放 |
 | 操作热循环仪 | `SciSim-ThermalCycler-v0` | Bio-Rad C1000；开盖、放 PCR 板、关盖、旋紧旋钮、接触屏幕启动按钮、完成抽象计时 |
@@ -37,7 +38,7 @@
 
 四种机械臂各自的左右初始关节角由 MPlib 在新安装姿态下离线求解，见 `resources/mount_homes.json`。frontcam 位于架台顶部前方、朝向桌面，避免立柱遮挡工作区。
 
-`--layout lab` 是六桌十二臂总览；`--layout single` 是单桌双臂任务。总览有每桌四路、共二十四路相机，采集使用单桌四路：`frontcam`、`sidecam`、`left_wristcam`、`right_wristcam`。默认 640 × 480，20 Hz，理想渲染深度；不模拟 RealSense 的噪声、遮挡孔洞或主动红外物理。
+`--layout lab` 是七桌十四臂总览；`--layout single` 是单桌双臂任务。总览有每桌四路、共二十八路相机，采集使用单桌四路：`frontcam`、`sidecam`、`left_wristcam`、`right_wristcam`。默认 640 × 480，20 Hz，理想渲染深度；不模拟 RealSense 的噪声、遮挡孔洞或主动红外物理。
 
 ## Linux 安装
 
@@ -100,6 +101,11 @@ sci-sim view --layout lab --robot ur7e
 sci-sim render --layout lab --output outputs/overview.png
 sci-sim view --task thermal_cycler --layout single --robot franka
 
+# LubanCat-4 本地资产评审；支持查看、渲染和遥操作
+sci-sim view --task rockchip_flash --layout single
+sci-sim render --task rockchip_flash --layout single --output outputs/rockchip_flash.png
+sci-sim teleop --task rockchip_flash --layout single --rockchip-scenario success
+
 # 执行实际规划/接触操作；添加 --render 显示 Linux 上的实时窗口
 sci-sim demo --task mix_transfer --seed 42
 sci-sim demo --task thermal_cycler --seed 42
@@ -127,9 +133,10 @@ uv pip install --python .venv/bin/python -e '.[sim,planning,teleop]'
 sci-sim xbox --probe
 sci-sim xbox --task thermal_cycler --robot ur7e --arm left \
   --collision-policy report --record outputs/teleop/thermal_42
+sci-sim xbox --task film --robot ur7e --seed 42 --no-randomize
 ```
 
-默认从暂停开始，A 键循环切换暂停、普通控制和 0.1 倍速度的精细控制。完整按键、死区、碰撞记录和已知限制见 [Xbox 遥操作说明](docs/XBOX_TELEOP.md)。
+默认从暂停开始，A 键循环切换暂停、普通控制和 0.1 倍速度的精细控制。film 场景包含清洗与旋涂两站共四只手臂，X/Y 分别循环选择上一只/下一只；RS 或 C 切换碰撞体积显示。完整按键、死区、碰撞记录和已知限制见 [Xbox 遥操作说明](docs/XBOX_TELEOP.md)。
 
 每次尝试按种子重新采样器械、试管架和烧杯的 XY 位置（±18 mm），耗材随其支架放置，拒绝重叠和越界布局。v0 不随机化姿态、仪器类型、材料或物体质量。训练/验证/测试使用不同种子区间；不同数据集仍需自行避免重复使用同一 split 和种子序列。
 
@@ -141,6 +148,11 @@ sci-sim xbox --task thermal_cycler --robot ur7e --arm left \
 
 FPGA 场景使用程序化测试座、独立动态载板与接头；不依赖 AtomBridge 仪器资产。流程参考 Digilent 官方手册，连接器与载板按机器人操作需求放大，线缆仅作视觉表达，配置与功能测试为计时代理。详见 [FPGA 测试说明](docs/FPGA_TEST.md)。
 
+LubanCat-4 使用真实资料派生的板卡视觉、独立碰撞和原创浅槽测试座，两侧留有取板缺口。
+测试座提供辅助导向，偏差落板后可靠自动归中尚未验证。设备失败后正确断线、送入失败区也可完成任务。
+资产、协议和证据见 [烧录任务说明](docs/ROCKCHIP_FLASH.md)、[交付与验证](docs/LUBANCAT4_VALIDATION.md)
+及 [浅槽测试座](docs/LUBANCAT4_TEST_NEST.md)。板卡精确 V1R2 外观尚未验收，官方 CAD/丝印衍生资产的再分发许可待核实；当前为本地工程评审版本。
+
 ## 数据契约
 
 下列 RGB-D 契约适用于单桌双臂 `collect`。连续四臂的关节与命令导出使用 [film_transitions.py](scripts/film_transitions.py)，其数据范围和复核方法见[整线说明](docs/RACK_UV.md)。
@@ -151,7 +163,7 @@ FPGA 场景使用程序化测试座、独立动态载板与接头；不依赖 At
 - `observation.depth.*`：四路 uint16 毫米深度，0 表示无效值，LeRobot depth marker；不是 8-bit 伪彩色深度。
 - `observation.camera.*`：每帧保存内参和 world-to-camera OpenCV 外参，包括运动腕部相机。
 - 同一行严格为 `obs[t]`、`action[t]` 和该动作之后的 `next.reward/done/success/phase`；在第一个终止成功帧停止。
-- `meta/scisim_manifest.json`：版本、任务配置、资产清单和单位约定。
+- `meta/scisim_manifest.json`：版本、任务配置、资产清单、阶段名表 `phases` 和单位约定；跨版本读取 `next.phase` 时按该数据集自己的阶段名表解码。
 - `meta/scisim_episodes.jsonl`：成功回合随机种子、初始位姿与任务结果。
 - `meta/scisim_attempts.jsonl` / `scisim_summary.json`：含失败的全部尝试及总体成功率，避免只报告保留数据的成功率。
 

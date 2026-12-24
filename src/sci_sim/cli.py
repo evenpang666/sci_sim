@@ -72,13 +72,22 @@ def main(argv=None):
         "teleop", aliases=["xbox"], help="Control one EEF with an Xbox controller"
     )
     teleop.add_argument("--probe", action="store_true", help="List SDL controllers without loading a scene")
-    teleop.add_argument("--task", choices=TASK_IDS, default="mix_transfer")
+    teleop.add_argument(
+        "--task", choices=(*TASK_IDS, "film"),
+        help="Task scene (default: mix_transfer); film opens the connected four-arm line",
+    )
     teleop.add_argument("--robot", choices=ROBOTS, default="ur7e")
     teleop.add_argument("--width", type=int, default=640)
     teleop.add_argument("--height", type=int, default=480)
     teleop.add_argument("--seed", type=int, default=0)
+    teleop.add_argument(
+        "--rockchip-scenario",
+        choices=("success", "not_recognized", "flash_failure", "boot_failure"),
+        default="success",
+        help="Deterministic Rockchip device outcome scenario",
+    )
     teleop.add_argument("--no-randomize", action="store_true")
-    teleop.add_argument("--layout", choices=("single", "lab"), default="single")
+    teleop.add_argument("--layout", choices=("single", "lab", "film_line"), default="single")
     teleop.add_argument("--arm", choices=("left", "right"), default="left")
     teleop.add_argument("--frame", choices=("station", "world", "base"), default="station")
     teleop.add_argument(
@@ -100,6 +109,12 @@ def main(argv=None):
         p.add_argument("--width", type=int, default=640)
         p.add_argument("--height", type=int, default=480)
         p.add_argument("--seed", type=int, default=0)
+        p.add_argument(
+            "--rockchip-scenario",
+            choices=("success", "not_recognized", "flash_failure", "boot_failure"),
+            default="success",
+            help="Deterministic Rockchip device outcome scenario",
+        )
         p.add_argument("--no-randomize", action="store_true")
         p.add_argument('--instruments', choices=('bundled', 'procedural', 'atombridge'), default='bundled')
         p.add_argument('--plate-alignment-mode', choices=('coarse', 'per_well'),
@@ -119,6 +134,23 @@ def main(argv=None):
             p.add_argument("--split", choices=("train", "validation", "test"), default="train")
             p.add_argument("--render", action="store_true")
     args = parser.parse_args(argv)
+    if args.command in ("teleop", "xbox"):
+        if args.task == "film":
+            args.layout = "film_line"
+            args.task = "slide_cleaning"
+        if args.layout == "film_line":
+            if args.task not in (None, "slide_cleaning"):
+                parser.error("--layout film_line requires --task film or slide_cleaning")
+            args.task = "slide_cleaning"
+        elif args.task is None:
+            args.task = "mix_transfer"
+    if getattr(args, "task", None) == "rockchip_flash" and args.command in ("demo", "collect"):
+        print(
+            "rockchip_flash supports view, render, and teleop; an expert policy and "
+            "automatic collection have not been implemented.",
+            file=sys.stderr,
+        )
+        return 2
     if args.command == "film-batch":
         from .film_batch import recipe, run_batch
 
@@ -198,6 +230,7 @@ def main(argv=None):
         layout=getattr(args, "layout", "single"),
         instruments=args.instruments,
         plate_alignment_mode=args.plate_alignment_mode,
+        rockchip_scenario=args.rockchip_scenario,
         interactive=args.command in ("teleop", "xbox"),
     )
     if args.command == "collect":

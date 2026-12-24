@@ -16,7 +16,7 @@ from sci_sim import (
     stand_geometry,
 )
 from sci_sim.bundled_assets import prepare_instruments
-from sci_sim.config import instrument_asset_root, labware_asset_root
+from sci_sim.config import bundled_asset_root, instrument_asset_root, labware_asset_root
 from sci_sim.resources.bundled_assets import instruments as packaged_instruments
 from sci_sim.resources.bundled_assets.furniture import geometry as packaged_furniture_geometry
 from sci_sim.resources.bundled_assets.instruments import (
@@ -44,6 +44,9 @@ def main():
     assert set(INSTRUMENTS) == {"slide_cleaning", "spin_coating"}
     assert hasattr(Station, "set_layout")
     assert packaged_instruments.__file__
+    from sci_sim.rockchip_flash.runtime import ASSET_DIRECTORY, load_contract
+    assert ASSET_DIRECTORY == bundled_asset_root() / "instruments/lubancat4"
+    assert load_contract()["geometry"]["pcb_size_m"] == [0.085, 0.056, 0.0016]
 
     with tempfile.TemporaryDirectory(prefix="sci-sim-assets-") as temporary:
         target = Path(temporary)
@@ -54,6 +57,15 @@ def main():
             assert Path(roots["instruments"], asset, "model.sim.urdf").is_file()
             assert Path(roots["instruments"], asset, "asset.contract.json").is_file()
         assert Path(roots["labware"], "plate.obj").is_file()
+        lubancat = Path(roots["instruments"], "lubancat4")
+        assert (lubancat / "asset_contract.json").is_file()
+        assert (lubancat / "board.glb").is_file()
+        assert (lubancat / "lubancat4.blend").is_file()
+        assert not (lubancat / "previews").exists()
+        assert not (lubancat / "validation").exists()
+        novascan = Path(roots["instruments"], "novascan_psd_uv4")
+        for name in ("model.blend", "model.glb", "model.sim.urdf", "interaction.json"):
+            assert (novascan / name).is_file()
         assert not list(target.rglob("*.py"))
 
         previous = os.environ.get("SCI_SIM_ASSET_DIR")

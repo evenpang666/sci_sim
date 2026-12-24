@@ -1054,8 +1054,12 @@ class DualArmExpert:
 
     def run(self):
         self.operation = "ready"
-        self.hold(.3)
         task = self.base.task_name
+        if task == "rockchip_flash":
+            raise PlanningFailure(
+                "rockchip_flash has no expert policy; use view, render, or teleop"
+            )
+        self.hold(.3)
         s = self.base.station
         if task == 'fpga_test':
             from .fpga_test import run_fpga_test

@@ -193,6 +193,7 @@ class Recorder:
                 for r, g in zip(batch.samples, batch.glasses, strict=True)
             ],
             "inventory": {k: g.name for k, g in batch.inventory.items()},
+            "uv_geometry": batch.coat.asset_metadata["auxiliary_instrument"],
             "layout_m": [
                 {k: st.world(xyz).tolist() for k, xyz in st.layout.items()} for st in base.stations
             ],

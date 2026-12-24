@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "asset_type_id": "labware.digital_micropipette",
-  "asset_version": "1.1.0",
+  "asset_version": "1.1.1",
   "name_zh": "数字可调移液枪（外观模型）",
   "category": "移液工具",
   "asset_kind": "tool",
   "coverage": "visual_with_simplified_collision",
-  "description_zh": "用于旋涂任务的可抓取移液枪外观与一次性吸头模型；吸液和滴液仍由任务状态适配器判定。",
+  "description_zh": "保留的旧外观备选，不被当前 film、film-batch 或 spin_coating 工位加载。当前手动移液器见 labware/manual_p200/asset.contract.json。",
   "source": {
     "page": "https://mint.gg/free-3d-models/digital-micropipette",
     "download": "https://cdn.mint.gg/owned-artifacts/bc0c213f57cadaa98b11cfdb587b505df9ea01b09b8b010db1c798f9efedd307",
@@ -39,5 +39,10 @@
     },
     "mass_status": "derived from simplified collision proxies; not measured",
     "liquid_model": "task-level aspiration/dispense facts; no fluid solver"
+  },
+  "selection": {
+    "active_in_film": false,
+    "active_asset": "labware.manual_p200",
+    "reason": "This single-mesh GLB has no separate physical plunger and is not used by the current manual pipetting sequence."
   }
 }

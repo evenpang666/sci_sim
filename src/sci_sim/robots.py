@@ -41,12 +41,16 @@ class LabRobotiqArm(XArm6Robotiq):
             drive.set_limit_x(0, 0)
             drive.set_limit_y(0, 0)
             drive.set_limit_z(0, 0)
-        # Disable only within this robot's gripper. Pairwise collision between robots remains on:
-        # use a different bit for each arm, unlike the upstream single-arm hard-coded bit.
+        # Disable only within this robot's gripper. Pairwise collision between robots remains on.
+        # Preserve bits 20/21 for the first pair's plate/socket filters. Other arms use
+        # bits 6-19, avoiding release filters 22/23 and the 32-bit PhysX mask limit.
         index = int(self._agent_idx or 0)
+        bit_idx = 20 + index if index < 2 else 4 + index
+        if index >= 16:
+            raise ValueError(f"No reserved self-collision bit for robot index {index}")
         for name, link in self.robot.links_map.items():
             if name.startswith(("left_", "right_", "robotiq_")):
-                link.set_collision_group_bit(group=2, bit_idx=20 + index, bit=1)
+                link.set_collision_group_bit(group=2, bit_idx=bit_idx, bit=1)
                 # Shared release-filter bit: the precision plate can be
                 # separated from either arm after opening without sharing the
                 # socket-vs-gripper bits above.

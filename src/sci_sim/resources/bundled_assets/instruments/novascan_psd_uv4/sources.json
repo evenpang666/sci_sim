@@ -1,0 +1,84 @@
+{
+  "asset_id": "instrument.novascan_psd_uv4",
+  "asset_version": "2.0.0",
+  "authoring_date": "2026-12-24",
+  "sources": [
+    {
+      "id": "manufacturer_product",
+      "type": "manufacturer_webpage",
+      "url": "https://www.novascan.com/uv-ozone-cleaners/",
+      "cached_file": "product.html",
+      "supports": [
+        "PSD family vs PSD Pro distinction",
+        "hinged chamber and height-adjustable sample stage",
+        "link to model-specific PSD-UV4 photograph"
+      ],
+      "license": "Copyright Novascan; reference only, webpage not redistributed",
+      "sha256": "1ff520e50ce4707d8d526717968406bbc7a1c00ca56d0328ff91b6c8efe98462",
+      "accessed": "2026-12-24",
+      "local_cache_ignored": ".agents/novascan_psd_uv4/reference/product.html"
+    },
+    {
+      "id": "manufacturer_brochure",
+      "type": "manufacturer_pdf",
+      "url": "https://static1.squarespace.com/static/65a1800ad64a904bbb6b3c20/t/6745f9750fbad74fd26a4cc5/1732639095135/Novascan%2BPSD_PSDP_Series_Brochure%2Band%2BOptions%2BList%2B2024_2.pdf",
+      "cached_file": "brochure_2024.pdf",
+      "pages": [
+        2,
+        3
+      ],
+      "supports": [
+        "12L x 15.5W x 10.5H inches",
+        "4 x 4 inch nominal UV grid",
+        "41 lb catalogue system weight shared with other variants",
+        "reflector generally one inch larger than grid",
+        "preset controller, two buttons; text lists 15/30/45/60/90/120 minutes"
+      ],
+      "limitations": "Table groups several variants. Named 2024_2 file retains 2008–2016 copyright in the document; publication date is not independently established. No dimensioned mechanical drawing.",
+      "license": "Copyright Novascan; reference only, PDF not redistributed",
+      "sha256": "5642243a583fa60475c4e4a5fda24975a807081ff63034edd4258a4f836c2cab",
+      "accessed": "2026-12-24",
+      "local_cache_ignored": ".agents/novascan_psd_uv4/reference/brochure_2024.pdf"
+    },
+    {
+      "id": "manufacturer_psd_uv4_photo",
+      "type": "manufacturer_photograph",
+      "url": "https://images.squarespace-cdn.com/content/v1/65a1800ad64a904bbb6b3c20/7f2a3bb0-abc8-4134-b56b-b60b25d69472/psd-uv4-1+%282018_04_03+22_14_25+UTC%29.png",
+      "cached_file": "psd_uv4_official.png",
+      "supports": [
+        "open hood",
+        "sloped dark base",
+        "silver/blue hood and U handle",
+        "orange-brown gasket",
+        "central-column sample plate",
+        "right-side stage lock",
+        "clear serpentine grid in rectangular reflector",
+        "two-key preset controller with PWR/15/30/60/120 windows"
+      ],
+      "limitations": "Single oblique photograph; model-specific filename, but production revision unverified. Printed panel differs from catalogue preset list. Pixel proportions are estimates.",
+      "license": "Copyright Novascan; reference only. No pixels embedded in delivered model or textures",
+      "sha256": "9ab95d2e88a615a84f18c0c16ded679fb3aaf3bc2d648e9f99f3357cfc04416a",
+      "accessed": "2026-12-24",
+      "local_cache_ignored": ".agents/novascan_psd_uv4/reference/psd_uv4_official.png"
+    },
+    {
+      "id": "manufacturer_online_dimensions",
+      "type": "manufacturer_specification_image",
+      "url": "https://images.squarespace-cdn.com/content/v1/65a1800ad64a904bbb6b3c20/14133f2f-4494-4518-b6b1-91ce7a254791/updated-PSD-PSDP-Model-Specifications.png",
+      "cached_file": "specifications.png",
+      "supports": [
+        "Independent reading of current website table agrees with downloaded brochure on UV4 nominal envelope/grid/mass"
+      ],
+      "license": "Copyright Novascan; reference only",
+      "sha256": "b34f28f30e09119a153b7de7e96538ec71cc58aae2d961a9749a461c5e8c99d7",
+      "accessed": "2026-12-24",
+      "local_cache_ignored": ".agents/novascan_psd_uv4/reference/specifications.png"
+    }
+  ],
+  "unavailable_reference": {
+    "url": "https://microfluidics.cnsi.ucsb.edu/wiki/lib/exe/fetch.php?media=tools%3Anovascanozonecleaner%3Anovascan_uv-ozone_cleaner_user_guide.pdf",
+    "status": "TLS EOF / HTTP connection closed on 2026-12-24; contents not used as newly verified evidence"
+  },
+  "geometry_rights": "New locally authored reconstruction from public reference photographs and specifications; no downloaded CAD geometry, no source-photo textures. Manufacturer name remains its owner’s mark. No new project-wide licence is asserted.",
+  "texture_rights": "Original raster lettering, lines and reference labels. Label typography uses DejaVu Sans family; rasterized glyphs only. No external bitmap imagery."
+}

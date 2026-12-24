@@ -27,14 +27,16 @@
 | 部件 | 可核对的依据 | 在本场景中的处理 |
 |---|---|---|
 | 立式料架 | [Ossila E102](https://www.ossila.com/products/substrate-rack) 的 15 片容量及 86 × 32 × 20 mm 外廓 | 槽距 5.5 mm、槽宽 3.3 mm、槽底厚度 3 mm 为估计。原 A1 到 E3 索引依次映射到一排竖槽 |
-| 清洗玻片架 | 用户提供的两张实物照片，显示灰色圆盘、平行长槽、偏心高提杆和一片立放玻璃 | 估计直径 64 mm、厚 11.5 mm、提杆顶距底 180 mm、质量 49 g。13 道槽，槽宽 2.8 mm、节距 3.8 mm，示范装一片。没有测得实际型号、材质耐温或多片满载性能 |
+| 清洗玻片架 | 用户提供的两张实物照片，显示灰色圆盘、平行长槽、偏心高提杆和一片立放玻璃 | 估计直径 64 mm、厚 11.5 mm、提杆顶距底 180 mm、质量 49 g。13 道几何槽，槽宽 2.8 mm、节距 3.8 mm。第 1 槽碰撞直段仅 23.10 mm，批次入口拒绝用于 25 mm 玻片；第 2–13 槽只通过名义尺寸检查，夹爪与轨迹另验。没有测得实际型号、材质耐温或多片满载性能 |
 | 烧杯 | 照片可见 500 mL。选用 [Borosil 1070024 高型带嘴烧杯，产品册 1070 表](https://www.borosil.com/site/assets/files/2618/labglassware_catalogue_2021.pdf#page=36) 的 77 mm 外径、140 mm 高度 | 符合 2F-85 夹持范围的建模参照。杯壁 1.65 mm、底 2.6 mm、空杯 185 g、初装 DI 水 300 mL 为假设。水质量随杯，静态液位按内径计算，忽略排液、晃动、浮力和溅出 |
 | 超声槽 | 原 ChemLab Elmasonic S60H 与[网篮规格](https://www.fishersci.co.uk/webfiles/uk/web-docs/PP_ELMASONIC_S60H_GB.PDF)，[Elma 使用说明](https://www.elmaultrasonic.com/faqs/) | 使用实际网篮外观和分片碰撞，网篮底留出耦合水空间。提杆高于槽口，原可拆槽盖预先放在一旁。未加电动升降或自动盖。仿真只检查间接清洗的几何和计时 |
 | 烘箱 | ChemLab [BINDER FD 56](https://www.binder-world.com/uk-en/products/drying-ovens/product/fd-56) | 继续使用等比 0.8 模型。为给提杆留出净高，初始化只装固定下层搁架。门被动铰接，机械臂开关。电源和恒温设定预先就绪，外部逻辑统计载荷保温时间 |
-| UV 臭氧仪 | [Novascan PSD 系列](https://www.novascan.com/uv-ozone-cleaners/)和[型号资料第 2 页](https://static1.squarespace.com/static/65a1800ad64a904bbb6b3c20/t/6745f9750fbad74fd26a4cc5/1732639095135/Novascan%2BPSD_PSDP_Series_Brochure%2Band%2BOptions%2BList%2B2024_2.pdf#page=2)，[PSD-UV3/4 手册 §4.11](https://microfluidics.cnsi.ucsb.edu/wiki/lib/exe/fetch.php?media=tools%3Anovascanozonecleaner%3Anovascan_uv-ozone_cleaner_user_guide.pdf#page=11) | 选手动预置计时版 PSD-UV4。外廓基准 393.7 × 304.8 × 266.7 mm、4 英寸灯栅。样品台预先调好并锁定，电源线预接，后部开关初始关闭。按键、摇臂、铰链、灯栅和密封边按产品照片及操作说明建模。局部坐标、行程、角度、摩擦及质量为估计，无自动开门、传送台或自动吹扫 |
+| UV 臭氧仪 | [Novascan PSD 系列](https://www.novascan.com/uv-ozone-cleaners/)和[型号资料第 3 页](https://static1.squarespace.com/static/65a1800ad64a904bbb6b3c20/t/6745f9750fbad74fd26a4cc5/1732639095135/Novascan%2BPSD_PSDP_Series_Brochure%2Band%2BOptions%2BList%2B2024_2.pdf#page=3)，[PSD-UV3/4 手册 §4.11](https://microfluidics.cnsi.ucsb.edu/wiki/lib/exe/fetch.php?media=tools%3Anovascanozonecleaner%3Anovascan_uv-ozone_cleaner_user_guide.pdf#page=11) | 选手动预置计时版 PSD-UV4。外廓基准 393.7 × 304.8 × 266.7 mm、4 英寸灯栅。样品台预先调好并锁定，电源线预接，后部开关初始关闭。按键、摇臂、铰链、灯栅和密封边按产品照片及操作说明建模。局部坐标、行程、角度、摩擦及质量为估计，无自动开门、传送台或自动吹扫 |
 | 旋涂及退火 | 原 ChemLab Ossila L2001A3、手动移液器、IKA RCT digital，见[已有几何说明](FILM_WORKFLOW.md) | 托座无真空，旋涂程序预选，移液器带吸头，热台预热。玻片上的液滴、湿膜、干膜与成膜外观来自模拟材料状态 |
 
 真实产品名称用于确定参照。照片中的杯及操作者实验室的臭氧仪品牌均未确认。资料和实物照片不随工程分发。几何参数集中在 [wash_labware.py](../src/sci_sim/wash_labware.py) 和 [uv_ozone.py](../src/sci_sim/uv_ozone.py)。[catalog.json](../src/sci_sim/catalog.json) 和 [benchmark.yaml](../configs/benchmark.yaml) 是说明清单，修改这两个文件不会改变物理引擎。
+
+当前移液器是 [manual_p200](../src/sci_sim/resources/bundled_assets/labware/manual_p200/asset.contract.json) 描述的程序化模型和可动物理柱塞；旧 `digital_micropipette/model.glb` 是未启用的外观备选。圆架和 UV 仪器的来源、几何假设及碰撞检查见[资产修复说明](FILM_ASSET_REPAIR.md)。这些资产契约写入场景 `asset_metadata`，并随 Xbox 的 `session.json` 保存；它们的尺寸说明不是替代 Python 构建器的配置入口。
 
 ## 时间和验证范围
 
@@ -80,3 +82,9 @@ python skills/experiment-sim/scripts/export_lerobot.py --manifest "$run/numeric/
 ```
 
 每行包含动作前关节位置和速度、实际下发的四臂绝对关节及夹爪指令、动作后奖励、终止标志、成功标志、阶段和工位序号。单位是 rad 和 rad/s。两桌边界只计一次。该导出只含数值通道和选中的复核回合，未包含相机图像。单桌四相机 RGB-D 的采集接口继续使用 `collect`。
+
+## PSD-UV4 重建模型接入（2026-12-24）
+
+默认紫外臭氧工位现加载 `instruments/novascan_psd_uv4/model.sim.urdf`，视觉来自 Blender 重建网格；详见该目录的 `README.md`。原程序化机壳、面板和把手不再生成。把手、样品台、两枚按键与背面竖向摇臂的交互坐标均已更新，任务计时、互锁和成功条件保持原要求。新过程记录包含 `uv_geometry`，检查器按记录中版本对应的样品台坐标判断。
+
+已通过默认工位静置、四相机 RGB-D、双种子整线资产检查和局部探针接触。UR7e 试开盖在接近直立时发生 Cartesian IK failed，完整开盖及专家薄膜回合尚未通过；旧录像和旧命令轨迹不代表新模型的执行结果。

@@ -54,8 +54,23 @@
     "collision_proxy": {
       "path": "digital_micropipette/collision_body.obj",
       "sha256": "f1f8910b38877115267f43d09e48bce9555cbfd4c06d1007825d0dcea7c6f276",
-      "parts": ["octagonal_body", "slender_needle_box"]
+      "parts": [
+        "octagonal_body",
+        "slender_needle_box"
+      ]
     },
-    "license": "CC0 1.0 (source page declaration)"
+    "license": "CC0 1.0 (source page declaration)",
+    "runtime_status": "unused alternative; film uses labware.manual_p200"
+  },
+  "manual_p200": {
+    "source": "Original procedural P200 reference geometry",
+    "contract": "manual_p200/asset.contract.json",
+    "implementation": "sci_sim.pipette_asset + sci_sim.pipette_mechanics",
+    "runtime_status": "selected by film and spin_coating"
+  },
+  "round_wash_carrier": {
+    "source": "Original approximation from user-supplied photographs; dimensions estimated",
+    "contract": "round_wash_carrier/asset.contract.json",
+    "implementation": "sci_sim.wash_labware"
   }
 }

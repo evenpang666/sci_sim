@@ -19,7 +19,7 @@ from .planning import DualArmExpert, EpisodeComplete, PlanningFailure
 from .rack_evidence import verified_uv
 from .rack_route import in_groove
 from .substrate_tray import SLOTS, in_pocket
-from .wash_labware import CHANNELS, DI_LEVEL
+from .wash_labware import CHANNELS, DI_LEVEL, groove_fit, usable_grooves
 
 
 @dataclass(frozen=True)
@@ -47,6 +47,15 @@ def recipe(stock=("C1", "C2", "C3"), grooves=None, outputs=None):
             raise ValueError(f"Need {n} distinct slots within {allowed}")
     if list(grooves) != sorted(grooves):
         raise ValueError("Extract from the exposed front edge towards the post")
+    for groove in grooves:
+        fit = groove_fit(groove)
+        if not fit["fits"]:
+            raise ValueError(
+                f"Groove {groove} has only {fit['straight_opening_m'] * 1000:.2f} mm "
+                f"of straight collision opening for a 25 mm glass; "
+                f"nominally compatible grooves are {usable_grooves()}. "
+                "Gripper and path clearance still require planning checks."
+            )
     return tuple(Sample(*row) for row in zip(stock, grooves, outputs, strict=True))
 
 

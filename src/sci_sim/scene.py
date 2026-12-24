@@ -315,6 +315,16 @@ def build_station(
 
         s._layout_reset = reset_station
         return build_fpga_test(scene, s, initial)
+    if task == "rockchip_flash":
+        from .rockchip_flash.runtime import (
+            build_station as build_rockchip_station,
+        )
+        from .rockchip_flash.runtime import (
+            reset_station,
+        )
+
+        s._layout_reset = reset_station
+        return build_rockchip_station(scene, s, initial)
     if task in ("slide_cleaning", "spin_coating"):
         from .resources.bundled_assets.instruments.chemlab_runtime import build_task_station
 
