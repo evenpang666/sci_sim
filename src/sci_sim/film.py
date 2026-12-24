@@ -130,6 +130,8 @@ def _run_stage(
         record["initial_control_step"] = int(base.elapsed_steps.item())
         record["control_hz"] = base.control_freq
         record["physics_hz"] = round(1 / base.scene.px.timestep)
+        if station.rack_uv and task == "spin_coating":
+            record["uv_geometry"] = station.asset_metadata["auxiliary_instrument"]
         if station.drying_oven is not None:
             record["oven_geometry"] = {
                 "scale": station.drying_oven_metadata["scale"],

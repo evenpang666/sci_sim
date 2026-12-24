@@ -7,21 +7,10 @@ import math
 import numpy as np
 import sapien
 
-from .planning import PlanningFailure
-from .uv_ozone import OPEN_ANGLE, handle_pose, uv_stage
-from .shelf_transfer import shift
 from .chem_expert import _transfer
-
-# Clearance path from the rear of the fitted unit to the membrane panel.
-# Like all other transits, every interpolated pose is checked against the
-# current two benches (including passive arms) before executing the motion.
-REAR = [1.655927, 0.517292, -0.79047, -1.879265, 0.846061, 0.345054]
-TO_PANEL = [
-    [0.600660, 0.832281, -1.597631, -3.506008, 1.361235, 1.773849],
-    [1.607362, 0.073727, -1.796545, -3.421733, 1.306132, 3.112747],
-    [2.337713, -0.253091, -2.242670, -3.501063, 1.110959, 4.498062],
-    [1.996860, -0.175293, -2.230744, -4.294977, 1.540011, 5.412360],
-]
+from .planning import PlanningFailure
+from .shelf_transfer import shift
+from .uv_ozone import INTERACTION, OPEN_ANGLE, handle_pose, key_surface, uv_stage
 
 
 def swing(e, opening):
@@ -37,17 +26,14 @@ def swing(e, opening):
     start = f.uv_angle
 
     def grip(a):
-        beta = 0.53
+        # The tube's cross-section rotates with the hood; follow that frame so
+        # the finger pads do not roll off its smaller, lower-mounted grip.
+        beta = 0.53 - min(a, 1.30)
         return sapien.Pose(handle_pose(s, a).p, [-math.sin(beta / 2), math.cos(beta / 2), 0, 0])
 
     e.grippers[0] = 0.58
     e.hold(0.4)
-    if opening:
-        e.move(0, shift(grip(start), dy=-0.058, dz=0.098))
-    else:
-        from .oven_expert import checked_transit
-
-        checked_transit(e, [[1.217526, -0.382947, 1.460002, -5.382106, -0.726775, 3.086061]])
+    e.move(0, shift(grip(start), dy=-0.058, dz=0.098))
     e.move(0, grip(start), linear=True, touch=[hood])
     e.gripper(0, True)
     if not e.base.is_held(hood):
@@ -75,7 +61,7 @@ def load(e):
         "substrate",
         uv_stage(s),
         [s.fixtures["source_rack"]],
-        [s.chem["uv"]["links"]["base"]],
+        [s.chem["uv"]["links"]["stage"]],
         1.134,
     )
     if not e.base.last_facts.uv_seated:
@@ -87,10 +73,7 @@ def key(e, k):
 
     e.operation = "uv_" + k
     link = e.base.station.chem["uv"]["links"][k]
-    shape = link._bodies[0].collision_shapes[0]
-    face = link.pose.sp * shape.local_pose
-    normal = face.to_transformation_matrix()[:3, 2]
-    point = face.p + shape.half_size[2] * normal
+    point, normal = key_surface(e.base.station, k)
     x = np.array([1.0, 0.0, 0.0])
     q = Rotation.from_matrix(np.column_stack((x, np.cross(-normal, x), -normal))).as_quat(
         scalar_first=True
@@ -98,15 +81,7 @@ def key(e, k):
     pre = sapien.Pose(point + 0.085 * normal, q)
     target = sapien.Pose(point + 0.0115 * normal, q)
     e.gripper(0, True)
-    if k == "time":
-        from .oven_expert import checked_transit
-
-        checked_transit(e, TO_PANEL)
-        if np.linalg.norm(e.agents[0].tcp.pose.sp.p - pre.p) > 0.0015:
-            raise PlanningFailure("uv_panel_approach")
-        transit = None
-    else:
-        transit = e.move(0, pre, linear=True)
+    transit = e.move(0, pre, linear=k != "time")
     e.move(0, target, linear=True, touch=[link], speed_scale=0.5)
     e.hold(0.2)
     if not getattr(e.base.last_facts, "uv_" + k + "_pressed"):
@@ -126,17 +101,18 @@ def master(e, enabled):
     pitch = -0.485
     q = [-math.sin(pitch / 2), math.cos(pitch / 2), 0.0, 0.0]
     pivot = uv["instrument"].pose.sp * sapien.Pose(ROCKER)
-    point = pivot.p + [-0.0110 if enabled else 0.0110, 0.01965, 0.0005]
+    # This reconstruction has a vertical rocker around X. Press its upper
+    # half to turn on, lower half to turn off, along the rear +Y face.
+    lever = INTERACTION["rocker_press_lever_z_m"]
+    point = pivot.p + [0, INTERACTION["rocker_front_y_m"] + 0.012, lever if enabled else -lever]
     target = sapien.Pose(point, q)
     approach = shift(target, dy=0.015)
     over = shift(approach, dz=0.140)
     e.grippers[0] = 0.63
     e.hold(0.3)
     if enabled:
-        from .oven_expert import checked_transit
-
         transit = e.targets[0].copy()
-        checked_transit(e, [REAR])
+        e.move(0, over)
     else:
         transit = e.move(0, over, linear=True)
     e.move(0, approach, linear=True)
@@ -152,7 +128,7 @@ def master(e, enabled):
 
 
 def run_uv(e):
-    from .uv_ozone import PRESETS, SECONDS_PER_MINUTE, OFF_WAIT
+    from .uv_ozone import OFF_WAIT, PRESETS, SECONDS_PER_MINUTE
 
     s = e.base.station
     state = e.base.task_state
@@ -183,7 +159,6 @@ def run_uv(e):
     e.retrace(0, to_start)
     from .oven_expert import checked_transit
 
-    checked_transit(e, [*reversed(TO_PANEL[:-1]), REAR])
     to_off = master(e, False)
     e.retrace(0, to_off)
     checked_transit(e, [to_master])
@@ -197,7 +172,7 @@ def run_uv(e):
         0,
         "substrate",
         handover.pose.sp * sapien.Pose([0, 0, 0.011]),
-        [s.chem["uv"]["links"]["base"]],
+        [s.chem["uv"]["links"]["stage"]],
         [handover],
         1.134,
     )

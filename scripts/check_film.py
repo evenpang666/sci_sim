@@ -449,7 +449,9 @@ def audit_handling(report):
         seat = (0, -0.0218, 0.0153)
         basket = site(wash, "dip_start", seat)
         pickup = site(wash, "dip_start" if connected else "dry_pickup", seat)
-        chamber = site(coat, "ozone", (0, 0.031, 0.204))
+        # Old reports predate the Blender asset and retain their old landmark.
+        chamber = site(coat, "ozone", coat.get("uv_geometry", {}).get(
+            "stage_surface_root_m", (0, 0.031, 0.204)))
         treatment = ((coat, "load_uv", transfer, chamber), (coat, "handover", chamber, handover))
     else:
         scale = coat["oven_geometry"]["scale"]

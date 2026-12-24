@@ -82,3 +82,9 @@ python skills/experiment-sim/scripts/export_lerobot.py --manifest "$run/numeric/
 ```
 
 每行包含动作前关节位置和速度、实际下发的四臂绝对关节及夹爪指令、动作后奖励、终止标志、成功标志、阶段和工位序号。单位是 rad 和 rad/s。两桌边界只计一次。该导出只含数值通道和选中的复核回合，未包含相机图像。单桌四相机 RGB-D 的采集接口继续使用 `collect`。
+
+## PSD-UV4 重建模型接入（2026-12-24）
+
+默认紫外臭氧工位现加载 `instruments/novascan_psd_uv4/model.sim.urdf`，视觉来自 Blender 重建网格；详见该目录的 `README.md`。原程序化机壳、面板和把手不再生成。把手、样品台、两枚按键与背面竖向摇臂的交互坐标均已更新，任务计时、互锁和成功条件保持原要求。新过程记录包含 `uv_geometry`，检查器按记录中版本对应的样品台坐标判断。
+
+已通过默认工位静置、四相机 RGB-D、双种子整线资产检查和局部探针接触。UR7e 试开盖在接近直立时发生 Cartesian IK failed，完整开盖及专家薄膜回合尚未通过；旧录像和旧命令轨迹不代表新模型的执行结果。

@@ -1,0 +1,389 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="novascan_psd_uv4_reconstruction">
+  <!--Metres, Z-up. Independent reconstruction; fixed-root kinematic review. All link mass splits/inertias and joint dynamics are estimates.-->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0.008 0.059" rpy="0 0 0" />
+      <mass value="15.667287170000002" />
+      <inertia ixx="0.1376724214088731" iyy="0.21874625872928813" izz="0.3236636050947479" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/base.glb" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="electronics_profile">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="collisions/electronics_profile.obj" scale="1 1 1" />
+      </geometry>
+    </collision>
+    <collision name="deck">
+      <origin xyz="0 0.01700000092 0.112999998" rpy="0 0 0" />
+      <geometry>
+        <box size="0.367 0.258 0.003" />
+      </geometry>
+    </collision>
+    <collision name="foot">
+      <origin xyz="-0.1650000066 -0.1190000027 0.006500000134" rpy="0 -0 -3.141592503" />
+      <geometry>
+        <cylinder radius="0.012" length="0.013000000241570745" />
+      </geometry>
+    </collision>
+    <collision name="foot">
+      <origin xyz="-0.1650000066 0.1190000027 0.006500000134" rpy="0 -0 -3.141592503" />
+      <geometry>
+        <cylinder radius="0.012" length="0.013000000241570745" />
+      </geometry>
+    </collision>
+    <collision name="foot">
+      <origin xyz="0.1650000066 -0.1190000027 0.006500000134" rpy="0 -0 -3.141592503" />
+      <geometry>
+        <cylinder radius="0.012" length="0.013000000241570745" />
+      </geometry>
+    </collision>
+    <collision name="foot">
+      <origin xyz="0.1650000066 0.1190000027 0.006500000134" rpy="0 -0 -3.141592503" />
+      <geometry>
+        <cylinder radius="0.012" length="0.013000000241570745" />
+      </geometry>
+    </collision>
+    <collision name="stage_lock">
+      <origin xyz="0.2049999982 0.07500000298 0.09099999815" rpy="1.570796371 -0 1.570796371" />
+      <geometry>
+        <cylinder radius="0.009" length="0.016000002708285818" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="hood">
+    <inertial>
+      <origin xyz="0 -0.105 0.08" rpy="0 0 0" />
+      <mass value="2.4" />
+      <inertia ixx="0.0161906" iyy="0.02853205" izz="0.035961049999999994" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/hood.glb" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="roof">
+      <origin xyz="0 -0.1110000014 0.1439999938" rpy="0 0 0" />
+      <geometry>
+        <box size="0.335 0.208 0.006" />
+      </geometry>
+    </collision>
+    <collision name="front_lower">
+      <origin xyz="0 -0.2370000035 0.01700000465" rpy="0 0 0" />
+      <geometry>
+        <box size="0.335 0.004 0.032" />
+      </geometry>
+    </collision>
+    <collision name="rear">
+      <origin xyz="0 0 0.0719999969" rpy="0 0 0" />
+      <geometry>
+        <box size="0.335 0.005 0.142" />
+      </geometry>
+    </collision>
+    <collision name="front_slope">
+      <origin xyz="0 -0.2280000001 0.08300000429" rpy="-0.2094395102 0 0" />
+      <geometry>
+        <box size="0.335 0.004 0.108" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1280000061 -0.2495000064 0.02300000191" rpy="1.57079649 -0 0" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.01900000110989139" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1279144585 -0.2603052557 0.02300000191" rpy="1.570796132 -7.772936073e-09 0.06545270979" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161213783628227" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1275736988 -0.2628934383 0.02300000191" rpy="1.570796251 2.92341511e-08 0.1963488907" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161285449005597" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1268980503 -0.2654150128 0.02300000191" rpy="1.57079649 -3.118792691e-08 0.3272515237" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616127632321545" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1258990467 -0.2678268552 0.02300000191" rpy="1.57079649 -3.966398765e-08 0.4581480324" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616113411257441" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1245937869 -0.2700875998 0.02300000191" rpy="1.570796251 -3.602895049e-08 0.5890468359" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161378553611206" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1230046004 -0.2721586823 0.02300000191" rpy="1.570796251 9.969829406e-09 0.7199509144" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616113432985635" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1211586818 -0.2740045786 0.02300000191" rpy="1.570796251 -7.678013247e-08 0.8508448601" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616134465792383" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1190876141 -0.2755937874 0.02300000191" rpy="1.57079649 -3.973590168e-08 0.9817511439" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161171267759203" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1168268323 -0.2768990397 0.02300000191" rpy="1.57079649 -1.160951513e-07 1.112644672" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616126687150088" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1144150272 -0.2778980732 0.02300000191" rpy="1.570796371 3.425895301e-08 1.243545055" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616127632321545" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1118934527 -0.2785736918 0.02300000191" rpy="1.57079649 -8.605531576e-08 1.374447465" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161285449005597" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="-0.1093052626 -0.2789144516 0.02300000191" rpy="1.57079649 2.075294816e-07 1.505349398" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616120403652422" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0 -0.2789999843 0.02300000191" rpy="1.570796371 -0 1.570796371" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.21600000314635256" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1093052626 -0.2789144516 0.02300000191" rpy="1.570796371 8.838404142e-08 1.636243343" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616120403652422" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1118934527 -0.2785736918 0.02300000191" rpy="1.57079649 -0 1.767145276" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161285449005597" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1144150272 -0.2778980732 0.02300000191" rpy="1.570796251 -0 1.898047805" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616127632321545" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1168268323 -0.2768990397 0.02300000191" rpy="1.570796371 7.158245552e-08 2.028948307" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616126687150088" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1190876141 -0.2755937874 0.02300000191" rpy="1.570796251 3.46044402e-08 2.159841537" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161171267759203" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1211586818 -0.2740045786 0.02300000191" rpy="1.570796371 1.115686032e-07 2.290747881" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616134465792383" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1230046004 -0.2721586823 0.02300000191" rpy="1.570796251 3.944546734e-08 2.421641588" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616113432985635" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1245937869 -0.2700875998 0.02300000191" rpy="1.570796251 -0 2.552545786" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161378553611206" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1258990467 -0.2678268552 0.02300000191" rpy="1.570796371 -4.104584761e-08 2.683444738" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616113411257441" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1268980503 -0.2654150128 0.02300000191" rpy="1.57079649 -1.03959735e-07 2.814341307" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.002616127632321545" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1275736988 -0.2628934383 0.02300000191" rpy="1.570796371 -5.465365405e-08 2.945243835" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161285449005597" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1279144585 -0.2603052557 0.02300000191" rpy="1.570796728 1.078180034e-08 3.076139927" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.0026161213783628227" />
+      </geometry>
+    </collision>
+    <collision name="handle_segment">
+      <origin xyz="0.1280000061 -0.2495000064 0.02300000191" rpy="-1.570796251 -3.141592503 -0" />
+      <geometry>
+        <cylinder radius="0.0085" length="0.01900000110989139" />
+      </geometry>
+    </collision>
+    <collision name="lamp_protective_envelope">
+      <origin xyz="0 -0.1050000042 0.1299999952" rpy="0 0 0" />
+      <geometry>
+        <box size="0.111 0.107 0.011" />
+      </geometry>
+    </collision>
+    <collision name="hood_side_left">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="collisions/hood_side_left.obj" scale="1 1 1" />
+      </geometry>
+    </collision>
+    <collision name="hood_side_right">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="collisions/hood_side_right.obj" scale="1 1 1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="hood_hinge" type="revolute">
+    <parent link="base_link" />
+    <child link="hood" />
+    <origin xyz="0 0.1400000006 0.1180000007" rpy="0 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.7453292519943295" effort="20" velocity="1" />
+    <dynamics damping="0.12" friction="0.05" />
+  </joint>
+  <link name="stage">
+    <inertial>
+      <origin xyz="0 0 -0.008" rpy="0 0 0" />
+      <mass value="0.5" />
+      <inertia ixx="0.0016641666666666669" iyy="0.002300166666666667" izz="0.0037723333333333337" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/stage.glb" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="sample_plate">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.23 0.194 0.003" />
+      </geometry>
+    </collision>
+    <collision name="support_column">
+      <origin xyz="0 0 -0.02274999022" rpy="0 -0 -3.141592503" />
+      <geometry>
+        <cylinder radius="0.016" length="0.042500003620105475" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="stage_pre_adjusted" type="fixed">
+    <parent link="base_link" />
+    <child link="stage" />
+    <origin xyz="0 0.01999999955 0.1599999964" rpy="0 0 0" />
+  </joint>
+  <link name="start_stop">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="1.0833333333333332e-07" iyy="3.4666666666666665e-07" izz="2.416666666666667e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/start_stop.glb" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="start_stop">
+      <origin xyz="0 0 0" rpy="-0.3446473322 0 0" />
+      <geometry>
+        <box size="0.02351660156 0.0012 0.015309375" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="start_stop_press" type="prismatic">
+    <parent link="base_link" />
+    <child link="start_stop" />
+    <origin xyz="-0.1199687496 -0.1379647553 0.06884030253" rpy="0 0 0" />
+    <axis xyz="-0 0.9411946708 -0.3378647536" />
+    <limit lower="0" upper="0.0012" effort="4" velocity="0.02" />
+    <dynamics damping="2" friction="0.02" />
+  </joint>
+  <link name="timer">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="1.0833333333333332e-07" iyy="3.4666666666666665e-07" izz="2.416666666666667e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/timer.glb" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="timer">
+      <origin xyz="0 0 0" rpy="-0.3446473322 0 0" />
+      <geometry>
+        <box size="0.02351660156 0.0012 0.015309375" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="timer_press" type="prismatic">
+    <parent link="base_link" />
+    <child link="timer" />
+    <origin xyz="-0.07941113412 -0.1379647553 0.06884030253" rpy="0 0 0" />
+    <axis xyz="-0 0.9411946708 -0.3378647536" />
+    <limit lower="0" upper="0.0012" effort="4" velocity="0.02" />
+    <dynamics damping="2" friction="0.02" />
+  </joint>
+  <link name="power_rocker">
+    <inertial>
+      <origin xyz="0 0.0025 0" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="8.483333333333333e-07" iyy="1.2333333333333333e-06" izz="4.683333333333334e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/power_rocker.glb" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="rocker">
+      <origin xyz="0 0.0025 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.016 0.005 0.022" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="power_rocker_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="power_rocker" />
+    <origin xyz="-0.07800000161 0.1564999968 0.05000000075" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.18" upper="0.18" effort="0.4" velocity="2" />
+    <dynamics damping="0.01" friction="0.002" />
+  </joint>
+</robot>

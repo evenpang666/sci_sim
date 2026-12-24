@@ -63,6 +63,9 @@ def main():
         assert (lubancat / "lubancat4.blend").is_file()
         assert not (lubancat / "previews").exists()
         assert not (lubancat / "validation").exists()
+        novascan = Path(roots["instruments"], "novascan_psd_uv4")
+        for name in ("model.blend", "model.glb", "model.sim.urdf", "interaction.json"):
+            assert (novascan / name).is_file()
         assert not list(target.rglob("*.py"))
 
         previous = os.environ.get("SCI_SIM_ASSET_DIR")

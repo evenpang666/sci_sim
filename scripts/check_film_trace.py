@@ -263,7 +263,8 @@ def check_uv_trace(stage, frames, glass):
     )
     require(np.allclose(joints[1:], recorded, rtol=0, atol=1e-7), "UV joints differ from telemetry")
     begin, end, wait = start("uv_expose"), start("uv_wait"), start("uv_power_off")
-    chamber = np.asarray(stage["layout_m"]["ozone"]) + [0, 0.031, 0.204]
+    chamber = np.asarray(stage["layout_m"]["ozone"]) + stage.get("uv_geometry", {}).get(
+        "stage_surface_root_m", [0, 0.031, 0.204])
     motion = np.linalg.norm(glass[begin : wait + 1, :3] - chamber, axis=1)
     require(
         motion.max() < 0.005

@@ -567,7 +567,8 @@ class Run:
                 f["uv_lid_contact"][a].any() and np.ptp(uv[a, 0]) > 1.0, f"missing manual {op_name}"
             )
         start, off, wait = hits["uv_running"], hits["uv_complete"], hits["uv_standby"]
-        chamber = np.asarray(lay["ozone"]) + [0.0, 0.031, 0.204]
+        chamber = np.asarray(lay["ozone"]) + self.r.get("uv_geometry", {}).get(
+            "stage_surface_root_m", [0.0, 0.031, 0.204])
         exposed = np.arange(start, wait + 1)
         self.all_true(exposed, "uv_closed uv_interlock uv_seated uv_power released grippers_clear")
         require(

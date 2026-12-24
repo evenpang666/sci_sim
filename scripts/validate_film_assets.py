@@ -19,6 +19,7 @@ from sci_sim.film import make_line
 from sci_sim.film_batch import recipe
 from sci_sim.pipette_asset import PIPETTE_BUTTON_LOCAL, PIPETTE_TIP_LOCAL
 from sci_sim.teleop.collision_view import CollisionVolumeView
+from sci_sim.uv_ozone import HANDLE, OPEN_ANGLE
 from sci_sim.wash_labware import BASE, CHANNELS, GROOVE, HEIGHT, groove_fit
 
 
@@ -83,8 +84,8 @@ def inspect(base):
     handle_checks = []
     # Centre must remain graspable; the former phantom extensions beside
     # the quarter bends must be clear. Test the loaded PhysX -> FCL geometry.
-    for point, expected in (([0, -.261, .076], True), ([.106, -.267, .076], False),
-                            ([-.106, -.267, .076], False)):
+    for point, expected in ((HANDLE, True), ([.140, -.286, .023], False),
+                            ([-.140, -.286, .023], False), ([0, -.249, .023], False)):
         pose = hood.pose.sp * sapien.Pose(point)
         test = probe("handle_probe", fcl.Sphere(.0001), pose)
         collision = fcl.collide(shape, test).is_collision()
@@ -133,10 +134,10 @@ def render_inspection(base, output):
         shot("pipette", coat.objects["pipette"].pose.sp.p + [0, 0, -.02], [.23, -.35, .16])
         shot("carrier", wash.objects["slide_rack"].pose.sp.p + [0, 0, .045], [.12, -.18, .18])
         hood = coat.chem["uv"]["links"]["hood"]
-        shot("uv_handle", (hood.pose.sp * sapien.Pose([0, -.245, .076])).p, [.18, -.26, .10])
+        shot("uv_handle", (hood.pose.sp * sapien.Pose(HANDLE)).p, [.18, -.26, .10])
         unit = coat.chem["uv"]["instrument"]
         positions = array(unit.get_qpos()).copy()
-        positions[0, coat.chem["uv"]["indices"]["uv_hinge"]] = -1.46
+        positions[0, coat.chem["uv"]["indices"]["uv_hinge"]] = -OPEN_ANGLE
         unit.set_qpos(positions)
         shot("uv_open_posed", unit.pose.sp.p + [0, 0, .17], [.48, -.63, .40])
         require(view.unsupported_shapes == 0, "Collision viewer skipped shapes")

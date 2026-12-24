@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.0.0",
+  "asset_type_id": "instrument.novascan_psd_uv4",
+  "asset_version": "2.1.0",
+  "name_zh": "Novascan PSD-UV4 双按键预置计时紫外臭氧仪（独立 Blender 重建）",
+  "authoring": {
+    "application": "Blender 5.3.0",
+    "source": "model.blend",
+    "runtime_visual": "model.glb",
+    "kinematics": "model.urdf",
+    "collision": "collision_proxies.json",
+    "references": "sources.json",
+    "runtime_integration": "Default rack_uv PSD-UV4; bundled runtime.py loads model.sim.urdf with authored GLB parts. sci_sim.uv_ozone retains task facts and unchanged timed process.",
+    "runtime_kinematics": "model.sim.urdf",
+    "interaction": "interaction.json"
+  },
+  "coordinates": {
+    "unit": "m",
+    "up_axis": "+Z",
+    "front_axis": "-Y",
+    "root_origin": "Centre of base footprint at table contact Z=0",
+    "glb_export_yup": false,
+    "glb_note": "Z-up numeric export, as other instrument assets in this repository. Blender default glTF importer applies a Y-up convention; use documented corrective +90 degree X rotation if importing with default settings. SAPIEN uses identity transforms.",
+    "part_frame_origins_m": {
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hood": [
+        0.0,
+        0.14000000059604645,
+        0.11800000071525574
+      ],
+      "stage": [
+        0.0,
+        0.019999999552965164,
+        0.1599999964237213
+      ],
+      "start_stop": [
+        -0.11996874958276749,
+        -0.13796475529670715,
+        0.06884030252695084
+      ],
+      "timer": [
+        -0.07941113412380219,
+        -0.13796475529670715,
+        0.06884030252695084
+      ],
+      "power_rocker": [
+        -0.07800000160932541,
+        0.15649999678134918,
+        0.05000000074505806
+      ]
+    }
+  },
+  "dimensions": {
+    "catalogue_nominal_width_depth_height_m": [
+      0.3937,
+      0.3048,
+      0.2667
+    ],
+    "nominal_grid_xy_m": [
+      0.1016,
+      0.1016
+    ],
+    "nominal_reflector_xy_m": [
+      0.127,
+      0.127
+    ],
+    "reference_basis": "Manufacturer brochure pp.2–3 and current website specification table",
+    "interpretation": "Catalogue envelope anchors base housing and roof height. No drawing establishes which fittings are included. Photo-estimated stage lock, rear ports and screw heads extend beyond this envelope; measured mesh bounds below are authoritative for scene clearance.",
+    "closed_visual_bounds_m": [
+      [
+        -0.19865997904209143,
+        -0.15240000188350677,
+        0.0
+      ],
+      [
+        0.21299999952316284,
+        0.17010000415526086,
+        0.2677199989557266
+      ]
+    ],
+    "closed_visual_size_xyz_m": [
+      0.41165997856525427,
+      0.3225000060387676,
+      0.2677199989557266
+    ],
+    "part_local_bounds_m": {
+      "base": [
+        [
+          -0.19865997904209143,
+          -0.15240000188350677,
+          0.0
+        ],
+        [
+          0.21299999952316284,
+          0.17010000415526086,
+          0.12599999830126762
+        ]
+      ],
+      "hood": [
+        [
+          -0.17374999937601388,
+          -0.2874999940395355,
+          -0.004499999806284906
+        ],
+        [
+          0.17374999937601388,
+          0.004499999806284905,
+          0.1497199982404709
+        ]
+      ],
+      "stage": [
+        [
+          -0.11500000208616257,
+          -0.09700000286102295,
+          -0.043999992311000824
+        ],
+        [
+          0.11500000208616257,
+          0.09700000286102295,
+          0.0022200047969818115
+        ]
+      ],
+      "start_stop": [
+        [
+          -0.011758305132389069,
+          -0.0028215497732162476,
+          -0.007120080292224884
+        ],
+        [
+          0.011758297681808472,
+          0.002350941300392151,
+          0.007289022207260132
+        ]
+      ],
+      "timer": [
+        [
+          -0.011758297681808472,
+          -0.0028215497732162476,
+          -0.007120080292224884
+        ],
+        [
+          0.011758305132389069,
+          0.002350941300392151,
+          0.007289022207260132
+        ]
+      ],
+      "power_rocker": [
+        [
+          -0.00800000037997961,
+          -2.3283064365386963e-09,
+          -0.010999999940395355
+        ],
+        [
+          0.00800000037997961,
+          0.0049999975599348545,
+          0.010999999940395355
+        ]
+      ]
+    },
+    "stage_surface_root_m": [
+      0,
+      0.02,
+      0.1615
+    ],
+    "stage_plate_xy_m": [
+      0.23,
+      0.194
+    ],
+    "stage_height_status": "Photo estimate; fixed, pre-adjusted for this asset",
+    "lamp_status": "Nominal outer 101.6 mm grid; eight-run topology, tube diameter, ceramic supports and wiring routing are photo/engineering approximations."
+  },
+  "motions": {
+    "hood": {
+      "origin_m": [
+        0.0,
+        0.14000000059604645,
+        0.11800000071525574
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "range_rad": [
+        0,
+        1.7453292519943295
+      ],
+      "basis": "Rear hinge visible in official photo; origin and 100 degree limit estimated"
+    },
+    "urdf_joints": {
+      "hood": {
+        "name": "hood_hinge",
+        "type": "revolute",
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "lower": 0,
+        "upper": 1.7453292519943295,
+        "effort": 20,
+        "velocity": 1,
+        "damping": 0.12,
+        "friction": 0.05
+      },
+      "stage": {
+        "name": "stage_pre_adjusted",
+        "type": "fixed"
+      },
+      "start_stop": {
+        "name": "start_stop_press",
+        "type": "prismatic",
+        "axis": [
+          -0.0,
+          0.9411946707617074,
+          -0.33786475360676677
+        ],
+        "lower": 0,
+        "upper": 0.0012,
+        "effort": 4,
+        "velocity": 0.02,
+        "damping": 2,
+        "friction": 0.02
+      },
+      "timer": {
+        "name": "timer_press",
+        "type": "prismatic",
+        "axis": [
+          -0.0,
+          0.9411946707617074,
+          -0.33786475360676677
+        ],
+        "lower": 0,
+        "upper": 0.0012,
+        "effort": 4,
+        "velocity": 0.02,
+        "damping": 2,
+        "friction": 0.02
+      },
+      "power_rocker": {
+        "name": "power_rocker_joint",
+        "type": "revolute",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "lower": -0.18,
+        "upper": 0.18,
+        "effort": 0.4,
+        "velocity": 2,
+        "damping": 0.01,
+        "friction": 0.002
+      }
+    },
+    "blend_animation": {
+      "closed_frame": 1,
+      "open_frame": 80,
+      "last_frame": 160,
+      "fps": 30,
+      "name": "Hood_manual_open_close"
+    },
+    "note": "Visual and kinematic mechanism only. No UV/ozone process, electrical control logic, press springs or lid detent implemented.",
+    "runtime_qpos_order": [
+      "uv_hinge",
+      "uv_time",
+      "uv_start",
+      "uv_master"
+    ],
+    "runtime_qpos_note": "Opening and key press negative, powered rocker positive; mapped from source model.urdf axes without modifying geometric frames."
+  },
+  "physical_parameters": {
+    "catalogue_system_mass_kg": 18.59728717,
+    "catalogue_mass_evidence": "41 lb table groups UV4 and other sizes/variants; not a per-unit measurement",
+    "links": {
+      "base": {
+        "mass_kg": 15.667287170000002,
+        "center_of_mass_m": [
+          0,
+          0.008,
+          0.059
+        ],
+        "inertia_diagonal_kg_m2": [
+          0.1376724214088731,
+          0.21874625872928813,
+          0.3236636050947479
+        ],
+        "evidence": "engineering_assumption",
+        "note": "Uniform-box inertia proxy for this link; not measured or inferred from hollow collision meshes."
+      },
+      "hood": {
+        "mass_kg": 2.4,
+        "center_of_mass_m": [
+          0,
+          -0.105,
+          0.08
+        ],
+        "inertia_diagonal_kg_m2": [
+          0.0161906,
+          0.02853205,
+          0.035961049999999994
+        ],
+        "evidence": "engineering_assumption",
+        "note": "Uniform-box inertia proxy for this link; not measured or inferred from hollow collision meshes."
+      },
+      "stage": {
+        "mass_kg": 0.5,
+        "center_of_mass_m": [
+          0,
+          0,
+          -0.008
+        ],
+        "inertia_diagonal_kg_m2": [
+          0.0016641666666666669,
+          0.002300166666666667,
+          0.0037723333333333337
+        ],
+        "evidence": "engineering_assumption",
+        "note": "Uniform-box inertia proxy for this link; not measured or inferred from hollow collision meshes."
+      },
+      "start_stop": {
+        "mass_kg": 0.005,
+        "center_of_mass_m": [
+          0,
+          0,
+          0
+        ],
+        "inertia_diagonal_kg_m2": [
+          1.0833333333333332e-07,
+          3.4666666666666665e-07,
+          2.416666666666667e-07
+        ],
+        "evidence": "engineering_assumption",
+        "note": "Uniform-box inertia proxy for this link; not measured or inferred from hollow collision meshes."
+      },
+      "timer": {
+        "mass_kg": 0.005,
+        "center_of_mass_m": [
+          0,
+          0,
+          0
+        ],
+        "inertia_diagonal_kg_m2": [
+          1.0833333333333332e-07,
+          3.4666666666666665e-07,
+          2.416666666666667e-07
+        ],
+        "evidence": "engineering_assumption",
+        "note": "Uniform-box inertia proxy for this link; not measured or inferred from hollow collision meshes."
+      },
+      "power_rocker": {
+        "mass_kg": 0.02,
+        "center_of_mass_m": [
+          0,
+          0.0025,
+          0
+        ],
+        "inertia_diagonal_kg_m2": [
+          8.483333333333333e-07,
+          1.2333333333333333e-06,
+          4.683333333333334e-07
+        ],
+        "evidence": "engineering_assumption",
+        "note": "Uniform-box inertia proxy for this link; not measured or inferred from hollow collision meshes."
+      }
+    },
+    "calibration": "Mass split, COM, inertia, damping and friction are explicit engineering assumptions. Use fixed root for current review; no articulated-dynamics fidelity claim."
+  },
+  "appearance": {
+    "primary_reference": "manufacturer_psd_uv4_photo",
+    "controller_revision_note": "Photo has Start/Stop, timer icon and five PWR/15/30/60/120 indicator windows. Brochure text includes 45 and 90 minute presets. Model follows visible panel; exact revision and firmware are unverified.",
+    "rear_layout": "IEC inlet, rocker, two gas barbs and identification label are engineering layout proxies, not photographed port locations. Rear plate explicitly says reconstruction, no invented serial/certification/rating.",
+    "lamp_state": "Unlit; glass transmission is a visual material, not simulated UV radiation."
+  },
+  "mesh_budget": {
+    "asset_version": "2.0.0",
+    "triangle_budget": 50000,
+    "materials_budget": 14,
+    "parts": {
+      "base": {
+        "objects": 111,
+        "triangles": 19960
+      },
+      "hood": {
+        "objects": 57,
+        "triangles": 17066
+      },
+      "stage": {
+        "objects": 4,
+        "triangles": 1352
+      },
+      "start_stop": {
+        "objects": 1,
+        "triangles": 2
+      },
+      "timer": {
+        "objects": 1,
+        "triangles": 2
+      },
+      "power_rocker": {
+        "objects": 1,
+        "triangles": 188
+      }
+    },
+    "triangles": 38570,
+    "materials": 13,
+    "origins_m": {
+      "base": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hood": [
+        0.0,
+        0.14000000059604645,
+        0.11800000071525574
+      ],
+      "stage": [
+        0.0,
+        0.019999999552965164,
+        0.1599999964237213
+      ],
+      "start_stop": [
+        -0.11996874958276749,
+        -0.13796475529670715,
+        0.06884030252695084
+      ],
+      "timer": [
+        -0.07941113412380219,
+        -0.13796475529670715,
+        0.06884030252695084
+      ],
+      "power_rocker": [
+        -0.07800000160932541,
+        0.15649999678134918,
+        0.05000000074505806
+      ]
+    }
+  },
+  "validation": {
+    "blender": "PASS: source opens in Blender 5.3.0; 175 visual mesh objects; 46 collision proxies synchronized with collision_proxies.json; 3 packed images; scale=1; no loose mesh vertices; animated -X hinge verified at frame 80; intended decal boundaries recorded.",
+    "glb": "PASS: self-contained GLB, 3 embedded images, hood animation, valid texture indices, split-part reassembly bounds within 1 micrometre of whole model.",
+    "sapien": "PASS: SAPIEN 3.0.3 independently loads all 6 links/4 DOF and visuals; closed/open hinge alignment; each pose held for 240 steps at 1/240 s with one 25x75x1 mm slide landing on stage.",
+    "packaging": "PASS: existing scripts/validate_asset_layout.py, including prepare_instruments data copy and path rules.",
+    "visual_verdict": "SHIP WITH NOTES: Blender closed/open/rear/front reviewed; SAPIEN open/closed render reviewed. Photo estimates and unobserved rear details remain provisional.",
+    "limitations": "Uncalibrated mechanics; no full hood-sweep or full robot episode pass. Source references and engineering assumptions remain unchanged.",
+    "reports_local_ignored": ".agents/novascan_psd_uv4/validation/validation.json; .agents/novascan_psd_uv4/blend_audit.json",
+    "runtime": "PASS: actual rack_uv station loads model.sim.urdf; TIME and START contact stroke 1.2 mm and spring return ~0.0102 mm; rear rocker physical push on/off and passive retention near +/-0.15 rad; actual 25x25x2 mm task glass settles with uv_seated=True; pose fixtures are not robot trajectories.",
+    "scene": "PASS: spin_coating default reset and 100 hold steps, four-camera RGB-D; film_line seed42/43 reset plus 20 settle and 100 hold steps; real handle FCL probes and URDF joint/mass checks.",
+    "expert": "NOT PASSED: UR7e can grasp and lift hood; near-vertical opening fails Cartesian IK. Old trajectories are not compatible; no full episode success claimed."
+  },
+  "known_approximations": [
+    "Single oblique model-specific reference; no photogrammetry, manufacturer CAD, or calibrated part drawings",
+    "Sheet thicknesses, folded shell, front slope, stage size, handle, hinge, cables, sockets and all local controls estimated",
+    "UV tube serpentine topology is a plausible photo reconstruction, not optical or electrical CAD",
+    "Conservative collision profiles and lamp envelope omit tiny geometric detail; handle gap and chamber loading space retained",
+    "Catalogue vs photo controller revision discrepancy retained explicitly",
+    "Rear connector arrangement and warning/identification markings are newly authored engineering proxies",
+    "Photo-estimated protrusions extend beyond nominal body dimensions; use measured mesh extents for layout"
+  ]
+}
